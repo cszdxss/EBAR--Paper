@@ -1,0 +1,291 @@
+################ abandon_ord_tgt_after  [image switches]
+== ABANDON-ORD ordinary handover not executed; target Complete after the source's
+  build=with_release_state release_table=ON t7_fix=1 carrier=f1 K=1 C=2 retire=1
+    | HOST UE_OBJECT_CREATED cu_ue=1 object=1 assoc=5 du_ue=17921
+    | HOST UE_OBJECT_CREATED cu_ue=2 object=2 assoc=5 du_ue=18177
+    | EBAR_DL event=ORDINARY_HO_NO_OBLIGATION t_ns=1000000000 session=4985430953821023399 ue=1 context=0 handle=0 operation=0 version=0 code=0 phase=-1 due_ns=0 exposure_ns=0 endpoint_deadline_ns=0 local=0 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=0 generation=0 ncc=-1
+    | EBAR_DL event=ORDINARY_BOOKED t_ns=1000000000 session=4985430953821023399 ue=1 context=9223372036854779905 handle=2 operation=1 version=1 code=0 reason=admitted ord_start_ns=1000000000 ord_end_ns=1800000000 next_free_ns=0 ord_inflight=1 cap_c=2 cap_k=1 bg=0
+    | EBAR_DL event=F1_IDENTITY_RESERVED t_ns=1000000000 session=4985430953821023399 ue=1 assoc=5 du=17921 operation=1 version=1 code=0 reason=ordinary identity_used=1 identity_reserved=0 identity_max=40
+    | HOST F1 UE_CONTEXT_SETUP_REQUEST -> target assoc=6 cu_ue=1 (left the CU)
+  ok   A's ordinary handover booked and dispatched (K=1)
+    | HOST F1 UE_CONTEXT_SETUP_RESPONSE target assoc=6 du_ue=28673 cu_ue=1
+    | EBAR_PT event=TARGET_CONTEXT_RECORDED t_ns=1000000000 ue=1 operation=1 ordinary=1 assoc=6 assoc_epoch=5 du_ue=28673 object=1 note=-
+  ok   the target context (DU-B, 0x7001) is recorded for A's booking
+    | EBAR_DL event=ORDINARY_TIMEOUT t_ns=1800000000 session=4985430953821023399 ue=1 context=9223372036854779905 handle=2 operation=1 version=2 code=3 reason=no_release_evidence ord_start_ns=1000000000 ord_end_ns=1800000000 next_free_ns=0 ord_inflight=1 cap_c=2 cap_k=1 bg=0
+    | EBAR_DL event=ORDINARY_QUARANTINED t_ns=1800000000 session=4985430953821023399 ue=1 context=9223372036854779905 handle=2 operation=1 version=2 code=0 reason=unknown_release_retained ord_start_ns=1000000000 ord_end_ns=18446744073709551615 next_free_ns=0 ord_inflight=1 cap_c=2 cap_k=1 bg=0
+    | EBAR_PT event=TARGET_CONTEXT_CLAIM_INSTANCE t_ns=1800000000 ue=1 operation=1 ordinary=1 assoc=6 assoc_epoch=5 du_ue=28673 object=1 note=-
+    | EBAR_R event=ORDINARY_RETIRE_REQUESTED t_ns=1800000000 session=4985430953821023399 ue=1 context=9223372036854779905 operation=1 claim_instances=1 table=1
+    | HOST STOP_DECISION ue=1 cause=ordinary_timeout_retire operation=1
+    | EBAR_R5_CU event=REL_CMD_RECORDED t_ns=1800000000 cu_ue=1 du_ue=17921 assoc=5 assoc_epoch=4 sender=S5 reason=send serial=1 object=1 note=-
+    | HOST F1_REL_CMD_QUEUED #1 sender=S4(timer:retirement) assoc=5 cu_ue=1 du_ue=17921 cookie=1 container=0
+    | EBAR_R event=ORDINARY_RELEASE_COMMAND_TRACKED t_ns=1800000000 session=4985430953821023399 ue=1 assoc=5 assoc_epoch=4 du_ue=17921 gnb_du_id=1234 claim_release_sent_flag=1 cookie=1 serial=1 verdict=send
+    | EBAR_R5_CU event=REL_CMD_RECORDED t_ns=1800000000 cu_ue=1 du_ue=28673 assoc=6 assoc_epoch=5 sender=S4 reason=send serial=2 object=1 note=-
+    | HOST F1_REL_CMD_QUEUED #2 sender=S4(timer:retirement) assoc=6 cu_ue=1 du_ue=28673 cookie=0 container=0
+    | EBAR_R event=ORDINARY_RELEASE_COMMAND_QUEUED t_ns=1800000000 session=4985430953821023399 ue=1 assoc=6 assoc_epoch=5 du_ue=28673 gnb_du_id=1235 claim_release_sent_flag=1 cookie=0 serial=2 verdict=send
+    | HOST AMF <- NGAP UE CONTEXT RELEASE REQUEST cu_ue=1 object=1
+    | EBAR_R5_CU event=CORE_RELEASE_REQUESTED t_ns=1800000000 ue=1 ngap=ue_context_release_request
+  ok   A's booking timed out and was retired
+  ok   the target context is an instance of the booking's claim
+  ok   one Release Command reached each DU context (source 1, target 1)
+  ok   both DU contexts were removed and answered
+    | HOST F1_REL_COMPLETE -> RRC assoc=5 cu_ue=1 du_ue=17921 real tracked=1
+    | EBAR_R5_CU event=REL_COMPLETE_MATCHED t_ns=1800000000 cu_ue=1 du_ue=17921 assoc=5 assoc_epoch=4 serial=1 sender=S5 object=1
+    | EBAR_PT event=ORDINARY_RELEASE_DEFERRED t_ns=1800000000 ue=1 operation=1 ordinary=1 assoc=6 assoc_epoch=5 du_ue=28673 object=1 note=target_context_not_released
+    | EBAR_R5_CU event=REL_EVIDENCE_ROUTED t_ns=1800000000 ue=1 assoc=5 assoc_epoch=4 du_ue=17921 tracked=1 cookie=1 claim_certified=1 branch=ordinary_release rc=0
+    | EBAR_DL event=F1_IDENTITY_COLLECTED cookie=1 retained=0
+  ok   the source's Complete alone does not return the permit (deferred)
+    | EBAR_DL event=ORDINARY_HO_NO_OBLIGATION t_ns=1800000000 session=4985430953821023399 ue=2 context=0 handle=0 operation=0 version=2 code=0 phase=-1 due_ns=0 exposure_ns=0 endpoint_deadline_ns=0 local=0 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=0 generation=0 ncc=-1
+    | EBAR_DL event=ORDINARY_REFUSED t_ns=1800000000 session=4985430953821023399 ue=2 context=9223372036854779906 handle=3 operation=2 version=2 code=8 reason=busy ord_start_ns=1800000000 ord_end_ns=2600000000 next_free_ns=0 ord_inflight=1 cap_c=2 cap_k=1 bg=0
+  ok   while A's target context has no attributed Complete, B's handover is not booked (K=1)
+    | HOST F1_REL_COMPLETE -> RRC assoc=6 cu_ue=1 du_ue=28673 real tracked=0
+    | EBAR_R5_CU event=REL_COMPLETE_MATCHED t_ns=1970000000 cu_ue=1 du_ue=28673 assoc=6 assoc_epoch=5 serial=2 sender=S4 object=1
+    | EBAR_PT event=TARGET_CONTEXT_RELEASED t_ns=1970000000 ue=1 operation=1 ordinary=1 assoc=6 assoc_epoch=5 du_ue=28673 object=1 note=release_complete
+    | EBAR_DL event=ORDINARY_RELEASED t_ns=1970000000 session=4985430953821023399 ue=1 context=9223372036854779905 handle=2 operation=1 version=2 code=3 reason=release_complete_late ord_start_ns=1000000000 ord_end_ns=1800000000 next_free_ns=0 ord_inflight=0 cap_c=2 cap_k=1 bg=0
+    | EBAR_PT event=ORDINARY_RELEASE_COMPLETED t_ns=1970000000 ue=1 operation=1 ordinary=1 assoc=6 assoc_epoch=5 du_ue=28673 object=1 note=source_and_target_released
+    | EBAR_R event=HOLDING_SETTLED t_ns=1970000000 session=4985430953821023399 ue=1 operation=1 certificate=crel release_rc=2 ue_context_released=0 context_released_rc=0 table=1
+    | EBAR_R5_CU event=REL_EVIDENCE_ROUTED t_ns=1970000000 ue=1 assoc=6 assoc_epoch=5 du_ue=28673 tracked=0 cookie=0 claim_certified=1 branch=untracked_no_booking_effect rc=0
+  ok   0: the target's Complete returns the permit
+    | EBAR_DL event=ORDINARY_HO_NO_OBLIGATION t_ns=1970000000 session=4985430953821023399 ue=2 context=0 handle=0 operation=0 version=2 code=0 phase=-1 due_ns=0 exposure_ns=0 endpoint_deadline_ns=0 local=0 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=0 generation=0 ncc=-1
+    | EBAR_DL event=ORDINARY_BOOKED t_ns=1970000000 session=4985430953821023399 ue=2 context=9223372036854779906 handle=3 operation=3 version=3 code=0 reason=admitted ord_start_ns=1970000000 ord_end_ns=2770000000 next_free_ns=0 ord_inflight=1 cap_c=2 cap_k=1 bg=0
+    | EBAR_DL event=F1_IDENTITY_RESERVED t_ns=1970000000 session=4985430953821023399 ue=2 assoc=5 du=18177 operation=3 version=3 code=0 reason=ordinary identity_used=1 identity_reserved=0 identity_max=40
+    | HOST F1 UE_CONTEXT_SETUP_REQUEST -> target assoc=6 cu_ue=2 (left the CU)
+  ok   after both Completes B's handover is booked
+  F1 UE Context Release Commands: 2
+    #1 S4(timer:retirement)       for_object=1 assoc=5(DU-A) epoch=4 cu_ue=1 du_ue=17921 cookie=1 container=0 queue=queued tx=TRANSMITTED du=REMOVED ghost=1 du_ctx_owner_object=1
+    #2 S4(timer:retirement)       for_object=1 assoc=6(DU-B) epoch=5 cu_ue=1 du_ue=28673 cookie=0 container=0 queue=queued tx=TRANSMITTED du=REMOVED ghost=3 du_ctx_owner_object=1
+  Release Completes: 2
+    c0 assoc=5 cu_ue=1 du_ue=17921 after-removal ghost=1 answers_cmd=#1 delivered=1 cu=no UE removal claim_instances_certified=1 claims_settled=0
+    c1 assoc=6 cu_ue=1 du_ue=28673 after-removal ghost=3 answers_cmd=#2 delivered=1 cu=no UE removal claim_instances_certified=1 claims_settled=1
+  table sizes: claims=1 records=0
+  UE objects: [cu_ue=1 object=1 an_release=0 f1=(5,17921)] [cu_ue=2 object=2 an_release=0 f1=(5,18177)]
+  DU contexts: [DU-A du_ue=18177 ghost=2 owner_object=2]
+  AMF: release requests=1 NGAP release completes=0; UE objects removed=0
+  claims: 1 open
+    claim[0] cu_ue=1 op=1 n_inst=2 settled=1
+      inst[0] assoc=5 (DU-A) epoch=4 gnb_du_id=1234 du_ue=17921 release_sent=1 certified=1 cert_kind=1 cmd_serial=1
+      inst[1] assoc=6 (DU-B) epoch=5 gnb_du_id=1235 du_ue=28673 release_sent=1 certified=1 cert_kind=1 cmd_serial=2
+  release table:
+    serial=1 object=1 assoc=5 epoch=4 du_ue=17921 cu_ue=1 phase=2 sender=S5 cookie=1
+    serial=2 object=1 assoc=6 epoch=5 du_ue=28673 cu_ue=1 phase=2 sender=S4 cookie=0
+RESULT scenario=abandon_ord_tgt_after build=with_release_state table=on t7=1 checks=10 failed=0
+exit=0
+################ abandon_ord_tgt_first  [image switches]
+== ABANDON-ORD ordinary handover not executed; target Complete before the source's
+  build=with_release_state release_table=ON t7_fix=1 carrier=f1 K=1 C=2 retire=1
+    | HOST UE_OBJECT_CREATED cu_ue=1 object=1 assoc=5 du_ue=17921
+    | HOST UE_OBJECT_CREATED cu_ue=2 object=2 assoc=5 du_ue=18177
+    | EBAR_DL event=ORDINARY_HO_NO_OBLIGATION t_ns=1000000000 session=17808174801777711181 ue=1 context=0 handle=0 operation=0 version=0 code=0 phase=-1 due_ns=0 exposure_ns=0 endpoint_deadline_ns=0 local=0 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=0 generation=0 ncc=-1
+    | EBAR_DL event=ORDINARY_BOOKED t_ns=1000000000 session=17808174801777711181 ue=1 context=9223372036854779905 handle=2 operation=1 version=1 code=0 reason=admitted ord_start_ns=1000000000 ord_end_ns=1800000000 next_free_ns=0 ord_inflight=1 cap_c=2 cap_k=1 bg=0
+    | EBAR_DL event=F1_IDENTITY_RESERVED t_ns=1000000000 session=17808174801777711181 ue=1 assoc=5 du=17921 operation=1 version=1 code=0 reason=ordinary identity_used=1 identity_reserved=0 identity_max=40
+    | HOST F1 UE_CONTEXT_SETUP_REQUEST -> target assoc=6 cu_ue=1 (left the CU)
+  ok   A's ordinary handover booked and dispatched (K=1)
+    | HOST F1 UE_CONTEXT_SETUP_RESPONSE target assoc=6 du_ue=28673 cu_ue=1
+    | EBAR_PT event=TARGET_CONTEXT_RECORDED t_ns=1000000000 ue=1 operation=1 ordinary=1 assoc=6 assoc_epoch=5 du_ue=28673 object=1 note=-
+  ok   the target context (DU-B, 0x7001) is recorded for A's booking
+    | EBAR_DL event=ORDINARY_TIMEOUT t_ns=1800000000 session=17808174801777711181 ue=1 context=9223372036854779905 handle=2 operation=1 version=2 code=3 reason=no_release_evidence ord_start_ns=1000000000 ord_end_ns=1800000000 next_free_ns=0 ord_inflight=1 cap_c=2 cap_k=1 bg=0
+    | EBAR_DL event=ORDINARY_QUARANTINED t_ns=1800000000 session=17808174801777711181 ue=1 context=9223372036854779905 handle=2 operation=1 version=2 code=0 reason=unknown_release_retained ord_start_ns=1000000000 ord_end_ns=18446744073709551615 next_free_ns=0 ord_inflight=1 cap_c=2 cap_k=1 bg=0
+    | EBAR_PT event=TARGET_CONTEXT_CLAIM_INSTANCE t_ns=1800000000 ue=1 operation=1 ordinary=1 assoc=6 assoc_epoch=5 du_ue=28673 object=1 note=-
+    | EBAR_R event=ORDINARY_RETIRE_REQUESTED t_ns=1800000000 session=17808174801777711181 ue=1 context=9223372036854779905 operation=1 claim_instances=1 table=1
+    | HOST STOP_DECISION ue=1 cause=ordinary_timeout_retire operation=1
+    | EBAR_R5_CU event=REL_CMD_RECORDED t_ns=1800000000 cu_ue=1 du_ue=17921 assoc=5 assoc_epoch=4 sender=S5 reason=send serial=1 object=1 note=-
+    | HOST F1_REL_CMD_QUEUED #1 sender=S4(timer:retirement) assoc=5 cu_ue=1 du_ue=17921 cookie=1 container=0
+    | EBAR_R event=ORDINARY_RELEASE_COMMAND_TRACKED t_ns=1800000000 session=17808174801777711181 ue=1 assoc=5 assoc_epoch=4 du_ue=17921 gnb_du_id=1234 claim_release_sent_flag=1 cookie=1 serial=1 verdict=send
+    | EBAR_R5_CU event=REL_CMD_RECORDED t_ns=1800000000 cu_ue=1 du_ue=28673 assoc=6 assoc_epoch=5 sender=S4 reason=send serial=2 object=1 note=-
+    | HOST F1_REL_CMD_QUEUED #2 sender=S4(timer:retirement) assoc=6 cu_ue=1 du_ue=28673 cookie=0 container=0
+    | EBAR_R event=ORDINARY_RELEASE_COMMAND_QUEUED t_ns=1800000000 session=17808174801777711181 ue=1 assoc=6 assoc_epoch=5 du_ue=28673 gnb_du_id=1235 claim_release_sent_flag=1 cookie=0 serial=2 verdict=send
+    | HOST AMF <- NGAP UE CONTEXT RELEASE REQUEST cu_ue=1 object=1
+    | EBAR_R5_CU event=CORE_RELEASE_REQUESTED t_ns=1800000000 ue=1 ngap=ue_context_release_request
+  ok   A's booking timed out and was retired
+  ok   the target context is an instance of the booking's claim
+  ok   one Release Command reached each DU context (source 1, target 1)
+  ok   both DU contexts were removed and answered
+    | HOST F1_REL_COMPLETE -> RRC assoc=6 cu_ue=1 du_ue=28673 real tracked=0
+    | EBAR_R5_CU event=REL_COMPLETE_MATCHED t_ns=1800000000 cu_ue=1 du_ue=28673 assoc=6 assoc_epoch=5 serial=2 sender=S4 object=1
+    | EBAR_PT event=TARGET_CONTEXT_RELEASED t_ns=1800000000 ue=1 operation=1 ordinary=1 assoc=6 assoc_epoch=5 du_ue=28673 object=1 note=release_complete
+    | EBAR_R5_CU event=REL_EVIDENCE_ROUTED t_ns=1800000000 ue=1 assoc=6 assoc_epoch=5 du_ue=28673 tracked=0 cookie=0 claim_certified=1 branch=untracked_no_booking_effect rc=0
+  ok   1: the target's Complete alone returns nothing
+    | HOST F1_REL_COMPLETE -> RRC assoc=5 cu_ue=1 du_ue=17921 real tracked=1
+    | EBAR_R5_CU event=REL_COMPLETE_MATCHED t_ns=1800000000 cu_ue=1 du_ue=17921 assoc=5 assoc_epoch=4 serial=1 sender=S5 object=1
+    | EBAR_R event=HOLDING_SETTLED t_ns=1800000000 session=17808174801777711181 ue=1 operation=1 certificate=crel release_rc=2 ue_context_released=0 context_released_rc=0 table=1
+    | EBAR_DL event=ORDINARY_RELEASED t_ns=1800000000 session=17808174801777711181 ue=1 context=9223372036854779905 handle=2 operation=1 version=2 code=3 reason=release_complete_late ord_start_ns=1000000000 ord_end_ns=1800000000 next_free_ns=0 ord_inflight=0 cap_c=2 cap_k=1 bg=0
+    | EBAR_R5_CU event=REL_EVIDENCE_ROUTED t_ns=1800000000 ue=1 assoc=5 assoc_epoch=4 du_ue=17921 tracked=1 cookie=1 claim_certified=1 branch=ordinary_release rc=3
+    | EBAR_DL event=F1_IDENTITY_COLLECTED cookie=1 retained=0
+  ok   1: the source's Complete then returns the permit at once
+    | EBAR_DL event=ORDINARY_HO_NO_OBLIGATION t_ns=1800000000 session=17808174801777711181 ue=2 context=0 handle=0 operation=0 version=2 code=0 phase=-1 due_ns=0 exposure_ns=0 endpoint_deadline_ns=0 local=0 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=0 generation=0 ncc=-1
+    | EBAR_DL event=ORDINARY_BOOKED t_ns=1800000000 session=17808174801777711181 ue=2 context=9223372036854779906 handle=3 operation=2 version=3 code=0 reason=admitted ord_start_ns=1800000000 ord_end_ns=2600000000 next_free_ns=0 ord_inflight=1 cap_c=2 cap_k=1 bg=0
+    | EBAR_DL event=F1_IDENTITY_RESERVED t_ns=1800000000 session=17808174801777711181 ue=2 assoc=5 du=18177 operation=2 version=3 code=0 reason=ordinary identity_used=1 identity_reserved=0 identity_max=40
+    | HOST F1 UE_CONTEXT_SETUP_REQUEST -> target assoc=6 cu_ue=2 (left the CU)
+  ok   after both Completes B's handover is booked
+  F1 UE Context Release Commands: 2
+    #1 S4(timer:retirement)       for_object=1 assoc=5(DU-A) epoch=4 cu_ue=1 du_ue=17921 cookie=1 container=0 queue=queued tx=TRANSMITTED du=REMOVED ghost=1 du_ctx_owner_object=1
+    #2 S4(timer:retirement)       for_object=1 assoc=6(DU-B) epoch=5 cu_ue=1 du_ue=28673 cookie=0 container=0 queue=queued tx=TRANSMITTED du=REMOVED ghost=3 du_ctx_owner_object=1
+  Release Completes: 2
+    c0 assoc=5 cu_ue=1 du_ue=17921 after-removal ghost=1 answers_cmd=#1 delivered=1 cu=no UE removal claim_instances_certified=1 claims_settled=1
+    c1 assoc=6 cu_ue=1 du_ue=28673 after-removal ghost=3 answers_cmd=#2 delivered=1 cu=no UE removal claim_instances_certified=1 claims_settled=0
+  table sizes: claims=1 records=0
+  UE objects: [cu_ue=1 object=1 an_release=0 f1=(5,17921)] [cu_ue=2 object=2 an_release=0 f1=(5,18177)]
+  DU contexts: [DU-A du_ue=18177 ghost=2 owner_object=2]
+  AMF: release requests=1 NGAP release completes=0; UE objects removed=0
+  claims: 1 open
+    claim[0] cu_ue=1 op=1 n_inst=2 settled=1
+      inst[0] assoc=5 (DU-A) epoch=4 gnb_du_id=1234 du_ue=17921 release_sent=1 certified=1 cert_kind=1 cmd_serial=1
+      inst[1] assoc=6 (DU-B) epoch=5 gnb_du_id=1235 du_ue=28673 release_sent=1 certified=1 cert_kind=1 cmd_serial=2
+  release table:
+    serial=1 object=1 assoc=5 epoch=4 du_ue=17921 cu_ue=1 phase=2 sender=S5 cookie=1
+    serial=2 object=1 assoc=6 epoch=5 du_ue=28673 cu_ue=1 phase=2 sender=S4 cookie=0
+RESULT scenario=abandon_ord_tgt_first build=with_release_state table=on t7=1 checks=9 failed=0
+exit=0
+################ abandon_ord_tgt_missing  [image switches]
+== ABANDON-ORD ordinary handover not executed; target Complete missing
+  build=with_release_state release_table=ON t7_fix=1 carrier=f1 K=1 C=2 retire=1
+    | HOST UE_OBJECT_CREATED cu_ue=1 object=1 assoc=5 du_ue=17921
+    | HOST UE_OBJECT_CREATED cu_ue=2 object=2 assoc=5 du_ue=18177
+    | EBAR_DL event=ORDINARY_HO_NO_OBLIGATION t_ns=1000000000 session=14704789699832009581 ue=1 context=0 handle=0 operation=0 version=0 code=0 phase=-1 due_ns=0 exposure_ns=0 endpoint_deadline_ns=0 local=0 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=0 generation=0 ncc=-1
+    | EBAR_DL event=ORDINARY_BOOKED t_ns=1000000000 session=14704789699832009581 ue=1 context=9223372036854779905 handle=2 operation=1 version=1 code=0 reason=admitted ord_start_ns=1000000000 ord_end_ns=1800000000 next_free_ns=0 ord_inflight=1 cap_c=2 cap_k=1 bg=0
+    | EBAR_DL event=F1_IDENTITY_RESERVED t_ns=1000000000 session=14704789699832009581 ue=1 assoc=5 du=17921 operation=1 version=1 code=0 reason=ordinary identity_used=1 identity_reserved=0 identity_max=40
+    | HOST F1 UE_CONTEXT_SETUP_REQUEST -> target assoc=6 cu_ue=1 (left the CU)
+  ok   A's ordinary handover booked and dispatched (K=1)
+    | HOST F1 UE_CONTEXT_SETUP_RESPONSE target assoc=6 du_ue=28673 cu_ue=1
+    | EBAR_PT event=TARGET_CONTEXT_RECORDED t_ns=1000000000 ue=1 operation=1 ordinary=1 assoc=6 assoc_epoch=5 du_ue=28673 object=1 note=-
+  ok   the target context (DU-B, 0x7001) is recorded for A's booking
+    | EBAR_DL event=ORDINARY_TIMEOUT t_ns=1800000000 session=14704789699832009581 ue=1 context=9223372036854779905 handle=2 operation=1 version=2 code=3 reason=no_release_evidence ord_start_ns=1000000000 ord_end_ns=1800000000 next_free_ns=0 ord_inflight=1 cap_c=2 cap_k=1 bg=0
+    | EBAR_DL event=ORDINARY_QUARANTINED t_ns=1800000000 session=14704789699832009581 ue=1 context=9223372036854779905 handle=2 operation=1 version=2 code=0 reason=unknown_release_retained ord_start_ns=1000000000 ord_end_ns=18446744073709551615 next_free_ns=0 ord_inflight=1 cap_c=2 cap_k=1 bg=0
+    | EBAR_PT event=TARGET_CONTEXT_CLAIM_INSTANCE t_ns=1800000000 ue=1 operation=1 ordinary=1 assoc=6 assoc_epoch=5 du_ue=28673 object=1 note=-
+    | EBAR_R event=ORDINARY_RETIRE_REQUESTED t_ns=1800000000 session=14704789699832009581 ue=1 context=9223372036854779905 operation=1 claim_instances=1 table=1
+    | HOST STOP_DECISION ue=1 cause=ordinary_timeout_retire operation=1
+    | EBAR_R5_CU event=REL_CMD_RECORDED t_ns=1800000000 cu_ue=1 du_ue=17921 assoc=5 assoc_epoch=4 sender=S5 reason=send serial=1 object=1 note=-
+    | HOST F1_REL_CMD_QUEUED #1 sender=S4(timer:retirement) assoc=5 cu_ue=1 du_ue=17921 cookie=1 container=0
+    | EBAR_R event=ORDINARY_RELEASE_COMMAND_TRACKED t_ns=1800000000 session=14704789699832009581 ue=1 assoc=5 assoc_epoch=4 du_ue=17921 gnb_du_id=1234 claim_release_sent_flag=1 cookie=1 serial=1 verdict=send
+    | EBAR_R5_CU event=REL_CMD_RECORDED t_ns=1800000000 cu_ue=1 du_ue=28673 assoc=6 assoc_epoch=5 sender=S4 reason=send serial=2 object=1 note=-
+    | HOST F1_REL_CMD_QUEUED #2 sender=S4(timer:retirement) assoc=6 cu_ue=1 du_ue=28673 cookie=0 container=0
+    | EBAR_R event=ORDINARY_RELEASE_COMMAND_QUEUED t_ns=1800000000 session=14704789699832009581 ue=1 assoc=6 assoc_epoch=5 du_ue=28673 gnb_du_id=1235 claim_release_sent_flag=1 cookie=0 serial=2 verdict=send
+    | HOST AMF <- NGAP UE CONTEXT RELEASE REQUEST cu_ue=1 object=1
+    | EBAR_R5_CU event=CORE_RELEASE_REQUESTED t_ns=1800000000 ue=1 ngap=ue_context_release_request
+  ok   A's booking timed out and was retired
+  ok   the target context is an instance of the booking's claim
+  ok   one Release Command reached each DU context (source 1, target 1)
+  ok   both DU contexts were removed and answered
+    | HOST F1_REL_COMPLETE -> RRC assoc=5 cu_ue=1 du_ue=17921 real tracked=1
+    | EBAR_R5_CU event=REL_COMPLETE_MATCHED t_ns=1800000000 cu_ue=1 du_ue=17921 assoc=5 assoc_epoch=4 serial=1 sender=S5 object=1
+    | EBAR_PT event=ORDINARY_RELEASE_DEFERRED t_ns=1800000000 ue=1 operation=1 ordinary=1 assoc=6 assoc_epoch=5 du_ue=28673 object=1 note=target_context_not_released
+    | EBAR_R5_CU event=REL_EVIDENCE_ROUTED t_ns=1800000000 ue=1 assoc=5 assoc_epoch=4 du_ue=17921 tracked=1 cookie=1 claim_certified=1 branch=ordinary_release rc=0
+    | EBAR_DL event=F1_IDENTITY_COLLECTED cookie=1 retained=0
+  ok   the source's Complete alone does not return the permit (deferred)
+    | EBAR_DL event=ORDINARY_HO_NO_OBLIGATION t_ns=1800000000 session=14704789699832009581 ue=2 context=0 handle=0 operation=0 version=2 code=0 phase=-1 due_ns=0 exposure_ns=0 endpoint_deadline_ns=0 local=0 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=0 generation=0 ncc=-1
+    | EBAR_DL event=ORDINARY_REFUSED t_ns=1800000000 session=14704789699832009581 ue=2 context=9223372036854779906 handle=3 operation=2 version=2 code=8 reason=busy ord_start_ns=1800000000 ord_end_ns=2600000000 next_free_ns=0 ord_inflight=1 cap_c=2 cap_k=1 bg=0
+  ok   while A's target context has no attributed Complete, B's handover is not booked (K=1)
+    | HOST AMF -> NGAP UE CONTEXT RELEASE COMMAND cu_ue=1 (object 1)
+    | EBAR_R5_CU event=NGAP_RELEASE_COMMAND_RECEIVED t_ns=7800000000 ue=1 cuup_bearer=0 ho_context=1
+    | EBAR_R5_CU event=REL_CMD_SUPPRESSED t_ns=7800000000 cu_ue=1 du_ue=17921 assoc=5 sender=S6 reason=already_released action=ngap_release_complete_now
+    | HOST AMF <- NGAP UE CONTEXT RELEASE COMPLETE cu_ue=1
+    | HOST UE_OBJECT_REMOVED cu_ue=1 object=1
+  ok   2: 6 s later, after the AMF's command, the permit is still held (quarantine)
+  ok   2: no further command is sent for the target key while its command is outstanding
+  F1 UE Context Release Commands: 2
+    #1 S4(timer:retirement)       for_object=1 assoc=5(DU-A) epoch=4 cu_ue=1 du_ue=17921 cookie=1 container=0 queue=queued tx=TRANSMITTED du=REMOVED ghost=1 du_ctx_owner_object=1
+    #2 S4(timer:retirement)       for_object=1 assoc=6(DU-B) epoch=5 cu_ue=1 du_ue=28673 cookie=0 container=0 queue=queued tx=TRANSMITTED du=REMOVED ghost=3 du_ctx_owner_object=1
+  Release Completes: 2
+    c0 assoc=5 cu_ue=1 du_ue=17921 after-removal ghost=1 answers_cmd=#1 delivered=1 cu=no UE removal claim_instances_certified=1 claims_settled=0
+    c1 assoc=6 cu_ue=1 du_ue=28673 after-removal ghost=3 answers_cmd=#2 delivered=1 cu=- claim_instances_certified=0 claims_settled=0
+  table sizes: claims=1 records=0
+  UE objects: [cu_ue=2 object=2 an_release=0 f1=(5,18177)]
+  DU contexts: [DU-A du_ue=18177 ghost=2 owner_object=2]
+  AMF: release requests=1 NGAP release completes=1; UE objects removed=1
+  claims: 1 open
+    claim[0] cu_ue=1 op=1 n_inst=2 settled=0
+      inst[0] assoc=5 (DU-A) epoch=4 gnb_du_id=1234 du_ue=17921 release_sent=1 certified=1 cert_kind=1 cmd_serial=1
+      inst[1] assoc=6 (DU-B) epoch=5 gnb_du_id=1235 du_ue=28673 release_sent=1 certified=0 cert_kind=0 cmd_serial=2
+  release table:
+    serial=1 object=1 assoc=5 epoch=4 du_ue=17921 cu_ue=1 phase=2 sender=S5 cookie=1
+    serial=2 object=1 assoc=6 epoch=5 du_ue=28673 cu_ue=1 phase=1 sender=S4 cookie=0
+RESULT scenario=abandon_ord_tgt_missing build=with_release_state table=on t7=1 checks=10 failed=0
+exit=0
+################ complete_ord  [image switches]
+== COMPLETE-ORD ordinary handover executed: the permit returns on the source's Complete
+  build=with_release_state release_table=ON t7_fix=1 carrier=f1 K=1 C=2 retire=1
+    | HOST UE_OBJECT_CREATED cu_ue=1 object=1 assoc=5 du_ue=17921
+    | EBAR_DL event=ORDINARY_HO_NO_OBLIGATION t_ns=1000000000 session=15003688381342206062 ue=1 context=0 handle=0 operation=0 version=0 code=0 phase=-1 due_ns=0 exposure_ns=0 endpoint_deadline_ns=0 local=0 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=0 generation=0 ncc=-1
+    | EBAR_DL event=ORDINARY_BOOKED t_ns=1000000000 session=15003688381342206062 ue=1 context=9223372036854779905 handle=2 operation=1 version=1 code=0 reason=admitted ord_start_ns=1000000000 ord_end_ns=1800000000 next_free_ns=0 ord_inflight=1 cap_c=2 cap_k=1 bg=0
+    | EBAR_DL event=F1_IDENTITY_RESERVED t_ns=1000000000 session=15003688381342206062 ue=1 assoc=5 du=17921 operation=1 version=1 code=0 reason=ordinary identity_used=1 identity_reserved=0 identity_max=40
+    | HOST F1 UE_CONTEXT_SETUP_REQUEST -> target assoc=6 cu_ue=1 (left the CU)
+  ok   A's ordinary handover booked
+    | HOST F1 UE_CONTEXT_SETUP_RESPONSE target assoc=6 du_ue=28673 cu_ue=1
+    | EBAR_PT event=TARGET_CONTEXT_RECORDED t_ns=1000000000 ue=1 operation=1 ordinary=1 assoc=6 assoc_epoch=5 du_ue=28673 object=1 note=-
+    | EBAR_PT event=TARGET_CONTEXT_KEPT t_ns=1000000000 ue=1 operation=1 ordinary=1 assoc=6 assoc_epoch=5 du_ue=28673 object=1 note=handover_completed
+    | EBAR_R5_CU event=REL_CMD_RECORDED t_ns=1000000000 cu_ue=1 du_ue=17921 assoc=5 assoc_epoch=4 sender=S7 reason=send serial=1 object=1 note=-
+    | HOST F1_REL_CMD_QUEUED #1 sender=S7(HO complete) assoc=5 cu_ue=1 du_ue=17921 cookie=1 container=0
+    | UE 1 Handover: trigger release on cell PCI 1/assoc_id 5
+  ok   the target context is no longer waited for (it is the UE's context now)
+    | HOST F1_REL_COMPLETE -> RRC assoc=5 cu_ue=1 du_ue=17921 real tracked=1
+    | EBAR_R5_CU event=REL_COMPLETE_MATCHED t_ns=1000000000 cu_ue=1 du_ue=17921 assoc=5 assoc_epoch=4 serial=1 sender=S7 object=1
+    | EBAR_DL event=ORDINARY_RELEASED t_ns=1000000000 session=15003688381342206062 ue=1 context=9223372036854779905 handle=2 operation=1 version=1 code=0 reason=release_complete ord_start_ns=1000000000 ord_end_ns=1800000000 next_free_ns=0 ord_inflight=0 cap_c=2 cap_k=1 bg=0
+    | EBAR_R5_CU event=REL_EVIDENCE_ROUTED t_ns=1000000000 ue=1 assoc=5 assoc_epoch=4 du_ue=17921 tracked=1 cookie=1 claim_certified=0 branch=ordinary_release rc=0
+    | EBAR_DL event=F1_IDENTITY_COLLECTED cookie=1 retained=0
+  ok   the source's Complete returned the permit at once (not deferred)
+  ok   nothing was sent to the target context, which lives on
+  F1 UE Context Release Commands: 1
+    #1 S7(HO complete)            for_object=1 assoc=5(DU-A) epoch=4 cu_ue=1 du_ue=17921 cookie=1 container=0 queue=queued tx=TRANSMITTED du=REMOVED ghost=1 du_ctx_owner_object=1
+  Release Completes: 1
+    c0 assoc=5 cu_ue=1 du_ue=17921 after-removal ghost=1 answers_cmd=#1 delivered=1 cu=no UE removal claim_instances_certified=0 claims_settled=0
+  table sizes: claims=0 records=0
+  UE objects: [cu_ue=1 object=1 an_release=0 f1=(6,28673)]
+  DU contexts: [DU-B du_ue=28673 ghost=2 owner_object=1]
+  AMF: release requests=0 NGAP release completes=0; UE objects removed=0
+RESULT scenario=complete_ord build=with_release_state table=on t7=1 checks=4 failed=0
+exit=0
+################ abandon_task  [image switches]
+== ABANDON-TASK F1 refresh dispatched, target context created, the record fails
+  build=with_release_state release_table=ON t7_fix=1 carrier=f1 K=1 C=2 retire=1
+    | HOST UE_OBJECT_CREATED cu_ue=1 object=1 assoc=5 du_ue=17921
+    | EBAR_DL event=PREPARED t_ns=1005000000 session=1247056135960710924 ue=1 context=4098 handle=4097 operation=4099 version=0 code=0 phase=0 due_ns=0 exposure_ns=1005000000 endpoint_deadline_ns=4105000000 local=0 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=0 generation=1 ncc=0
+    | EBAR_DL event=F1_IDENTITY_RESERVE_TAKEN t_ns=1005000000 session=1247056135960710924 ue=1 assoc=5 du=17921 operation=4099 version=0 code=0 reason=qualified_admission identity_used=0 identity_reserved=1 identity_max=40
+    | EBAR_DL event=ARMED t_ns=1005000000 session=1247056135960710924 ue=1 context=4098 handle=4097 operation=4099 version=1 code=0 phase=1 due_ns=1105000000 exposure_ns=1005000000 endpoint_deadline_ns=4105000000 local=1 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=0 generation=1 ncc=0
+    | EBAR_DL event=MOVE_FIRST_POLICY t_ns=1005000000 session=1247056135960710924 ue=1 context=4098 handle=4097 operation=4099 version=1 code=0 phase=1 due_ns=1105000000 exposure_ns=1005000000 endpoint_deadline_ns=4105000000 local=1 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=0 generation=1 ncc=0
+    | EBAR_DL event=FALLBACK_AUTHORIZED t_ns=1105000000 session=1247056135960710924 ue=1 context=4098 handle=4097 operation=4099 version=1 code=0 phase=2 due_ns=1105000000 exposure_ns=1005000000 endpoint_deadline_ns=4105000000 local=1 ride=0 held=1 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=0 generation=1 ncc=0
+    | EBAR_DL event=F1_ROUTE_DISPATCH ue=1 source_cell=100 target_cell=200 ride=0
+    | EBAR_DL event=F1_IDENTITY_RESERVED t_ns=1105000000 session=1247056135960710924 ue=1 assoc=5 du=17921 operation=4099 version=1 code=0 reason=obligation_reserved identity_used=1 identity_reserved=0 identity_max=40
+    | HOST F1 UE_CONTEXT_SETUP_REQUEST -> target assoc=6 cu_ue=1 (left the CU)
+  ok   A's F1 refresh dispatched
+    | HOST F1 UE_CONTEXT_SETUP_RESPONSE target assoc=6 du_ue=28673 cu_ue=1
+    | EBAR_PT event=TARGET_CONTEXT_RECORDED t_ns=1105000000 ue=1 operation=4099 ordinary=0 assoc=6 assoc_epoch=5 du_ue=28673 object=1 note=-
+    | EBAR_DL event=OBLIGATION_FAILED t_ns=1905000000 session=1247056135960710924 ue=1 context=4098 handle=4097 operation=4099 version=2 code=6 phase=4 due_ns=1105000000 exposure_ns=1005000000 endpoint_deadline_ns=4105000000 local=1 ride=0 obligation_held=1 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=0 generation=1 ncc=0 reported_on_break_edge=0 condition_at_report=occupancy_overrun source_release=checked_now ledger_broken=0 failure_scope=task holding_unknown=1
+    | EBAR_DL event=SOURCE_RELEASE_SKIPPED_OWNER_MISMATCH t_ns=1905000000 session=1247056135960710924 ue=1 context=4098 handle=4097 operation=4099 version=2 code=2 phase=4 due_ns=1105000000 exposure_ns=1005000000 endpoint_deadline_ns=4105000000 local=1 ride=0 held=1 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=0 generation=1 ncc=0
+    | EBAR_PT event=TARGET_CONTEXT_CLAIM_INSTANCE t_ns=1905000000 ue=1 operation=4099 ordinary=0 assoc=6 assoc_epoch=5 du_ue=28673 object=1 note=-
+    | EBAR_R event=RETIRE_REQUESTED t_ns=1905000000 session=1247056135960710924 ue=1 context=4098 operation=4099 t_ret_ns=2000000000 claim_instances=1 table=1 suppress=0
+    | HOST STOP_DECISION ue=1 cause=obligation_failure_retire operation=4099
+    | EBAR_R event=RETIRE_CLAIM_INSTANCE t_ns=1905000000 ue=1 assoc=5 epoch=4 gnb_du_id=1234 du_ue=17921
+    | EBAR_R event=RETIRE_CLAIM_INSTANCE t_ns=1905000000 ue=1 assoc=6 epoch=5 gnb_du_id=1235 du_ue=28673
+    | EBAR_R5_CU event=REL_CMD_RECORDED t_ns=1905000000 cu_ue=1 du_ue=17921 assoc=5 assoc_epoch=4 sender=S4 reason=send serial=1 object=1 note=-
+    | EBAR_R5_CU event=REL_CMD_UNSENT t_ns=1905000000 serial=1 reason=transport_refused
+    | EBAR_R event=RELEASE_COMMAND_DROPPED t_ns=1905000000 session=1247056135960710924 ue=1 assoc=5 assoc_epoch=4 du_ue=17921 gnb_du_id=1234 claim_release_sent_flag=0 cookie=0 serial=0 verdict=send
+    | EBAR_R5_CU event=REL_CMD_RECORDED t_ns=1905000000 cu_ue=1 du_ue=28673 assoc=6 assoc_epoch=5 sender=S4 reason=send serial=2 object=1 note=-
+    | HOST F1_REL_CMD_QUEUED #2 sender=S4(timer:retirement) assoc=6 cu_ue=1 du_ue=28673 cookie=0 container=0
+    | EBAR_R event=RELEASE_COMMAND_QUEUED t_ns=1905000000 session=1247056135960710924 ue=1 assoc=6 assoc_epoch=5 du_ue=28673 gnb_du_id=1235 claim_release_sent_flag=1 cookie=0 serial=2 verdict=send
+    | HOST AMF <- NGAP UE CONTEXT RELEASE REQUEST cu_ue=1 object=1
+    | EBAR_R5_CU event=CORE_RELEASE_REQUESTED t_ns=1905000000 ue=1 ngap=ue_context_release_request
+  ok   the failed record's claim lists the target context
+  ok   one claim instance for (DU-B, 0x7001)
+    | HOST F1_REL_COMPLETE -> RRC assoc=6 cu_ue=1 du_ue=28673 real tracked=0
+    | EBAR_R5_CU event=REL_COMPLETE_MATCHED t_ns=1905000000 cu_ue=1 du_ue=28673 assoc=6 assoc_epoch=5 serial=2 sender=S4 object=1
+    | EBAR_PT event=TARGET_CONTEXT_RELEASED t_ns=1905000000 ue=1 operation=4099 ordinary=0 assoc=6 assoc_epoch=5 du_ue=28673 object=1 note=release_complete
+    | EBAR_R5_CU event=REL_EVIDENCE_ROUTED t_ns=1905000000 ue=1 assoc=6 assoc_epoch=5 du_ue=28673 tracked=0 cookie=0 claim_certified=1 branch=untracked_no_booking_effect rc=0
+  ok   the retirement commanded the target context and its Complete certified the instance
+  F1 UE Context Release Commands: 2
+    #1 S4(timer:retirement)       for_object=1 assoc=5(DU-A) epoch=4 cu_ue=1 du_ue=17921 cookie=0 container=0 queue=DROPPED_AT_QUEUE tx=- du=- ghost=0 du_ctx_owner_object=0
+    #2 S4(timer:retirement)       for_object=1 assoc=6(DU-B) epoch=5 cu_ue=1 du_ue=28673 cookie=0 container=0 queue=queued tx=TRANSMITTED du=REMOVED ghost=2 du_ctx_owner_object=1
+  Release Completes: 1
+    c0 assoc=6 cu_ue=1 du_ue=28673 after-removal ghost=2 answers_cmd=#2 delivered=1 cu=no UE removal claim_instances_certified=1 claims_settled=0
+  table sizes: claims=1 records=1
+  UE objects: [cu_ue=1 object=1 an_release=0 f1=(5,17921)]
+  DU contexts: [DU-A du_ue=17921 ghost=1 owner_object=1]
+  AMF: release requests=1 NGAP release completes=0; UE objects removed=0
+  records end: count=1 holders=1 broken=0
+    rec[0] ue=1 op=4099 phase=4 authorized_set=1 held=1 released=0 quarantined=1 confirmed=0 ctx_released=0 | binding: qualified=0 q_assoc=5 q_du=17921 q_target=6 identity_reserved=0 retiring=1
+  claims: 1 open
+    claim[0] cu_ue=1 op=4099 n_inst=2 settled=0
+      inst[0] assoc=5 (DU-A) epoch=4 gnb_du_id=1234 du_ue=17921 release_sent=0 certified=0 cert_kind=0 cmd_serial=0
+      inst[1] assoc=6 (DU-B) epoch=5 gnb_du_id=1235 du_ue=28673 release_sent=1 certified=1 cert_kind=1 cmd_serial=2
+  release table:
+    serial=2 object=1 assoc=6 epoch=5 du_ue=28673 cu_ue=1 phase=2 sender=S4 cookie=0
+RESULT scenario=abandon_task build=with_release_state table=on t7=1 checks=4 failed=0
+exit=0

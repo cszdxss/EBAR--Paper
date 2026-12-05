@@ -1,0 +1,17 @@
+candidates: order (+ before -), window, lower bound, margin top, current start
+takeover, set size 1: the other UE's reservation moves 900 -> 1300
+booking of a UE without a refresh: 900 -> 1300
+move first: the requesting UE's own refresh is never moved
+margin: no start later than max(latest start - 800, current start)
+frozen: a reservation within now + guard is not moved
+cause is not a reservation (a start credit of a holding): refused as before
+no plan exists (window too short): refused, nothing changes
+executing procedure of the other UE: not before its start + 800 + guard
+set size 2: two reservations of other UEs move (short tasks, K = 1)
+minimal set: only the reservation that blocks moves (K = 2)
+other result codes are not a trigger
+pre-commit hook: refused -> nothing committed, original returned; accepted -> committed with its edit
+a record the caller does not allow to move stays in the family: refused as before
+version: an install computed before the re-plan is refused for its version
+RESULT checks=261 failures=0
+exit=0

@@ -1,0 +1,14 @@
+# XTA8: shortest trace to a violation of PREC (breadth-first search)
+t=0     TICK                    
+      ebar_dl_watchdog -> OK
+t=0     OFFER                    UE0 refresh0 due=2 deadline=10
+      ebar_dl_collect_completed -> OK collected=0
+      ebar_dl_register op1 handle1 -> OK
+      ebar_dl_install -> OK
+t=0     ADVANCE                 
+t=1     XN_RIDE                  UE0 refresh0
+      ebar_dl_can_authorize -> OK
+      ebar_dl_authorize(opportunity) -> OK
+      XN_TAKE_REFUSED: ebar_dl_rollback_opportunity -> BAD_TIME
+      ebar_dl_invalidate -> OK
+trace length: 4 transitions (3 not counting time advances)

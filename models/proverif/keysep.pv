@@ -1,0 +1,45 @@
+(* Key separation from the compromised previous source after an accepted refresh.
+   Symbolic model of the AS key derivations EBAR relies on (TS 33.501 Annex A.10, A.11).
+   The previous source of the Xn handover computed the key the target uses, so the
+   attacker knows that key and any NH material the source held.  Each variant sends a
+   private payload encrypted under the key that variant takes into use; the payload stays
+   secret exactly when the attacker cannot derive that key.
+
+   Expected: dedicated and consuming (vertical, fresh NH) secret; retained, horizontal
+   and stale-NH variants leaked. *)
+
+type key.
+
+fun senc(bitstring, key): bitstring.
+reduc forall m: bitstring, k: key; sdec(senc(m, k), k) = m.
+
+fun kdf_nh(key, key): key.                    (* NH_next = KDF(K_AMF, NH) *)
+fun kdf_gnb(key, bitstring, bitstring): key.  (* K_gNB* = KDF(K, PCI, ARFCN-DL) *)
+
+free c: channel.
+free pci_A, arfcn_A, pci_C, arfcn_C: bitstring.   (* public cell parameters *)
+
+free m_dedicated, m_consuming, m_retained, m_horizontal, m_stale: bitstring [private].
+
+query attacker(m_dedicated).    (* intra-cell refresh at cell A, vertical from the fresh NH *)
+query attacker(m_consuming).    (* consuming intra-CU handover to cell C, vertical from the fresh NH *)
+query attacker(m_retained).     (* no refresh: the target keeps the key the source computed *)
+query attacker(m_horizontal).   (* consuming handover derived horizontally from that key *)
+query attacker(m_stale).        (* consuming handover keyed from an NH the source already held *)
+
+process
+  new k_amf: key;        (* held by the AMF and the UE only *)
+  new nh_prev: key;      (* NH material the previous source may hold *)
+  new k_target: key;     (* key the target uses after the Xn handover *)
+  out(c, k_target);      (* compromised previous source *)
+  out(c, nh_prev);
+  let nh_fresh = kdf_nh(k_amf, nh_prev) in        (* fresh {NH, NCC} from the AMF *)
+  let k_ded = kdf_gnb(nh_fresh, pci_A, arfcn_A) in
+  let k_con = kdf_gnb(nh_fresh, pci_C, arfcn_C) in
+  let k_hor = kdf_gnb(k_target, pci_C, arfcn_C) in
+  let k_sta = kdf_gnb(nh_prev, pci_C, arfcn_C) in
+  out(c, senc(m_dedicated, k_ded));
+  out(c, senc(m_consuming, k_con));
+  out(c, senc(m_retained, k_target));
+  out(c, senc(m_horizontal, k_hor));
+  out(c, senc(m_stale, k_sta))

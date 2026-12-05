@@ -1,0 +1,72 @@
+-- B1  a cancelled dispatch does not disturb another live booking
+-- B2  one UE, one live ordinary booking -- across prepare()
+-- M3  EBAR_DL_ORD_MAX bounds CONCURRENT bookings, not the CU's lifetime
+-- M3  a live booking is never reclaimed
+-- M4  case 3 with a RUNNING obligation books nothing, at K=2 as at K=1
+-- M4  at the delivered default C=K=1 the ledger still refuses first (R7-14)
+-- Q2 plain same-UE movement cannot consume the ARMED source qualification
+-- R7-10#1  a UE with NO obligation is checked against everybody else
+-- R7-10#1  and admitted when it really fits
+-- R7-12#2  a later install sees the booking
+-- R7-12#2  at K=2 two overlapping bookings are admitted, the third is not
+-- R7-12#2  C is a start credit, K is an in-flight cap: C=1, K=2
+-- R7-3#4  no release evidence by the envelope = anomaly, not a release
+-- R7-3#3  a ride is one physical process and one occupancy
+-- Q3 concrete qualification survives plain-mobility requests; ride remains possible
+-- Q4 admission readiness, generation, route, and mutation checks
+-- V6 reuse after real completion; stale outbound and inbound cookies
+-- V6 production adapter: 10000 obligations and repeated same wire identity
+SUSTAINED_ADAPTER obligations=10000 same_wire_reuses=9999 peak_records=1 retained=0
+-- V6 collection preserves another UE's binding and same-slot credit
+-- V6 S-A: active capacity reserves room for an accepted obligation
+-- V6 connection generations: no timer or restart reclaims a physical hold
+-- V6 delayed preparation uses fresh operation ID independently of material age
+-- V7 production prepare/context-clear/reprepare without lifetime tombstones
+-- V7 expired preparation collector preserves later UE binding
+-- D1 same fallback target and D2 distinct absolute target use one real common-entry dispatch
+-- D3 missing target and D4 unavailable target association leave the promise intact
+-- D5 already-serving request consumes neither an ARMED promise nor a second HO after eager completion
+-- D6 an otherwise valid target cannot consume another obligation's reserved interval
+-- D7 the final identity gate checks the actual destination, not the saved fallback label
+-- D8 preserve an ordinary request to a distinct cell on the same DU
+-- SC dedicated-only install and late real retirement
+-- SC followed by protected ordinary destination request
+-- HYBRID same-cell fallback and actual-target ride share one admission
+-- HYBRID no opportunity dispatches same-cell and later ordinary movement
+-- HYBRID anonymous opportunity and failed candidate preserve fallback
+-- HYBRID dedicated policy locks source until real fallback
+-- HYBRID source change invalidates before either carrier dispatch
+-- HYBRID failed same-cell initiation retains unresolved holding
+-- HYBRID admission requires live source and reserves bounded capacity
+-- r5 Task B / config (i) default: ordinary timeout hard-stops the account; retire policy unavailable
+-- r5 Task B / config (ii) isolate+retire, FIX OFF: cleanup evidence does NOT return the permit
+-- r5 Task B / config (ii) isolate+retire, FIX ON: permit returns on real evidence
+-- r5 Task B / config (iii) isolate+retire+resume, FIX ON: permit returns, admission restored
+-- r5 Task B / DIFFERENT-UE obligation admission (install/authorize): blocked while the permit is held, allowed after it returns (fix on)
+-- r5 Task B / input=DUPLICATE (fix on): a second copy returns no second permit
+-- r5 Task B / input=MISMATCH (fix on): wrong UE / DU / assoc returns no permit, settles nothing
+-- r5 Task B / input=LATE after association changed (fix on): stale epoch returns no permit
+ADAPTER_DESTINATION checks=252 failures=0 scenarios=49
+-- LSID / K=1: the old UE's unsettled booking still holds the only permit; the new UE with the same number is refused DL_CAPACITY
+     [K=1 refusal code=5]
+-- LSID / K=2: the new UE is not refused ordinary_still_held on account of the old UE's booking; the old booking stays counted
+-- LSID / same UE object: its own in-flight booking still refuses its refresh, also after the early (N2-commit) hook call
+-- LSID / late Release Complete of the OLD process after the number was reused: retires only the old booking, leaves the new UE untouched
+-- LSID / K=1: only the old booking's own release evidence returns the permit; then the new UE is admitted
+-- LSID / identity scope: two UE objects never share an ordinary identity, also when they carry the same number
+-- LSID / two bookings under one number (old unsettled + the new UE's own): the new booking's timeout retires its OWN DU instance; each permit returns only on its own evidence
+-- LSID / number reused BEFORE the old booking times out: the old timeout does not release or absorb the new UE
+-- LSID / identity source exhausted: no identity, no booking (fail closed)
+-- LSID / re-establishment fence: a retiring record fences its own UE object, not a new UE with the same number
+-- LSID / (white box, hand-built FAILED record) settle decision after number reuse: the old object counts as gone; the new UE's obligation is untouched
+     [release_rc=6 ue_context_released=1 context_released_rc=0 table=1]
+-- LSID / an obligation that missed its endpoint is retired by the glue; the number is reused before the DU's Release Complete
+     | event=RETIRE_REQUESTED  ue=11 context=4098 operation=4099 t_ret_ns=2000000000 claim_instances=1 table=1 suppress=0
+     | event=RETIRE_CLAIM_INSTANCE  ue=11 assoc=5 epoch=1 gnb_du_id=0 du_ue=77
+     | event=RELEASE_COMMAND_DROPPED  ue=11 assoc=5 assoc_epoch=1 du_ue=77 gnb_du_id=0 claim_release_sent_flag=1
+     [DU release to 77: 0, core release calls: 1]
+     | event=RETIRE_LOCAL_BOUND  ue=11 operation=4099 t_ret_ns=2000000000
+     | event=HOLDING_SETTLED  ue=11 operation=4099 certificate=crel release_rc=3 ue_context_released=1 context_released_rc=0 table=1
+     | event=RECORD_COLLECTED   t_ns=9068251000001 session=8712046722784123412 n=1 records_remaining=1 collected_total=1
+-- LSID / prepare(): no identity available -> no preparation (same rule as the booking entry)
+LSID checks=76 failures=0 (stock rc=0)

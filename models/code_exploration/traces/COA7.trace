@@ -1,0 +1,25 @@
+# COA7: shortest trace to a violation of PAIR (breadth-first search)
+t=0     OFFER                    UE0 refresh0 due=2 deadline=10
+      ebar_dl_collect_completed -> OK collected=0
+      ebar_dl_register op1 handle1 -> OK
+      ebar_dl_install -> OK
+t=0     XN_RIDE                  UE0 refresh0
+      ebar_dl_can_authorize -> OK
+      ebar_dl_authorize(opportunity) -> OK
+      derivation from the NH toward pair 1
+t=0     XN_ANSWER                UE0 refresh0: HANDOVER_PREPARATION_FAILURE of preparation 1
+      preparation_failure: ebar_dl_rollback_opportunity -> OK
+      XN_REARMED start=kept
+t=0     N2_TRIGGER_PREP_FAILED   UE0 refresh0: ebar_dl_invalidate -> OK; MATERIAL_ENDED (the pair set is dropped)
+t=0     TICK                    
+      ebar_dl_watchdog -> OK
+      collected op1 (FAILED)
+      UNAUTHORIZED_FAILURE_COLLECTED: ebar_dl_collect_completed -> OK collected=1
+t=0     SECOND_OFFER             UE0 due=2 (material of op1, deadline 10)
+      ebar_dl_register op2 handle1 -> OK
+      ebar_dl_install -> OK
+t=0     XN_RIDE                  UE0 refresh1
+      ebar_dl_can_authorize -> OK
+      ebar_dl_authorize(opportunity) -> OK
+      derivation from the NH toward pair 1
+trace length: 7 transitions (7 not counting time advances)

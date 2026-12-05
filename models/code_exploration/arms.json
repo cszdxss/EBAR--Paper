@@ -1,0 +1,56 @@
+{
+ "base": {
+  "macros": [],
+  "diff": ""
+ },
+ "A1": {
+  "macros": [
+   "-DABLATE_A1"
+  ],
+  "diff": "--- a/nr_ebar_deadline.c\n+++ b/nr_ebar_deadline.c\n@@ -707,10 +707,15 @@\n    * ordinary bookings.  A booked ordinary handover physically holds the\n    * resource, so it counts in `holders` for the DL_BUSY diagnosis like a\n    * record that holds its resource. */\n+#ifndef ABLATE_A1\n   if(!ord_claims(c,v,&nv))return DL_CAPACITY;\n   holders+=ord_holders(c);\n   for(size_t i=0;i<c->count;i++) {\n     const ebar_dl_record *s=&c->records[i];if(s==r)continue;\n+#else\n+  if(0)for(size_t i=0;i<c->count;i++) {\n+    const ebar_dl_record *s=&c->records[i];if(s==r)continue;\n+#endif\n     /* A3 / invariant X1: \"in flight\" is the union of reserved occupancy\n      * and physically held resource. */\n     bool holds=s->resource_held && !s->resource_released;\n"
+ },
+ "A1c": {
+  "macros": [],
+  "diff": "--- a/nr_ebar_deadline.c\n+++ b/nr_ebar_deadline.c\n@@ -739,7 +739,7 @@\n    * budget exhausted by a reservation or by the background envelope is\n    * DL_CAPACITY. */\n   if(holders>=c->cap_k)return DL_BUSY;\n-  return caps_check(c,v,nv);\n+  return DL_OK; /* arm A1c: coverage removed, holders gate kept */\n }\n ebar_dl_result ebar_dl_authorize(ebar_dl_cell *c,ebar_dl_id id,bool opportunity,uint64_t now)\n {\n"
+ },
+ "N1": {
+  "macros": [],
+  "diff": "--- a/nr_ebar_deadline.c\n+++ b/nr_ebar_deadline.c\n@@ -738,8 +738,7 @@\n    * literally, in units of K and without the background envelope); a\n    * budget exhausted by a reservation or by the background envelope is\n    * DL_CAPACITY. */\n-  if(holders>=c->cap_k)return DL_BUSY;\n-  return caps_check(c,v,nv);\n+  return caps_check(c,v,nv); /* arm N1: holders gate removed, coverage kept */\n }\n ebar_dl_result ebar_dl_authorize(ebar_dl_cell *c,ebar_dl_id id,bool opportunity,uint64_t now)\n {\n"
+ },
+ "A3": {
+  "macros": [
+   "-DABLATE_A3"
+  ],
+  "diff": "--- a/nr_ebar_deadline.c\n+++ b/nr_ebar_deadline.c\n@@ -810,6 +810,9 @@\n   if(r->phase!=DL_RUNNING)return DL_BAD_PLAN;\n   if(now>r->task.endpoint_deadline){task_failure(c,r);return DL_BAD_TIME;}  /* A11 */\n   r->security_confirmed=true;r->confirmed=now;\n+#ifdef ABLATE_A3\n+  r->resource_released=true;r->phase=DL_DONE; /* release-at-confirm (rule A3 removed) */\n+#endif\n   if(r->resource_released)r->phase=DL_DONE;\n   return DL_OK;\n }\n"
+ },
+ "N2": {
+  "macros": [],
+  "diff": "--- a/nr_ebar_deadline.c\n+++ b/nr_ebar_deadline.c\n@@ -619,7 +619,7 @@\n   if(!c->resume_after_release || !c->broken || !c->capacity_stop_only\n      || !c->isolate_task_failure || !c->isolate_ordinary_overrun)return;\n   if(c->version==UINT64_MAX || c->resume_count==UINT64_MAX){break_hard(c);return;}\n-  if(!quarantine_preserves_all_claims(c))return;\n+  /* arm N2: no complete-family test */\n   c->version++;c->resume_count++;c->last_resume=now;\n   c->capacity_stop_only=false;c->broken=false;\n }\n"
+ },
+ "PTO": {
+  "macros": [],
+  "diff": "--- a/nr_ebar_deadline.c\n+++ b/nr_ebar_deadline.c\n@@ -258,14 +258,13 @@\n  * process never began.\n  * ---------------------------------------------------------------------- */\n static bool ord_in_flight(const ebar_dl_ordinary *o)\n-{ return !o->carried && (o->state==DL_ORD_BOOKED || o->state==DL_ORD_TIMEOUT); }\n+{ return !o->carried && o->state==DL_ORD_BOOKED; }  /* a timed-out booking returns its permit */\n static bool ord_claim_of(const ebar_dl_cell *c,const ebar_dl_ordinary *o,bool cand,ebar_dl_claim *out)\n {\n   if (o->state==DL_ORD_FREE || o->state==DL_ORD_CANCELLED || o->carried) return false;\n   out->lo=o->start;\n   out->hi=ord_in_flight(o) ? o->end : o->start;   /* released => empty */\n-  if(c->isolate_ordinary_overrun && o->state==DL_ORD_TIMEOUT)\n-    out->hi=UINT64_MAX;  /* unknown release: never reuse its promised end */\n+  /* no UINT64_MAX claim for a timed-out booking */\n   out->sf=out->sl=o->start/c->slot;\n   out->cand=cand;\n   return true;\n"
+ },
+ "A4": {
+  "macros": [
+   "-DOAI_EBAR_XN_ROLLBACK"
+  ],
+  "diff": "--- a/nr_ebar_deadline_rollback_gate.h\n+++ b/nr_ebar_deadline_rollback_gate.h\n@@ -68,8 +68,8 @@\n                                                 ebar_dl_ride_origin origin,\n                                                 bool reconfiguration_sent)\n {\n-  return stage == EBAR_DL_XN_FAIL_PREPARATION\n-         && origin == EBAR_DL_RIDE_XN\n+  (void)stage; /* arm A4: rule R4 removed, any stage is eligible */\n+  return origin == EBAR_DL_RIDE_XN\n          && !reconfiguration_sent;\n }\n \n"
+ },
+ "XRB": {
+  "macros": [
+   "-DOAI_EBAR_XN_ROLLBACK"
+  ],
+  "diff": ""
+ },
+ "A2": {
+  "macros": [
+   "-DARM_R2"
+  ],
+  "diff": ""
+ },
+ "X2": {
+  "macros": [],
+  "diff": "--- a/nr_ebar_deadline.c\n+++ b/nr_ebar_deadline.c\n@@ -1078,19 +1078,7 @@\n   ebar_dl_record *r=record(c,id);if(!r)return DL_BAD_ID;\n   if(r->phase==DL_DONE || r->phase==DL_FAILED)return DL_DUPLICATE;\n   bool was_committed=pending(r);r->phase=DL_FAILED;\n-  /* Per-UE containment: a committed record still cannot be silently\n-   * cancelled.  With task-failure isolation on, the lost commitment is\n-   * reported by quarantine and a version bump instead of stopping the\n-   * whole cell, as in task_failure().  With isolation off (the default)\n-   * the cell is hard-stopped. */\n-  if(was_committed){\n-    if(!c->isolate_task_failure){break_hard(c);}\n-    else {\n-      if(r->resource_held && !r->resource_released)r->holding_quarantined=true;\n-      if(c->version==UINT64_MAX)break_hard(c);else c->version++;\n-      if(!quarantine_preserves_all_claims(c))break_capacity(c);\n-    }\n-  }\n+  if(was_committed)break_hard(c); /* No silent cancellation of a commitment. */\n   return DL_OK;\n }\n \n"
+ }
+}

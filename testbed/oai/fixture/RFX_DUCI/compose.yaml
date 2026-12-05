@@ -1,0 +1,646 @@
+services:
+  mongo:
+    image: mongo:7.0
+    container_name: ebarxn-mongo
+    networks:
+      ran:
+        ipv4_address: 192.168.75.131
+  provision:
+    image: gradiant/open5gs-dbctl:0.10.3
+    container_name: ebarxn-provision
+    user: 0:0
+    restart: 'no'
+    depends_on:
+    - mongo
+    volumes:
+    - type: bind
+      source: ${XN_UICC_CONFIG}
+      target: /run/uicc/nrue.conf
+      read_only: true
+    - type: bind
+      source: ${XN_UICC2_CONFIG}
+      target: /run/uicc/nrue2.conf
+      read_only: true
+    entrypoint:
+    - /bin/sh
+    - -c
+    command:
+    - |-
+      set -eu
+      for c in /run/uicc/nrue.conf /run/uicc/nrue2.conf; do
+      imsi="$$(awk -F= '/^[[:space:]]*imsi[[:space:]]*=/{gsub(/[ ;\"]/,"",$$2);print $$2;exit}' "$$c")"
+      key="$$(awk -F= '/^[[:space:]]*key[[:space:]]*=/{gsub(/[ ;\"]/,"",$$2);print $$2;exit}' "$$c")"
+      opc="$$(awk -F= '/^[[:space:]]*opc[[:space:]]*=/{gsub(/[ ;\"]/,"",$$2);print $$2;exit}' "$$c")"
+      [ -n "$$imsi" ] && [ -n "$$key" ] && [ -n "$$opc" ] || exit 42
+      /usr/local/bin/open5gs-dbctl --db_uri=mongodb://mongo/open5gs \
+        add_ue_with_slice "$$imsi" "$$key" "$$opc" internet 1 ffffff >/dev/null
+      done
+      printf 'OPEN5GS_PROVISIONED count=2\n'
+    networks:
+      ran: {}
+  nrf:
+    image: gradiant/open5gs:2.7.7
+    container_name: ebarxn-nrf
+    command:
+    - /opt/open5gs/bin/open5gs-nrfd
+    restart: on-failure:5
+    volumes:
+    - ./nrf.yaml:/opt/open5gs/etc/open5gs/nrf.yaml:ro
+    networks:
+      ran:
+        ipv4_address: 192.168.75.135
+  scp:
+    image: gradiant/open5gs:2.7.7
+    container_name: ebarxn-scp
+    command:
+    - /opt/open5gs/bin/open5gs-scpd
+    restart: on-failure:5
+    depends_on:
+    - nrf
+    networks:
+      ran:
+        ipv4_address: 192.168.75.136
+  ausf:
+    image: gradiant/open5gs:2.7.7
+    container_name: ebarxn-ausf
+    command:
+    - /opt/open5gs/bin/open5gs-ausfd
+    restart: on-failure:5
+    depends_on:
+    - scp
+    networks:
+      ran:
+        ipv4_address: 192.168.75.137
+  udm:
+    image: gradiant/open5gs:2.7.7
+    container_name: ebarxn-udm
+    command:
+    - /opt/open5gs/bin/open5gs-udmd
+    restart: on-failure:5
+    depends_on:
+    - scp
+    networks:
+      ran:
+        ipv4_address: 192.168.75.138
+  udr:
+    image: gradiant/open5gs:2.7.7
+    container_name: ebarxn-udr
+    command:
+    - /opt/open5gs/bin/open5gs-udrd
+    restart: on-failure:5
+    environment:
+      DB_URI: mongodb://mongo/open5gs
+    depends_on:
+    - mongo
+    - scp
+    networks:
+      ran:
+        ipv4_address: 192.168.75.139
+  pcf:
+    image: gradiant/open5gs:2.7.7
+    container_name: ebarxn-pcf
+    command:
+    - /opt/open5gs/bin/open5gs-pcfd
+    restart: on-failure:5
+    environment:
+      DB_URI: mongodb://mongo/open5gs
+    depends_on:
+    - mongo
+    - scp
+    networks:
+      ran:
+        ipv4_address: 192.168.75.141
+  nssf:
+    image: gradiant/open5gs:2.7.7
+    container_name: ebarxn-nssf
+    command:
+    - /opt/open5gs/bin/open5gs-nssfd
+    restart: on-failure:5
+    depends_on:
+    - nrf
+    - scp
+    networks:
+      ran:
+        ipv4_address: 192.168.75.142
+  smf:
+    image: gradiant/open5gs:2.7.7
+    container_name: ebarxn-smf
+    command:
+    - /opt/open5gs/bin/open5gs-smfd
+    restart: on-failure:5
+    volumes:
+    - ./smf.yaml:/opt/open5gs/etc/open5gs/smf.yaml:ro
+    depends_on:
+    - scp
+    - upf
+    networks:
+      ran:
+        ipv4_address: 192.168.75.133
+  upf:
+    image: gradiant/open5gs:2.7.7
+    container_name: ebarxn-upf
+    command:
+    - /opt/open5gs/bin/open5gs-upfd
+    restart: on-failure:5
+    user: root
+    privileged: true
+    cap_add:
+    - NET_ADMIN
+    devices:
+    - /dev/net/tun:/dev/net/tun
+    networks:
+      ran:
+        ipv4_address: 192.168.75.134
+  amf:
+    image: gradiant/open5gs:2.7.7
+    container_name: ebarxn-amf
+    command:
+    - /opt/open5gs/bin/open5gs-amfd
+    restart: on-failure:5
+    volumes:
+    - ./amf.yaml:/opt/open5gs/etc/open5gs/amf.yaml:ro
+    depends_on:
+    - scp
+    - ausf
+    - udm
+    - udr
+    - pcf
+    - nssf
+    - smf
+    networks:
+      ran:
+        ipv4_address: 192.168.75.132
+  extdn:
+    image: oaisoftwarealliance/trf-gen-cn5g:latest
+    container_name: ebarxn-extdn
+    privileged: true
+    entrypoint:
+    - /bin/bash
+    - -lc
+    - ip route replace 10.45.0.0/16 via 192.168.75.134; sleep infinity
+    depends_on:
+    - upf
+    networks:
+      ran:
+        ipv4_address: 192.168.75.160
+  source-cucp:
+    image: ${XN_OAI_IMAGE:-ebar-ran}
+    container_name: ebarxn-source-cucp
+    pull_policy: never
+    cap_drop:
+    - ALL
+    environment:
+      ASAN_OPTIONS: detect_leaks=0:detect_odr_violation=0
+      LD_LIBRARY_PATH: /oai-build
+      OAI_EBAR_QUERY_PENDING: "16"
+      OAI_EBAR_QUERY_BIND_AT_DISPATCH: "1"
+      OAI_EBAR_SAMECELL_SYNC: "1"
+      OAI_EBAR_SC_RESPONSE_GATE: "off"
+      OAI_EBAR_V728_MEASURE: "1"
+      OAI_EBAR_F1_COST_TRACE: "1"
+      OAI_EBAR_V76_TRACE: "1"
+      OAI_EBAR_XN_TAKEOVER: "${PB_XN_TAKEOVER:-1}"
+      OAI_EBAR_ARMED_FAILURE_FREE: "${PB_ARMED_FREE:-1}"
+      OAI_XNAP_ENABLE: "1"
+      OAI_XNAP_SETUP_ONLY: "0"
+      OAI_XNAP_CONNECT_ROLE: source
+      OAI_XNAP_LOCAL_IPV4: 192.168.75.150
+      OAI_XNAP_PEER_IPV4: 192.168.75.180
+      OAI_XNAP_GNB_ID: "3584"
+      OAI_XNAP_MCC: "208"
+      OAI_XNAP_MNC: "99"
+      OAI_XNAP_MNC_DIGIT_LENGTH: "2"
+      OAI_XNAP_TAC: "1"
+      OAI_XNAP_AMF_REGION_ID: "2"
+      OAI_XNAP_SST: "1"
+      OAI_XNAP_SD: "16777215"
+      USE_ADDITIONAL_OPTIONS: --log_config.global_log_options level,nocolor,time --log_config.nr_rrc_log_level debug --gNBs.[0].gNB_ID 3584 --gNBs.[0].nr_cellid 0 --gNBs.[0].local_s_address 192.168.75.150 --gNBs.[0].remote_s_address 192.168.75.171 --gNBs.[0].E1_INTERFACE.[0].ipv4_cucp 192.168.75.150 --gNBs.[0].NETWORK_INTERFACES.GNB_IPV4_ADDRESS_FOR_NG_AMF 192.168.75.150 --gNBs.[0].amf_ip_address.[0].ipv4 192.168.75.132 --telnetsrv --telnetsrv.shrmod ci --telnetsrv.listenaddr 127.0.0.1 --telnetsrv.listenport 9090 --telnetsrv.histsize 0 --telnetsrv.histfile /dev/null
+    volumes:
+    - type: bind
+      source: ${XN_OAI_CONF_DIR}/gnb-cucp.sa.e1-ho-n2.conf
+      target: /opt/oai-gnb/etc/gnb.conf
+      read_only: true
+    - type: bind
+      source: ${XN_OAI_CONF_DIR}/neighbour-config.conf
+      target: /opt/oai-gnb/etc/neighbour-config.conf
+      read_only: true
+    depends_on:
+    - amf
+    - upf
+    entrypoint:
+    - /bin/bash
+    - -c
+    command:
+    - 'n=$$(readlink /proc/self/ns/net); until [ "$$(cat /tmp/ebar_ipsec_ready 2>/dev/null)" = "$$n" ]; do sleep 0.05; done; mkdir -p /opt/oai-gnb/etc && exec /oai-ran/docker/scripts/gnb_entrypoint.sh /oai-build/nr-softmodem'
+    networks:
+      ran:
+        ipv4_address: 192.168.75.150
+  source-cuup:
+    image: ${XN_OAI_IMAGE:-ebar-ran}
+    container_name: ebarxn-source-cuup
+    pull_policy: never
+    cap_drop:
+    - ALL
+    environment:
+      LD_LIBRARY_PATH: /oai-build
+      OAI_EBAR_QUERY_PENDING: "16"
+      OAI_EBAR_QUERY_BIND_AT_DISPATCH: "1"
+      OAI_EBAR_SAMECELL_SYNC: "1"
+      OAI_EBAR_SC_RESPONSE_GATE: "off"
+      OAI_EBAR_V728_MEASURE: "1"
+      OAI_EBAR_F1_COST_TRACE: "1"
+      OAI_EBAR_V76_TRACE: "1"
+      USE_ADDITIONAL_OPTIONS: --log_config.global_log_options level,nocolor,time --gNBs.[0].gNB_ID 3584 --gNBs.[0].gNB_CU_UP_ID 3584 --gNBs.[0].E1_INTERFACE.[0].ipv4_cucp 192.168.75.150 --gNBs.[0].E1_INTERFACE.[0].ipv4_cuup 192.168.75.151 --gNBs.[0].NETWORK_INTERFACES.GNB_IPV4_ADDRESS_FOR_NGU 192.168.75.151 --gNBs.[0].local_s_address 192.168.75.151 --gNBs.[0].remote_s_address 192.168.75.171
+    volumes:
+    - type: bind
+      source: ${XN_OAI_CONF_DIR}/gnb-cuup.sa.f1.conf
+      target: /opt/oai-gnb/etc/gnb.conf
+      read_only: true
+    depends_on:
+    - source-cucp
+    entrypoint:
+    - /bin/bash
+    - -c
+    command:
+    - 'n=$$(readlink /proc/self/ns/net); until [ "$$(cat /tmp/ebar_ipsec_ready 2>/dev/null)" = "$$n" ]; do sleep 0.05; done; mkdir -p /opt/oai-gnb/etc && exec /oai-ran/docker/scripts/gnb_entrypoint.sh /oai-build/nr-cuup'
+    networks:
+      ran:
+        ipv4_address: 192.168.75.151
+  ue:
+    image: ${XN_UE_IMAGE:?XN_UE_IMAGE is not set (scripts/local.env)}
+    container_name: ebarxn-ue
+    pull_policy: never
+    cap_drop:
+    - ALL
+    cap_add:
+    - NET_ADMIN
+    - NET_RAW
+    - DAC_READ_SEARCH
+    devices:
+    - /dev/net/tun:/dev/net/tun
+    environment:
+      LD_LIBRARY_PATH: /oai-build
+      OAI_EBAR_QUERY_PENDING: "16"
+      OAI_EBAR_QUERY_BIND_AT_DISPATCH: "1"
+      OAI_EBAR_SAMECELL_SYNC: "1"
+      OAI_EBAR_SC_RESPONSE_GATE: "off"
+      OAI_EBAR_V728_MEASURE: "1"
+      OAI_EBAR_F1_COST_TRACE: "1"
+      OAI_EBAR_V76_TRACE: "1"
+      OAI_EBAR_UE_IGNORE_HO: "${R6_UE1_IGNORE_HO:-0}"
+      USE_ADDITIONAL_OPTIONS: --rfsim --log_config.global_log_options level,nocolor,time -r 106 --numerology 1 -C 3319680000 --ssb 516 --rfsimulator.[0].serveraddr server
+    volumes:
+    - type: bind
+      source: ${XN_UICC_CONFIG}
+      target: /opt/oai-nr-ue/etc/nr-ue.conf
+      read_only: true
+    - ./nrue_entrypoint_no_config_echo.sh:/usr/local/bin/ebar-nrue-entrypoint:ro
+    entrypoint:
+    - /bin/bash
+    - /usr/local/bin/ebar-nrue-entrypoint
+    command:
+    - /oai-build/nr-uesoftmodem
+    networks:
+      ran:
+        ipv4_address: 192.168.75.190
+  source-du:
+    image: ${XN_OAI_IMAGE:-ebar-ran}
+    container_name: ebarxn-source-du
+    pull_policy: never
+    cap_drop:
+    - ALL
+    environment:
+      LD_LIBRARY_PATH: /oai-build
+      OAI_EBAR_QUERY_PENDING: "16"
+      OAI_EBAR_QUERY_BIND_AT_DISPATCH: "1"
+      OAI_EBAR_SAMECELL_SYNC: "1"
+      OAI_EBAR_SC_RESPONSE_GATE: "off"
+      OAI_EBAR_V728_MEASURE: "1"
+      OAI_EBAR_F1_COST_TRACE: "1"
+      OAI_EBAR_V76_TRACE: "1"
+      USE_ADDITIONAL_OPTIONS: --rfsim --log_config.global_log_options level,nocolor,time --gNBs.[0].gNB_ID 3584 --gNBs.[0].gNB_DU_ID 3584 --gNBs.[0].nr_cellid 0 --MACRLCs.[0].local_n_address 192.168.75.171 --MACRLCs.[0].remote_n_address 192.168.75.150 --rfsimulator.[0].serveraddr 192.168.75.191
+    volumes:
+    - type: bind
+      source: ${XN_OAI_CONF_DIR}/gnb-du.sa.band78.106prb.rfsim.conf
+      target: /opt/oai-gnb/etc/gnb.conf
+      read_only: true
+    depends_on:
+    - source-cucp
+    - source-cuup
+    - ue
+    entrypoint:
+    - /bin/bash
+    - -c
+    command:
+    - 'n=$$(readlink /proc/self/ns/net); until [ "$$(cat /tmp/ebar_ipsec_ready 2>/dev/null)" = "$$n" ]; do sleep 0.05; done; mkdir -p /opt/oai-gnb/etc && exec /oai-ran/docker/scripts/gnb_entrypoint.sh /oai-build/nr-softmodem'
+    networks:
+      ran:
+        ipv4_address: 192.168.75.171
+  target-cucp:
+    image: ${XN_OAI_IMAGE:-ebar-ran}
+    container_name: ebarxn-target-cucp
+    pull_policy: never
+    cap_drop:
+    - ALL
+    environment:
+      OAI_EBAR_E1X_REQUIRE_UP: "${E1X_REQUIRE_UP:-}"
+      OAI_EBAR_E1X_T_E1_MS: "${E1X_T_E1_MS:-}"
+      OAI_EBAR_E1X_MODE: "${E1X_MODE:-}"
+      OAI_EBAR_E1X_UE: "${E1X_UE:-2}"
+      OAI_EBAR_E1X_NTH: "${E1X_NTH:-1}"
+      OAI_EBAR_E1X_DELAY_MS: "${E1X_DELAY_MS:-1500}"
+      OAI_EBAR_DL_ISOLATE_ORDINARY_OVERRUN: "${R6_ISOLATE:-0}"
+      OAI_EBAR_DL_ISOLATE_TASK_FAILURE: "${R6_ISOLATE:-0}"
+      OAI_EBAR_DL_RESUME_AFTER_RELEASE: "${R6_RESUME:-0}"
+      OAI_EBAR_R_RETIRE: "${R6_RETIRE:-0}"
+      OAI_EBAR_R_RETIRE_ORDINARY: "${R6_RETIRE_ORD:-0}"
+      OAI_EBAR_R_RETIRE_ORDINARY_RETURN: "${R6_RETIRE_RETURN:-0}"
+      OAI_EBAR_R_TRET_MS: "${RF_TRET_MS:-2000}"
+      OAI_EBAR_R_SUPPRESS_RELEASE: "${RF_SUPPRESS:-0}"
+      OAI_EBAR_R_MODE: "${RF_MODE:-L3}"
+      OAI_EBAR_V76F_SKIP_FIRST_CFRA_RAR: "0"
+      ASAN_OPTIONS: detect_leaks=0:detect_odr_violation=0
+      LD_LIBRARY_PATH: /oai-build
+      OAI_EBAR_QUERY_PENDING: "16"
+      OAI_EBAR_QUERY_BIND_AT_DISPATCH: "1"
+      OAI_EBAR_SAMECELL_SYNC: "1"
+      OAI_EBAR_SC_RESPONSE_GATE: "off"
+      OAI_EBAR_V728_MEASURE: "1"
+      OAI_EBAR_F1_COST_TRACE: "1"
+      OAI_EBAR_V76_TRACE: "1"
+      OAI_EBAR_XN_VERTICAL_NH: "${PB_XN_VERTICAL:-1}"
+      OAI_EBAR_XN_TAKEOVER: "${PB_XN_TAKEOVER:-1}"
+      OAI_EBAR_ARMED_FAILURE_FREE: "${PB_ARMED_FREE:-1}"
+      OAI_XNAP_ENABLE: "1"
+      OAI_XNAP_SETUP_ONLY: "0"
+      OAI_XNAP_CONNECT_ROLE: target
+      OAI_XNAP_LOCAL_IPV4: 192.168.75.180
+      OAI_XNAP_PEER_IPV4: 192.168.75.150
+      OAI_XNAP_GNB_ID: "2816"
+      OAI_XNAP_MCC: "208"
+      OAI_XNAP_MNC: "99"
+      OAI_XNAP_MNC_DIGIT_LENGTH: "2"
+      OAI_XNAP_TAC: "1"
+      OAI_XNAP_AMF_REGION_ID: "2"
+      OAI_XNAP_SST: "1"
+      OAI_XNAP_SD: "16777215"
+      OAI_EBAR_PHASE_A0_ENABLE: "1"
+      OAI_EBAR_PHASE_A0_RUN_ID: ${XN_PHASE_A0_RUN_ID}
+      OAI_EBAR_PHASE_A0_CAMPAIGN: "0"
+      OAI_EBAR_PHASE_A0_MULTIUE: "1"
+      OAI_EBAR_DEADLINE_ENABLE: "1"
+      OAI_EBAR_V8_DROP_CONFIRM: "${RF_DROP_CONFIRM:-0}"
+      OAI_EBAR_V8_DISPOSAL: "1"
+      OAI_EBAR_DEADLINE_CARRIER: "samecell-fallback"
+      OAI_EBAR_DEADLINE_CAP_C: "2"
+      OAI_EBAR_DEADLINE_CAP_K: "${R6_CAP_K:-1}"
+      OAI_EBAR_DEADLINE_BG: "0"
+      USE_ADDITIONAL_OPTIONS: --log_config.global_log_options level,nocolor,time --log_config.nr_rrc_log_level debug --gNBs.[0].gNB_ID 2816 --gNBs.[0].nr_cellid 1 --gNBs.[0].local_s_address 192.168.75.180 --gNBs.[0].remote_s_address 192.168.75.182 --gNBs.[0].E1_INTERFACE.[0].ipv4_cucp 192.168.75.180 --gNBs.[0].NETWORK_INTERFACES.GNB_IPV4_ADDRESS_FOR_NG_AMF 192.168.75.180 --gNBs.[0].amf_ip_address.[0].ipv4 192.168.75.132 --telnetsrv --telnetsrv.shrmod ci --telnetsrv.listenaddr 127.0.0.1 --telnetsrv.listenport 9090 --telnetsrv.histsize 0 --telnetsrv.histfile /dev/null
+      OAI_EBAR_V76_RELEASE_GATE: "off"
+      OAI_EBAR_V76_RELEASE_AT_FILE: /opt/ebar-v720/target_ns
+      OAI_EBAR_V76C_DROP_UL_SN7: "0"
+    volumes:
+    - type: bind
+      source: ${XN_TRIAL_DIR}/gate_input
+      target: /opt/ebar-v720
+      read_only: true
+    - type: bind
+      source: ${XN_OAI_CONF_DIR}/gnb-cucp.sa.e1-ho-n2.conf
+      target: /opt/oai-gnb/etc/gnb.conf
+      read_only: true
+    - type: bind
+      source: ${XN_OAI_CONF_DIR}/neighbour-config.conf
+      target: /opt/oai-gnb/etc/neighbour-config.conf
+      read_only: true
+    depends_on:
+    - amf
+    - upf
+    entrypoint:
+    - /bin/bash
+    - -c
+    command:
+    - 'n=$$(readlink /proc/self/ns/net); until [ "$$(cat /tmp/ebar_ipsec_ready 2>/dev/null)" = "$$n" ]; do sleep 0.05; done; mkdir -p /opt/oai-gnb/etc && exec /oai-ran/docker/scripts/gnb_entrypoint.sh /oai-build/nr-softmodem'
+    networks:
+      ran:
+        ipv4_address: 192.168.75.180
+  target-cuup:
+    image: ${XN_OAI_IMAGE:-ebar-ran}
+    container_name: ebarxn-target-cuup
+    pull_policy: never
+    cap_drop:
+    - ALL
+    environment:
+      OAI_EBAR_E1X_MODE: "${E1X_MODE:-}"
+      OAI_EBAR_E1X_UE: "${E1X_UE:-2}"
+      OAI_EBAR_E1X_NTH: "${E1X_NTH:-1}"
+      OAI_EBAR_E1X_DELAY_MS: "${E1X_DELAY_MS:-1500}"
+      LD_LIBRARY_PATH: /oai-build
+      OAI_EBAR_QUERY_PENDING: "16"
+      OAI_EBAR_QUERY_BIND_AT_DISPATCH: "1"
+      OAI_EBAR_SAMECELL_SYNC: "1"
+      OAI_EBAR_SC_RESPONSE_GATE: "off"
+      OAI_EBAR_V728_MEASURE: "1"
+      OAI_EBAR_F1_COST_TRACE: "1"
+      OAI_EBAR_V76_TRACE: "1"
+      USE_ADDITIONAL_OPTIONS: --log_config.global_log_options level,nocolor,time --gNBs.[0].gNB_ID 2816 --gNBs.[0].gNB_CU_UP_ID 2816 --gNBs.[0].E1_INTERFACE.[0].ipv4_cucp 192.168.75.180 --gNBs.[0].E1_INTERFACE.[0].ipv4_cuup 192.168.75.181 --gNBs.[0].NETWORK_INTERFACES.GNB_IPV4_ADDRESS_FOR_NGU 192.168.75.181 --gNBs.[0].local_s_address 192.168.75.181 --gNBs.[0].remote_s_address 192.168.75.182
+    volumes:
+    - type: bind
+      source: ${XN_OAI_CONF_DIR}/gnb-cuup.sa.f1.conf
+      target: /opt/oai-gnb/etc/gnb.conf
+      read_only: true
+    depends_on:
+    - target-cucp
+    entrypoint:
+    - /bin/bash
+    - -c
+    command:
+    - 'n=$$(readlink /proc/self/ns/net); until [ "$$(cat /tmp/ebar_ipsec_ready 2>/dev/null)" = "$$n" ]; do sleep 0.05; done; mkdir -p /opt/oai-gnb/etc && exec /oai-ran/docker/scripts/gnb_entrypoint.sh /oai-build/nr-cuup'
+    networks:
+      ran:
+        ipv4_address: 192.168.75.181
+  target-du:
+    image: ${XN_OAI_IMAGE:-ebar-ran}
+    container_name: ebarxn-target-du
+    pull_policy: never
+    cap_drop:
+    - ALL
+    environment:
+      LD_LIBRARY_PATH: /oai-build
+      OAI_EBAR_QUERY_PENDING: "16"
+      OAI_EBAR_QUERY_BIND_AT_DISPATCH: "1"
+      OAI_EBAR_SAMECELL_SYNC: "1"
+      OAI_EBAR_TEST_MOD_FAIL_STEP: "off"
+      OAI_EBAR_SC_RESPONSE_GATE: "off"
+      OAI_EBAR_V728_MEASURE: "1"
+      OAI_EBAR_F1_COST_TRACE: "1"
+      OAI_EBAR_V76_TRACE: "1"
+      USE_ADDITIONAL_OPTIONS: --rfsim --log_config.global_log_options level,nocolor,time --gNBs.[0].gNB_ID 2816 --gNBs.[0].gNB_DU_ID 1234 --gNBs.[0].nr_cellid 1 --gNBs.[0].servingCellConfigCommon.[0].physCellId 1 --gNBs.[0].servingCellConfigCommon.[0].absoluteFrequencySSB 621312 --gNBs.[0].servingCellConfigCommon.[0].dl_absoluteFrequencyPointA 620040 --gNBs.[0].servingCellConfigCommon.[0].ssb_PositionsInBurst_Bitmap 2 --MACRLCs.[0].local_n_address 192.168.75.182 --MACRLCs.[0].remote_n_address 192.168.75.180 --rfsimulator.[0].serveraddr 192.168.75.190,192.168.75.191 --rfsimulator.[0].serverport 4046 --telnetsrv --telnetsrv.shrmod ci --telnetsrv.listenaddr 127.0.0.1 --telnetsrv.listenport 9090
+    volumes:
+    - type: bind
+      source: ${XN_OAI_CONF_DIR}/gnb-du.sa.band78.106prb.rfsim.conf
+      target: /opt/oai-gnb/etc/gnb.conf
+      read_only: true
+    depends_on:
+    - target-cucp
+    - target-cuup
+    - ue
+    entrypoint:
+    - /bin/bash
+    - -c
+    command:
+    - 'n=$$(readlink /proc/self/ns/net); until [ "$$(cat /tmp/ebar_ipsec_ready 2>/dev/null)" = "$$n" ]; do sleep 0.05; done; mkdir -p /opt/oai-gnb/etc && exec /oai-ran/docker/scripts/gnb_entrypoint.sh /oai-build/nr-softmodem'
+    networks:
+      ran:
+        ipv4_address: 192.168.75.182
+  target-du2:
+    image: ${XN_OAI_IMAGE:-ebar-ran}
+    container_name: ebarxn-target-du2
+    pull_policy: never
+    cap_drop:
+    - ALL
+    environment:
+      LD_LIBRARY_PATH: /oai-build
+      OAI_EBAR_QUERY_PENDING: "16"
+      OAI_EBAR_QUERY_BIND_AT_DISPATCH: "1"
+      OAI_EBAR_SAMECELL_SYNC: "1"
+      OAI_EBAR_SC_RESPONSE_GATE: "off"
+      OAI_EBAR_V728_MEASURE: "1"
+      OAI_EBAR_F1_COST_TRACE: "1"
+      OAI_EBAR_V76_TRACE: "1"
+      USE_ADDITIONAL_OPTIONS: --rfsim --log_config.global_log_options level,nocolor,time --gNBs.[0].gNB_ID 2816 --gNBs.[0].gNB_DU_ID 1235 --gNBs.[0].nr_cellid 11111111 --gNBs.[0].servingCellConfigCommon.[0].physCellId 2 --gNBs.[0].servingCellConfigCommon.[0].absoluteFrequencySSB 643296 --gNBs.[0].servingCellConfigCommon.[0].dl_absoluteFrequencyPointA 642024 --gNBs.[0].servingCellConfigCommon.[0].ssb_PositionsInBurst_Bitmap 2 --MACRLCs.[0].local_n_address 192.168.75.183 --MACRLCs.[0].remote_n_address 192.168.75.180 --rfsimulator.[0].serveraddr 192.168.75.190,192.168.75.191 --rfsimulator.[0].serverport 4044 --telnetsrv --telnetsrv.shrmod ci --telnetsrv.listenaddr 127.0.0.1 --telnetsrv.listenport 9090
+    volumes:
+    - type: bind
+      source: ${XN_OAI_CONF_DIR}/gnb-du.sa.band78.106prb.rfsim.conf
+      target: /opt/oai-gnb/etc/gnb.conf
+      read_only: true
+    depends_on:
+    - target-cucp
+    - target-cuup
+    - ue
+    entrypoint:
+    - /bin/bash
+    - -c
+    command:
+    - 'n=$$(readlink /proc/self/ns/net); until [ "$$(cat /tmp/ebar_ipsec_ready 2>/dev/null)" = "$$n" ]; do sleep 0.05; done; mkdir -p /opt/oai-gnb/etc && exec /oai-ran/docker/scripts/gnb_entrypoint.sh /oai-build/nr-softmodem'
+    networks:
+      ran:
+        ipv4_address: 192.168.75.183
+  target-du3:
+    image: ${XN_OAI_IMAGE:-ebar-ran}
+    container_name: ebarxn-target-du3
+    pull_policy: never
+    cap_drop:
+    - ALL
+    environment:
+      LD_LIBRARY_PATH: /oai-build
+      OAI_EBAR_QUERY_PENDING: "16"
+      OAI_EBAR_QUERY_BIND_AT_DISPATCH: "1"
+      OAI_EBAR_SAMECELL_SYNC: "1"
+      OAI_EBAR_SC_RESPONSE_GATE: "off"
+      OAI_EBAR_V728_MEASURE: "1"
+      OAI_EBAR_F1_COST_TRACE: "1"
+      OAI_EBAR_V76_TRACE: "1"
+      USE_ADDITIONAL_OPTIONS: --rfsim --log_config.global_log_options level,nocolor,time --gNBs.[0].gNB_ID 2816 --gNBs.[0].gNB_DU_ID 1236 --gNBs.[0].nr_cellid 22222222 --gNBs.[0].servingCellConfigCommon.[0].physCellId 3 --gNBs.[0].servingCellConfigCommon.[0].absoluteFrequencySSB 645312 --gNBs.[0].servingCellConfigCommon.[0].dl_absoluteFrequencyPointA 644040 --gNBs.[0].servingCellConfigCommon.[0].ssb_PositionsInBurst_Bitmap 4 --MACRLCs.[0].local_n_address 192.168.75.184 --MACRLCs.[0].remote_n_address 192.168.75.180 --rfsimulator.[0].serveraddr 192.168.75.190,192.168.75.191 --rfsimulator.[0].serverport 4045 --telnetsrv --telnetsrv.shrmod ci --telnetsrv.listenaddr 127.0.0.1 --telnetsrv.listenport 9090
+    volumes:
+    - type: bind
+      source: ${XN_OAI_CONF_DIR}/gnb-du.sa.band78.106prb.rfsim.conf
+      target: /opt/oai-gnb/etc/gnb.conf
+      read_only: true
+    depends_on:
+    - target-cucp
+    - target-cuup
+    - ue
+    entrypoint:
+    - /bin/bash
+    - -c
+    command:
+    - 'n=$$(readlink /proc/self/ns/net); until [ "$$(cat /tmp/ebar_ipsec_ready 2>/dev/null)" = "$$n" ]; do sleep 0.05; done; mkdir -p /opt/oai-gnb/etc && exec /oai-ran/docker/scripts/gnb_entrypoint.sh /oai-build/nr-softmodem'
+    networks:
+      ran:
+        ipv4_address: 192.168.75.184
+  capture-source:
+    image: ${XN_CAPTURE_IMAGE:-nicolaka/netshoot:v0.14}
+    container_name: ebarxn-capture-source
+    profiles:
+    - evidence
+    network_mode: service:source-cucp
+    cap_add:
+    - NET_ADMIN
+    - NET_RAW
+    volumes:
+    - type: bind
+      source: ${XN_TRIAL_DIR}
+      target: /evidence
+    entrypoint:
+    - /bin/sh
+    - -c
+    command:
+    - exec tcpdump -i any -U -s 0 -w /evidence/source_ngap_xnap.pcap '(sctp port 38412) or (sctp port 38422)'
+    depends_on:
+    - source-cucp
+  capture-target:
+    image: ${XN_CAPTURE_IMAGE:-nicolaka/netshoot:v0.14}
+    container_name: ebarxn-capture-target
+    profiles:
+    - evidence
+    network_mode: service:target-cucp
+    cap_add:
+    - NET_ADMIN
+    - NET_RAW
+    volumes:
+    - type: bind
+      source: ${XN_TRIAL_DIR}
+      target: /evidence
+    entrypoint:
+    - /bin/sh
+    - -c
+    command:
+    - exec tcpdump -i any -U -s 0 -w /evidence/target_ngap_xnap.pcap '(sctp port 38412) or (sctp port 38422)'
+    depends_on:
+    - target-cucp
+  ue2:
+    image: ${XN_UE_IMAGE:?XN_UE_IMAGE is not set (scripts/local.env)}
+    container_name: ebarxn-ue2
+    pull_policy: never
+    cap_drop:
+    - ALL
+    cap_add:
+    - NET_ADMIN
+    - NET_RAW
+    - DAC_READ_SEARCH
+    devices:
+    - /dev/net/tun:/dev/net/tun
+    environment:
+      OAI_EBAR_E1X_UE_PDU_LOG: "${E1X_UE_PDU_LOG:-1}"
+      LD_LIBRARY_PATH: /oai-build
+      OAI_EBAR_QUERY_PENDING: "16"
+      OAI_EBAR_QUERY_BIND_AT_DISPATCH: "1"
+      OAI_EBAR_SAMECELL_SYNC: "1"
+      OAI_EBAR_SC_RESPONSE_GATE: "off"
+      OAI_EBAR_V728_MEASURE: "1"
+      OAI_EBAR_F1_COST_TRACE: "1"
+      OAI_EBAR_V76_TRACE: "1"
+      USE_ADDITIONAL_OPTIONS: --rfsim --log_config.global_log_options level,nocolor,time -r 106 --numerology 1 -C 3619200000 --ssb 516 --rfsimulator.[0].serveraddr server
+    volumes:
+    - type: bind
+      source: ${XN_UICC2_CONFIG}
+      target: /opt/oai-nr-ue/etc/nr-ue.conf
+      read_only: true
+    - ./nrue_entrypoint_no_config_echo.sh:/usr/local/bin/ebar-nrue-entrypoint:ro
+    entrypoint:
+    - /bin/bash
+    - /usr/local/bin/ebar-nrue-entrypoint
+    command:
+    - /oai-build/nr-uesoftmodem
+    networks:
+      ran:
+        ipv4_address: 192.168.75.191
+networks:
+  ran:
+    name: ebarxn-live-net
+    driver: bridge
+    ipam:
+      config:
+      - subnet: 192.168.75.0/24
+    driver_opts:
+      com.docker.network.bridge.name: ebarxn-live

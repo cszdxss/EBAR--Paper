@@ -1,0 +1,23 @@
+# model|query fragment|expected ProVerif result
+# The fragment selects the first matching RESULT line of the model in results/RESULTS.txt.
+# "not event(..) is false" means the event is reachable (sanity check of the positive model).
+# "(even event ..)" is printed when an injective query fails and tells whether the
+# non-injective form fails too; "(but event ..)" is printed when only injectivity fails.
+keysep|attacker(m_dedicated|true
+keysep|attacker(m_consuming|true
+keysep|attacker(m_retained|false
+keysep|attacker(m_horizontal|false
+keysep|attacker(m_stale|false
+attribution_R2_protected|not event(CUsettles|false
+attribution_R2_protected|inj-event(CUsettles|true
+attribution_R2_noreplay|inj-event(CUsettles|false
+attribution_R2_noreplay|(even event(CUsettles|false
+attribution_R2_unprotected|inj-event(CUsettles|false
+attribution_R2_unprotected|(even event(CUsettles|false
+attribution_noR2_protected|inj-event(CUsettles|false
+attribution_noR2_protected|(even event(CUsettles|false
+confirm_fresh|inj-event(CUconfirms|true
+confirm_known|inj-event(CUconfirms|false
+confirm_known|(even event(CUconfirms|false
+confirm_reused|inj-event(CUconfirms|false
+confirm_reused|(but event(CUconfirms|true

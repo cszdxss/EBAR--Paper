@@ -1,0 +1,723 @@
+{
+  "purpose": "Step 0 (before any seeded run): directed tests of the MR-flex implementation.\n\nPart A drives model_mrf_admit / model_mr_search directly on hand-built cells (guard 20 ms,\nslot 450 ms, task envelope 800 ms, J 20 ms, d = o + 3100, B_svc 500) and checks hand-derived\nexpectations: the due' chosen, the cell after admission, and that every refusal leaves the\ncell untouched.  Part B runs the executor (Run_mrflex.py) on hand-built deterministic traces\n(no generator, no seed) and checks one fully hand-derived trace plus structural invariants.\nNo generator seed is used anywhere in this script.",
+  "tests": [
+    {
+      "name": "A1_mr_constraint_K2C2",
+      "passed": true,
+      "K": 2,
+      "C": 2,
+      "now": 500,
+      "old_due": 900,
+      "expected_due": 1340,
+      "got_due": 1340,
+      "iterations": 1,
+      "install_ok": 1,
+      "first_install_rc": "OK",
+      "last_book_rc": "OK",
+      "mr_rule_probe": 0,
+      "before": {
+        "version": 1,
+        "count": 1,
+        "ord_count": 0,
+        "dues": {
+          "1/1": 900
+        }
+      },
+      "after": {
+        "version": 3,
+        "count": 1,
+        "ord_count": 1,
+        "dues": {
+          "1/1": 1340
+        }
+      }
+    },
+    {
+      "name": "A2_own_reservation_excluded_K1C1",
+      "passed": true,
+      "K": 1,
+      "C": 1,
+      "now": 500,
+      "old_due": 900,
+      "expected_due": 1340,
+      "got_due": 1340,
+      "iterations": 1,
+      "install_ok": 1,
+      "first_install_rc": "OK",
+      "last_book_rc": "OK",
+      "mr_rule_probe": 0,
+      "before": {
+        "version": 1,
+        "count": 1,
+        "ord_count": 0,
+        "dues": {
+          "1/1": 900
+        }
+      },
+      "after": {
+        "version": 3,
+        "count": 1,
+        "ord_count": 1,
+        "dues": {
+          "1/1": 1340
+        }
+      }
+    },
+    {
+      "name": "A3_other_reservation_K1C1",
+      "passed": true,
+      "K": 1,
+      "C": 1,
+      "now": 50,
+      "old_due": 100,
+      "expected_due": 1820,
+      "got_due": 1820,
+      "iterations": 931,
+      "install_ok": 1,
+      "first_install_rc": "CAPACITY",
+      "last_book_rc": "OK",
+      "mr_rule_probe": 0,
+      "before": {
+        "version": 2,
+        "count": 2,
+        "ord_count": 0,
+        "dues": {
+          "1/1": 100,
+          "2/2": 1000
+        }
+      },
+      "after": {
+        "version": 4,
+        "count": 2,
+        "ord_count": 1,
+        "dues": {
+          "1/1": 1820,
+          "2/2": 1000
+        }
+      }
+    },
+    {
+      "name": "A4_running_task",
+      "passed": true,
+      "K": 2,
+      "C": 2,
+      "now": 85,
+      "old_due": 100,
+      "expected_due": 0,
+      "got_due": 0,
+      "iterations": 1656,
+      "install_ok": 0,
+      "first_install_rc": "FROZEN",
+      "last_book_rc": -1,
+      "mr_rule_probe": 0,
+      "before": {
+        "version": 1,
+        "count": 1,
+        "ord_count": 0,
+        "dues": {
+          "1/1": 100
+        }
+      },
+      "after": {
+        "version": 1,
+        "count": 1,
+        "ord_count": 0,
+        "dues": {
+          "1/1": 100
+        }
+      }
+    },
+    {
+      "name": "A5_movement_refused_busy_K1",
+      "passed": true,
+      "K": 1,
+      "C": 2,
+      "now": 100,
+      "old_due": 900,
+      "expected_due": 0,
+      "got_due": 0,
+      "iterations": 1641,
+      "install_ok": 1641,
+      "first_install_rc": "OK",
+      "last_book_rc": "BUSY",
+      "mr_rule_probe": 0,
+      "before": {
+        "version": 2,
+        "count": 1,
+        "ord_count": 1,
+        "dues": {
+          "1/1": 900
+        }
+      },
+      "after": {
+        "version": 2,
+        "count": 1,
+        "ord_count": 1,
+        "dues": {
+          "1/1": 900
+        }
+      }
+    },
+    {
+      "name": "A6_earlier_than_old_due",
+      "passed": true,
+      "K": 2,
+      "C": 2,
+      "now": 100,
+      "old_due": 2580,
+      "expected_due": 940,
+      "got_due": 940,
+      "iterations": 1,
+      "install_ok": 1,
+      "first_install_rc": "OK",
+      "last_book_rc": "OK",
+      "mr_rule_probe": 1,
+      "before": {
+        "version": 1,
+        "count": 1,
+        "ord_count": 0,
+        "dues": {
+          "1/1": 2580
+        }
+      },
+      "after": {
+        "version": 3,
+        "count": 1,
+        "ord_count": 1,
+        "dues": {
+          "1/1": 940
+        }
+      }
+    },
+    {
+      "name": "A7_no_window",
+      "passed": true,
+      "K": 2,
+      "C": 2,
+      "now": 1800,
+      "old_due": 2580,
+      "expected_due": 0,
+      "got_due": 0,
+      "iterations": 0,
+      "install_ok": 0,
+      "first_install_rc": -1,
+      "last_book_rc": -1,
+      "mr_rule_probe": 0,
+      "before": {
+        "version": 1,
+        "count": 1,
+        "ord_count": 0,
+        "dues": {
+          "1/1": 2580
+        }
+      },
+      "after": {
+        "version": 1,
+        "count": 1,
+        "ord_count": 0,
+        "dues": {
+          "1/1": 2580
+        }
+      }
+    },
+    {
+      "name": "A8_others_unchanged_K2C2",
+      "passed": true,
+      "K": 2,
+      "C": 2,
+      "now": 500,
+      "old_due": 900,
+      "expected_due": 1340,
+      "got_due": 1340,
+      "iterations": 1,
+      "install_ok": 1,
+      "first_install_rc": "OK",
+      "last_book_rc": "OK",
+      "mr_rule_probe": 0,
+      "before": {
+        "version": 2,
+        "count": 2,
+        "ord_count": 0,
+        "dues": {
+          "1/1": 900,
+          "2/2": 1500
+        }
+      },
+      "after": {
+        "version": 4,
+        "count": 2,
+        "ord_count": 1,
+        "dues": {
+          "1/1": 1340,
+          "2/2": 1500
+        }
+      }
+    },
+    {
+      "name": "A9_start_credit_C1",
+      "passed": true,
+      "K": 2,
+      "C": 1,
+      "now": 500,
+      "old_due": 900,
+      "expected_due": 1800,
+      "got_due": 1800,
+      "iterations": 461,
+      "install_ok": 1,
+      "first_install_rc": "CAPACITY",
+      "last_book_rc": "OK",
+      "mr_rule_probe": 0,
+      "before": {
+        "version": 2,
+        "count": 2,
+        "ord_count": 0,
+        "dues": {
+          "1/1": 900,
+          "2/2": 1350
+        }
+      },
+      "after": {
+        "version": 4,
+        "count": 2,
+        "ord_count": 1,
+        "dues": {
+          "1/1": 1800,
+          "2/2": 1350
+        }
+      }
+    },
+    {
+      "name": "A10_both_admit",
+      "passed": true,
+      "K": 2,
+      "C": 2,
+      "now": 50,
+      "old_due": 900,
+      "expected_due": 890,
+      "got_due": 890,
+      "iterations": 1,
+      "install_ok": 1,
+      "first_install_rc": "OK",
+      "last_book_rc": "OK",
+      "mr_rule_probe": 1,
+      "before": {
+        "version": 1,
+        "count": 1,
+        "ord_count": 0,
+        "dues": {
+          "1/1": 900
+        }
+      },
+      "after": {
+        "version": 3,
+        "count": 1,
+        "ord_count": 1,
+        "dues": {
+          "1/1": 890
+        }
+      }
+    },
+    {
+      "name": "A11_setup",
+      "passed": true,
+      "K": 2,
+      "C": 2,
+      "now": 500,
+      "old_due": 900,
+      "expected_due": 1340,
+      "got_due": 1340,
+      "iterations": 1,
+      "install_ok": 1,
+      "first_install_rc": "OK",
+      "last_book_rc": "OK",
+      "mr_rule_probe": 0,
+      "before": {
+        "version": 1,
+        "count": 1,
+        "ord_count": 0,
+        "dues": {
+          "1/1": 900
+        }
+      },
+      "after": {
+        "version": 3,
+        "count": 1,
+        "ord_count": 1,
+        "dues": {
+          "1/1": 1340
+        }
+      }
+    },
+    {
+      "name": "A11_requalification_search_bounded_by_due_prime",
+      "passed": true,
+      "release_rc": 0,
+      "search_result": 940,
+      "iterations": 1
+    },
+    {
+      "name": "A12_search_bounded_by_due_prime_not_old_due",
+      "passed": true,
+      "admit": 1340,
+      "other_install_rc": "CAPACITY",
+      "search_result": 1290,
+      "final_due": 1290,
+      "iterations": 1
+    },
+    {
+      "name": "B1_hand_trace_MR",
+      "passed": true,
+      "key_confirmed": 1205,
+      "target": 1600,
+      "reasons": {
+        "relocation_near_due": 5
+      },
+      "expected": "near_due refusals at 600,700,800,900,1000; fallback at 1005 confirms 1205; movement at 1300 arrives 1600"
+    },
+    {
+      "name": "B1_hand_trace_MRF",
+      "passed": true,
+      "flex_due": 1440,
+      "advanced_to": 980,
+      "key_confirmed": 1185,
+      "target": 900,
+      "expected": "flex at 600: due' 1440, movement 600-900 (arrives 900, released 940); requalified at 940, search -> 980; fallback 985 confirms 1185"
+    },
+    {
+      "name": "B1_hand_trace_WC",
+      "passed": true,
+      "key_confirmed": 900,
+      "target": 900
+    },
+    {
+      "name": "B1_hand_trace_MRF_flex_disabled_equals_MR",
+      "passed": true
+    },
+    {
+      "name": "B2_hand_many_K1_due40",
+      "passed": true,
+      "relocations": 1,
+      "flex_refusals": {},
+      "due_prime_in_window": true,
+      "at_most_one_relocation": true,
+      "search_below_due_prime": true,
+      "flex_disabled_equals_MR": true,
+      "summary": {
+        "key_on_time": 0,
+        "valid_target_arrivals": 12,
+        "physical_processes": 1,
+        "samecell_processes": 0
+      }
+    },
+    {
+      "name": "B2_hand_many_K1_due300",
+      "passed": true,
+      "relocations": 1,
+      "flex_refusals": {},
+      "due_prime_in_window": true,
+      "at_most_one_relocation": true,
+      "search_below_due_prime": true,
+      "flex_disabled_equals_MR": true,
+      "summary": {
+        "key_on_time": 0,
+        "valid_target_arrivals": 12,
+        "physical_processes": 1,
+        "samecell_processes": 0
+      }
+    },
+    {
+      "name": "B2_hand_many_K1_due900",
+      "passed": true,
+      "relocations": 1,
+      "flex_refusals": {},
+      "due_prime_in_window": true,
+      "at_most_one_relocation": true,
+      "search_below_due_prime": true,
+      "flex_disabled_equals_MR": true,
+      "summary": {
+        "key_on_time": 0,
+        "valid_target_arrivals": 12,
+        "physical_processes": 1,
+        "samecell_processes": 0
+      }
+    },
+    {
+      "name": "B2_hand_many_K1_due1700",
+      "passed": true,
+      "relocations": 1,
+      "flex_refusals": {
+        "movement_refused_rc8": 4,
+        "replacement_refused_rc10": 12
+      },
+      "due_prime_in_window": true,
+      "at_most_one_relocation": true,
+      "search_below_due_prime": true,
+      "flex_disabled_equals_MR": true,
+      "summary": {
+        "key_on_time": 0,
+        "valid_target_arrivals": 12,
+        "physical_processes": 1,
+        "samecell_processes": 0
+      }
+    },
+    {
+      "name": "B2_hand_many_K1_due2580",
+      "passed": true,
+      "relocations": 1,
+      "flex_refusals": {
+        "movement_refused_rc8": 4,
+        "replacement_refused_rc10": 12,
+        "no_candidate_window": 4
+      },
+      "due_prime_in_window": true,
+      "at_most_one_relocation": true,
+      "search_below_due_prime": true,
+      "flex_disabled_equals_MR": true,
+      "summary": {
+        "key_on_time": 0,
+        "valid_target_arrivals": 12,
+        "physical_processes": 1,
+        "samecell_processes": 0
+      }
+    },
+    {
+      "name": "B2_hand_many_K2_due40",
+      "passed": true,
+      "relocations": 2,
+      "flex_refusals": {},
+      "due_prime_in_window": true,
+      "at_most_one_relocation": true,
+      "search_below_due_prime": true,
+      "flex_disabled_equals_MR": true,
+      "summary": {
+        "key_on_time": 12,
+        "valid_target_arrivals": 32,
+        "physical_processes": 28,
+        "samecell_processes": 12
+      }
+    },
+    {
+      "name": "B2_hand_many_K2_due300",
+      "passed": true,
+      "relocations": 2,
+      "flex_refusals": {},
+      "due_prime_in_window": true,
+      "at_most_one_relocation": true,
+      "search_below_due_prime": true,
+      "flex_disabled_equals_MR": true,
+      "summary": {
+        "key_on_time": 1,
+        "valid_target_arrivals": 16,
+        "physical_processes": 3,
+        "samecell_processes": 1
+      }
+    },
+    {
+      "name": "B2_hand_many_K2_due900",
+      "passed": true,
+      "relocations": 2,
+      "flex_refusals": {},
+      "due_prime_in_window": true,
+      "at_most_one_relocation": true,
+      "search_below_due_prime": true,
+      "flex_disabled_equals_MR": true,
+      "summary": {
+        "key_on_time": 1,
+        "valid_target_arrivals": 16,
+        "physical_processes": 3,
+        "samecell_processes": 1
+      }
+    },
+    {
+      "name": "B2_hand_many_K2_due1700",
+      "passed": true,
+      "relocations": 2,
+      "flex_refusals": {
+        "replacement_refused_rc10": 13
+      },
+      "due_prime_in_window": true,
+      "at_most_one_relocation": true,
+      "search_below_due_prime": true,
+      "flex_disabled_equals_MR": true,
+      "summary": {
+        "key_on_time": 1,
+        "valid_target_arrivals": 16,
+        "physical_processes": 3,
+        "samecell_processes": 1
+      }
+    },
+    {
+      "name": "B2_hand_many_K2_due2580",
+      "passed": true,
+      "relocations": 2,
+      "flex_refusals": {
+        "replacement_refused_rc10": 13,
+        "no_candidate_window": 14
+      },
+      "due_prime_in_window": true,
+      "at_most_one_relocation": true,
+      "search_below_due_prime": true,
+      "flex_disabled_equals_MR": true,
+      "summary": {
+        "key_on_time": 1,
+        "valid_target_arrivals": 16,
+        "physical_processes": 3,
+        "samecell_processes": 1
+      }
+    },
+    {
+      "name": "B3_hand_long_K2_due300",
+      "passed": true,
+      "relocations": 6,
+      "mr_relocations": 0,
+      "flex_refusals": {},
+      "refusal_reasons": {
+        "relocation_ineligible": 3
+      },
+      "due_prime_in_window": true,
+      "at_most_one_relocation": true,
+      "search_below_due_prime": true,
+      "relocated_all_timely": true,
+      "flex_disabled_equals_MR": true,
+      "broken": false,
+      "summary": {
+        "MRF": {
+          "key_on_time": 54,
+          "valid_target_arrivals": 62,
+          "physical_processes": 81,
+          "samecell_processes": 54
+        },
+        "MR": {
+          "key_on_time": 55,
+          "valid_target_arrivals": 62,
+          "physical_processes": 82,
+          "samecell_processes": 55
+        }
+      }
+    },
+    {
+      "name": "B3_hand_long_K2_due900",
+      "passed": true,
+      "relocations": 14,
+      "mr_relocations": 0,
+      "flex_refusals": {
+        "movement_refused_rc5": 1
+      },
+      "refusal_reasons": {
+        "relocation_ineligible": 9,
+        "flex_no_plan": 1
+      },
+      "due_prime_in_window": true,
+      "at_most_one_relocation": true,
+      "search_below_due_prime": true,
+      "relocated_all_timely": true,
+      "flex_disabled_equals_MR": true,
+      "broken": false,
+      "summary": {
+        "MRF": {
+          "key_on_time": 59,
+          "valid_target_arrivals": 62,
+          "physical_processes": 86,
+          "samecell_processes": 59
+        },
+        "MR": {
+          "key_on_time": 60,
+          "valid_target_arrivals": 62,
+          "physical_processes": 83,
+          "samecell_processes": 60
+        }
+      }
+    },
+    {
+      "name": "B3_hand_long_K2_due1500",
+      "passed": true,
+      "relocations": 17,
+      "mr_relocations": 12,
+      "flex_refusals": {
+        "movement_refused_rc5": 30
+      },
+      "refusal_reasons": {
+        "relocation_ineligible": 15,
+        "flex_no_plan": 30
+      },
+      "due_prime_in_window": true,
+      "at_most_one_relocation": true,
+      "search_below_due_prime": true,
+      "relocated_all_timely": true,
+      "flex_disabled_equals_MR": true,
+      "broken": false,
+      "summary": {
+        "MRF": {
+          "key_on_time": 59,
+          "valid_target_arrivals": 62,
+          "physical_processes": 86,
+          "samecell_processes": 59
+        },
+        "MR": {
+          "key_on_time": 60,
+          "valid_target_arrivals": 62,
+          "physical_processes": 85,
+          "samecell_processes": 60
+        }
+      }
+    },
+    {
+      "name": "B3_hand_long_K2_due2580",
+      "passed": true,
+      "relocations": 16,
+      "mr_relocations": 16,
+      "flex_refusals": {
+        "movement_refused_rc5": 4,
+        "no_candidate_window": 1
+      },
+      "refusal_reasons": {
+        "relocation_ineligible": 20,
+        "flex_no_plan": 5
+      },
+      "due_prime_in_window": true,
+      "at_most_one_relocation": true,
+      "search_below_due_prime": true,
+      "relocated_all_timely": true,
+      "flex_disabled_equals_MR": true,
+      "broken": false,
+      "summary": {
+        "MRF": {
+          "key_on_time": 60,
+          "valid_target_arrivals": 61,
+          "physical_processes": 85,
+          "samecell_processes": 60
+        },
+        "MR": {
+          "key_on_time": 60,
+          "valid_target_arrivals": 61,
+          "physical_processes": 85,
+          "samecell_processes": 60
+        }
+      }
+    }
+  ],
+  "passed": 31,
+  "failed": 0,
+  "wall_seconds_hand_many": {
+    "MR/K1/40": 0.001,
+    "MRF/K1/40": 0.002,
+    "MR/K1/300": 0.0017,
+    "MRF/K1/300": 0.002,
+    "MR/K1/900": 0.0019,
+    "MRF/K1/900": 0.002,
+    "MR/K1/1700": 0.0019,
+    "MRF/K1/1700": 0.0032,
+    "MR/K1/2580": 0.0021,
+    "MRF/K1/2580": 0.0032,
+    "MR/K2/40": 0.0008,
+    "MRF/K2/40": 0.0008,
+    "MR/K2/300": 0.002,
+    "MRF/K2/300": 0.0023,
+    "MR/K2/900": 0.002,
+    "MRF/K2/900": 0.0016,
+    "MR/K2/1700": 0.0013,
+    "MRF/K2/1700": 0.0021,
+    "MR/K2/2580": 0.0013,
+    "MRF/K2/2580": 0.0022
+  }
+}

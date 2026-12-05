@@ -1,0 +1,43 @@
+diff --git a/openair2/RRC/NR/rrc_gNB.c b/openair2/RRC/NR/rrc_gNB.c
+index b77b257..c7a25ae 100644
+--- a/openair2/RRC/NR/rrc_gNB.c
++++ b/openair2/RRC/NR/rrc_gNB.c
+@@ -4612,38 +4612,6 @@ static void rrc_CU_process_ue_context_release_request(MessageDef *msg_p, sctp_as
+   }
+ 
+   gNB_RRC_UE_t *UE = &ue_context_p->ue_context;
+-  /* gNB_CU_ue_id is reused across UE objects, so the number alone does not show that this
+-   * request is about this UE object.  A DU instance left over from an earlier holder of the number
+-   * (whose release command was not transmitted) asks for release under the old number; acting on it
+-   * would release the UE that holds the number now.  The request is accepted only when it names a
+-   * DU UE id this UE object holds on the sending association: its current F1 identity, or the source
+-   * or target identity of its own handover in progress.  Otherwise it is ignored and logged: the UE
+-   * object, its bookings and the permit ledger are not changed and nothing is sent.  The DU instance
+-   * that sent the request is left as it is, as when the association differs. */
+-  {
+-    const bool has_f1 = cu_exists_f1_ue_data(UE->rrc_ue_id);
+-    const f1_ue_data_t held = has_f1 ? cu_get_f1_ue_data(UE->rrc_ue_id) : (f1_ue_data_t){0};
+-    const nr_ho_source_cu_t *hs = UE->ho_context ? UE->ho_context->source : NULL;
+-    const nr_ho_target_cu_t *ht = UE->ho_context ? UE->ho_context->target : NULL;
+-    const bool is_current = has_f1 && held.du_assoc_id == assoc_id && held.secondary_ue == req->gNB_DU_ue_id;
+-    const bool is_ho_source = hs && hs->cell && hs->cell->assoc_id == assoc_id && hs->du_ue_id == req->gNB_DU_ue_id;
+-    const bool is_ho_target = ht && ht->cell && ht->cell->assoc_id == assoc_id && ht->du_ue_id == req->gNB_DU_ue_id;
+-    if (!is_current && !is_ho_source && !is_ho_target) {
+-      struct timespec rr1_ts;
+-      clock_gettime(CLOCK_MONOTONIC, &rr1_ts);
+-      LOG_A(NR_RRC,
+-            "EBAR_R5_CU event=REL_REQ_IGNORED t_ns=%llu cu_ue=%u du_ue=%u assoc=%d reason=du_ue_not_held_by_this_ue_object held_f1=%d held_assoc=%d held_du_ue=%u ho_context=%d\n",
+-            (unsigned long long)rr1_ts.tv_sec * 1000000000ULL + rr1_ts.tv_nsec,
+-            req->gNB_CU_ue_id,
+-            req->gNB_DU_ue_id,
+-            assoc_id,
+-            (int)has_f1,
+-            held.du_assoc_id,
+-            held.secondary_ue,
+-            UE->ho_context != NULL);
+-      return;
+-    }
+-  }
+   if (UE->ho_context != NULL) {
+     nr_ho_source_cu_t *source_ctx = UE->ho_context->source;
+     bool from_source_du = source_ctx && source_ctx->cell->assoc_id == assoc_id;

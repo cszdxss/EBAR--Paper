@@ -1,0 +1,38 @@
+C1 the UE's own Release Complete while its release is commanded
+  ok    C1 evidence is routed by the adapter first, with the message's own ids
+  ok    C1 NGAP completion sent once and that UE object removed
+C2 late Release Complete of an EARLIER holder, same DU association, number reused, current holder under release
+  ok    C2 the evidence still reaches the adapter (claims and bookings are settled there by saved identity)
+  ok    C2 the current holder is NOT removed
+  ok    C2 no NGAP UE Context Release Complete is sent for the current holder
+C3 DU echo of a second command for a context already removed (the 20-step trace of the identifier-reuse model)
+  ok    C3 the earlier holder is removed by its own completion
+  ok    C3 the echo does not finish the release of the new holder
+  ok    C3 the new holder is removed by its own completion
+C4 late Release Complete of an earlier holder on ANOTHER association
+  ok    C4 ignored
+C5 Release Complete for a UE whose release was not commanded by the core (stock behaviour)
+  ok    C5 stock behaviour kept: nothing happens to the UE object
+C6 no UE object holds the number
+  ok    C6 stock behaviour kept: evidence routed, nothing else
+C7 the adapter stops the handler (stale tracked cookie)
+  ok    C7 stock behaviour kept: handler stops, UE object untouched
+C8 holder in a handover and under release; completion from its SOURCE DU context
+  ok    C8 stock behaviour kept: an identity of this UE object's own handover completes its release
+C9 holder in a handover and under release; completion from its TARGET DU context
+  ok    C9 stock behaviour kept
+C10 holder in a handover and under release; late completion of an earlier holder on its source association
+  ok    C10 ignored: neither removed nor reported to the core
+C11 Xn source release pending: the handler's own identity check decides (unchanged path)
+  ok    C11 matching completion goes to the Xn source-release path once
+  ok    C11 a completion naming another DU UE id is rejected by the existing check
+C12 two holders in sequence: the SAME completion before and after the number changes hands
+  ok    C12 while the earlier holder exists the completion is its own
+  ok    C12 after the hand-over of the number the same completion touches nobody
+C15 UE under release whose DU association was lost (detached by the lost-connection handler); its completion arrives on the re-established association
+  ok    C15 stock behaviour kept: a detached UE under release is still finished
+C13 [patched only] UE object under release without an F1 identity and without a handover context
+  ok    C13 ignored without reading a missing F1 entry
+C14 [patched only] the log line names both identities
+  ok    C14 REL_COMPLETE_NOT_APPLIED carries the message's and the holder's identity
+TOTAL release-complete checks=22 failed=0

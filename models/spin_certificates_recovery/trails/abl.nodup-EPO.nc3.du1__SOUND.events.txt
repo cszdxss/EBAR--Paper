@@ -1,0 +1,20 @@
+# abl.nodup-EPO.nc3.du1:SOUND
+# defines: -DCHK1=1 -DCLEAN=1 -DCLEANEP=1 -DDUREUSE=1 -DEPO=0 -DEPOCHREC=1 -DIDF=1 -DMAXAB=2 -DMAXDUP=0 -DNC=3 -DNEG=1 -DPEND=1 -DTIMEOUT=0
+# pan: ./pan -m200000 -i   (shortest trail found by pan -i for safety rows)
+# 'CU' rows are CU-visible events; DU/NET rows are invisible to the CU; {...} is ghost information
+
+  1. CU    | dispatch claim 0: send SETUP(id=1), epoch 0
+  2. CU    | claim 0 completes normally: send REL_CMD(id=1)
+  3.   DU  | SETUP(id=1): create context {owner claim 0}
+  4.   DU  | REL_CMD(id=1): release context {owner claim 0}, send REL_CMPL
+  5. CU    | claim 0 fails: HELD -> QUAR
+  6. CU    | cleanup of QUAR claim 0: send REL_CMD(id=1) (#1)
+  7. CU    | receive REL_CMPL(id=1)   {ghost tag: claim 0}
+  8. CU    | accept REL_CMPL(id=1): claim 0 settled
+  9.   DU  | REL_CMD(id=1): unknown id, send ERR
+ 10. CU    | dispatch claim 1: send SETUP(id=1), epoch 0
+ 11. CU    | claim 1 completes normally: send REL_CMD(id=1)
+ 12.   DU  | SETUP(id=1): create context {owner claim 1}
+ 13. CU    | receive ERR(id=1)   {ghost tag: claim 0}
+ 14. CU    | accept ERR(id=1): claim 1 settled
+ 15. !!    | VIOLATION: assert(!(v_sound))

@@ -1,0 +1,108 @@
+(* Settlement attribution on the dedicated intra-cell exchange.
+   Variant (d), a control that must fail: R2 removed; F1-C integrity and replay protection.
+
+   Identical to attribution_R2_protected.pv (exchange, wire format, F1-C integrity and replay
+   protection with in-sequence delivery, DU, UE, F1 task, asynchronous queue to RRC) except for
+   the RRC thread.  The F1 task still records the tags, but this RRC thread ignores them and
+   reads a modification response by the UE's current phase, as a handler without R2 does
+   (and as the SPIN removal A2 does):
+     PREPARING  the first modification response is the step-1 response; build the command;
+     COMMANDED  a modification response is the command acknowledgement; a Complete whose MAC-I
+                verifies confirms the key, triggers step 3 and moves to CONFIRMED;
+     CONFIRMED  the next modification response ends the synchronization and settles.
+   Every F1AP message the CU accepts is authentic and accepted at most once and in order; the
+   failure needs no forgery and no replay, only the order in which the RRC thread takes the
+   queued command acknowledgement and the Complete.
+
+   Expected: a command acknowledgement taken after key confirmation settles the holding before
+   the DU has released (false; even the non-injective form is false). *)
+
+(* Same setting as the other attribution models; see attribution_R2_protected.pv. *)
+set preciseActions = true.
+
+type key.
+type tag.
+
+fun mac(bitstring, key): bitstring.
+
+free c: channel.                                (* network and radio, attacker-controlled *)
+free cu_ue_id, du_ue_id: bitstring.             (* the UE's F1AP IDs *)
+
+const ue_ctx_mod_req, ue_ctx_mod_resp, ul_rrc_transfer: bitstring.   (* F1AP procedure codes *)
+const cell_group, no_ie: bitstring.             (* response contents *)
+const rrc_reconf, rrc_complete: bitstring.      (* RRC messages on Uu *)
+const n1, n2, n3, n4: bitstring.                (* sequence-number offsets within the exchange *)
+const step1, step2, step3: tag.                 (* CU-local R2 tags *)
+
+free k_f1: key [private].                       (* F1-C protection of the CU-DU association *)
+
+event DUreleased(bitstring).    (* the DU has retired the synchronization and answers step 3 *)
+event CUconfirms(bitstring).
+event CUsettles(bitstring).
+
+query x: bitstring; inj-event(CUsettles(x)) ==> inj-event(DUreleased(x)).
+
+letfun f1msg(mt: bitstring, ie: bitstring, sq: bitstring, n: bitstring) =
+  (mt, cu_ue_id, du_ue_id, ie, sq, n, mac((mt, cu_ue_id, du_ue_id, ie, sq, n), k_f1)).
+
+let DU(proc: bitstring, sq: bitstring) =
+  in(c, (=ue_ctx_mod_req, =cu_ue_id, =du_ue_id));              (* step 1: prepare *)
+  out(c, f1msg(ue_ctx_mod_resp, cell_group, sq, n1));
+  in(c, (=ue_ctx_mod_req, =cu_ue_id, =du_ue_id));              (* step 2: deliver the command *)
+  out(c, f1msg(ue_ctx_mod_resp, no_ie, sq, n2));
+  out(c, rrc_reconf);
+  in(c, ul: bitstring);                                         (* uplink RRC message on Uu *)
+  out(c, f1msg(ul_rrc_transfer, ul, sq, n3));
+  in(c, (=ue_ctx_mod_req, =cu_ue_id, =du_ue_id));              (* step 3: retire *)
+  event DUreleased(proc);
+  out(c, f1msg(ue_ctx_mod_resp, no_ie, sq, n4)).
+
+let UE(k_new: key) =
+  in(c, =rrc_reconf);
+  out(c, (rrc_complete, mac(rrc_complete, k_new))).
+
+(* One receive per sequence number; each message is queued with the outstanding request's tag. *)
+let F1task(sq: bitstring, q: channel, go2: channel, go3: channel) =
+  out(c, (ue_ctx_mod_req, cu_ue_id, du_ue_id));
+  in(c, (mt1: bitstring, =cu_ue_id, =du_ue_id, ie1: bitstring, =sq, =n1, t1: bitstring));
+  if t1 = mac((mt1, cu_ue_id, du_ue_id, ie1, sq, n1), k_f1) then
+  ( out(q, (mt1, ie1, step1)) |
+    in(go2, x2: bitstring);
+    out(c, (ue_ctx_mod_req, cu_ue_id, du_ue_id));
+    in(c, (mt2: bitstring, =cu_ue_id, =du_ue_id, ie2: bitstring, =sq, =n2, t2: bitstring));
+    if t2 = mac((mt2, cu_ue_id, du_ue_id, ie2, sq, n2), k_f1) then
+    ( out(q, (mt2, ie2, step2)) |
+      in(c, (mt3: bitstring, =cu_ue_id, =du_ue_id, ie3: bitstring, =sq, =n3, t3: bitstring));
+      if t3 = mac((mt3, cu_ue_id, du_ue_id, ie3, sq, n3), k_f1) then
+      ( out(q, (mt3, ie3, step2)) |
+        in(go3, x3: bitstring);
+        out(c, (ue_ctx_mod_req, cu_ue_id, du_ue_id));
+        in(c, (mt4: bitstring, =cu_ue_id, =du_ue_id, ie4: bitstring, =sq, =n4, t4: bitstring));
+        if t4 = mac((mt4, cu_ue_id, du_ue_id, ie4, sq, n4), k_f1) then
+        out(q, (mt4, ie4, step3)) ) ) ).
+
+(* RRC thread without R2: the phase decides what a modification response means. *)
+let Confirmed(proc: bitstring, q: channel) =
+  in(q, (=ue_ctx_mod_resp, ie: bitstring, tg: tag));      (* CONFIRMED: taken as the final response *)
+  event CUsettles(proc).
+
+let ConfirmP(proc: bitstring, k_new: key, m: bitstring, q: channel, go3: channel) =
+  let (=rrc_complete, mi: bitstring) = m in
+  if mi = mac(rrc_complete, k_new) then
+  event CUconfirms(proc);
+  ( out(go3, no_ie) | Confirmed(proc, q) ).
+
+let RRC(proc: bitstring, k_new: key, q: channel, go2: channel, go3: channel) =
+  in(q, (=ue_ctx_mod_resp, ie1: bitstring, tg1: tag));    (* PREPARING *)
+  out(go2, ie1);
+  in(q, (mt: bitstring, m: bitstring, tg2: tag));         (* COMMANDED *)
+  if mt = ue_ctx_mod_resp then
+    ( in(q, (=ul_rrc_transfer, m2: bitstring, tg3: tag)); ConfirmP(proc, k_new, m2, q, go3) )
+  else if mt = ul_rrc_transfer then
+    ConfirmP(proc, k_new, m, q, go3).
+
+process
+  ! ( new proc: bitstring; new sq: bitstring; new k_new: key;
+      new q: channel; new go2: channel; new go3: channel;
+      out(c, sq);
+      ( DU(proc, sq) | UE(k_new) | F1task(sq, q, go2, go3) | RRC(proc, k_new, q, go2, go3) ) )

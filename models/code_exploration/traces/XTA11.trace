@@ -1,0 +1,13 @@
+# XTA11: shortest trace to a violation of SETTLE (breadth-first search)
+t=0     OFFER                    UE0 refresh0 due=2 deadline=10
+      ebar_dl_collect_completed -> OK collected=0
+      ebar_dl_register op1 handle1 -> OK
+      ebar_dl_install -> OK
+t=0     XN_RIDE                  UE0 refresh0
+      ebar_dl_can_authorize -> OK
+      ebar_dl_authorize(opportunity) -> OK
+      derivation from the NH toward pair 1
+t=0     CONTEXT_CLEARED          UE0 refresh0
+      ebar_dl_invalidate -> OK
+t=0     RELEASE_EVIDENCE         UE0 refresh0 retirement Release Complete: the claim lists no instance, nothing is settled (19:21 snapshot)
+trace length: 4 transitions (4 not counting time advances)

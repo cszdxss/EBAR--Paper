@@ -1,0 +1,17 @@
+# GAPa_c4: shortest trace to a violation of RPLATE (breadth-first search)
+t=0     OFFER                    UE0 refresh0 due=2 deadline=10
+      ebar_dl_collect_completed -> OK collected=0
+      ebar_dl_register op1 handle1 -> OK
+      ebar_dl_install -> OK
+t=0     OFFER                    UE1 refresh0 due=7 deadline=10
+      ebar_dl_collect_completed -> OK collected=0
+      ebar_dl_register op2 handle2 -> OK
+      ebar_dl_install -> OK
+t=0     F1_RIDE                  UE1 refresh0
+      ebar_dl_can_authorize -> CAPACITY
+      ebar_room_admit(takeover, commit=0) -> OK outcome=admitted others=1 set=1 tries=4
+      ebar_dl_authorize(opportunity) -> CAPACITY
+      ebar_room_admit(takeover, commit=1) -> OK outcome=admitted others=1 set=1 tries=4
+        re-planned op1 of UE0: planned start 2 -> 3
+        committed at t=1 (1 unit(s) after the decision): a re-planned start is not later than commit + guard
+trace length: 3 transitions (3 not counting time advances)

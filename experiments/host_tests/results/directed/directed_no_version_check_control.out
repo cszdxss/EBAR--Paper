@@ -1,0 +1,138 @@
+FB_BUILD control_without_version_check
+FBSCENARIO_BEGIN FB-A.install_window | K=1 isolation on; one-shot 2 ms clock jump between the installation's started (end-1ms) and commit (end+1ms) reads
+EBAR_V8 DISPOSAL_POLICY enabled=0 scope=network_side_cuup
+EBAR_DL event=TASK_ISOLATION_POLICY t_ns=900000000 enabled=1 unknown_release=infinite_claim validation=all_commitments failed_context=fenced recovery=none
+EBAR_DL event=REESTABLISH_POLICY t_ns=900000000 reestablishment=requalify
+EBAR_DL event=XN_TAKEOVER_POLICY t_ns=900000000 enabled=0 vertical_switch=0 preparation_hold_ms=775 rollback=off settlement=xn_release pairs=off
+EBAR_DL event=ARMED_FAILURE_POLICY t_ns=900000000 enabled=0 collect=never nh_outside_account=build7 source_release=at_arrival
+EBAR_R event=RETIRE_POLICY t_ns=900000000 enabled=0 requires_task_isolation=1 t_ret_ms=2000 settlement=certificate
+EBAR_R event=RETIRE_MODE t_ns=900000000 mode=L3 cross_association_settlement=reset_ack
+EBAR_R event=RETIRE_ORDINARY_POLICY t_ns=900000000 enabled=0 requires_retire=1 trigger=ordinary_timeout action=core_release_plus_du_release
+EBAR_R event=RETIRE_ORDINARY_RETURN_POLICY t_ns=900000000 enabled=0 requires_retire_ordinary=1 action=route_booking_release_on_live_cookie evidence=du_release_complete
+EBAR_R event=T7_FIX_POLICY t_ns=900000000 enabled=0 never_dispatched=execution_failed_no_claim qualification_instance=off
+EBAR_R event=SC_INSTANCE_POLICY t_ns=900000000 enabled=0 instance=samecell_exchange_context gnb_du_id=recorded_at_query requires=release_table
+EBAR_R event=RS_AGE_FLOOR_POLICY t_ns=900000000 enabled=0 floor_ms=2000
+EBAR_R event=RELEASE_STATE_POLICY t_ns=900000000 enabled=0 key=ue_object+association_epoch+du_ue_id evidence=release_complete_of_recorded_command
+EBAR_DL event=RELEASE_RESUME_POLICY t_ns=900000000 enabled=0 trigger=attributed_release check=all_claims hard_stop=sticky failed_record=retained
+EBAR_DL event=ORDINARY_ISOLATION_POLICY t_ns=900000000 enabled=1 unknown_release=infinite_claim validation=all_commitments
+EBAR_DL event=ROLLBACK_GATE t_ns=900000000 compiled_in=0 corpus=16 eligible_points=1 permitted_points=0 selfcheck=1
+EBAR_DL event=ENABLED t_ns=900000000 session=16073752256652800605 ue=0 context=0 handle=0 operation=0 version=0 code=0 phase=-1 due_ns=0 exposure_ns=0 endpoint_deadline_ns=0 local=0 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=0 generation=0 ncc=-1
+FBCHECK FB-A.install_window PASS K=1, both isolation flags on, release-resume off
+EBAR_DL event=PREPARED t_ns=900000000 session=16073752256652800605 ue=11 context=4098 handle=4097 operation=4099 version=0 code=0 phase=0 due_ns=0 exposure_ns=900000000 endpoint_deadline_ns=4000000000 local=0 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=0 ncc=0
+EBAR_DL event=F1_IDENTITY_RESERVE_TAKEN t_ns=900000000 session=16073752256652800605 ue=11 assoc=5 du=77 operation=4099 version=0 code=0 reason=qualified_admission identity_used=0 identity_reserved=1 identity_max=40
+EBAR_DL event=ARMED t_ns=900000000 session=16073752256652800605 ue=11 context=4098 handle=4097 operation=4099 version=1 code=0 phase=1 due_ns=1400000000 exposure_ns=900000000 endpoint_deadline_ns=4000000000 local=1 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=0 ncc=0
+EBAR_DL event=MOVE_FIRST_POLICY t_ns=900000000 session=16073752256652800605 ue=11 context=4098 handle=4097 operation=4099 version=1 code=0 phase=1 due_ns=1400000000 exposure_ns=900000000 endpoint_deadline_ns=4000000000 local=1 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=0 ncc=0
+EBAR_DL event=FALLBACK_AUTHORIZED t_ns=1400000000 session=16073752256652800605 ue=11 context=4098 handle=4097 operation=4099 version=1 code=0 phase=2 due_ns=1400000000 exposure_ns=900000000 endpoint_deadline_ns=4000000000 local=1 ride=0 held=1 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=0 ncc=0
+EBAR_DL event=F1_IDENTITY_RESERVE_RELEASED t_ns=1400000000 session=16073752256652800605 ue=11 assoc=5 du=77 operation=4099 version=1 code=0 reason=samecell_dispatch identity_used=0 identity_reserved=0 identity_max=40
+FBCHECK FB-A.install_window PASS UE1 fallback authorized at its due (holding open)
+FBCHECK FB-A.install_window PASS 1 ms before UE1's holding end nothing has failed
+EBAR_DL event=PREPARED t_ns=2199000000 session=16073752256652800605 ue=22 context=4101 handle=4100 operation=4102 version=1 code=0 phase=0 due_ns=0 exposure_ns=2199000000 endpoint_deadline_ns=5299000000 local=0 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=0 ncc=0
+FBCHECK FB-A.install_window PASS UE2 prepared
+EBAR_DL event=F1_IDENTITY_RESERVE_TAKEN t_ns=2201000000 session=16073752256652800605 ue=22 assoc=5 du=78 operation=4102 version=2 code=0 reason=qualified_admission identity_used=0 identity_reserved=1 identity_max=40
+EBAR_DL event=ARMED t_ns=2201000000 session=16073752256652800605 ue=22 context=4101 handle=4100 operation=4102 version=2 code=0 phase=1 due_ns=2300000000 exposure_ns=2199000000 endpoint_deadline_ns=5299000000 local=1 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=0 ncc=0
+EBAR_DL event=MOVE_FIRST_POLICY t_ns=2201000000 session=16073752256652800605 ue=22 context=4101 handle=4100 operation=4102 version=2 code=0 phase=1 due_ns=2300000000 exposure_ns=2199000000 endpoint_deadline_ns=5299000000 local=1 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=0 ncc=0
+FBOBS FB-A.install_window clock_after_install_minus_ue1_end_ms=1.000
+FBOBS FB-A.install_window install_event=ARMED
+FBOBS FB-A.install_window install_code=0
+FBOBS FB-A.install_window ue2_phase_after_install=ARMED
+FBOBS FB-A.install_window ue1_phase_after_install=RUNNING
+FBOBS FB-A.install_window ue1_quarantined_after_install=0
+FBOBS FB-A.install_window version_delta_install=1
+FBOBS FB-A.install_window account_after_install=OPEN
+FBOBS FB-A.install_window f1_identity_reserved_after_install=1
+EBAR_DL event=BUDGET_BROKEN t_ns=2206000000 session=16073752256652800605 ue=11 context=4098 handle=4097 operation=4099 version=3 code=10 phase=4 due_ns=1400000000 exposure_ns=900000000 endpoint_deadline_ns=4000000000 local=1 ride=0 held=1 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=0 ncc=0
+EBAR_DL event=SOURCE_RELEASE_SKIPPED_OWNER_MISMATCH t_ns=2206000000 session=16073752256652800605 ue=11 context=4098 handle=4097 operation=4099 version=3 code=2 phase=4 due_ns=1400000000 exposure_ns=900000000 endpoint_deadline_ns=4000000000 local=1 ride=0 held=1 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=0 ncc=0
+EBAR_DL event=OBLIGATION_FAILED t_ns=2206000000 session=16073752256652800605 ue=11 context=4098 handle=4097 operation=4099 version=3 code=10 phase=4 due_ns=1400000000 exposure_ns=900000000 endpoint_deadline_ns=4000000000 local=1 ride=0 obligation_held=1 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=0 ncc=0 reported_on_break_edge=1 condition_at_report=occupancy_overrun source_release=already_checked ledger_broken=1 failure_scope=ledger holding_unknown=1
+FBOBS FB-A.install_window account_after_next_tick=CAPACITY_STOP
+FBOBS FB-A.install_window capacity_stop_only_after_next_tick=1
+FBOBS FB-A.install_window ue1_phase_after_next_tick=FAILED
+FBOBS FB-A.install_window ue1_quarantined_after_next_tick=1
+FBOBS FB-A.install_window ue2_phase_after_next_tick=ARMED
+FBOBS FB-A.install_window version_delta_next_tick=1
+FBCHECK FB-A.install_window PASS NEGATIVE CONTROL (installation version check removed): the installation is accepted (ARMED)
+FBCHECK FB-A.install_window PASS NEGATIVE CONTROL: UE2 ARMED against the stale copy of the account
+FBCHECK FB-A.install_window PASS NEGATIVE CONTROL: the commit-time watchdog's FAILED/quarantine was overwritten (UE1 RUNNING past its holding end)
+FBCHECK FB-A.install_window PASS NEGATIVE CONTROL: the next tick stops the whole account (CAPACITY_STOP)
+FBCHECK FB-A.install_window PASS NEGATIVE CONTROL: UE1 re-failed and quarantined, UE2 ARMED on a stopped account
+EBAR_DL event=AUTHORIZE_REJECTED t_ns=2301000000 session=16073752256652800605 ue=22 context=4101 handle=4100 operation=4102 version=3 code=10 phase=1 due_ns=2300000000 exposure_ns=2199000000 endpoint_deadline_ns=5299000000 local=1 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=0 ncc=0
+EBAR_DL event=AUTHORIZE_REJECTED t_ns=2306000000 session=16073752256652800605 ue=22 context=4101 handle=4100 operation=4102 version=3 code=10 phase=1 due_ns=2300000000 exposure_ns=2199000000 endpoint_deadline_ns=5299000000 local=1 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=0 ncc=0
+EBAR_DL event=AUTHORIZE_REJECTED t_ns=2311000000 session=16073752256652800605 ue=22 context=4101 handle=4100 operation=4102 version=3 code=10 phase=1 due_ns=2300000000 exposure_ns=2199000000 endpoint_deadline_ns=5299000000 local=1 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=0 ncc=0
+EBAR_DL event=AUTHORIZE_REJECTED t_ns=2316000000 session=16073752256652800605 ue=22 context=4101 handle=4100 operation=4102 version=3 code=10 phase=1 due_ns=2300000000 exposure_ns=2199000000 endpoint_deadline_ns=5299000000 local=1 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=0 ncc=0
+EBAR_DL event=AUTHORIZE_REJECTED t_ns=2321000000 session=16073752256652800605 ue=22 context=4101 handle=4100 operation=4102 version=3 code=10 phase=1 due_ns=2300000000 exposure_ns=2199000000 endpoint_deadline_ns=5299000000 local=1 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=0 ncc=0
+EBAR_DL event=OBLIGATION_FAILED t_ns=2321000000 session=16073752256652800605 ue=22 context=4101 handle=4100 operation=4102 version=4 code=10 phase=4 due_ns=2300000000 exposure_ns=2199000000 endpoint_deadline_ns=5299000000 local=1 ride=0 obligation_held=0 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=0 ncc=0 reported_on_break_edge=0 condition_at_report=armed_past_due_jitter source_release=checked_now ledger_broken=1 failure_scope=ledger holding_unknown=0
+EBAR_DL event=SOURCE_RELEASE_SKIPPED_OWNER_MISMATCH t_ns=2321000000 session=16073752256652800605 ue=22 context=4101 handle=4100 operation=4102 version=4 code=2 phase=4 due_ns=2300000000 exposure_ns=2199000000 endpoint_deadline_ns=5299000000 local=1 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=0 ncc=0
+EBAR_DL event=F1_IDENTITY_RESERVE_RELEASED t_ns=2326000000 session=16073752256652800605 ue=22 assoc=-1 du=0 operation=4102 version=4 code=0 reason=obligation_failed identity_used=0 identity_reserved=0 identity_max=40
+FBOBS FB-A.install_window ue2_phase_after_its_start_window=FAILED
+FBOBS FB-A.install_window account_after_ue2_start_window=CAPACITY_STOP
+FBOBS FB-A.install_window event_counts=TASK_ISOLATION_POLICY:1,REESTABLISH_POLICY:1,XN_TAKEOVER_POLICY:1,ARMED_FAILURE_POLICY:1,RETIRE_POLICY:1,RETIRE_MODE:1,RETIRE_ORDINARY_POLICY:1,RETIRE_ORDINARY_RETURN_POLICY:1,T7_FIX_POLICY:1,SC_INSTANCE_POLICY:1,RS_AGE_FLOOR_POLICY:1,RELEASE_STATE_POLICY:1,RELEASE_RESUME_POLICY:1,ORDINARY_ISOLATION_POLICY:1,ROLLBACK_GATE:1,ENABLED:1,PREPARED:2,F1_IDENTITY_RESERVE_TAKEN:2,ARMED:2,MOVE_FIRST_POLICY:2,FALLBACK_AUTHORIZED:1,F1_IDENTITY_RESERVE_RELEASED:2,BUDGET_BROKEN:1,SOURCE_RELEASE_SKIPPED_OWNER_MISMATCH:2,OBLIGATION_FAILED:2,AUTHORIZE_REJECTED:5
+FBOBS FB-A.install_window ledger_bytes=8707
+FBOBS FB-A.install_window account_final=CAPACITY_STOP
+FBOBS FB-A.install_window ever_stopped=1
+FBOBS FB-A.install_window ever_hard_stop=0
+FBOBS FB-A.install_window max_claims_in_account=2
+FBOBS FB-A.install_window max_physical_holders=1
+FBCHECK FB-A.install_window PASS ledger capture buffer did not overflow (text queries are complete)
+FBSCENARIO_END FB-A.install_window checks=10 failures=0
+FBSCENARIO_BEGIN FB-A.control_watchdog_first | K=1 isolation on; UE1 holding crosses its end; watchdog tick at end+1ms BEFORE UE2's installation (reference outcome)
+EBAR_V8 DISPOSAL_POLICY enabled=0 scope=network_side_cuup
+EBAR_DL event=TASK_ISOLATION_POLICY t_ns=900000000 enabled=1 unknown_release=infinite_claim validation=all_commitments failed_context=fenced recovery=none
+EBAR_DL event=REESTABLISH_POLICY t_ns=900000000 reestablishment=requalify
+EBAR_DL event=XN_TAKEOVER_POLICY t_ns=900000000 enabled=0 vertical_switch=0 preparation_hold_ms=775 rollback=off settlement=xn_release pairs=off
+EBAR_DL event=ARMED_FAILURE_POLICY t_ns=900000000 enabled=0 collect=never nh_outside_account=build7 source_release=at_arrival
+EBAR_R event=RETIRE_POLICY t_ns=900000000 enabled=0 requires_task_isolation=1 t_ret_ms=2000 settlement=certificate
+EBAR_R event=RETIRE_MODE t_ns=900000000 mode=L3 cross_association_settlement=reset_ack
+EBAR_R event=RETIRE_ORDINARY_POLICY t_ns=900000000 enabled=0 requires_retire=1 trigger=ordinary_timeout action=core_release_plus_du_release
+EBAR_R event=RETIRE_ORDINARY_RETURN_POLICY t_ns=900000000 enabled=0 requires_retire_ordinary=1 action=route_booking_release_on_live_cookie evidence=du_release_complete
+EBAR_R event=T7_FIX_POLICY t_ns=900000000 enabled=0 never_dispatched=execution_failed_no_claim qualification_instance=off
+EBAR_R event=SC_INSTANCE_POLICY t_ns=900000000 enabled=0 instance=samecell_exchange_context gnb_du_id=recorded_at_query requires=release_table
+EBAR_R event=RS_AGE_FLOOR_POLICY t_ns=900000000 enabled=0 floor_ms=2000
+EBAR_R event=RELEASE_STATE_POLICY t_ns=900000000 enabled=0 key=ue_object+association_epoch+du_ue_id evidence=release_complete_of_recorded_command
+EBAR_DL event=RELEASE_RESUME_POLICY t_ns=900000000 enabled=0 trigger=attributed_release check=all_claims hard_stop=sticky failed_record=retained
+EBAR_DL event=ORDINARY_ISOLATION_POLICY t_ns=900000000 enabled=1 unknown_release=infinite_claim validation=all_commitments
+EBAR_DL event=ROLLBACK_GATE t_ns=900000000 compiled_in=0 corpus=16 eligible_points=1 permitted_points=0 selfcheck=1
+EBAR_DL event=ENABLED t_ns=900000000 session=9079710101602104591 ue=0 context=0 handle=0 operation=0 version=0 code=0 phase=-1 due_ns=0 exposure_ns=0 endpoint_deadline_ns=0 local=0 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=0 generation=0 ncc=-1
+FBCHECK FB-A.control_watchdog_first PASS K=1, both isolation flags on, release-resume off
+EBAR_DL event=PREPARED t_ns=900000000 session=9079710101602104591 ue=11 context=4098 handle=4097 operation=4099 version=0 code=0 phase=0 due_ns=0 exposure_ns=900000000 endpoint_deadline_ns=4000000000 local=0 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=0 ncc=0
+EBAR_DL event=F1_IDENTITY_RESERVE_TAKEN t_ns=900000000 session=9079710101602104591 ue=11 assoc=5 du=77 operation=4099 version=0 code=0 reason=qualified_admission identity_used=0 identity_reserved=1 identity_max=40
+EBAR_DL event=ARMED t_ns=900000000 session=9079710101602104591 ue=11 context=4098 handle=4097 operation=4099 version=1 code=0 phase=1 due_ns=1400000000 exposure_ns=900000000 endpoint_deadline_ns=4000000000 local=1 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=0 ncc=0
+EBAR_DL event=MOVE_FIRST_POLICY t_ns=900000000 session=9079710101602104591 ue=11 context=4098 handle=4097 operation=4099 version=1 code=0 phase=1 due_ns=1400000000 exposure_ns=900000000 endpoint_deadline_ns=4000000000 local=1 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=0 ncc=0
+EBAR_DL event=FALLBACK_AUTHORIZED t_ns=1400000000 session=9079710101602104591 ue=11 context=4098 handle=4097 operation=4099 version=1 code=0 phase=2 due_ns=1400000000 exposure_ns=900000000 endpoint_deadline_ns=4000000000 local=1 ride=0 held=1 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=0 ncc=0
+EBAR_DL event=F1_IDENTITY_RESERVE_RELEASED t_ns=1400000000 session=9079710101602104591 ue=11 assoc=5 du=77 operation=4099 version=1 code=0 reason=samecell_dispatch identity_used=0 identity_reserved=0 identity_max=40
+FBCHECK FB-A.control_watchdog_first PASS UE1 fallback authorized at its due (holding open)
+FBCHECK FB-A.control_watchdog_first PASS 1 ms before UE1's holding end nothing has failed
+EBAR_DL event=PREPARED t_ns=2199000000 session=9079710101602104591 ue=22 context=4101 handle=4100 operation=4102 version=1 code=0 phase=0 due_ns=0 exposure_ns=2199000000 endpoint_deadline_ns=5299000000 local=0 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=0 ncc=0
+FBCHECK FB-A.control_watchdog_first PASS UE2 prepared
+EBAR_DL event=OBLIGATION_FAILED t_ns=2201000000 session=9079710101602104591 ue=11 context=4098 handle=4097 operation=4099 version=2 code=6 phase=4 due_ns=1400000000 exposure_ns=900000000 endpoint_deadline_ns=4000000000 local=1 ride=0 obligation_held=1 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=0 ncc=0 reported_on_break_edge=0 condition_at_report=occupancy_overrun source_release=checked_now ledger_broken=0 failure_scope=task holding_unknown=1
+EBAR_DL event=SOURCE_RELEASE_SKIPPED_OWNER_MISMATCH t_ns=2201000000 session=9079710101602104591 ue=11 context=4098 handle=4097 operation=4099 version=2 code=2 phase=4 due_ns=1400000000 exposure_ns=900000000 endpoint_deadline_ns=4000000000 local=1 ride=0 held=1 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=0 ncc=0
+EBAR_DL event=INSTALL_REJECTED t_ns=2201000000 session=9079710101602104591 ue=22 context=4101 handle=4100 operation=4102 version=2 code=5 phase=0 due_ns=0 exposure_ns=2199000000 endpoint_deadline_ns=5299000000 local=0 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=0 ncc=0
+FBOBS FB-A.control_watchdog_first clock_after_install_minus_ue1_end_ms=1.000
+FBOBS FB-A.control_watchdog_first install_event=INSTALL_REJECTED
+FBOBS FB-A.control_watchdog_first install_code=5
+FBOBS FB-A.control_watchdog_first ue2_phase_after_install=UNARMED
+FBOBS FB-A.control_watchdog_first ue1_phase_after_install=FAILED
+FBOBS FB-A.control_watchdog_first ue1_quarantined_after_install=1
+FBOBS FB-A.control_watchdog_first version_delta_install=1
+FBOBS FB-A.control_watchdog_first account_after_install=OPEN
+FBOBS FB-A.control_watchdog_first f1_identity_reserved_after_install=0
+FBOBS FB-A.control_watchdog_first account_after_next_tick=OPEN
+FBOBS FB-A.control_watchdog_first capacity_stop_only_after_next_tick=0
+FBOBS FB-A.control_watchdog_first ue1_phase_after_next_tick=FAILED
+FBOBS FB-A.control_watchdog_first ue1_quarantined_after_next_tick=1
+FBOBS FB-A.control_watchdog_first ue2_phase_after_next_tick=UNARMED
+FBOBS FB-A.control_watchdog_first version_delta_next_tick=0
+FBCHECK FB-A.control_watchdog_first PASS reference: installation refused with DL_CAPACITY (code 5) against the quarantined claim
+FBCHECK FB-A.control_watchdog_first PASS reference: UE2 stays UNARMED
+FBCHECK FB-A.control_watchdog_first PASS reference: UE1 FAILED, holding quarantined
+FBCHECK FB-A.control_watchdog_first PASS reference: account OPEN after the next tick
+FBOBS FB-A.control_watchdog_first ue2_phase_after_its_start_window=UNARMED
+FBOBS FB-A.control_watchdog_first account_after_ue2_start_window=OPEN
+FBOBS FB-A.control_watchdog_first event_counts=TASK_ISOLATION_POLICY:1,REESTABLISH_POLICY:1,XN_TAKEOVER_POLICY:1,ARMED_FAILURE_POLICY:1,RETIRE_POLICY:1,RETIRE_MODE:1,RETIRE_ORDINARY_POLICY:1,RETIRE_ORDINARY_RETURN_POLICY:1,T7_FIX_POLICY:1,SC_INSTANCE_POLICY:1,RS_AGE_FLOOR_POLICY:1,RELEASE_STATE_POLICY:1,RELEASE_RESUME_POLICY:1,ORDINARY_ISOLATION_POLICY:1,ROLLBACK_GATE:1,ENABLED:1,PREPARED:2,F1_IDENTITY_RESERVE_TAKEN:1,ARMED:1,MOVE_FIRST_POLICY:1,FALLBACK_AUTHORIZED:1,F1_IDENTITY_RESERVE_RELEASED:1,OBLIGATION_FAILED:1,SOURCE_RELEASE_SKIPPED_OWNER_MISMATCH:1,INSTALL_REJECTED:1
+FBOBS FB-A.control_watchdog_first ledger_bytes=5245
+FBOBS FB-A.control_watchdog_first account_final=OPEN
+FBOBS FB-A.control_watchdog_first ever_stopped=0
+FBOBS FB-A.control_watchdog_first ever_hard_stop=0
+FBOBS FB-A.control_watchdog_first max_claims_in_account=1
+FBOBS FB-A.control_watchdog_first max_physical_holders=1
+FBCHECK FB-A.control_watchdog_first PASS ledger capture buffer did not overflow (text queries are complete)
+FBSCENARIO_END FB-A.control_watchdog_first checks=9 failures=0
+FB_SUMMARY build=control_without_version_check scenarios=2 checks=19 failures=0

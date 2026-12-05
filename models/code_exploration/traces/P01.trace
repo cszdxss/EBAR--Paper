@@ -1,0 +1,39 @@
+# P01: trace to a violation of ONCE (time-layered search)
+t=0     TICK                    
+      ebar_dl_watchdog -> OK
+t=0     OFFER                    UE0 refresh0 due=2 deadline=10
+      ebar_dl_collect_completed -> OK collected=0
+      ebar_dl_register op1 handle1 -> OK
+      ebar_dl_install -> OK
+t=0     ADVANCE                 
+t=1     TICK                    
+      ebar_dl_watchdog -> OK
+t=1     ADVANCE                 
+t=2     TICK                    
+      UE0 op1 dedicated ebar_dl_authorize -> OK
+      step-1 response: ebar_sc_accept -> 1, keyed command sent
+      ebar_dl_watchdog -> OK
+t=2     COMPLETE                 UE0 refresh0
+      ebar_dl_confirm -> OK
+t=2     RELEASE_EVIDENCE         UE0 refresh0 step-3 response: ebar_sc_accept -> 1
+      ebar_dl_release -> OK
+t=2     ADVANCE                 
+t=3     TICK                    
+      ebar_dl_watchdog -> OK
+t=3     ADVANCE                 
+t=4     TICK                    
+      ebar_dl_watchdog -> OK
+t=4     OFFER                    UE0 refresh1 due=6 deadline=14
+      collected op1 (DONE)
+      ebar_dl_collect_completed -> OK collected=1
+      ebar_dl_register op2 handle1 -> OK
+      ebar_dl_install -> OK
+t=4     ADVANCE                 
+t=5     TICK                    
+      ebar_dl_watchdog -> OK
+t=5     ADVANCE                 
+t=6     TICK                    
+      UE0 op2 dedicated ebar_dl_authorize -> OK
+      step-1 response: ebar_sc_accept -> 1, keyed command sent
+      ebar_dl_watchdog -> OK
+trace length: 17 transitions

@@ -1,0 +1,87 @@
+(* The Reset Acknowledge certificate after the DU comes back on a new association.
+
+   Scenario (bounded).  UE context C1 has its source DU context on association A (epoch eA,
+   DU UE id du1) and an open holding for its consuming handover P1.  The CU may send the
+   UE Context Release Command for that context (the adversary decides) and opens an entry
+   for it.  Association A may then fail at any time (the adversary decides, separately at the
+   CU and at the DU); the DU keeps its UE contexts when the association fails.  The DU comes
+   back on association A2 (epoch eA2, its own key): F1 Setup Request, Setup Response, then
+   the CU sends a full F1 Reset with a fresh transaction identifier and accepts only the
+   Reset Acknowledge on A2 with that identifier.  The DU releases every UE context of the
+   earlier association before it acknowledges (TS 38.473 8.2.1.2.1).  On the acknowledgement
+   the CU settles every claim of the earlier association that is still open.  Messages of
+   both associations carry a sequence number under the association's MAC (replay protection,
+   in order).  A Release Complete of A is accepted only while A's epoch is current.
+
+   Queries.  Q0 settlement on the acknowledgement is reachable; Q1 every settlement of P1
+   follows a distinct DU release of C1's context (injective).  Expected: Q1 true. *)
+
+set preciseActions = true.
+
+type key.
+fun mac(bitstring, key): bitstring.
+
+free c: channel.
+free kA, kA2: key [private].
+free eA, eA2, cuid, du1: bitstring.
+free C1, P1: bitstring.                 (* model-only: the CU's context nonce and procedure *)
+const relcmd, relcmpl, f1setup, f1setupresp, f1reset, f1resetack: bitstring.
+const nA1, mA1, nA2_1, nA2_2, mA2_1, mA2_2: bitstring.
+const pick_cmd, pick_rx, pick_lose, pick_up: bitstring.
+
+event Commanded(bitstring, bitstring).
+event DuReleased(bitstring, bitstring, bitstring, bitstring).
+event Settled(bitstring, bitstring).
+event SettledOnReset(bitstring, bitstring).
+
+query event(SettledOnReset(C1, P1)).
+query cc, p, e, cu, du: bitstring; inj-event(Settled(cc, p)) ==> inj-event(DuReleased(e, cu, du, cc)).
+
+(* CU part after association A has failed: F1 Setup on A2, then Reset and its acknowledgement. *)
+let CU_A2 =
+  in(c, (=f1setup, =eA2, =nA2_1, t1: bitstring));
+  if t1 = mac((f1setup, eA2, nA2_1), kA2) then
+  out(c, (f1setupresp, eA2, mA2_1, mac((f1setupresp, eA2, mA2_1), kA2)));
+  new tid: bitstring;
+  out(c, (f1reset, eA2, tid, mA2_2, mac((f1reset, eA2, tid, mA2_2), kA2)));
+  in(c, (=f1resetack, =eA2, =tid, =nA2_2, t2: bitstring));
+  if t2 = mac((f1resetack, eA2, tid, nA2_2), kA2) then
+  event Settled(C1, P1); event SettledOnReset(C1, P1).
+
+let CU =
+  in(c, s1: bitstring);
+  if s1 = pick_cmd then
+  ( event Commanded(C1, P1);
+    out(c, (relcmd, eA, cuid, du1, mA1, mac((relcmd, eA, cuid, du1, mA1), kA)));
+    in(c, s2: bitstring);
+    if s2 = pick_rx then
+    ( in(c, (=relcmpl, =eA, =cuid, =du1, =nA1, t: bitstring));
+      if t = mac((relcmpl, eA, cuid, du1, nA1), kA) then
+      event Settled(C1, P1) )                      (* entry closed; nothing open on A2 *)
+    else CU_A2 )                                   (* association lost, entry still open *)
+  else CU_A2.                                      (* command never sent; claim open *)
+
+(* DU: keeps its context across the association failure; releases on the command or on the Reset *)
+let DU_A2(live: bitstring) =
+  out(c, (f1setup, eA2, nA2_1, mac((f1setup, eA2, nA2_1), kA2)));
+  in(c, (=f1setupresp, =eA2, =mA2_1, u1: bitstring));
+  if u1 = mac((f1setupresp, eA2, mA2_1), kA2) then
+  in(c, (=f1reset, =eA2, tid: bitstring, =mA2_2, u2: bitstring));
+  if u2 = mac((f1reset, eA2, tid, mA2_2), kA2) then
+  if live = pick_up then
+  ( event DuReleased(eA, cuid, du1, C1);
+    out(c, (f1resetack, eA2, tid, nA2_2, mac((f1resetack, eA2, tid, nA2_2), kA2))) )
+  else
+    out(c, (f1resetack, eA2, tid, nA2_2, mac((f1resetack, eA2, tid, nA2_2), kA2))).
+
+let DU =
+  in(c, s: bitstring);
+  if s = pick_rx then
+  ( in(c, (=relcmd, =eA, =cuid, =du1, =mA1, t: bitstring));
+    if t = mac((relcmd, eA, cuid, du1, mA1), kA) then
+    event DuReleased(eA, cuid, du1, C1);
+    out(c, (relcmpl, eA, cuid, du1, nA1, mac((relcmpl, eA, cuid, du1, nA1), kA)));
+    DU_A2(pick_lose) )                             (* context already released *)
+  else DU_A2(pick_up).                             (* association fails with the context live *)
+
+process CU | DU

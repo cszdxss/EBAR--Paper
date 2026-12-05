@@ -1,0 +1,92 @@
+Process 0 (that is, the initial process):
+{1}!
+{2}new k_new: key;
+{3}out(c, k_new);
+(
+    {4}let k: key = k_new in
+    {5}event UEapplied(k);
+    {6}out(c, (complete,mac(complete,k)))
+) | (
+    {7}let k_1: key = k_new in
+    {8}in(c, (=complete,t: bitstring));
+    {9}if (t = mac(complete,k_1)) then
+    {10}event CUconfirms(k_1)
+)
+
+--  Process 1 (that is, process 0, with let moved downwards):
+{1}!
+{2}new k_new: key;
+{3}out(c, k_new);
+(
+    {4}let k: key = k_new in
+    {5}event UEapplied(k);
+    {6}out(c, (complete,mac(complete,k)))
+) | (
+    {8}in(c, (=complete,t: bitstring));
+    {7}let k_1: key = k_new in
+    {9}if (t = mac(complete,k_1)) then
+    {10}event CUconfirms(k_1)
+)
+
+-- Query inj-event(CUconfirms(k_2)) ==> inj-event(UEapplied(k_2)) in process 1.
+Translating the process into Horn clauses...
+Completing...
+Starting query inj-event(CUconfirms(k_2)) ==> inj-event(UEapplied(k_2))
+goal reachable: inj-event(CUconfirms(k_new_1),@occ10_1)
+Abbreviations:
+k_new_1 = k_new[!1 = @sid]
+@occ10_1 = @occ10[t = mac(complete,k_new_1),!1 = @sid]
+
+Derivation:
+Abbreviations:
+k_new_1 = k_new[!1 = @sid]
+@occ10_1 = @occ10[t = mac(complete,k_new_1),!1 = @sid]
+
+1. The message k_new_1 may be sent to the attacker at output {3}.
+attacker(k_new_1).
+
+2. Using the function complete the attacker may obtain complete.
+attacker(complete).
+
+3. By 2, the attacker may know complete.
+By 1, the attacker may know k_new_1.
+Using the function mac the attacker may obtain mac(complete,k_new_1).
+attacker(mac(complete,k_new_1)).
+
+4. By 2, the attacker may know complete.
+By 3, the attacker may know mac(complete,k_new_1).
+Using the function 2-tuple the attacker may obtain (complete,mac(complete,k_new_1)).
+attacker((complete,mac(complete,k_new_1))).
+
+5. The message (complete,mac(complete,k_new_1)) that the attacker may have by 4 may be received at input {8}.
+So event CUconfirms(k_new_1) may be executed at {10} in session @sid.
+inj-event(CUconfirms(k_new_1),@occ10_1).
+
+6. By 5, inj-event(CUconfirms(k_new_1),@occ10_1).
+The goal is reached, represented in the following fact:
+inj-event(CUconfirms(k_new_1),@occ10_1).
+
+
+A more detailed output of the traces is available with
+  set traceDisplay = long.
+
+new k_new: key creating k_new_2 at {2} in copy a
+
+out(c, ~M) with ~M = k_new_2 at {3} in copy a
+
+in(c, (complete,mac(complete,~M))) with mac(complete,~M) = mac(complete,k_new_2) at {8} in copy a
+
+event CUconfirms(k_new_2) at {10} in copy a (goal)
+
+The event CUconfirms(k_new_2) is executed at {10} in copy a.
+A trace has been found.
+RESULT inj-event(CUconfirms(k_2)) ==> inj-event(UEapplied(k_2)) is false.
+RESULT (even event(CUconfirms(k_2)) ==> event(UEapplied(k_2)) is false.)
+
+--------------------------------------------------------------
+Verification summary:
+
+Query inj-event(CUconfirms(k_2)) ==> inj-event(UEapplied(k_2)) is false.
+
+--------------------------------------------------------------
+

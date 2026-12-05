@@ -1,0 +1,27 @@
+(* As confirm_fresh.pv, but the "new" key is one the attacker knows (the retained or
+   horizontally derived key of keysep.pv).
+   Expected: the attacker forges the Complete and the CU confirms a key the UE never applied (false). *)
+
+type key.
+
+fun mac(bitstring, key): bitstring.
+
+free c: channel.
+const complete: bitstring.
+
+event UEapplied(key).
+event CUconfirms(key).
+
+query k: key; inj-event(CUconfirms(k)) ==> inj-event(UEapplied(k)).
+
+let UE(k: key) =
+  event UEapplied(k);
+  out(c, (complete, mac(complete, k))).
+
+let CU(k: key) =
+  in(c, (=complete, t: bitstring));
+  if t = mac(complete, k) then
+  event CUconfirms(k).
+
+process
+  ! (new k_new: key; out(c, k_new); (UE(k_new) | CU(k_new)))

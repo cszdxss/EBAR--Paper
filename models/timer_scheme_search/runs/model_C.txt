@@ -1,0 +1,66 @@
+== C1 settle on confirmation (R3 removed), no faults: states 72
+  SOUND: VIOLATED, shortest run 1 steps: init: P1 of UE A live and held, DU UE id x > UE_A_Complete_confirmed
+      state: now=0 p1=1 h1=0 du=A cm=A n=- h2=0 rc=– rcmd=– nrel=0 fb=0 rst=0 unrel=0 attr=0
+  CAP: holds
+  UNREL: holds
+  ATTR: holds
+  LEAK: holds
+  end_states: 5
+  LEAK: 0
+== C2 settle on release evidence or on a timeout (timer scheme, safe time-out): states 97
+  SOUND: VIOLATED, shortest run 5 steps: init: P1 of UE A live and held, DU UE id x > UE_A_Complete_confirmed > tick > tick > tick > CU_timeout_settles_P1
+      state: now=3 p1=1 h1=0 du=A cm=A n=- h2=0 rc=– rcmd=– nrel=0 fb=0 rst=0 unrel=0 attr=0
+  CAP: holds
+  UNREL: holds
+  ATTR: holds
+  LEAK: holds
+  end_states: 6
+  LEAK: 0
+== C3 evidence matched by DU UE id only, id reused, no faults: states 96
+  SOUND: VIOLATED, shortest run 6 steps: init: P1 of UE A live and held, DU UE id x > UE_A_Complete_confirmed > CU_sends_release_command(gen1) > DU_executes_release(gen1) > UE_N_initial_access_reuses_id_x > UE_N_procedure_admitted(gen2) > CU_receives_Release_Complete(gen1)
+      state: now=0 p1=3 h1=1 du=N cm=- n=L h2=0 rc=– rcmd=– nrel=1 fb=0 rst=0 unrel=0 attr=1
+  CAP: holds
+  UNREL: holds
+  ATTR: VIOLATED, shortest run 5 steps: init: P1 of UE A live and held, DU UE id x > UE_A_Complete_confirmed > CU_sends_release_command(gen1) > DU_executes_release(gen1) > UE_N_initial_access_reuses_id_x > CU_receives_Release_Complete(gen1)
+      state: now=0 p1=3 h1=1 du=N cm=- n=c h2=0 rc=– rcmd=– nrel=1 fb=0 rst=0 unrel=0 attr=1
+  LEAK: VIOLATED, shortest run 12 steps: init: P1 of UE A live and held, DU UE id x > UE_A_Complete_confirmed > CU_sends_release_command(gen1) > DU_executes_release(gen1) > UE_N_initial_access_reuses_id_x > CU_receives_Release_Complete(gen1) > tick > tick > tick > tick > tick > tick > tick
+      state: now=7 p1=3 h1=1 du=N cm=- n=c h2=0 rc=– rcmd=– nrel=1 fb=0 rst=0 unrel=0 attr=1
+  end_states: 8
+  LEAK: 3
+== C4 evidence matched by id + exchange tag, resend of the release command on timeout: states 197
+  SOUND: holds
+  CAP: holds
+  UNREL: VIOLATED, shortest run 9 steps: init: P1 of UE A live and held, DU UE id x > UE_A_Complete_confirmed > CU_sends_release_command(gen1) > DU_executes_release(gen1) > UE_N_initial_access_reuses_id_x > tick > tick > tick > CU_timeout_resends_release_command(gen1) > DU_executes_release(gen1)
+      state: now=3 p1=3 h1=1 du=- cm=N n=c h2=0 rc=1/1 rcmd=– nrel=2 fb=0 rst=0 unrel=1 attr=0
+  ATTR: holds
+  LEAK: VIOLATED, shortest run 16 steps: init: P1 of UE A live and held, DU UE id x > UE_A_Complete_confirmed > CU_sends_release_command(gen1) > DU_executes_release(gen1) > UE_N_initial_access_reuses_id_x > UE_N_procedure_admitted(gen2) > tick > tick > tick > CU_timeout_resends_release_command(gen1) > DU_executes_release(gen1) > CU_receives_Release_Complete(gen1) > CU_receives_Release_Complete(gen1) > tick > tick > tick > tick
+      state: now=7 p1=3 h1=0 du=- cm=N n=G h2=1 rc=– rcmd=– nrel=2 fb=0 rst=0 unrel=1 attr=0
+  end_states: 11
+  LEAK: 1
+== C5 evidence matched by id + exchange tag, one command per context, DU reset ignored: states 200
+  SOUND: holds
+  CAP: holds
+  UNREL: holds
+  ATTR: holds
+  LEAK: VIOLATED, shortest run 8 steps: init: P1 of UE A live and held, DU UE id x > F_DU_reset_then_Reset_Ack > tick > tick > tick > tick > tick > tick > tick
+      state: now=7 p1=3 h1=1 du=- cm=A n=- h2=0 rc=– rcmd=– nrel=0 fb=1 rst=1 unrel=0 attr=0
+  end_states: 21
+  LEAK: 12
+== C6 id + exchange tag, one command per context, reset settles by epoch, one fault: states 152
+  SOUND: holds
+  CAP: holds
+  UNREL: holds
+  ATTR: holds
+  LEAK: VIOLATED, shortest run 11 steps: init: P1 of UE A live and held, DU UE id x > UE_A_Complete_confirmed > CU_sends_release_command(gen1) > DU_executes_release(gen1) > F_Release_Complete_lost(gen1) > tick > tick > tick > tick > tick > tick > tick
+      state: now=7 p1=3 h1=1 du=- cm=A n=- h2=0 rc=– rcmd=– nrel=1 fb=1 rst=0 unrel=0 attr=0
+  end_states: 15
+  LEAK: 3
+== C7 = C6 without identifier reuse, id-only matching: states 64
+  SOUND: holds
+  CAP: holds
+  UNREL: holds
+  ATTR: holds
+  LEAK: VIOLATED, shortest run 11 steps: init: P1 of UE A live and held, DU UE id x > UE_A_Complete_confirmed > CU_sends_release_command(gen1) > DU_executes_release(gen1) > F_Release_Complete_lost(gen1) > tick > tick > tick > tick > tick > tick > tick
+      state: now=7 p1=3 h1=1 du=- cm=A n=- h2=0 rc=– rcmd=– nrel=1 fb=1 rst=0 unrel=0 attr=0
+  end_states: 6
+  LEAK: 1

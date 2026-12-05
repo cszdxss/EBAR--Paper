@@ -1,0 +1,26 @@
+[bringup 01] mongo
+[bringup 02] provision
+[bringup 03] core
+[bringup 04] target CU-CP
+[bringup 05] source CU-CP
+[bringup 06] CU-UPs, NG + Xn
+[bringup 07] UEs
+[bringup 08] source-du + UE2 attach
+[bringup 09] target-du + UE1 attach
+[bringup 10] target-du2
+[bringup 11] target-du3
+{"step": "bringup_done", "mono_ns": 1337434115257}
+{"step": "reservation", "armed": true, "event": "ARMED", "code": "0", "ms": 7.5, "mono_ns": 1350067101082}
+{"step": "ran_processes_before_fault", "all_running": true, "not_running": {}, "exempt": [], "mono_ns": 1350545895588}
+{"step": "du_paused", "argv": ["docker", "pause", "ebarxn-target-du"], "rc": 0, "out": "ebarxn-target-du", "mono_ns": 1351975554548, "ms_after_due": 217.0}
+{"step": "set_up", "where": "du_frozen", "mono_ns": 1351975622748}
+{"step": "retire_requested", "seen": true, "mono_ns": 1352566641816}
+{"step": "du_killed", "argv": ["docker", "kill", "ebarxn-target-du"], "rc": 0, "out": "ebarxn-target-du", "mono_ns": 1354027013040}
+{"step": "ue1_restarted", "argv": ["docker", "restart", "-t", "2", "ebarxn-ue"], "rc": 0, "out": "ebarxn-ue", "mono_ns": 1357374570667}
+{"step": "du_started", "argv": ["docker", "start", "ebarxn-target-du"], "rc": 0, "out": "ebarxn-target-du", "mono_ns": 1359798113170}
+{"step": "reset_path", "seen": true, "mono_ns": 1362003189197}
+{"step": "ran_processes_end", "all_running": true, "not_running": {}, "exempt": ["ebarxn-target-du2", "ebarxn-target-du3"], "mono_ns": 1362314194867}
+{"step": "observed", "confirmed": false, "ue2_removed": true, "mono_ns": 1362314343068}
+{"step": "admission", "label": "later_ue", "ue": 1, "cell": 11111111, "first": "1368.951445 [NR_RRC] W EBAR_DL event=F1_REQUEST_REFUSED ue=1 target_cell=11111111 reason=cell_missing", "mono_ns": 1368953172005}
+{"step": "later_ue", "cu_ue_id": 1, "mono_ns": 1368953224705}
+DONE RESET_s10_20261125T062039Z OK

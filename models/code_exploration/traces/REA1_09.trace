@@ -1,0 +1,30 @@
+# REA1_09: shortest trace to a violation of QUAL (breadth-first search)
+t=0     TICK                    
+      ebar_dl_watchdog -> OK
+t=0     OFFER                    UE0 refresh0 due=2 deadline=10
+      ebar_dl_collect_completed -> OK collected=0
+      ebar_dl_register op1 handle1 -> OK
+      ebar_dl_install -> OK
+t=0     ORD_BOOK                 ordinary UE0 ebar_dl_ordinary_check -> CAPACITY;
+      ebar_room_admit(booking, commit=0) -> OK outcome=admitted others=1 set=1 tries=4
+ op1 ebar_dl_ordinary_book -> CAPACITY
+      ebar_room_admit(booking, commit=1) -> OK outcome=admitted others=1 set=1 tries=4
+        re-planned op1 of UE0: planned start 2 -> 3
+t=0     ADVANCE                 
+t=1     TICK                    
+      ebar_dl_watchdog -> OK
+t=1     ADVANCE                 
+t=2     TICK                    
+      ebar_dl_watchdog -> OK
+t=2     ADVANCE                 
+t=3     TICK                    
+      UE0 op1 dedicated ebar_dl_authorize -> BROKEN
+      ebar_dl_watchdog -> BROKEN
+t=3     ADVANCE                 
+t=4     REESTABLISHMENT_ACCEPTED UE0 new DU context; REESTABLISH_REQUALIFY_PENDING
+t=4     REESTABLISH_QUAL_FAILED  UE0 ebar_dl_invalidate -> BROKEN (result ignored)
+t=4     ORD_RELEASE_EVIDENCE     ordinary UE0 ebar_dl_ordinary_release -> BAD_TIME
+t=4     TICK                    
+      UE0 op1 dedicated ebar_dl_authorize -> OK
+      ebar_dl_watchdog -> OK
+trace length: 14 transitions (10 not counting time advances)

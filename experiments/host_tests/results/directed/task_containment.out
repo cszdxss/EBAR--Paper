@@ -1,0 +1,416 @@
+-- ISO01 failed confirmed owner / other ARMED / real late release / fences
+EBAR_V8 DISPOSAL_POLICY enabled=0 scope=network_side_cuup
+EBAR_DL event=TASK_ISOLATION_POLICY t_ns=1000000000 enabled=1 unknown_release=infinite_claim validation=all_commitments failed_context=fenced recovery=none
+EBAR_DL event=REESTABLISH_POLICY t_ns=1000000000 reestablishment=requalify
+EBAR_DL event=XN_TAKEOVER_POLICY t_ns=1000000000 enabled=0 vertical_switch=0 preparation_hold_ms=775 rollback=off settlement=xn_release pairs=off
+EBAR_DL event=ARMED_FAILURE_POLICY t_ns=1000000000 enabled=0 collect=never nh_outside_account=build7 source_release=at_arrival
+EBAR_R event=RETIRE_POLICY t_ns=1000000000 enabled=0 requires_task_isolation=1 t_ret_ms=2000 settlement=certificate
+EBAR_R event=RETIRE_MODE t_ns=1000000000 mode=L3 cross_association_settlement=reset_ack
+EBAR_R event=RETIRE_ORDINARY_POLICY t_ns=1000000000 enabled=0 requires_retire=1 trigger=ordinary_timeout action=core_release_plus_du_release
+EBAR_R event=RETIRE_ORDINARY_RETURN_POLICY t_ns=1000000000 enabled=0 requires_retire_ordinary=1 action=route_booking_release_on_live_cookie evidence=du_release_complete
+EBAR_R event=T7_FIX_POLICY t_ns=1000000000 enabled=0 never_dispatched=execution_failed_no_claim qualification_instance=off
+EBAR_R event=SC_INSTANCE_POLICY t_ns=1000000000 enabled=0 instance=samecell_exchange_context gnb_du_id=recorded_at_query requires=release_table
+EBAR_R event=RS_AGE_FLOOR_POLICY t_ns=1000000000 enabled=0 floor_ms=2000
+EBAR_R event=RELEASE_STATE_POLICY t_ns=1000000000 enabled=0 key=ue_object+association_epoch+du_ue_id evidence=release_complete_of_recorded_command
+EBAR_DL event=RELEASE_RESUME_POLICY t_ns=1000000000 enabled=0 trigger=attributed_release check=all_claims hard_stop=sticky failed_record=retained
+EBAR_DL event=ORDINARY_ISOLATION_POLICY t_ns=1000000000 enabled=1 unknown_release=infinite_claim validation=all_commitments
+EBAR_DL event=ROLLBACK_GATE t_ns=1000000000 compiled_in=0 corpus=16 eligible_points=1 permitted_points=0 selfcheck=1
+EBAR_DL event=ENABLED t_ns=1000000000 session=17397184443212948193 ue=0 context=0 handle=0 operation=0 version=0 code=0 phase=-1 due_ns=0 exposure_ns=0 endpoint_deadline_ns=0 local=0 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=2 bg=0 carrier=0 generation=0 ncc=-1
+  ok   both configured isolation flags active
+EBAR_DL event=PREPARED t_ns=1000000000 session=17397184443212948193 ue=11 context=4098 handle=4097 operation=4099 version=0 code=0 phase=0 due_ns=0 exposure_ns=1000000000 endpoint_deadline_ns=4100000000 local=0 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=2 bg=0 carrier=3 generation=0 ncc=0
+EBAR_DL event=F1_IDENTITY_RESERVE_TAKEN t_ns=1000000000 session=17397184443212948193 ue=11 assoc=5 du=77 operation=4099 version=0 code=0 reason=qualified_admission identity_used=0 identity_reserved=1 identity_max=40
+EBAR_DL event=ARMED t_ns=1000000000 session=17397184443212948193 ue=11 context=4098 handle=4097 operation=4099 version=1 code=0 phase=1 due_ns=1400000000 exposure_ns=1000000000 endpoint_deadline_ns=4100000000 local=1 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=2 bg=0 carrier=3 generation=0 ncc=0
+EBAR_DL event=MOVE_FIRST_POLICY t_ns=1000000000 session=17397184443212948193 ue=11 context=4098 handle=4097 operation=4099 version=1 code=0 phase=1 due_ns=1400000000 exposure_ns=1000000000 endpoint_deadline_ns=4100000000 local=1 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=2 bg=0 carrier=3 generation=0 ncc=0
+EBAR_DL event=PREPARED t_ns=1000000000 session=17397184443212948193 ue=12 context=4101 handle=4100 operation=4102 version=1 code=0 phase=0 due_ns=0 exposure_ns=1000000000 endpoint_deadline_ns=4100000000 local=0 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=2 bg=0 carrier=3 generation=0 ncc=0
+EBAR_DL event=F1_IDENTITY_RESERVE_TAKEN t_ns=1000000000 session=17397184443212948193 ue=12 assoc=5 du=78 operation=4102 version=1 code=0 reason=qualified_admission identity_used=0 identity_reserved=2 identity_max=40
+EBAR_DL event=ARMED t_ns=1000000000 session=17397184443212948193 ue=12 context=4101 handle=4100 operation=4102 version=2 code=0 phase=1 due_ns=2500000000 exposure_ns=1000000000 endpoint_deadline_ns=4100000000 local=1 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=2 bg=0 carrier=3 generation=0 ncc=0
+EBAR_DL event=MOVE_FIRST_POLICY t_ns=1000000000 session=17397184443212948193 ue=12 context=4101 handle=4100 operation=4102 version=2 code=0 phase=1 due_ns=2500000000 exposure_ns=1000000000 endpoint_deadline_ns=4100000000 local=1 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=2 bg=0 carrier=3 generation=0 ncc=0
+  ok   both commitments accepted before failure
+EBAR_DL event=FALLBACK_AUTHORIZED t_ns=1400000000 session=17397184443212948193 ue=11 context=4098 handle=4097 operation=4099 version=2 code=0 phase=2 due_ns=1400000000 exposure_ns=1000000000 endpoint_deadline_ns=4100000000 local=1 ride=0 held=1 confirmed=0 ticket=0 cap_c=2 cap_k=2 bg=0 carrier=3 generation=0 ncc=0
+EBAR_DL event=F1_IDENTITY_RESERVE_RELEASED t_ns=1400000000 session=17397184443212948193 ue=11 assoc=5 du=77 operation=4099 version=2 code=0 reason=samecell_dispatch identity_used=0 identity_reserved=1 identity_max=40
+EBAR_DL event=RRC_SENT_BOUND t_ns=1400000000 session=17397184443212948193 ue=11 context=4098 handle=4097 operation=4099 version=2 code=0 phase=2 due_ns=1400000000 exposure_ns=1000000000 endpoint_deadline_ns=4100000000 local=1 ride=0 held=1 confirmed=0 ticket=0 cap_c=2 cap_k=2 bg=0 carrier=3 generation=0 ncc=0
+EBAR_DL event=KEY_CONFIRMED t_ns=1400000000 session=17397184443212948193 ue=11 context=4098 handle=4097 operation=4099 version=2 code=0 phase=2 due_ns=1400000000 exposure_ns=1000000000 endpoint_deadline_ns=4100000000 local=1 ride=0 held=1 confirmed=1 ticket=0 cap_c=2 cap_k=2 bg=0 carrier=3 generation=0 ncc=0
+  ok   confirmation separate from retirement
+EBAR_DL event=OBLIGATION_FAILED t_ns=2201000000 session=17397184443212948193 ue=11 context=4098 handle=4097 operation=4099 version=3 code=6 phase=4 due_ns=1400000000 exposure_ns=1000000000 endpoint_deadline_ns=4100000000 local=1 ride=0 obligation_held=1 confirmed=1 ticket=0 cap_c=2 cap_k=2 bg=0 carrier=3 generation=0 ncc=0 reported_on_break_edge=0 condition_at_report=occupancy_overrun source_release=checked_now ledger_broken=0 failure_scope=task holding_unknown=1
+  ok   failure retains unknown owner
+  ok   feasible future family survives
+  ok   one accurate task-scope failure notification
+  ok   source cleanup belongs only to failed task
+  ok   repeated ticks do not repeat cleanup or notification
+EBAR_DL event=FAILED_CONTEXT_HO_REFUSED t_ns=2201000000 session=17397184443212948193 ue=11 context=4098 handle=4097 operation=4099 version=3 code=8 phase=4 due_ns=1400000000 exposure_ns=1000000000 endpoint_deadline_ns=4100000000 local=1 ride=0 held=1 confirmed=1 ticket=0 cap_c=2 cap_k=2 bg=0 carrier=3 generation=0 ncc=0
+  ok   failed context blocks raw HO predicate
+  ok   failed context blocks fresh-NH consumption
+EBAR_DL event=FAILED_CONTEXT_XN_REFUSED t_ns=2201000000 session=17397184443212948193 ue=11 context=4098 handle=4097 operation=4099 version=3 code=8 phase=4 due_ns=1400000000 exposure_ns=1000000000 endpoint_deadline_ns=4100000000 local=1 ride=0 held=1 confirmed=1 ticket=0 cap_c=2 cap_k=2 bg=0 carrier=3 generation=0 ncc=0
+  ok   failed context blocks Xn initiation
+EBAR_DL event=ORDINARY_HO_NO_OBLIGATION t_ns=2201000000 session=17397184443212948193 ue=11 context=4098 handle=4097 operation=4099 version=3 code=0 phase=4 due_ns=1400000000 exposure_ns=1000000000 endpoint_deadline_ns=4100000000 local=1 ride=0 held=1 confirmed=1 ticket=0 cap_c=2 cap_k=2 bg=0 carrier=3 generation=0 ncc=0
+EBAR_DL event=ORDINARY_DEFERRED t_ns=2201000000 session=17397184443212948193 ue=11 context=9223372036854779906 handle=12 operation=1 version=3 code=5 reason=capacity ord_start_ns=2201000000 ord_end_ns=3001000000 next_free_ns=3320000000 ord_inflight=1 cap_c=2 cap_k=2 bg=0
+  ok   failed context blocks common F1 dispatch
+EBAR_DL event=ORDINARY_HO_NO_OBLIGATION t_ns=2201000000 session=17397184443212948193 ue=13 context=0 handle=0 operation=0 version=3 code=0 phase=-1 due_ns=0 exposure_ns=0 endpoint_deadline_ns=0 local=0 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=2 bg=0 carrier=3 generation=0 ncc=-1
+EBAR_DL event=ORDINARY_DEFERRED t_ns=2201000000 session=17397184443212948193 ue=13 context=9223372036854779911 handle=14 operation=2 version=3 code=5 reason=capacity ord_start_ns=2201000000 ord_end_ns=3001000000 next_free_ns=3320000000 ord_inflight=1 cap_c=2 cap_k=2 bg=0
+  ok   new ordinary occupancy must respect unknown owner plus future reservation
+  ok   wrong-generation retirement cannot clear unknown owner
+EBAR_DL event=SAMECELL_RESOURCES_RETIRED t_ns=2201000000 session=17397184443212948193 ue=11 context=4098 handle=4097 operation=4099 version=4 code=3 phase=4 due_ns=1400000000 exposure_ns=1000000000 endpoint_deadline_ns=4100000000 local=1 ride=0 held=0 confirmed=1 ticket=0 cap_c=2 cap_k=2 bg=0 carrier=3 generation=0 ncc=0
+  ok   matching late retirement records release without erasing failure
+EBAR_DL event=FAILED_CONTEXT_HO_REFUSED t_ns=2201000000 session=17397184443212948193 ue=11 context=4098 handle=4097 operation=4099 version=4 code=8 phase=4 due_ns=1400000000 exposure_ns=1000000000 endpoint_deadline_ns=4100000000 local=1 ride=0 held=0 confirmed=1 ticket=0 cap_c=2 cap_k=2 bg=0 carrier=3 generation=0 ncc=0
+  ok   failed context blocks raw HO predicate
+  ok   failed context blocks fresh-NH consumption
+EBAR_DL event=FAILED_CONTEXT_XN_REFUSED t_ns=2201000000 session=17397184443212948193 ue=11 context=4098 handle=4097 operation=4099 version=4 code=8 phase=4 due_ns=1400000000 exposure_ns=1000000000 endpoint_deadline_ns=4100000000 local=1 ride=0 held=0 confirmed=1 ticket=0 cap_c=2 cap_k=2 bg=0 carrier=3 generation=0 ncc=0
+  ok   failed context blocks Xn initiation
+EBAR_DL event=ORDINARY_HO_NO_OBLIGATION t_ns=2201000000 session=17397184443212948193 ue=11 context=4098 handle=4097 operation=4099 version=4 code=0 phase=4 due_ns=1400000000 exposure_ns=1000000000 endpoint_deadline_ns=4100000000 local=1 ride=0 held=0 confirmed=1 ticket=0 cap_c=2 cap_k=2 bg=0 carrier=3 generation=0 ncc=0
+EBAR_DL event=ORDINARY_REFUSED t_ns=2201000000 session=17397184443212948193 ue=11 context=9223372036854779906 handle=12 operation=3 version=4 code=8 reason=material_locked ord_start_ns=2201000000 ord_end_ns=3001000000 next_free_ns=0 ord_inflight=0 cap_c=2 cap_k=2 bg=0
+  ok   failed context blocks common F1 dispatch
+EBAR_DL event=PREPARE_REJECTED t_ns=2201000000 session=17397184443212948193 ue=11 context=4098 handle=4097 operation=4099 version=4 code=8 phase=4 due_ns=1400000000 exposure_ns=1000000000 endpoint_deadline_ns=4100000000 local=1 ride=0 held=0 confirmed=1 ticket=0 cap_c=2 cap_k=2 bg=0 carrier=3 generation=0 ncc=0
+  ok   new material cannot bypass failed context
+EBAR_DL event=ORDINARY_HO_NO_OBLIGATION t_ns=2201000000 session=17397184443212948193 ue=13 context=0 handle=0 operation=0 version=4 code=0 phase=-1 due_ns=0 exposure_ns=0 endpoint_deadline_ns=0 local=0 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=2 bg=0 carrier=3 generation=0 ncc=-1
+EBAR_DL event=ORDINARY_BOOKED t_ns=2201000000 session=17397184443212948193 ue=13 context=9223372036854779911 handle=14 operation=4 version=5 code=0 reason=admitted ord_start_ns=2201000000 ord_end_ns=3001000000 next_free_ns=0 ord_inflight=1 cap_c=2 cap_k=2 bg=0
+EBAR_DL event=F1_IDENTITY_RESERVED t_ns=2201000000 session=17397184443212948193 ue=13 assoc=5 du=79 operation=4 version=5 code=0 reason=ordinary identity_used=1 identity_reserved=1 identity_max=40
+  ok   unrelated ordinary path uses actual freed capacity
+EBAR_DL event=ORDINARY_RELEASED t_ns=2201000000 session=17397184443212948193 ue=13 context=9223372036854779911 handle=14 operation=4 version=5 code=0 reason=release_complete ord_start_ns=2201000000 ord_end_ns=3001000000 next_free_ns=0 ord_inflight=0 cap_c=2 cap_k=2 bg=0
+EBAR_R5_CU event=REL_EVIDENCE_ROUTED t_ns=2201000000 ue=13 assoc=5 assoc_epoch=1 du_ue=79 tracked=1 cookie=1 claim_certified=0 branch=ordinary_release rc=0
+EBAR_DL event=F1_IDENTITY_COLLECTED cookie=1 retained=0
+  ok   other actual F1 lifecycle retires its own owner
+EBAR_DL event=FALLBACK_AUTHORIZED t_ns=2500000000 session=17397184443212948193 ue=12 context=4101 handle=4100 operation=4102 version=5 code=0 phase=2 due_ns=2500000000 exposure_ns=1000000000 endpoint_deadline_ns=4100000000 local=1 ride=0 held=1 confirmed=0 ticket=0 cap_c=2 cap_k=2 bg=0 carrier=3 generation=0 ncc=0
+EBAR_DL event=F1_IDENTITY_RESERVE_RELEASED t_ns=2500000000 session=17397184443212948193 ue=12 assoc=5 du=78 operation=4102 version=5 code=0 reason=samecell_dispatch identity_used=0 identity_reserved=0 identity_max=40
+EBAR_DL event=RRC_SENT_BOUND t_ns=2500000000 session=17397184443212948193 ue=12 context=4101 handle=4100 operation=4102 version=5 code=0 phase=2 due_ns=2500000000 exposure_ns=1000000000 endpoint_deadline_ns=4100000000 local=1 ride=0 held=1 confirmed=0 ticket=0 cap_c=2 cap_k=2 bg=0 carrier=3 generation=0 ncc=0
+EBAR_DL event=KEY_CONFIRMED t_ns=2500000000 session=17397184443212948193 ue=12 context=4101 handle=4100 operation=4102 version=5 code=0 phase=2 due_ns=2500000000 exposure_ns=1000000000 endpoint_deadline_ns=4100000000 local=1 ride=0 held=1 confirmed=1 ticket=0 cap_c=2 cap_k=2 bg=0 carrier=3 generation=0 ncc=0
+EBAR_DL event=SAMECELL_RESOURCES_RETIRED t_ns=2500000000 session=17397184443212948193 ue=12 context=4101 handle=4100 operation=4102 version=5 code=0 phase=3 due_ns=2500000000 exposure_ns=1000000000 endpoint_deadline_ns=4100000000 local=1 ride=0 held=0 confirmed=1 ticket=0 cap_c=2 cap_k=2 bg=0 carrier=3 generation=0 ncc=0
+  ok   original other commitment executes and completes
+  ok   successful other task receives no failure cleanup
+EBAR_DL event=COMPLETED_COLLECTED n=1 retained=1 total=1
+  ok   compaction preserves failed identity and once-only reporting state
+  ok   compaction does not re-notify old failure
+-- ISO02 other RUNNING completes after isolated task failure
+EBAR_V8 DISPOSAL_POLICY enabled=0 scope=network_side_cuup
+EBAR_DL event=TASK_ISOLATION_POLICY t_ns=4000000000 enabled=1 unknown_release=infinite_claim validation=all_commitments failed_context=fenced recovery=none
+EBAR_DL event=REESTABLISH_POLICY t_ns=4000000000 reestablishment=requalify
+EBAR_DL event=XN_TAKEOVER_POLICY t_ns=4000000000 enabled=0 vertical_switch=0 preparation_hold_ms=775 rollback=off settlement=xn_release pairs=off
+EBAR_DL event=ARMED_FAILURE_POLICY t_ns=4000000000 enabled=0 collect=never nh_outside_account=build7 source_release=at_arrival
+EBAR_R event=RETIRE_POLICY t_ns=4000000000 enabled=0 requires_task_isolation=1 t_ret_ms=2000 settlement=certificate
+EBAR_R event=RETIRE_MODE t_ns=4000000000 mode=L3 cross_association_settlement=reset_ack
+EBAR_R event=RETIRE_ORDINARY_POLICY t_ns=4000000000 enabled=0 requires_retire=1 trigger=ordinary_timeout action=core_release_plus_du_release
+EBAR_R event=RETIRE_ORDINARY_RETURN_POLICY t_ns=4000000000 enabled=0 requires_retire_ordinary=1 action=route_booking_release_on_live_cookie evidence=du_release_complete
+EBAR_R event=T7_FIX_POLICY t_ns=4000000000 enabled=0 never_dispatched=execution_failed_no_claim qualification_instance=off
+EBAR_R event=SC_INSTANCE_POLICY t_ns=4000000000 enabled=0 instance=samecell_exchange_context gnb_du_id=recorded_at_query requires=release_table
+EBAR_R event=RS_AGE_FLOOR_POLICY t_ns=4000000000 enabled=0 floor_ms=2000
+EBAR_R event=RELEASE_STATE_POLICY t_ns=4000000000 enabled=0 key=ue_object+association_epoch+du_ue_id evidence=release_complete_of_recorded_command
+EBAR_DL event=RELEASE_RESUME_POLICY t_ns=4000000000 enabled=0 trigger=attributed_release check=all_claims hard_stop=sticky failed_record=retained
+EBAR_DL event=ORDINARY_ISOLATION_POLICY t_ns=4000000000 enabled=1 unknown_release=infinite_claim validation=all_commitments
+EBAR_DL event=ROLLBACK_GATE t_ns=4000000000 compiled_in=0 corpus=16 eligible_points=1 permitted_points=0 selfcheck=1
+EBAR_DL event=ENABLED t_ns=4000000000 session=12864598248780478767 ue=0 context=0 handle=0 operation=0 version=0 code=0 phase=-1 due_ns=0 exposure_ns=0 endpoint_deadline_ns=0 local=0 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=2 bg=0 carrier=0 generation=0 ncc=-1
+  ok   both configured isolation flags active
+EBAR_DL event=PREPARED t_ns=4000000000 session=12864598248780478767 ue=11 context=4098 handle=4097 operation=4099 version=0 code=0 phase=0 due_ns=0 exposure_ns=4000000000 endpoint_deadline_ns=7100000000 local=0 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=2 bg=0 carrier=3 generation=0 ncc=0
+EBAR_DL event=F1_IDENTITY_RESERVE_TAKEN t_ns=4000000000 session=12864598248780478767 ue=11 assoc=5 du=77 operation=4099 version=0 code=0 reason=qualified_admission identity_used=0 identity_reserved=1 identity_max=40
+EBAR_DL event=ARMED t_ns=4000000000 session=12864598248780478767 ue=11 context=4098 handle=4097 operation=4099 version=1 code=0 phase=1 due_ns=4400000000 exposure_ns=4000000000 endpoint_deadline_ns=7100000000 local=1 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=2 bg=0 carrier=3 generation=0 ncc=0
+EBAR_DL event=MOVE_FIRST_POLICY t_ns=4000000000 session=12864598248780478767 ue=11 context=4098 handle=4097 operation=4099 version=1 code=0 phase=1 due_ns=4400000000 exposure_ns=4000000000 endpoint_deadline_ns=7100000000 local=1 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=2 bg=0 carrier=3 generation=0 ncc=0
+EBAR_DL event=PREPARED t_ns=4000000000 session=12864598248780478767 ue=12 context=4101 handle=4100 operation=4102 version=1 code=0 phase=0 due_ns=0 exposure_ns=4000000000 endpoint_deadline_ns=7100000000 local=0 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=2 bg=0 carrier=3 generation=0 ncc=0
+EBAR_DL event=F1_IDENTITY_RESERVE_TAKEN t_ns=4000000000 session=12864598248780478767 ue=12 assoc=5 du=78 operation=4102 version=1 code=0 reason=qualified_admission identity_used=0 identity_reserved=2 identity_max=40
+EBAR_DL event=ARMED t_ns=4000000000 session=12864598248780478767 ue=12 context=4101 handle=4100 operation=4102 version=2 code=0 phase=1 due_ns=4600000000 exposure_ns=4000000000 endpoint_deadline_ns=7100000000 local=1 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=2 bg=0 carrier=3 generation=0 ncc=0
+EBAR_DL event=MOVE_FIRST_POLICY t_ns=4000000000 session=12864598248780478767 ue=12 context=4101 handle=4100 operation=4102 version=2 code=0 phase=1 due_ns=4600000000 exposure_ns=4000000000 endpoint_deadline_ns=7100000000 local=1 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=2 bg=0 carrier=3 generation=0 ncc=0
+EBAR_DL event=FALLBACK_AUTHORIZED t_ns=4400000000 session=12864598248780478767 ue=11 context=4098 handle=4097 operation=4099 version=2 code=0 phase=2 due_ns=4400000000 exposure_ns=4000000000 endpoint_deadline_ns=7100000000 local=1 ride=0 held=1 confirmed=0 ticket=0 cap_c=2 cap_k=2 bg=0 carrier=3 generation=0 ncc=0
+EBAR_DL event=F1_IDENTITY_RESERVE_RELEASED t_ns=4400000000 session=12864598248780478767 ue=11 assoc=5 du=77 operation=4099 version=2 code=0 reason=samecell_dispatch identity_used=0 identity_reserved=1 identity_max=40
+EBAR_DL event=RRC_SENT_BOUND t_ns=4400000000 session=12864598248780478767 ue=11 context=4098 handle=4097 operation=4099 version=2 code=0 phase=2 due_ns=4400000000 exposure_ns=4000000000 endpoint_deadline_ns=7100000000 local=1 ride=0 held=1 confirmed=0 ticket=0 cap_c=2 cap_k=2 bg=0 carrier=3 generation=0 ncc=0
+EBAR_DL event=KEY_CONFIRMED t_ns=4400000000 session=12864598248780478767 ue=11 context=4098 handle=4097 operation=4099 version=2 code=0 phase=2 due_ns=4400000000 exposure_ns=4000000000 endpoint_deadline_ns=7100000000 local=1 ride=0 held=1 confirmed=1 ticket=0 cap_c=2 cap_k=2 bg=0 carrier=3 generation=0 ncc=0
+EBAR_DL event=FALLBACK_AUTHORIZED t_ns=4600000000 session=12864598248780478767 ue=12 context=4101 handle=4100 operation=4102 version=2 code=0 phase=2 due_ns=4600000000 exposure_ns=4000000000 endpoint_deadline_ns=7100000000 local=1 ride=0 held=1 confirmed=0 ticket=0 cap_c=2 cap_k=2 bg=0 carrier=3 generation=0 ncc=0
+EBAR_DL event=F1_IDENTITY_RESERVE_RELEASED t_ns=4600000000 session=12864598248780478767 ue=12 assoc=5 du=78 operation=4102 version=2 code=0 reason=samecell_dispatch identity_used=0 identity_reserved=0 identity_max=40
+EBAR_DL event=RRC_SENT_BOUND t_ns=4600000000 session=12864598248780478767 ue=12 context=4101 handle=4100 operation=4102 version=2 code=0 phase=2 due_ns=4600000000 exposure_ns=4000000000 endpoint_deadline_ns=7100000000 local=1 ride=0 held=1 confirmed=0 ticket=0 cap_c=2 cap_k=2 bg=0 carrier=3 generation=0 ncc=0
+EBAR_DL event=KEY_CONFIRMED t_ns=4600000000 session=12864598248780478767 ue=12 context=4101 handle=4100 operation=4102 version=2 code=0 phase=2 due_ns=4600000000 exposure_ns=4000000000 endpoint_deadline_ns=7100000000 local=1 ride=0 held=1 confirmed=1 ticket=0 cap_c=2 cap_k=2 bg=0 carrier=3 generation=0 ncc=0
+EBAR_DL event=OBLIGATION_FAILED t_ns=5201000000 session=12864598248780478767 ue=11 context=4098 handle=4097 operation=4099 version=3 code=6 phase=4 due_ns=4400000000 exposure_ns=4000000000 endpoint_deadline_ns=7100000000 local=1 ride=0 obligation_held=1 confirmed=1 ticket=0 cap_c=2 cap_k=2 bg=0 carrier=3 generation=0 ncc=0 reported_on_break_edge=0 condition_at_report=occupancy_overrun source_release=checked_now ledger_broken=0 failure_scope=task holding_unknown=1
+  ok   other already-running owner remains running
+EBAR_DL event=SAMECELL_RESOURCES_RETIRED t_ns=5201000000 session=12864598248780478767 ue=12 context=4101 handle=4100 operation=4102 version=3 code=0 phase=3 due_ns=4600000000 exposure_ns=4000000000 endpoint_deadline_ns=7100000000 local=1 ride=0 held=0 confirmed=1 ticket=0 cap_c=2 cap_k=2 bg=0 carrier=3 generation=0 ncc=0
+  ok   valid completion still recorded after another task fails
+EBAR_DL event=SAMECELL_RESOURCES_RETIRED t_ns=5201000000 session=12864598248780478767 ue=11 context=4098 handle=4097 operation=4099 version=4 code=3 phase=4 due_ns=4400000000 exposure_ns=4000000000 endpoint_deadline_ns=7100000000 local=1 ride=0 held=0 confirmed=1 ticket=0 cap_c=2 cap_k=2 bg=0 carrier=3 generation=0 ncc=0
+  ok   late failed owner retires separately
+-- ISO03 complete future family unsafe / sticky stop / collateral once-only notification
+EBAR_V8 DISPOSAL_POLICY enabled=0 scope=network_side_cuup
+EBAR_DL event=TASK_ISOLATION_POLICY t_ns=5201000000 enabled=1 unknown_release=infinite_claim validation=all_commitments failed_context=fenced recovery=none
+EBAR_DL event=REESTABLISH_POLICY t_ns=5201000000 reestablishment=requalify
+EBAR_DL event=XN_TAKEOVER_POLICY t_ns=5201000000 enabled=0 vertical_switch=0 preparation_hold_ms=775 rollback=off settlement=xn_release pairs=off
+EBAR_DL event=ARMED_FAILURE_POLICY t_ns=5201000000 enabled=0 collect=never nh_outside_account=build7 source_release=at_arrival
+EBAR_R event=RETIRE_POLICY t_ns=5201000000 enabled=0 requires_task_isolation=1 t_ret_ms=2000 settlement=certificate
+EBAR_R event=RETIRE_MODE t_ns=5201000000 mode=L3 cross_association_settlement=reset_ack
+EBAR_R event=RETIRE_ORDINARY_POLICY t_ns=5201000000 enabled=0 requires_retire=1 trigger=ordinary_timeout action=core_release_plus_du_release
+EBAR_R event=RETIRE_ORDINARY_RETURN_POLICY t_ns=5201000000 enabled=0 requires_retire_ordinary=1 action=route_booking_release_on_live_cookie evidence=du_release_complete
+EBAR_R event=T7_FIX_POLICY t_ns=5201000000 enabled=0 never_dispatched=execution_failed_no_claim qualification_instance=off
+EBAR_R event=SC_INSTANCE_POLICY t_ns=5201000000 enabled=0 instance=samecell_exchange_context gnb_du_id=recorded_at_query requires=release_table
+EBAR_R event=RS_AGE_FLOOR_POLICY t_ns=5201000000 enabled=0 floor_ms=2000
+EBAR_R event=RELEASE_STATE_POLICY t_ns=5201000000 enabled=0 key=ue_object+association_epoch+du_ue_id evidence=release_complete_of_recorded_command
+EBAR_DL event=RELEASE_RESUME_POLICY t_ns=5201000000 enabled=0 trigger=attributed_release check=all_claims hard_stop=sticky failed_record=retained
+EBAR_DL event=ORDINARY_ISOLATION_POLICY t_ns=5201000000 enabled=1 unknown_release=infinite_claim validation=all_commitments
+EBAR_DL event=ROLLBACK_GATE t_ns=5201000000 compiled_in=0 corpus=16 eligible_points=1 permitted_points=0 selfcheck=1
+EBAR_DL event=ENABLED t_ns=5201000000 session=14393987594442982953 ue=0 context=0 handle=0 operation=0 version=0 code=0 phase=-1 due_ns=0 exposure_ns=0 endpoint_deadline_ns=0 local=0 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=0 generation=0 ncc=-1
+  ok   both configured isolation flags active
+EBAR_DL event=PREPARED t_ns=5201000000 session=14393987594442982953 ue=11 context=4098 handle=4097 operation=4099 version=0 code=0 phase=0 due_ns=0 exposure_ns=5201000000 endpoint_deadline_ns=8301000000 local=0 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=0 ncc=0
+EBAR_DL event=F1_IDENTITY_RESERVE_TAKEN t_ns=5201000000 session=14393987594442982953 ue=11 assoc=5 du=77 operation=4099 version=0 code=0 reason=qualified_admission identity_used=0 identity_reserved=1 identity_max=40
+EBAR_DL event=ARMED t_ns=5201000000 session=14393987594442982953 ue=11 context=4098 handle=4097 operation=4099 version=1 code=0 phase=1 due_ns=5601000000 exposure_ns=5201000000 endpoint_deadline_ns=8301000000 local=1 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=0 ncc=0
+EBAR_DL event=MOVE_FIRST_POLICY t_ns=5201000000 session=14393987594442982953 ue=11 context=4098 handle=4097 operation=4099 version=1 code=0 phase=1 due_ns=5601000000 exposure_ns=5201000000 endpoint_deadline_ns=8301000000 local=1 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=0 ncc=0
+EBAR_DL event=PREPARED t_ns=5201000000 session=14393987594442982953 ue=12 context=4101 handle=4100 operation=4102 version=1 code=0 phase=0 due_ns=0 exposure_ns=5201000000 endpoint_deadline_ns=8301000000 local=0 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=0 ncc=0
+EBAR_DL event=F1_IDENTITY_RESERVE_TAKEN t_ns=5201000000 session=14393987594442982953 ue=12 assoc=5 du=78 operation=4102 version=1 code=0 reason=qualified_admission identity_used=0 identity_reserved=2 identity_max=40
+EBAR_DL event=ARMED t_ns=5201000000 session=14393987594442982953 ue=12 context=4101 handle=4100 operation=4102 version=2 code=0 phase=1 due_ns=6801000000 exposure_ns=5201000000 endpoint_deadline_ns=8301000000 local=1 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=0 ncc=0
+EBAR_DL event=MOVE_FIRST_POLICY t_ns=5201000000 session=14393987594442982953 ue=12 context=4101 handle=4100 operation=4102 version=2 code=0 phase=1 due_ns=6801000000 exposure_ns=5201000000 endpoint_deadline_ns=8301000000 local=1 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=0 ncc=0
+  ok   disjoint original future commitment accepted
+EBAR_DL event=FALLBACK_AUTHORIZED t_ns=5601000000 session=14393987594442982953 ue=11 context=4098 handle=4097 operation=4099 version=2 code=0 phase=2 due_ns=5601000000 exposure_ns=5201000000 endpoint_deadline_ns=8301000000 local=1 ride=0 held=1 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=0 ncc=0
+EBAR_DL event=F1_IDENTITY_RESERVE_RELEASED t_ns=5601000000 session=14393987594442982953 ue=11 assoc=5 du=77 operation=4099 version=2 code=0 reason=samecell_dispatch identity_used=0 identity_reserved=1 identity_max=40
+EBAR_DL event=RRC_SENT_BOUND t_ns=5601000000 session=14393987594442982953 ue=11 context=4098 handle=4097 operation=4099 version=2 code=0 phase=2 due_ns=5601000000 exposure_ns=5201000000 endpoint_deadline_ns=8301000000 local=1 ride=0 held=1 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=0 ncc=0
+EBAR_DL event=KEY_CONFIRMED t_ns=5601000000 session=14393987594442982953 ue=11 context=4098 handle=4097 operation=4099 version=2 code=0 phase=2 due_ns=5601000000 exposure_ns=5201000000 endpoint_deadline_ns=8301000000 local=1 ride=0 held=1 confirmed=1 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=0 ncc=0
+EBAR_DL event=BUDGET_BROKEN t_ns=6402000000 session=14393987594442982953 ue=11 context=4098 handle=4097 operation=4099 version=3 code=10 phase=4 due_ns=5601000000 exposure_ns=5201000000 endpoint_deadline_ns=8301000000 local=1 ride=0 held=1 confirmed=1 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=0 ncc=0
+EBAR_DL event=OBLIGATION_FAILED t_ns=6402000000 session=14393987594442982953 ue=11 context=4098 handle=4097 operation=4099 version=3 code=10 phase=4 due_ns=5601000000 exposure_ns=5201000000 endpoint_deadline_ns=8301000000 local=1 ride=0 obligation_held=1 confirmed=1 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=0 ncc=0 reported_on_break_edge=1 condition_at_report=occupancy_overrun source_release=already_checked ledger_broken=1 failure_scope=ledger holding_unknown=1
+  ok   expanded unknown conflicts with future commitment and stops ledger
+EBAR_DL event=SAMECELL_RESOURCES_RETIRED t_ns=6402000000 session=14393987594442982953 ue=11 context=4098 handle=4097 operation=4099 version=4 code=10 phase=4 due_ns=5601000000 exposure_ns=5201000000 endpoint_deadline_ns=8301000000 local=1 ride=0 held=0 confirmed=1 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=0 ncc=0
+  ok   real late release never reopens stopped ledger
+EBAR_DL event=AUTHORIZE_REJECTED t_ns=6822000000 session=14393987594442982953 ue=12 context=4101 handle=4100 operation=4102 version=4 code=10 phase=1 due_ns=6801000000 exposure_ns=5201000000 endpoint_deadline_ns=8301000000 local=1 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=0 ncc=0
+EBAR_DL event=OBLIGATION_FAILED t_ns=6822000000 session=14393987594442982953 ue=12 context=4101 handle=4100 operation=4102 version=5 code=10 phase=4 due_ns=6801000000 exposure_ns=5201000000 endpoint_deadline_ns=8301000000 local=1 ride=0 obligation_held=0 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=0 ncc=0 reported_on_break_edge=0 condition_at_report=armed_past_due_jitter source_release=checked_now ledger_broken=1 failure_scope=ledger holding_unknown=0
+  ok   missed pending commitment reports failure rather than false success
+  ok   each affected obligation reports and cleans its source once
+-- ISO04 known unsent query failure
+EBAR_V8 DISPOSAL_POLICY enabled=0 scope=network_side_cuup
+EBAR_DL event=TASK_ISOLATION_POLICY t_ns=6822000000 enabled=1 unknown_release=infinite_claim validation=all_commitments failed_context=fenced recovery=none
+EBAR_DL event=REESTABLISH_POLICY t_ns=6822000000 reestablishment=requalify
+EBAR_DL event=XN_TAKEOVER_POLICY t_ns=6822000000 enabled=0 vertical_switch=0 preparation_hold_ms=775 rollback=off settlement=xn_release pairs=off
+EBAR_DL event=ARMED_FAILURE_POLICY t_ns=6822000000 enabled=0 collect=never nh_outside_account=build7 source_release=at_arrival
+EBAR_R event=RETIRE_POLICY t_ns=6822000000 enabled=0 requires_task_isolation=1 t_ret_ms=2000 settlement=certificate
+EBAR_R event=RETIRE_MODE t_ns=6822000000 mode=L3 cross_association_settlement=reset_ack
+EBAR_R event=RETIRE_ORDINARY_POLICY t_ns=6822000000 enabled=0 requires_retire=1 trigger=ordinary_timeout action=core_release_plus_du_release
+EBAR_R event=RETIRE_ORDINARY_RETURN_POLICY t_ns=6822000000 enabled=0 requires_retire_ordinary=1 action=route_booking_release_on_live_cookie evidence=du_release_complete
+EBAR_R event=T7_FIX_POLICY t_ns=6822000000 enabled=0 never_dispatched=execution_failed_no_claim qualification_instance=off
+EBAR_R event=SC_INSTANCE_POLICY t_ns=6822000000 enabled=0 instance=samecell_exchange_context gnb_du_id=recorded_at_query requires=release_table
+EBAR_R event=RS_AGE_FLOOR_POLICY t_ns=6822000000 enabled=0 floor_ms=2000
+EBAR_R event=RELEASE_STATE_POLICY t_ns=6822000000 enabled=0 key=ue_object+association_epoch+du_ue_id evidence=release_complete_of_recorded_command
+EBAR_DL event=RELEASE_RESUME_POLICY t_ns=6822000000 enabled=0 trigger=attributed_release check=all_claims hard_stop=sticky failed_record=retained
+EBAR_DL event=ORDINARY_ISOLATION_POLICY t_ns=6822000000 enabled=1 unknown_release=infinite_claim validation=all_commitments
+EBAR_DL event=ROLLBACK_GATE t_ns=6822000000 compiled_in=0 corpus=16 eligible_points=1 permitted_points=0 selfcheck=1
+EBAR_DL event=ENABLED t_ns=6822000000 session=16533817236459287121 ue=0 context=0 handle=0 operation=0 version=0 code=0 phase=-1 due_ns=0 exposure_ns=0 endpoint_deadline_ns=0 local=0 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=2 bg=0 carrier=0 generation=0 ncc=-1
+  ok   both configured isolation flags active
+EBAR_DL event=PREPARED t_ns=6822000000 session=16533817236459287121 ue=11 context=4098 handle=4097 operation=4099 version=0 code=0 phase=0 due_ns=0 exposure_ns=6822000000 endpoint_deadline_ns=9922000000 local=0 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=2 bg=0 carrier=3 generation=0 ncc=0
+EBAR_DL event=F1_IDENTITY_RESERVE_TAKEN t_ns=6822000000 session=16533817236459287121 ue=11 assoc=5 du=77 operation=4099 version=0 code=0 reason=qualified_admission identity_used=0 identity_reserved=1 identity_max=40
+EBAR_DL event=ARMED t_ns=6822000000 session=16533817236459287121 ue=11 context=4098 handle=4097 operation=4099 version=1 code=0 phase=1 due_ns=7222000000 exposure_ns=6822000000 endpoint_deadline_ns=9922000000 local=1 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=2 bg=0 carrier=3 generation=0 ncc=0
+EBAR_DL event=MOVE_FIRST_POLICY t_ns=6822000000 session=16533817236459287121 ue=11 context=4098 handle=4097 operation=4099 version=1 code=0 phase=1 due_ns=7222000000 exposure_ns=6822000000 endpoint_deadline_ns=9922000000 local=1 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=2 bg=0 carrier=3 generation=0 ncc=0
+EBAR_DL event=FALLBACK_AUTHORIZED t_ns=7222000000 session=16533817236459287121 ue=11 context=4098 handle=4097 operation=4099 version=1 code=0 phase=2 due_ns=7222000000 exposure_ns=6822000000 endpoint_deadline_ns=9922000000 local=1 ride=0 held=1 confirmed=0 ticket=0 cap_c=2 cap_k=2 bg=0 carrier=3 generation=0 ncc=0
+EBAR_DL event=F1_IDENTITY_RESERVE_RELEASED t_ns=7222000000 session=16533817236459287121 ue=11 assoc=5 du=77 operation=4099 version=1 code=0 reason=samecell_dispatch identity_used=0 identity_reserved=0 identity_max=40
+EBAR_DL event=UNDISPATCHED_HOLDING_CANCELLED t_ns=7222000000 session=16533817236459287121 ue=11 context=4098 handle=4097 operation=4099 version=2 code=0 phase=4 due_ns=7222000000 exposure_ns=6822000000 endpoint_deadline_ns=9922000000 local=1 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=2 bg=0 carrier=3 generation=0 ncc=0
+EBAR_DL event=OBLIGATION_FAILED t_ns=7222000000 session=16533817236459287121 ue=11 context=4098 handle=4097 operation=4099 version=2 code=6 phase=4 due_ns=7222000000 exposure_ns=6822000000 endpoint_deadline_ns=9922000000 local=1 ride=0 obligation_held=0 confirmed=0 ticket=0 cap_c=2 cap_k=2 bg=0 carrier=3 generation=0 ncc=0 reported_on_break_edge=0 condition_at_report=invalidated source_release=checked_now ledger_broken=0 failure_scope=task holding_unknown=0
+  ok   matched failure terminates only feasible task
+  ok   only proven unsent cancels logical holding, never fabricates release
+  ok   retirement failure preserves confirmed fact, earlier failures create none
+EBAR_DL event=UNDISPATCHED_HOLDING_CANCELLED t_ns=7222000000 session=16533817236459287121 ue=11 context=4098 handle=4097 operation=4099 version=2 code=1 phase=4 due_ns=7222000000 exposure_ns=6822000000 endpoint_deadline_ns=9922000000 local=1 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=2 bg=0 carrier=3 generation=0 ncc=0
+  ok   failure duplicate cannot duplicate terminal cleanup
+EBAR_DL event=FAILED_CONTEXT_HO_REFUSED t_ns=7222000000 session=16533817236459287121 ue=11 context=4098 handle=4097 operation=4099 version=2 code=8 phase=4 due_ns=7222000000 exposure_ns=6822000000 endpoint_deadline_ns=9922000000 local=1 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=2 bg=0 carrier=3 generation=0 ncc=0
+  ok   failed context blocks raw HO predicate
+  ok   failed context blocks fresh-NH consumption
+EBAR_DL event=FAILED_CONTEXT_XN_REFUSED t_ns=7222000000 session=16533817236459287121 ue=11 context=4098 handle=4097 operation=4099 version=2 code=8 phase=4 due_ns=7222000000 exposure_ns=6822000000 endpoint_deadline_ns=9922000000 local=1 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=2 bg=0 carrier=3 generation=0 ncc=0
+  ok   failed context blocks Xn initiation
+EBAR_DL event=ORDINARY_HO_NO_OBLIGATION t_ns=7222000000 session=16533817236459287121 ue=11 context=4098 handle=4097 operation=4099 version=2 code=0 phase=4 due_ns=7222000000 exposure_ns=6822000000 endpoint_deadline_ns=9922000000 local=1 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=2 bg=0 carrier=3 generation=0 ncc=0
+EBAR_DL event=ORDINARY_REFUSED t_ns=7222000000 session=16533817236459287121 ue=11 context=9223372036854779906 handle=12 operation=1 version=2 code=8 reason=material_locked ord_start_ns=7222000000 ord_end_ns=8022000000 next_free_ns=0 ord_inflight=0 cap_c=2 cap_k=2 bg=0
+  ok   failed context blocks common F1 dispatch
+-- ISO05/06 remote command or retirement failure
+EBAR_V8 DISPOSAL_POLICY enabled=0 scope=network_side_cuup
+EBAR_DL event=TASK_ISOLATION_POLICY t_ns=7222000000 enabled=1 unknown_release=infinite_claim validation=all_commitments failed_context=fenced recovery=none
+EBAR_DL event=REESTABLISH_POLICY t_ns=7222000000 reestablishment=requalify
+EBAR_DL event=XN_TAKEOVER_POLICY t_ns=7222000000 enabled=0 vertical_switch=0 preparation_hold_ms=775 rollback=off settlement=xn_release pairs=off
+EBAR_DL event=ARMED_FAILURE_POLICY t_ns=7222000000 enabled=0 collect=never nh_outside_account=build7 source_release=at_arrival
+EBAR_R event=RETIRE_POLICY t_ns=7222000000 enabled=0 requires_task_isolation=1 t_ret_ms=2000 settlement=certificate
+EBAR_R event=RETIRE_MODE t_ns=7222000000 mode=L3 cross_association_settlement=reset_ack
+EBAR_R event=RETIRE_ORDINARY_POLICY t_ns=7222000000 enabled=0 requires_retire=1 trigger=ordinary_timeout action=core_release_plus_du_release
+EBAR_R event=RETIRE_ORDINARY_RETURN_POLICY t_ns=7222000000 enabled=0 requires_retire_ordinary=1 action=route_booking_release_on_live_cookie evidence=du_release_complete
+EBAR_R event=T7_FIX_POLICY t_ns=7222000000 enabled=0 never_dispatched=execution_failed_no_claim qualification_instance=off
+EBAR_R event=SC_INSTANCE_POLICY t_ns=7222000000 enabled=0 instance=samecell_exchange_context gnb_du_id=recorded_at_query requires=release_table
+EBAR_R event=RS_AGE_FLOOR_POLICY t_ns=7222000000 enabled=0 floor_ms=2000
+EBAR_R event=RELEASE_STATE_POLICY t_ns=7222000000 enabled=0 key=ue_object+association_epoch+du_ue_id evidence=release_complete_of_recorded_command
+EBAR_DL event=RELEASE_RESUME_POLICY t_ns=7222000000 enabled=0 trigger=attributed_release check=all_claims hard_stop=sticky failed_record=retained
+EBAR_DL event=ORDINARY_ISOLATION_POLICY t_ns=7222000000 enabled=1 unknown_release=infinite_claim validation=all_commitments
+EBAR_DL event=ROLLBACK_GATE t_ns=7222000000 compiled_in=0 corpus=16 eligible_points=1 permitted_points=0 selfcheck=1
+EBAR_DL event=ENABLED t_ns=7222000000 session=9054789375993956540 ue=0 context=0 handle=0 operation=0 version=0 code=0 phase=-1 due_ns=0 exposure_ns=0 endpoint_deadline_ns=0 local=0 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=2 bg=0 carrier=0 generation=0 ncc=-1
+  ok   both configured isolation flags active
+EBAR_DL event=PREPARED t_ns=7222000000 session=9054789375993956540 ue=11 context=4098 handle=4097 operation=4099 version=0 code=0 phase=0 due_ns=0 exposure_ns=7222000000 endpoint_deadline_ns=10322000000 local=0 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=2 bg=0 carrier=3 generation=0 ncc=0
+EBAR_DL event=F1_IDENTITY_RESERVE_TAKEN t_ns=7222000000 session=9054789375993956540 ue=11 assoc=5 du=77 operation=4099 version=0 code=0 reason=qualified_admission identity_used=0 identity_reserved=1 identity_max=40
+EBAR_DL event=ARMED t_ns=7222000000 session=9054789375993956540 ue=11 context=4098 handle=4097 operation=4099 version=1 code=0 phase=1 due_ns=7622000000 exposure_ns=7222000000 endpoint_deadline_ns=10322000000 local=1 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=2 bg=0 carrier=3 generation=0 ncc=0
+EBAR_DL event=MOVE_FIRST_POLICY t_ns=7222000000 session=9054789375993956540 ue=11 context=4098 handle=4097 operation=4099 version=1 code=0 phase=1 due_ns=7622000000 exposure_ns=7222000000 endpoint_deadline_ns=10322000000 local=1 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=2 bg=0 carrier=3 generation=0 ncc=0
+EBAR_DL event=FALLBACK_AUTHORIZED t_ns=7622000000 session=9054789375993956540 ue=11 context=4098 handle=4097 operation=4099 version=1 code=0 phase=2 due_ns=7622000000 exposure_ns=7222000000 endpoint_deadline_ns=10322000000 local=1 ride=0 held=1 confirmed=0 ticket=0 cap_c=2 cap_k=2 bg=0 carrier=3 generation=0 ncc=0
+EBAR_DL event=F1_IDENTITY_RESERVE_RELEASED t_ns=7622000000 session=9054789375993956540 ue=11 assoc=5 du=77 operation=4099 version=1 code=0 reason=samecell_dispatch identity_used=0 identity_reserved=0 identity_max=40
+EBAR_DL event=MODIFICATION_FAILED_HOLDING_RETAINED t_ns=7622000000 session=9054789375993956540 ue=11 context=4098 handle=4097 operation=4099 version=2 code=0 phase=4 due_ns=7622000000 exposure_ns=7222000000 endpoint_deadline_ns=10322000000 local=1 ride=0 held=1 confirmed=0 ticket=0 cap_c=2 cap_k=2 bg=0 carrier=3 generation=0 ncc=0
+EBAR_DL event=OBLIGATION_FAILED t_ns=7622000000 session=9054789375993956540 ue=11 context=4098 handle=4097 operation=4099 version=2 code=6 phase=4 due_ns=7622000000 exposure_ns=7222000000 endpoint_deadline_ns=10322000000 local=1 ride=0 obligation_held=1 confirmed=0 ticket=0 cap_c=2 cap_k=2 bg=0 carrier=3 generation=0 ncc=0 reported_on_break_edge=0 condition_at_report=invalidated source_release=checked_now ledger_broken=0 failure_scope=task holding_unknown=1
+  ok   matched failure terminates only feasible task
+  ok   only proven unsent cancels logical holding, never fabricates release
+  ok   retirement failure preserves confirmed fact, earlier failures create none
+EBAR_DL event=MODIFICATION_FAILED_HOLDING_RETAINED t_ns=7622000000 session=9054789375993956540 ue=11 context=4098 handle=4097 operation=4099 version=2 code=1 phase=4 due_ns=7622000000 exposure_ns=7222000000 endpoint_deadline_ns=10322000000 local=1 ride=0 held=1 confirmed=0 ticket=0 cap_c=2 cap_k=2 bg=0 carrier=3 generation=0 ncc=0
+  ok   failure duplicate cannot duplicate terminal cleanup
+EBAR_DL event=FAILED_CONTEXT_HO_REFUSED t_ns=7622000000 session=9054789375993956540 ue=11 context=4098 handle=4097 operation=4099 version=2 code=8 phase=4 due_ns=7622000000 exposure_ns=7222000000 endpoint_deadline_ns=10322000000 local=1 ride=0 held=1 confirmed=0 ticket=0 cap_c=2 cap_k=2 bg=0 carrier=3 generation=0 ncc=0
+  ok   failed context blocks raw HO predicate
+  ok   failed context blocks fresh-NH consumption
+EBAR_DL event=FAILED_CONTEXT_XN_REFUSED t_ns=7622000000 session=9054789375993956540 ue=11 context=4098 handle=4097 operation=4099 version=2 code=8 phase=4 due_ns=7622000000 exposure_ns=7222000000 endpoint_deadline_ns=10322000000 local=1 ride=0 held=1 confirmed=0 ticket=0 cap_c=2 cap_k=2 bg=0 carrier=3 generation=0 ncc=0
+  ok   failed context blocks Xn initiation
+EBAR_DL event=ORDINARY_HO_NO_OBLIGATION t_ns=7622000000 session=9054789375993956540 ue=11 context=4098 handle=4097 operation=4099 version=2 code=0 phase=4 due_ns=7622000000 exposure_ns=7222000000 endpoint_deadline_ns=10322000000 local=1 ride=0 held=1 confirmed=0 ticket=0 cap_c=2 cap_k=2 bg=0 carrier=3 generation=0 ncc=0
+EBAR_DL event=ORDINARY_REFUSED t_ns=7622000000 session=9054789375993956540 ue=11 context=9223372036854779906 handle=12 operation=1 version=2 code=8 reason=material_locked ord_start_ns=7622000000 ord_end_ns=8422000000 next_free_ns=0 ord_inflight=1 cap_c=2 cap_k=2 bg=0
+  ok   failed context blocks common F1 dispatch
+-- ISO05/06 remote command or retirement failure
+EBAR_V8 DISPOSAL_POLICY enabled=0 scope=network_side_cuup
+EBAR_DL event=TASK_ISOLATION_POLICY t_ns=7622000000 enabled=1 unknown_release=infinite_claim validation=all_commitments failed_context=fenced recovery=none
+EBAR_DL event=REESTABLISH_POLICY t_ns=7622000000 reestablishment=requalify
+EBAR_DL event=XN_TAKEOVER_POLICY t_ns=7622000000 enabled=0 vertical_switch=0 preparation_hold_ms=775 rollback=off settlement=xn_release pairs=off
+EBAR_DL event=ARMED_FAILURE_POLICY t_ns=7622000000 enabled=0 collect=never nh_outside_account=build7 source_release=at_arrival
+EBAR_R event=RETIRE_POLICY t_ns=7622000000 enabled=0 requires_task_isolation=1 t_ret_ms=2000 settlement=certificate
+EBAR_R event=RETIRE_MODE t_ns=7622000000 mode=L3 cross_association_settlement=reset_ack
+EBAR_R event=RETIRE_ORDINARY_POLICY t_ns=7622000000 enabled=0 requires_retire=1 trigger=ordinary_timeout action=core_release_plus_du_release
+EBAR_R event=RETIRE_ORDINARY_RETURN_POLICY t_ns=7622000000 enabled=0 requires_retire_ordinary=1 action=route_booking_release_on_live_cookie evidence=du_release_complete
+EBAR_R event=T7_FIX_POLICY t_ns=7622000000 enabled=0 never_dispatched=execution_failed_no_claim qualification_instance=off
+EBAR_R event=SC_INSTANCE_POLICY t_ns=7622000000 enabled=0 instance=samecell_exchange_context gnb_du_id=recorded_at_query requires=release_table
+EBAR_R event=RS_AGE_FLOOR_POLICY t_ns=7622000000 enabled=0 floor_ms=2000
+EBAR_R event=RELEASE_STATE_POLICY t_ns=7622000000 enabled=0 key=ue_object+association_epoch+du_ue_id evidence=release_complete_of_recorded_command
+EBAR_DL event=RELEASE_RESUME_POLICY t_ns=7622000000 enabled=0 trigger=attributed_release check=all_claims hard_stop=sticky failed_record=retained
+EBAR_DL event=ORDINARY_ISOLATION_POLICY t_ns=7622000000 enabled=1 unknown_release=infinite_claim validation=all_commitments
+EBAR_DL event=ROLLBACK_GATE t_ns=7622000000 compiled_in=0 corpus=16 eligible_points=1 permitted_points=0 selfcheck=1
+EBAR_DL event=ENABLED t_ns=7622000000 session=5512295657489194745 ue=0 context=0 handle=0 operation=0 version=0 code=0 phase=-1 due_ns=0 exposure_ns=0 endpoint_deadline_ns=0 local=0 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=2 bg=0 carrier=0 generation=0 ncc=-1
+  ok   both configured isolation flags active
+EBAR_DL event=PREPARED t_ns=7622000000 session=5512295657489194745 ue=11 context=4098 handle=4097 operation=4099 version=0 code=0 phase=0 due_ns=0 exposure_ns=7622000000 endpoint_deadline_ns=10722000000 local=0 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=2 bg=0 carrier=3 generation=0 ncc=0
+EBAR_DL event=F1_IDENTITY_RESERVE_TAKEN t_ns=7622000000 session=5512295657489194745 ue=11 assoc=5 du=77 operation=4099 version=0 code=0 reason=qualified_admission identity_used=0 identity_reserved=1 identity_max=40
+EBAR_DL event=ARMED t_ns=7622000000 session=5512295657489194745 ue=11 context=4098 handle=4097 operation=4099 version=1 code=0 phase=1 due_ns=8022000000 exposure_ns=7622000000 endpoint_deadline_ns=10722000000 local=1 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=2 bg=0 carrier=3 generation=0 ncc=0
+EBAR_DL event=MOVE_FIRST_POLICY t_ns=7622000000 session=5512295657489194745 ue=11 context=4098 handle=4097 operation=4099 version=1 code=0 phase=1 due_ns=8022000000 exposure_ns=7622000000 endpoint_deadline_ns=10722000000 local=1 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=2 bg=0 carrier=3 generation=0 ncc=0
+EBAR_DL event=FALLBACK_AUTHORIZED t_ns=8022000000 session=5512295657489194745 ue=11 context=4098 handle=4097 operation=4099 version=1 code=0 phase=2 due_ns=8022000000 exposure_ns=7622000000 endpoint_deadline_ns=10722000000 local=1 ride=0 held=1 confirmed=0 ticket=0 cap_c=2 cap_k=2 bg=0 carrier=3 generation=0 ncc=0
+EBAR_DL event=F1_IDENTITY_RESERVE_RELEASED t_ns=8022000000 session=5512295657489194745 ue=11 assoc=5 du=77 operation=4099 version=1 code=0 reason=samecell_dispatch identity_used=0 identity_reserved=0 identity_max=40
+EBAR_DL event=RRC_SENT_BOUND t_ns=8022000000 session=5512295657489194745 ue=11 context=4098 handle=4097 operation=4099 version=1 code=0 phase=2 due_ns=8022000000 exposure_ns=7622000000 endpoint_deadline_ns=10722000000 local=1 ride=0 held=1 confirmed=0 ticket=0 cap_c=2 cap_k=2 bg=0 carrier=3 generation=0 ncc=0
+EBAR_DL event=KEY_CONFIRMED t_ns=8022000000 session=5512295657489194745 ue=11 context=4098 handle=4097 operation=4099 version=1 code=0 phase=2 due_ns=8022000000 exposure_ns=7622000000 endpoint_deadline_ns=10722000000 local=1 ride=0 held=1 confirmed=1 ticket=0 cap_c=2 cap_k=2 bg=0 carrier=3 generation=0 ncc=0
+EBAR_DL event=MODIFICATION_FAILED_HOLDING_RETAINED t_ns=8022000000 session=5512295657489194745 ue=11 context=4098 handle=4097 operation=4099 version=2 code=0 phase=4 due_ns=8022000000 exposure_ns=7622000000 endpoint_deadline_ns=10722000000 local=1 ride=0 held=1 confirmed=1 ticket=0 cap_c=2 cap_k=2 bg=0 carrier=3 generation=0 ncc=0
+EBAR_DL event=OBLIGATION_FAILED t_ns=8022000000 session=5512295657489194745 ue=11 context=4098 handle=4097 operation=4099 version=2 code=6 phase=4 due_ns=8022000000 exposure_ns=7622000000 endpoint_deadline_ns=10722000000 local=1 ride=0 obligation_held=1 confirmed=1 ticket=0 cap_c=2 cap_k=2 bg=0 carrier=3 generation=0 ncc=0 reported_on_break_edge=0 condition_at_report=invalidated source_release=checked_now ledger_broken=0 failure_scope=task holding_unknown=1
+  ok   matched failure terminates only feasible task
+  ok   only proven unsent cancels logical holding, never fabricates release
+  ok   retirement failure preserves confirmed fact, earlier failures create none
+EBAR_DL event=MODIFICATION_FAILED_HOLDING_RETAINED t_ns=8022000000 session=5512295657489194745 ue=11 context=4098 handle=4097 operation=4099 version=2 code=1 phase=4 due_ns=8022000000 exposure_ns=7622000000 endpoint_deadline_ns=10722000000 local=1 ride=0 held=1 confirmed=1 ticket=0 cap_c=2 cap_k=2 bg=0 carrier=3 generation=0 ncc=0
+  ok   failure duplicate cannot duplicate terminal cleanup
+EBAR_DL event=FAILED_CONTEXT_HO_REFUSED t_ns=8022000000 session=5512295657489194745 ue=11 context=4098 handle=4097 operation=4099 version=2 code=8 phase=4 due_ns=8022000000 exposure_ns=7622000000 endpoint_deadline_ns=10722000000 local=1 ride=0 held=1 confirmed=1 ticket=0 cap_c=2 cap_k=2 bg=0 carrier=3 generation=0 ncc=0
+  ok   failed context blocks raw HO predicate
+  ok   failed context blocks fresh-NH consumption
+EBAR_DL event=FAILED_CONTEXT_XN_REFUSED t_ns=8022000000 session=5512295657489194745 ue=11 context=4098 handle=4097 operation=4099 version=2 code=8 phase=4 due_ns=8022000000 exposure_ns=7622000000 endpoint_deadline_ns=10722000000 local=1 ride=0 held=1 confirmed=1 ticket=0 cap_c=2 cap_k=2 bg=0 carrier=3 generation=0 ncc=0
+  ok   failed context blocks Xn initiation
+EBAR_DL event=ORDINARY_HO_NO_OBLIGATION t_ns=8022000000 session=5512295657489194745 ue=11 context=4098 handle=4097 operation=4099 version=2 code=0 phase=4 due_ns=8022000000 exposure_ns=7622000000 endpoint_deadline_ns=10722000000 local=1 ride=0 held=1 confirmed=1 ticket=0 cap_c=2 cap_k=2 bg=0 carrier=3 generation=0 ncc=0
+EBAR_DL event=ORDINARY_REFUSED t_ns=8022000000 session=5512295657489194745 ue=11 context=9223372036854779906 handle=12 operation=1 version=2 code=8 reason=material_locked ord_start_ns=8022000000 ord_end_ns=8822000000 next_free_ns=0 ord_inflight=1 cap_c=2 cap_k=2 bg=0
+  ok   failed context blocks common F1 dispatch
+EBAR_DL event=SAMECELL_RESOURCES_RETIRED t_ns=8022000000 session=5512295657489194745 ue=11 context=4098 handle=4097 operation=4099 version=2 code=0 phase=4 due_ns=8022000000 exposure_ns=7622000000 endpoint_deadline_ns=10722000000 local=1 ride=0 held=0 confirmed=1 ticket=0 cap_c=2 cap_k=2 bg=0 carrier=3 generation=0 ncc=0
+  ok   matched retirement remains consumable after protocol failure
+-- ISO07 failed F1 ride / captured release / wrong cookie / duplicate / independent owner
+EBAR_V8 DISPOSAL_POLICY enabled=0 scope=network_side_cuup
+EBAR_DL event=TASK_ISOLATION_POLICY t_ns=8022000000 enabled=1 unknown_release=infinite_claim validation=all_commitments failed_context=fenced recovery=none
+EBAR_DL event=REESTABLISH_POLICY t_ns=8022000000 reestablishment=requalify
+EBAR_DL event=XN_TAKEOVER_POLICY t_ns=8022000000 enabled=0 vertical_switch=0 preparation_hold_ms=775 rollback=off settlement=xn_release pairs=off
+EBAR_DL event=ARMED_FAILURE_POLICY t_ns=8022000000 enabled=0 collect=never nh_outside_account=build7 source_release=at_arrival
+EBAR_R event=RETIRE_POLICY t_ns=8022000000 enabled=0 requires_task_isolation=1 t_ret_ms=2000 settlement=certificate
+EBAR_R event=RETIRE_MODE t_ns=8022000000 mode=L3 cross_association_settlement=reset_ack
+EBAR_R event=RETIRE_ORDINARY_POLICY t_ns=8022000000 enabled=0 requires_retire=1 trigger=ordinary_timeout action=core_release_plus_du_release
+EBAR_R event=RETIRE_ORDINARY_RETURN_POLICY t_ns=8022000000 enabled=0 requires_retire_ordinary=1 action=route_booking_release_on_live_cookie evidence=du_release_complete
+EBAR_R event=T7_FIX_POLICY t_ns=8022000000 enabled=0 never_dispatched=execution_failed_no_claim qualification_instance=off
+EBAR_R event=SC_INSTANCE_POLICY t_ns=8022000000 enabled=0 instance=samecell_exchange_context gnb_du_id=recorded_at_query requires=release_table
+EBAR_R event=RS_AGE_FLOOR_POLICY t_ns=8022000000 enabled=0 floor_ms=2000
+EBAR_R event=RELEASE_STATE_POLICY t_ns=8022000000 enabled=0 key=ue_object+association_epoch+du_ue_id evidence=release_complete_of_recorded_command
+EBAR_DL event=RELEASE_RESUME_POLICY t_ns=8022000000 enabled=0 trigger=attributed_release check=all_claims hard_stop=sticky failed_record=retained
+EBAR_DL event=ORDINARY_ISOLATION_POLICY t_ns=8022000000 enabled=1 unknown_release=infinite_claim validation=all_commitments
+EBAR_DL event=ROLLBACK_GATE t_ns=8022000000 compiled_in=0 corpus=16 eligible_points=1 permitted_points=0 selfcheck=1
+EBAR_DL event=ENABLED t_ns=8022000000 session=9144464858010018104 ue=0 context=0 handle=0 operation=0 version=0 code=0 phase=-1 due_ns=0 exposure_ns=0 endpoint_deadline_ns=0 local=0 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=2 bg=0 carrier=0 generation=0 ncc=-1
+  ok   both configured isolation flags active
+EBAR_DL event=PREPARED t_ns=8022000000 session=9144464858010018104 ue=11 context=4098 handle=4097 operation=4099 version=0 code=0 phase=0 due_ns=0 exposure_ns=8022000000 endpoint_deadline_ns=11122000000 local=0 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=2 bg=0 carrier=3 generation=0 ncc=0
+EBAR_DL event=F1_IDENTITY_RESERVE_TAKEN t_ns=8022000000 session=9144464858010018104 ue=11 assoc=5 du=77 operation=4099 version=0 code=0 reason=qualified_admission identity_used=0 identity_reserved=1 identity_max=40
+EBAR_DL event=ARMED t_ns=8022000000 session=9144464858010018104 ue=11 context=4098 handle=4097 operation=4099 version=1 code=0 phase=1 due_ns=9722000000 exposure_ns=8022000000 endpoint_deadline_ns=11122000000 local=1 ride=1 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=2 bg=0 carrier=3 generation=0 ncc=0
+EBAR_DL event=MOVE_FIRST_POLICY t_ns=8022000000 session=9144464858010018104 ue=11 context=4098 handle=4097 operation=4099 version=1 code=0 phase=1 due_ns=9722000000 exposure_ns=8022000000 endpoint_deadline_ns=11122000000 local=1 ride=1 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=2 bg=0 carrier=3 generation=0 ncc=0
+EBAR_RIDE_CHECK ue=11 operation=4099 stage=resource passed=1 code=0 t_ns=8922000000 cap_k=2 cap_c=2
+EBAR_DL event=OPPORTUNITY_AUTHORIZED t_ns=8922000000 session=9144464858010018104 ue=11 context=4098 handle=4097 operation=4099 version=1 code=0 phase=2 due_ns=9722000000 exposure_ns=8022000000 endpoint_deadline_ns=11122000000 local=1 ride=1 held=1 confirmed=0 ticket=0 cap_c=2 cap_k=2 bg=0 carrier=3 generation=0 ncc=0
+EBAR_DL event=F1_ROUTE_DISPATCH ue=11 source_cell=100 target_cell=300 ride=1
+EBAR_DL event=F1_IDENTITY_RESERVED t_ns=8922000000 session=9144464858010018104 ue=11 assoc=5 du=77 operation=4099 version=1 code=0 reason=obligation_reserved identity_used=1 identity_reserved=0 identity_max=40
+EBAR_DL event=ORDINARY_HO_RIDE t_ns=8922000000 session=9144464858010018104 ue=11 context=4098 handle=4097 operation=4099 version=1 code=0 phase=2 due_ns=9722000000 exposure_ns=8022000000 endpoint_deadline_ns=11122000000 local=1 ride=1 held=1 confirmed=0 ticket=0 cap_c=2 cap_k=2 bg=0 carrier=3 generation=0 ncc=0
+EBAR_DL event=RRC_SENT_BOUND t_ns=8922000000 session=9144464858010018104 ue=11 context=4098 handle=4097 operation=4099 version=1 code=0 phase=2 due_ns=9722000000 exposure_ns=8022000000 endpoint_deadline_ns=11122000000 local=1 ride=1 held=1 confirmed=0 ticket=0 cap_c=2 cap_k=2 bg=0 carrier=3 generation=0 ncc=0
+EBAR_DL event=KEY_CONFIRMED t_ns=8922000000 session=9144464858010018104 ue=11 context=4098 handle=4097 operation=4099 version=1 code=0 phase=2 due_ns=9722000000 exposure_ns=8022000000 endpoint_deadline_ns=11122000000 local=1 ride=1 held=1 confirmed=1 ticket=0 cap_c=2 cap_k=2 bg=0 carrier=3 generation=0 ncc=0
+  ok   actual common F1 entry established immutable owner
+EBAR_DL event=RELEASE_REQUESTED t_ns=8922000000 session=9144464858010018104 ue=11 context=4098 handle=4097 operation=4099 version=1 code=0 phase=2 due_ns=9722000000 exposure_ns=8022000000 endpoint_deadline_ns=11122000000 local=1 ride=1 held=1 confirmed=1 ticket=0 cap_c=2 cap_k=2 bg=0 carrier=3 generation=0 ncc=0
+EBAR_DL event=OBLIGATION_FAILED t_ns=9723000000 session=9144464858010018104 ue=11 context=4098 handle=4097 operation=4099 version=2 code=6 phase=4 due_ns=9722000000 exposure_ns=8022000000 endpoint_deadline_ns=11122000000 local=1 ride=1 obligation_held=1 confirmed=1 ticket=0 cap_c=2 cap_k=2 bg=0 carrier=3 generation=0 ncc=0 reported_on_break_edge=0 condition_at_report=occupancy_overrun source_release=checked_now ledger_broken=0 failure_scope=task holding_unknown=1
+  ok   expired ride keeps original F1 owner while other capacity remains
+EBAR_DL event=RELEASE_EVIDENCE_IGNORED ue=11 assoc=5 du=77 cookie=101 reason=stale_cookie
+EBAR_R5_CU event=REL_EVIDENCE_ROUTED t_ns=9723000000 ue=11 assoc=5 assoc_epoch=1 du_ue=77 tracked=1 cookie=101 claim_certified=0 branch=stale_cookie_ignored rc=0
+  ok   unmatched release rejected
+  ok   wrong cookie cannot free occupancy or metadata
+EBAR_DL event=RESOURCE_RELEASED t_ns=9723000000 session=9144464858010018104 ue=11 context=4098 handle=4097 operation=4099 version=3 code=3 phase=4 due_ns=9722000000 exposure_ns=8022000000 endpoint_deadline_ns=11122000000 local=1 ride=1 held=0 confirmed=1 ticket=0 cap_c=2 cap_k=2 bg=0 carrier=3 generation=0 ncc=0
+EBAR_R5_CU event=REL_EVIDENCE_ROUTED t_ns=9723000000 ue=11 assoc=5 assoc_epoch=1 du_ue=77 tracked=1 cookie=1 claim_certified=0 branch=obligation_release rc=3
+EBAR_DL event=F1_IDENTITY_COLLECTED cookie=1 retained=0
+  ok   real queue capture retires failed ride owner
+EBAR_DL event=RELEASE_EVIDENCE_IGNORED ue=11 assoc=5 du=77 cookie=1 reason=stale_cookie
+EBAR_R5_CU event=REL_EVIDENCE_ROUTED t_ns=9723000000 ue=11 assoc=5 assoc_epoch=1 du_ue=77 tracked=1 cookie=1 claim_certified=0 branch=stale_cookie_ignored rc=0
+  ok   duplicate captured release inert
+EBAR_DL event=FAILED_CONTEXT_HO_REFUSED t_ns=9723000000 session=9144464858010018104 ue=11 context=4098 handle=4097 operation=4099 version=3 code=8 phase=4 due_ns=9722000000 exposure_ns=8022000000 endpoint_deadline_ns=11122000000 local=1 ride=1 held=0 confirmed=1 ticket=0 cap_c=2 cap_k=2 bg=0 carrier=3 generation=0 ncc=0
+  ok   failed context blocks raw HO predicate
+  ok   failed context blocks fresh-NH consumption
+EBAR_DL event=FAILED_CONTEXT_XN_REFUSED t_ns=9723000000 session=9144464858010018104 ue=11 context=4098 handle=4097 operation=4099 version=3 code=8 phase=4 due_ns=9722000000 exposure_ns=8022000000 endpoint_deadline_ns=11122000000 local=1 ride=1 held=0 confirmed=1 ticket=0 cap_c=2 cap_k=2 bg=0 carrier=3 generation=0 ncc=0
+  ok   failed context blocks Xn initiation
+EBAR_DL event=ORDINARY_HO_NO_OBLIGATION t_ns=9723000000 session=9144464858010018104 ue=11 context=4098 handle=4097 operation=4099 version=3 code=0 phase=4 due_ns=9722000000 exposure_ns=8022000000 endpoint_deadline_ns=11122000000 local=1 ride=1 held=0 confirmed=1 ticket=0 cap_c=2 cap_k=2 bg=0 carrier=3 generation=0 ncc=0
+EBAR_DL event=ORDINARY_REFUSED t_ns=9723000000 session=9144464858010018104 ue=11 context=9223372036854779906 handle=12 operation=1 version=3 code=8 reason=material_locked ord_start_ns=9723000000 ord_end_ns=10523000000 next_free_ns=0 ord_inflight=0 cap_c=2 cap_k=2 bg=0
+  ok   failed context blocks common F1 dispatch
+EBAR_DL event=ORDINARY_HO_NO_OBLIGATION t_ns=9723000000 session=9144464858010018104 ue=12 context=0 handle=0 operation=0 version=3 code=0 phase=-1 due_ns=0 exposure_ns=0 endpoint_deadline_ns=0 local=0 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=2 bg=0 carrier=3 generation=0 ncc=-1
+EBAR_DL event=ORDINARY_BOOKED t_ns=9723000000 session=9144464858010018104 ue=12 context=9223372036854779908 handle=13 operation=2 version=4 code=0 reason=admitted ord_start_ns=9723000000 ord_end_ns=10523000000 next_free_ns=0 ord_inflight=1 cap_c=2 cap_k=2 bg=0
+EBAR_DL event=F1_IDENTITY_RESERVED t_ns=9723000000 session=9144464858010018104 ue=12 assoc=5 du=78 operation=2 version=4 code=0 reason=ordinary identity_used=1 identity_reserved=0 identity_max=40
+  ok   different UE still enters F1 path
+EBAR_DL event=RELEASE_EVIDENCE_IGNORED ue=11 assoc=5 du=77 cookie=1 reason=stale_cookie
+EBAR_R5_CU event=REL_EVIDENCE_ROUTED t_ns=9723000000 ue=11 assoc=5 assoc_epoch=1 du_ue=77 tracked=1 cookie=1 claim_certified=0 branch=stale_cookie_ignored rc=0
+  ok   old completion cannot release new UE owner
+EBAR_DL event=ORDINARY_RELEASED t_ns=9723000000 session=9144464858010018104 ue=12 context=9223372036854779908 handle=13 operation=2 version=4 code=0 reason=release_complete ord_start_ns=9723000000 ord_end_ns=10523000000 next_free_ns=0 ord_inflight=0 cap_c=2 cap_k=2 bg=0
+EBAR_R5_CU event=REL_EVIDENCE_ROUTED t_ns=9723000000 ue=12 assoc=5 assoc_epoch=1 du_ue=78 tracked=1 cookie=2 claim_certified=0 branch=ordinary_release rc=0
+EBAR_DL event=F1_IDENTITY_COLLECTED cookie=2 retained=0
+  ok   healthy subsequent owner completes normally
+-- ISO09 already isolated failure, then a later qualification change fails that task, account open
+EBAR_V8 DISPOSAL_POLICY enabled=0 scope=network_side_cuup
+EBAR_DL event=TASK_ISOLATION_POLICY t_ns=9723000000 enabled=1 unknown_release=infinite_claim validation=all_commitments failed_context=fenced recovery=none
+EBAR_DL event=REESTABLISH_POLICY t_ns=9723000000 reestablishment=requalify
+EBAR_DL event=XN_TAKEOVER_POLICY t_ns=9723000000 enabled=0 vertical_switch=0 preparation_hold_ms=775 rollback=off settlement=xn_release pairs=off
+EBAR_DL event=ARMED_FAILURE_POLICY t_ns=9723000000 enabled=0 collect=never nh_outside_account=build7 source_release=at_arrival
+EBAR_R event=RETIRE_POLICY t_ns=9723000000 enabled=0 requires_task_isolation=1 t_ret_ms=2000 settlement=certificate
+EBAR_R event=RETIRE_MODE t_ns=9723000000 mode=L3 cross_association_settlement=reset_ack
+EBAR_R event=RETIRE_ORDINARY_POLICY t_ns=9723000000 enabled=0 requires_retire=1 trigger=ordinary_timeout action=core_release_plus_du_release
+EBAR_R event=RETIRE_ORDINARY_RETURN_POLICY t_ns=9723000000 enabled=0 requires_retire_ordinary=1 action=route_booking_release_on_live_cookie evidence=du_release_complete
+EBAR_R event=T7_FIX_POLICY t_ns=9723000000 enabled=0 never_dispatched=execution_failed_no_claim qualification_instance=off
+EBAR_R event=SC_INSTANCE_POLICY t_ns=9723000000 enabled=0 instance=samecell_exchange_context gnb_du_id=recorded_at_query requires=release_table
+EBAR_R event=RS_AGE_FLOOR_POLICY t_ns=9723000000 enabled=0 floor_ms=2000
+EBAR_R event=RELEASE_STATE_POLICY t_ns=9723000000 enabled=0 key=ue_object+association_epoch+du_ue_id evidence=release_complete_of_recorded_command
+EBAR_DL event=RELEASE_RESUME_POLICY t_ns=9723000000 enabled=0 trigger=attributed_release check=all_claims hard_stop=sticky failed_record=retained
+EBAR_DL event=ORDINARY_ISOLATION_POLICY t_ns=9723000000 enabled=1 unknown_release=infinite_claim validation=all_commitments
+EBAR_DL event=ROLLBACK_GATE t_ns=9723000000 compiled_in=0 corpus=16 eligible_points=1 permitted_points=0 selfcheck=1
+EBAR_DL event=ENABLED t_ns=9723000000 session=4723938832707690317 ue=0 context=0 handle=0 operation=0 version=0 code=0 phase=-1 due_ns=0 exposure_ns=0 endpoint_deadline_ns=0 local=0 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=2 bg=0 carrier=0 generation=0 ncc=-1
+  ok   both configured isolation flags active
+EBAR_DL event=PREPARED t_ns=9723000000 session=4723938832707690317 ue=11 context=4098 handle=4097 operation=4099 version=0 code=0 phase=0 due_ns=0 exposure_ns=9723000000 endpoint_deadline_ns=12823000000 local=0 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=2 bg=0 carrier=3 generation=0 ncc=0
+EBAR_DL event=F1_IDENTITY_RESERVE_TAKEN t_ns=9723000000 session=4723938832707690317 ue=11 assoc=5 du=77 operation=4099 version=0 code=0 reason=qualified_admission identity_used=0 identity_reserved=1 identity_max=40
+EBAR_DL event=ARMED t_ns=9723000000 session=4723938832707690317 ue=11 context=4098 handle=4097 operation=4099 version=1 code=0 phase=1 due_ns=10123000000 exposure_ns=9723000000 endpoint_deadline_ns=12823000000 local=1 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=2 bg=0 carrier=3 generation=0 ncc=0
+EBAR_DL event=MOVE_FIRST_POLICY t_ns=9723000000 session=4723938832707690317 ue=11 context=4098 handle=4097 operation=4099 version=1 code=0 phase=1 due_ns=10123000000 exposure_ns=9723000000 endpoint_deadline_ns=12823000000 local=1 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=2 bg=0 carrier=3 generation=0 ncc=0
+EBAR_DL event=PREPARED t_ns=9723000000 session=4723938832707690317 ue=12 context=4101 handle=4100 operation=4102 version=1 code=0 phase=0 due_ns=0 exposure_ns=9723000000 endpoint_deadline_ns=12823000000 local=0 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=2 bg=0 carrier=3 generation=0 ncc=0
+EBAR_DL event=F1_IDENTITY_RESERVE_TAKEN t_ns=9723000000 session=4723938832707690317 ue=12 assoc=5 du=78 operation=4102 version=1 code=0 reason=qualified_admission identity_used=0 identity_reserved=2 identity_max=40
+EBAR_DL event=ARMED t_ns=9723000000 session=4723938832707690317 ue=12 context=4101 handle=4100 operation=4102 version=2 code=0 phase=1 due_ns=11323000000 exposure_ns=9723000000 endpoint_deadline_ns=12823000000 local=1 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=2 bg=0 carrier=3 generation=0 ncc=0
+EBAR_DL event=MOVE_FIRST_POLICY t_ns=9723000000 session=4723938832707690317 ue=12 context=4101 handle=4100 operation=4102 version=2 code=0 phase=1 due_ns=11323000000 exposure_ns=9723000000 endpoint_deadline_ns=12823000000 local=1 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=2 bg=0 carrier=3 generation=0 ncc=0
+EBAR_DL event=FALLBACK_AUTHORIZED t_ns=10123000000 session=4723938832707690317 ue=11 context=4098 handle=4097 operation=4099 version=2 code=0 phase=2 due_ns=10123000000 exposure_ns=9723000000 endpoint_deadline_ns=12823000000 local=1 ride=0 held=1 confirmed=0 ticket=0 cap_c=2 cap_k=2 bg=0 carrier=3 generation=0 ncc=0
+EBAR_DL event=F1_IDENTITY_RESERVE_RELEASED t_ns=10123000000 session=4723938832707690317 ue=11 assoc=5 du=77 operation=4099 version=2 code=0 reason=samecell_dispatch identity_used=0 identity_reserved=1 identity_max=40
+EBAR_DL event=RRC_SENT_BOUND t_ns=10123000000 session=4723938832707690317 ue=11 context=4098 handle=4097 operation=4099 version=2 code=0 phase=2 due_ns=10123000000 exposure_ns=9723000000 endpoint_deadline_ns=12823000000 local=1 ride=0 held=1 confirmed=0 ticket=0 cap_c=2 cap_k=2 bg=0 carrier=3 generation=0 ncc=0
+EBAR_DL event=KEY_CONFIRMED t_ns=10123000000 session=4723938832707690317 ue=11 context=4098 handle=4097 operation=4099 version=2 code=0 phase=2 due_ns=10123000000 exposure_ns=9723000000 endpoint_deadline_ns=12823000000 local=1 ride=0 held=1 confirmed=1 ticket=0 cap_c=2 cap_k=2 bg=0 carrier=3 generation=0 ncc=0
+EBAR_DL event=OBLIGATION_FAILED t_ns=10924000000 session=4723938832707690317 ue=11 context=4098 handle=4097 operation=4099 version=3 code=6 phase=4 due_ns=10123000000 exposure_ns=9723000000 endpoint_deadline_ns=12823000000 local=1 ride=0 obligation_held=1 confirmed=1 ticket=0 cap_c=2 cap_k=2 bg=0 carrier=3 generation=0 ncc=0 reported_on_break_edge=0 condition_at_report=occupancy_overrun source_release=checked_now ledger_broken=0 failure_scope=task holding_unknown=1
+  ok   first failure isolated before later stop
+  ok   first terminal and source action observed once
+EBAR_DL event=SECURITY_QUALIFICATION_CHANGED t_ns=10924000000 session=4723938832707690317 ue=12 context=4101 handle=4100 operation=4102 version=4 code=6 phase=4 due_ns=11323000000 exposure_ns=9723000000 endpoint_deadline_ns=12823000000 local=1 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=2 bg=0 carrier=3 generation=0 ncc=0
+EBAR_DL event=OBLIGATION_FAILED t_ns=10924000000 session=4723938832707690317 ue=12 context=4101 handle=4100 operation=4102 version=4 code=6 phase=4 due_ns=11323000000 exposure_ns=9723000000 endpoint_deadline_ns=12823000000 local=1 ride=0 obligation_held=0 confirmed=0 ticket=0 cap_c=2 cap_k=2 bg=0 carrier=3 generation=0 ncc=0 reported_on_break_edge=0 condition_at_report=armed_invalidated source_release=checked_now ledger_broken=0 failure_scope=task holding_unknown=0
+  ok   later qualification change fails that task, account open
+  ok   later failure must not re-notify prior task
+  ok   later failure must not repeat prior source cleanup
+EBAR_DL event=F1_IDENTITY_RESERVE_RELEASED t_ns=10924000000 session=4723938832707690317 ue=12 assoc=-1 du=0 operation=4102 version=4 code=0 reason=obligation_failed identity_used=0 identity_reserved=0 identity_max=40
+  ok   subsequent ticks preserve once-only results
+EBAR_DL event=SAMECELL_RESOURCES_RETIRED t_ns=10924000000 session=4723938832707690317 ue=11 context=4098 handle=4097 operation=4099 version=5 code=3 phase=4 due_ns=10123000000 exposure_ns=9723000000 endpoint_deadline_ns=12823000000 local=1 ride=0 held=0 confirmed=1 ticket=0 cap_c=2 cap_k=2 bg=0 carrier=3 generation=0 ncc=0
+  ok   true late retirement accepted, account open
+-- ISO08 invalid configuration fails closed
+EBAR_DL event=ENABLED_REJECT_TASK_ISOLATION t_ns=10924000000 session=5610859488945883414 ue=0 context=0 handle=0 operation=0 version=0 code=2 phase=-1 due_ns=0 exposure_ns=0 endpoint_deadline_ns=0 local=0 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=2 bg=0 carrier=0 generation=0 ncc=-1
+  ok   invalid opt-in cannot silently alter failure policy
+EBAR_V8 DISPOSAL_POLICY enabled=0 scope=network_side_cuup
+EBAR_DL event=TASK_ISOLATION_POLICY t_ns=10924000000 enabled=0 unknown_release=infinite_claim validation=all_commitments failed_context=fenced recovery=none
+EBAR_DL event=REESTABLISH_POLICY t_ns=10924000000 reestablishment=requalify
+EBAR_DL event=XN_TAKEOVER_POLICY t_ns=10924000000 enabled=0 vertical_switch=0 preparation_hold_ms=775 rollback=off settlement=xn_release pairs=off
+EBAR_DL event=ARMED_FAILURE_POLICY t_ns=10924000000 enabled=0 collect=never nh_outside_account=build7 source_release=at_arrival
+EBAR_R event=RETIRE_POLICY t_ns=10924000000 enabled=0 requires_task_isolation=1 t_ret_ms=2000 settlement=certificate
+EBAR_R event=RETIRE_MODE t_ns=10924000000 mode=L3 cross_association_settlement=reset_ack
+EBAR_R event=RETIRE_ORDINARY_POLICY t_ns=10924000000 enabled=0 requires_retire=1 trigger=ordinary_timeout action=core_release_plus_du_release
+EBAR_R event=RETIRE_ORDINARY_RETURN_POLICY t_ns=10924000000 enabled=0 requires_retire_ordinary=1 action=route_booking_release_on_live_cookie evidence=du_release_complete
+EBAR_R event=T7_FIX_POLICY t_ns=10924000000 enabled=0 never_dispatched=execution_failed_no_claim qualification_instance=off
+EBAR_R event=SC_INSTANCE_POLICY t_ns=10924000000 enabled=0 instance=samecell_exchange_context gnb_du_id=recorded_at_query requires=release_table
+EBAR_R event=RS_AGE_FLOOR_POLICY t_ns=10924000000 enabled=0 floor_ms=2000
+EBAR_R event=RELEASE_STATE_POLICY t_ns=10924000000 enabled=0 key=ue_object+association_epoch+du_ue_id evidence=release_complete_of_recorded_command
+EBAR_DL event=RELEASE_RESUME_POLICY t_ns=10924000000 enabled=0 trigger=attributed_release check=all_claims hard_stop=sticky failed_record=retained
+EBAR_DL event=ORDINARY_ISOLATION_POLICY t_ns=10924000000 enabled=0 unknown_release=infinite_claim validation=all_commitments
+EBAR_DL event=ROLLBACK_GATE t_ns=10924000000 compiled_in=0 corpus=16 eligible_points=1 permitted_points=0 selfcheck=1
+EBAR_DL event=ENABLED t_ns=10924000000 session=13533995819808219716 ue=0 context=0 handle=0 operation=0 version=0 code=0 phase=-1 due_ns=0 exposure_ns=0 endpoint_deadline_ns=0 local=0 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=2 bg=0 carrier=0 generation=0 ncc=-1
+  ok   omitted option preserves old task policy
+TASK_CONTAINMENT_ADAPTER cases=9 checks=88 failures=0

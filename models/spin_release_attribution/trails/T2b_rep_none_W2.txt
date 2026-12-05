@@ -1,0 +1,15 @@
+# T2b_rep_none_W2  violated 0  shortest (BFS) trail, 13 protocol steps
+# config: {"CHK": 6, "DUDELAY": 0, "DUL": 0, "HOREL": 0, "ICAP": 3, "MAXF": 2, "MAXG": 4, "NCAN": 1, "NCLOSE": 1, "NHO": 3, "NREP": 1, "NU": 1, "NUNT": 1, "QCAP": 3, "TR": 3, "UNK": 1}
+ 1 rrc attach ue=0 du=0 inst=1
+ 2 f1 send SetupReq ue=0 du=0 inst=1 alive=1
+ 3 du0 setup inst=1 duid=0
+ 4 rrc SetupResp inst=1 duid=0
+ 5 rrc untracked_release ue=0 inst=1 duid=0 verdict=2
+ 6 f1 send RelCmd ue=0 du=0 duid=0 cookie=0 (meant inst=1) verdict=2 alive=1
+ 7 rrc attach ue=0 du=0 inst=2
+ 8 du0 release inst=1 duid=0 -> RelCompl(ue=0,duid=0) answers cookie=0
+ 9 f1 send SetupReq ue=0 du=0 inst=2 alive=1
+10 du0 setup inst=2 duid=0
+11 rrc SetupResp inst=2 duid=0
+12 rrc dispatch ue=0 src_inst=2 du=0 duid=0 begin_cookie=1 used_cookie=1 tgt_inst=3
+13 f1 recv RelCompl(ue=0,duid=0) from du0 [ghost: released inst=1, answers cookie=0] tracked=1 accepted=0 entry_cookie=1 entry_inst=2

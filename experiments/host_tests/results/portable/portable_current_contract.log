@@ -1,0 +1,503 @@
+EBAR_V8 DISPOSAL_POLICY enabled=0 scope=network_side_cuup
+EBAR_DL event=TASK_ISOLATION_POLICY t_ns=900000000 enabled=1 unknown_release=infinite_claim validation=all_commitments failed_context=fenced recovery=none
+EBAR_DL event=REESTABLISH_POLICY t_ns=900000000 reestablishment=requalify
+EBAR_DL event=XN_TAKEOVER_POLICY t_ns=900000000 enabled=0 vertical_switch=0 preparation_hold_ms=775 rollback=off settlement=xn_release pairs=off
+EBAR_DL event=ARMED_FAILURE_POLICY t_ns=900000000 enabled=0 collect=never nh_outside_account=build7 source_release=at_arrival
+EBAR_R event=RETIRE_POLICY t_ns=900000000 enabled=0 requires_task_isolation=1 t_ret_ms=2000 settlement=certificate
+EBAR_R event=RETIRE_MODE t_ns=900000000 mode=L3 cross_association_settlement=reset_ack
+EBAR_R event=RETIRE_ORDINARY_POLICY t_ns=900000000 enabled=0 requires_retire=1 trigger=ordinary_timeout action=core_release_plus_du_release
+EBAR_R event=RETIRE_ORDINARY_RETURN_POLICY t_ns=900000000 enabled=0 requires_retire_ordinary=1 action=route_booking_release_on_live_cookie evidence=du_release_complete
+EBAR_R event=T7_FIX_POLICY t_ns=900000000 enabled=0 never_dispatched=execution_failed_no_claim qualification_instance=off
+EBAR_R event=SC_INSTANCE_POLICY t_ns=900000000 enabled=0 instance=samecell_exchange_context gnb_du_id=recorded_at_query requires=release_table
+EBAR_R event=RS_AGE_FLOOR_POLICY t_ns=900000000 enabled=0 floor_ms=2000
+EBAR_R event=RELEASE_STATE_POLICY t_ns=900000000 enabled=0 key=ue_object+association_epoch+du_ue_id evidence=release_complete_of_recorded_command
+EBAR_DL event=RELEASE_RESUME_POLICY t_ns=900000000 enabled=0 trigger=attributed_release check=all_claims hard_stop=sticky failed_record=retained
+EBAR_DL event=ORDINARY_ISOLATION_POLICY t_ns=900000000 enabled=1 unknown_release=infinite_claim validation=all_commitments
+EBAR_DL event=ROLLBACK_GATE t_ns=900000000 compiled_in=0 corpus=16 eligible_points=1 permitted_points=0 selfcheck=1
+EBAR_ROOM event=POLICY t_ns=900000000 enabled=0 switch=OAI_EBAR_T_NO_MAKE_ROOM
+EBAR_DL event=ENABLED t_ns=900000000 session=7309854403029300830 ue=0 context=0 handle=0 operation=0 version=0 code=0 phase=-1 due_ns=0 exposure_ns=0 endpoint_deadline_ns=0 local=0 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=0 generation=0 ncc=-1
+EBAR_DL event=PREPARED t_ns=900000000 session=7309854403029300830 ue=11 context=4098 handle=4097 operation=4099 version=0 code=0 phase=0 due_ns=0 exposure_ns=900000000 endpoint_deadline_ns=4000000000 local=0 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=0 ncc=0
+EBAR_DL event=F1_IDENTITY_RESERVE_TAKEN t_ns=900000000 session=7309854403029300830 ue=11 assoc=5 du=77 operation=4099 version=0 code=0 reason=qualified_admission identity_used=0 identity_reserved=1 identity_max=40
+EBAR_DL event=ARMED t_ns=900000000 session=7309854403029300830 ue=11 context=4098 handle=4097 operation=4099 version=1 code=0 phase=1 due_ns=2900000000 exposure_ns=900000000 endpoint_deadline_ns=4000000000 local=1 ride=1 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=0 ncc=0
+EBAR_DL event=MOVE_FIRST_POLICY t_ns=900000000 session=7309854403029300830 ue=11 context=4098 handle=4097 operation=4099 version=1 code=0 phase=1 due_ns=2900000000 exposure_ns=900000000 endpoint_deadline_ns=4000000000 local=1 ride=1 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=0 ncc=0
+EBAR_DL event=PREPARED t_ns=900000000 session=7309854403029300830 ue=22 context=4101 handle=4100 operation=4102 version=1 code=0 phase=0 due_ns=0 exposure_ns=900000000 endpoint_deadline_ns=4000000000 local=0 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=0 ncc=0
+EBAR_DL event=F1_IDENTITY_RESERVE_TAKEN t_ns=900000000 session=7309854403029300830 ue=22 assoc=5 du=78 operation=4102 version=1 code=0 reason=qualified_admission identity_used=0 identity_reserved=2 identity_max=40
+EBAR_DL event=ARMED t_ns=900000000 session=7309854403029300830 ue=22 context=4101 handle=4100 operation=4102 version=2 code=0 phase=1 due_ns=1800000000 exposure_ns=900000000 endpoint_deadline_ns=4000000000 local=1 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=0 ncc=0
+EBAR_DL event=MOVE_FIRST_POLICY t_ns=900000000 session=7309854403029300830 ue=22 context=4101 handle=4100 operation=4102 version=2 code=0 phase=1 due_ns=1800000000 exposure_ns=900000000 endpoint_deadline_ns=4000000000 local=1 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=0 ncc=0
+  ok   two independent accepted tasks
+EBAR_RIDE_CHECK ue=11 operation=4099 stage=resource passed=0 code=5 t_ns=1300000000 cap_k=1 cap_c=2
+EBAR_DL event=ORDINARY_HO_REFUSED_SOURCE_LOCK t_ns=1300000000 session=7309854403029300830 ue=11 context=4098 handle=4097 operation=4099 version=2 code=8 phase=1 due_ns=2900000000 exposure_ns=900000000 endpoint_deadline_ns=4000000000 local=1 ride=1 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=0 ncc=0
+  ok   reject replacement against other future reservation; retain fallback
+EBAR_DL event=FALLBACK_AUTHORIZED t_ns=1800000000 session=7309854403029300830 ue=22 context=4101 handle=4100 operation=4102 version=2 code=0 phase=2 due_ns=1800000000 exposure_ns=900000000 endpoint_deadline_ns=4000000000 local=1 ride=0 held=1 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=0 ncc=0
+EBAR_DL event=F1_IDENTITY_RESERVE_RELEASED t_ns=1800000000 session=7309854403029300830 ue=22 assoc=5 du=78 operation=4102 version=2 code=0 reason=samecell_dispatch identity_used=0 identity_reserved=1 identity_max=40
+EBAR_DL event=RRC_SENT_BOUND t_ns=2000000000 session=7309854403029300830 ue=22 context=4101 handle=4100 operation=4102 version=2 code=0 phase=2 due_ns=1800000000 exposure_ns=900000000 endpoint_deadline_ns=4000000000 local=1 ride=0 held=1 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=0 ncc=0
+EBAR_DL event=KEY_CONFIRMED t_ns=2000000000 session=7309854403029300830 ue=22 context=4101 handle=4100 operation=4102 version=2 code=0 phase=2 due_ns=1800000000 exposure_ns=900000000 endpoint_deadline_ns=4000000000 local=1 ride=0 held=1 confirmed=1 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=0 ncc=0
+EBAR_DL event=SAMECELL_RESOURCES_RETIRED t_ns=2020000000 session=7309854403029300830 ue=22 context=4101 handle=4100 operation=4102 version=2 code=0 phase=3 due_ns=1800000000 exposure_ns=900000000 endpoint_deadline_ns=4000000000 local=1 ride=0 held=0 confirmed=1 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=0 ncc=0
+  ok   other task confirms and retires
+EBAR_DL event=FALLBACK_AUTHORIZED t_ns=2900000000 session=7309854403029300830 ue=11 context=4098 handle=4097 operation=4099 version=2 code=0 phase=2 due_ns=2900000000 exposure_ns=900000000 endpoint_deadline_ns=4000000000 local=1 ride=1 held=1 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=0 ncc=0
+EBAR_DL event=F1_IDENTITY_RESERVE_RELEASED t_ns=2900000000 session=7309854403029300830 ue=11 assoc=5 du=77 operation=4099 version=2 code=0 reason=samecell_dispatch identity_used=0 identity_reserved=0 identity_max=40
+EBAR_DL event=RRC_SENT_BOUND t_ns=3100000000 session=7309854403029300830 ue=11 context=4098 handle=4097 operation=4099 version=2 code=0 phase=2 due_ns=2900000000 exposure_ns=900000000 endpoint_deadline_ns=4000000000 local=1 ride=1 held=1 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=0 ncc=0
+EBAR_DL event=KEY_CONFIRMED t_ns=3100000000 session=7309854403029300830 ue=11 context=4098 handle=4097 operation=4099 version=2 code=0 phase=2 due_ns=2900000000 exposure_ns=900000000 endpoint_deadline_ns=4000000000 local=1 ride=1 held=1 confirmed=1 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=0 ncc=0
+EBAR_DL event=SAMECELL_RESOURCES_RETIRED t_ns=3120000000 session=7309854403029300830 ue=11 context=4098 handle=4097 operation=4099 version=2 code=0 phase=3 due_ns=2900000000 exposure_ns=900000000 endpoint_deadline_ns=4000000000 local=1 ride=1 held=0 confirmed=1 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=0 ncc=0
+  ok   original fallback remains executable
+EBAR_V8 DISPOSAL_POLICY enabled=0 scope=network_side_cuup
+EBAR_DL event=TASK_ISOLATION_POLICY t_ns=900000000 enabled=1 unknown_release=infinite_claim validation=all_commitments failed_context=fenced recovery=none
+EBAR_DL event=REESTABLISH_POLICY t_ns=900000000 reestablishment=requalify
+EBAR_DL event=XN_TAKEOVER_POLICY t_ns=900000000 enabled=0 vertical_switch=0 preparation_hold_ms=775 rollback=off settlement=xn_release pairs=off
+EBAR_DL event=ARMED_FAILURE_POLICY t_ns=900000000 enabled=0 collect=never nh_outside_account=build7 source_release=at_arrival
+EBAR_R event=RETIRE_POLICY t_ns=900000000 enabled=0 requires_task_isolation=1 t_ret_ms=2000 settlement=certificate
+EBAR_R event=RETIRE_MODE t_ns=900000000 mode=L3 cross_association_settlement=reset_ack
+EBAR_R event=RETIRE_ORDINARY_POLICY t_ns=900000000 enabled=0 requires_retire=1 trigger=ordinary_timeout action=core_release_plus_du_release
+EBAR_R event=RETIRE_ORDINARY_RETURN_POLICY t_ns=900000000 enabled=0 requires_retire_ordinary=1 action=route_booking_release_on_live_cookie evidence=du_release_complete
+EBAR_R event=T7_FIX_POLICY t_ns=900000000 enabled=0 never_dispatched=execution_failed_no_claim qualification_instance=off
+EBAR_R event=SC_INSTANCE_POLICY t_ns=900000000 enabled=0 instance=samecell_exchange_context gnb_du_id=recorded_at_query requires=release_table
+EBAR_R event=RS_AGE_FLOOR_POLICY t_ns=900000000 enabled=0 floor_ms=2000
+EBAR_R event=RELEASE_STATE_POLICY t_ns=900000000 enabled=0 key=ue_object+association_epoch+du_ue_id evidence=release_complete_of_recorded_command
+EBAR_DL event=RELEASE_RESUME_POLICY t_ns=900000000 enabled=0 trigger=attributed_release check=all_claims hard_stop=sticky failed_record=retained
+EBAR_DL event=ORDINARY_ISOLATION_POLICY t_ns=900000000 enabled=1 unknown_release=infinite_claim validation=all_commitments
+EBAR_DL event=ROLLBACK_GATE t_ns=900000000 compiled_in=0 corpus=16 eligible_points=1 permitted_points=0 selfcheck=1
+EBAR_DL event=ENABLED t_ns=900000000 session=8695635827406319960 ue=0 context=0 handle=0 operation=0 version=0 code=0 phase=-1 due_ns=0 exposure_ns=0 endpoint_deadline_ns=0 local=0 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=0 generation=0 ncc=-1
+EBAR_DL event=PREPARED t_ns=900000000 session=8695635827406319960 ue=11 context=4098 handle=4097 operation=4099 version=0 code=0 phase=0 due_ns=0 exposure_ns=900000000 endpoint_deadline_ns=4000000000 local=0 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=0 ncc=0
+EBAR_DL event=F1_IDENTITY_RESERVE_TAKEN t_ns=900000000 session=8695635827406319960 ue=11 assoc=5 du=77 operation=4099 version=0 code=0 reason=qualified_admission identity_used=0 identity_reserved=1 identity_max=40
+EBAR_DL event=ARMED t_ns=900000000 session=8695635827406319960 ue=11 context=4098 handle=4097 operation=4099 version=1 code=0 phase=1 due_ns=2900000000 exposure_ns=900000000 endpoint_deadline_ns=4000000000 local=1 ride=1 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=0 ncc=0
+EBAR_DL event=MOVE_FIRST_POLICY t_ns=900000000 session=8695635827406319960 ue=11 context=4098 handle=4097 operation=4099 version=1 code=0 phase=1 due_ns=2900000000 exposure_ns=900000000 endpoint_deadline_ns=4000000000 local=1 ride=1 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=0 ncc=0
+EBAR_DL event=PREPARED t_ns=900000000 session=8695635827406319960 ue=22 context=4101 handle=4100 operation=4102 version=1 code=0 phase=0 due_ns=0 exposure_ns=900000000 endpoint_deadline_ns=4000000000 local=0 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=0 ncc=0
+EBAR_DL event=F1_IDENTITY_RESERVE_TAKEN t_ns=900000000 session=8695635827406319960 ue=22 assoc=5 du=78 operation=4102 version=1 code=0 reason=qualified_admission identity_used=0 identity_reserved=2 identity_max=40
+EBAR_DL event=ARMED t_ns=900000000 session=8695635827406319960 ue=22 context=4101 handle=4100 operation=4102 version=2 code=0 phase=1 due_ns=1800000000 exposure_ns=900000000 endpoint_deadline_ns=4000000000 local=1 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=0 ncc=0
+EBAR_DL event=MOVE_FIRST_POLICY t_ns=900000000 session=8695635827406319960 ue=22 context=4101 handle=4100 operation=4102 version=2 code=0 phase=1 due_ns=1800000000 exposure_ns=900000000 endpoint_deadline_ns=4000000000 local=1 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=0 ncc=0
+EBAR_DL event=FALLBACK_AUTHORIZED t_ns=1800000000 session=8695635827406319960 ue=22 context=4101 handle=4100 operation=4102 version=2 code=0 phase=2 due_ns=1800000000 exposure_ns=900000000 endpoint_deadline_ns=4000000000 local=1 ride=0 held=1 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=0 ncc=0
+EBAR_DL event=F1_IDENTITY_RESERVE_RELEASED t_ns=1800000000 session=8695635827406319960 ue=22 assoc=5 du=78 operation=4102 version=2 code=0 reason=samecell_dispatch identity_used=0 identity_reserved=1 identity_max=40
+EBAR_DL event=RRC_SENT_BOUND t_ns=2000000000 session=8695635827406319960 ue=22 context=4101 handle=4100 operation=4102 version=2 code=0 phase=2 due_ns=1800000000 exposure_ns=900000000 endpoint_deadline_ns=4000000000 local=1 ride=0 held=1 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=0 ncc=0
+EBAR_DL event=KEY_CONFIRMED t_ns=2000000000 session=8695635827406319960 ue=22 context=4101 handle=4100 operation=4102 version=2 code=0 phase=2 due_ns=1800000000 exposure_ns=900000000 endpoint_deadline_ns=4000000000 local=1 ride=0 held=1 confirmed=1 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=0 ncc=0
+EBAR_DL event=BUDGET_BROKEN t_ns=2601000000 session=8695635827406319960 ue=22 context=4101 handle=4100 operation=4102 version=3 code=10 phase=4 due_ns=1800000000 exposure_ns=900000000 endpoint_deadline_ns=4000000000 local=1 ride=0 held=1 confirmed=1 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=0 ncc=0
+EBAR_DL event=SOURCE_RELEASE_SKIPPED_OWNER_MISMATCH t_ns=2601000000 session=8695635827406319960 ue=22 context=4101 handle=4100 operation=4102 version=3 code=2 phase=4 due_ns=1800000000 exposure_ns=900000000 endpoint_deadline_ns=4000000000 local=1 ride=0 held=1 confirmed=1 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=0 ncc=0
+EBAR_DL event=OBLIGATION_FAILED t_ns=2601000000 session=8695635827406319960 ue=22 context=4101 handle=4100 operation=4102 version=3 code=10 phase=4 due_ns=1800000000 exposure_ns=900000000 endpoint_deadline_ns=4000000000 local=1 ride=0 obligation_held=1 confirmed=1 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=0 ncc=0 reported_on_break_edge=1 condition_at_report=occupancy_overrun source_release=already_checked ledger_broken=1 failure_scope=ledger holding_unknown=1
+  ok   late owner retains key fact and responsibility
+  ok   unknown tail plus future reservation is infeasible at K1
+EBAR_DL event=AUTHORIZE_REJECTED t_ns=3000000000 session=8695635827406319960 ue=11 context=4098 handle=4097 operation=4099 version=3 code=10 phase=1 due_ns=2900000000 exposure_ns=900000000 endpoint_deadline_ns=4000000000 local=1 ride=1 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=0 ncc=0
+EBAR_DL event=OBLIGATION_FAILED t_ns=3000000000 session=8695635827406319960 ue=11 context=4098 handle=4097 operation=4099 version=4 code=10 phase=4 due_ns=2900000000 exposure_ns=900000000 endpoint_deadline_ns=4000000000 local=1 ride=1 obligation_held=0 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=0 ncc=0 reported_on_break_edge=0 condition_at_report=armed_past_due_jitter source_release=checked_now ledger_broken=1 failure_scope=ledger holding_unknown=0
+EBAR_DL event=SOURCE_RELEASE_SKIPPED_OWNER_MISMATCH t_ns=3000000000 session=8695635827406319960 ue=11 context=4098 handle=4097 operation=4099 version=4 code=2 phase=4 due_ns=2900000000 exposure_ns=900000000 endpoint_deadline_ns=4000000000 local=1 ride=1 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=0 ncc=0
+  ok   other task cannot authorize over unknown tail
+EBAR_DL event=SAMECELL_RESOURCES_RETIRED t_ns=3000000000 session=8695635827406319960 ue=22 context=4101 handle=4100 operation=4102 version=5 code=10 phase=4 due_ns=1800000000 exposure_ns=900000000 endpoint_deadline_ns=4000000000 local=1 ride=0 held=0 confirmed=1 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=0 ncc=0
+  ok   real late retirement discharges own holding without silent reopening
+EBAR_V8 DISPOSAL_POLICY enabled=0 scope=network_side_cuup
+EBAR_DL event=TASK_ISOLATION_POLICY t_ns=900000000 enabled=1 unknown_release=infinite_claim validation=all_commitments failed_context=fenced recovery=none
+EBAR_DL event=REESTABLISH_POLICY t_ns=900000000 reestablishment=requalify
+EBAR_DL event=XN_TAKEOVER_POLICY t_ns=900000000 enabled=0 vertical_switch=0 preparation_hold_ms=775 rollback=off settlement=xn_release pairs=off
+EBAR_DL event=ARMED_FAILURE_POLICY t_ns=900000000 enabled=0 collect=never nh_outside_account=build7 source_release=at_arrival
+EBAR_R event=RETIRE_POLICY t_ns=900000000 enabled=0 requires_task_isolation=1 t_ret_ms=2000 settlement=certificate
+EBAR_R event=RETIRE_MODE t_ns=900000000 mode=L3 cross_association_settlement=reset_ack
+EBAR_R event=RETIRE_ORDINARY_POLICY t_ns=900000000 enabled=0 requires_retire=1 trigger=ordinary_timeout action=core_release_plus_du_release
+EBAR_R event=RETIRE_ORDINARY_RETURN_POLICY t_ns=900000000 enabled=0 requires_retire_ordinary=1 action=route_booking_release_on_live_cookie evidence=du_release_complete
+EBAR_R event=T7_FIX_POLICY t_ns=900000000 enabled=0 never_dispatched=execution_failed_no_claim qualification_instance=off
+EBAR_R event=SC_INSTANCE_POLICY t_ns=900000000 enabled=0 instance=samecell_exchange_context gnb_du_id=recorded_at_query requires=release_table
+EBAR_R event=RS_AGE_FLOOR_POLICY t_ns=900000000 enabled=0 floor_ms=2000
+EBAR_R event=RELEASE_STATE_POLICY t_ns=900000000 enabled=0 key=ue_object+association_epoch+du_ue_id evidence=release_complete_of_recorded_command
+EBAR_DL event=RELEASE_RESUME_POLICY t_ns=900000000 enabled=0 trigger=attributed_release check=all_claims hard_stop=sticky failed_record=retained
+EBAR_DL event=ORDINARY_ISOLATION_POLICY t_ns=900000000 enabled=1 unknown_release=infinite_claim validation=all_commitments
+EBAR_DL event=ROLLBACK_GATE t_ns=900000000 compiled_in=0 corpus=16 eligible_points=1 permitted_points=0 selfcheck=1
+EBAR_DL event=ENABLED t_ns=900000000 session=2735296858898483442 ue=0 context=0 handle=0 operation=0 version=0 code=0 phase=-1 due_ns=0 exposure_ns=0 endpoint_deadline_ns=0 local=0 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=2 bg=0 carrier=0 generation=0 ncc=-1
+EBAR_DL event=PREPARED t_ns=900000000 session=2735296858898483442 ue=11 context=4098 handle=4097 operation=4099 version=0 code=0 phase=0 due_ns=0 exposure_ns=900000000 endpoint_deadline_ns=4000000000 local=0 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=2 bg=0 carrier=3 generation=0 ncc=0
+EBAR_DL event=F1_IDENTITY_RESERVE_TAKEN t_ns=900000000 session=2735296858898483442 ue=11 assoc=5 du=77 operation=4099 version=0 code=0 reason=qualified_admission identity_used=0 identity_reserved=1 identity_max=40
+EBAR_DL event=ARMED t_ns=900000000 session=2735296858898483442 ue=11 context=4098 handle=4097 operation=4099 version=1 code=0 phase=1 due_ns=2600000000 exposure_ns=900000000 endpoint_deadline_ns=4000000000 local=1 ride=1 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=2 bg=0 carrier=3 generation=0 ncc=0
+EBAR_DL event=MOVE_FIRST_POLICY t_ns=900000000 session=2735296858898483442 ue=11 context=4098 handle=4097 operation=4099 version=1 code=0 phase=1 due_ns=2600000000 exposure_ns=900000000 endpoint_deadline_ns=4000000000 local=1 ride=1 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=2 bg=0 carrier=3 generation=0 ncc=0
+EBAR_DL event=F1_REQUEST_REFUSED ue=11 target_cell=300 reason=cell_missing
+  ok   precommit unqualified route leaves fallback
+EBAR_V8 DISPOSAL_POLICY enabled=0 scope=network_side_cuup
+EBAR_DL event=TASK_ISOLATION_POLICY t_ns=900000000 enabled=1 unknown_release=infinite_claim validation=all_commitments failed_context=fenced recovery=none
+EBAR_DL event=REESTABLISH_POLICY t_ns=900000000 reestablishment=requalify
+EBAR_DL event=XN_TAKEOVER_POLICY t_ns=900000000 enabled=0 vertical_switch=0 preparation_hold_ms=775 rollback=off settlement=xn_release pairs=off
+EBAR_DL event=ARMED_FAILURE_POLICY t_ns=900000000 enabled=0 collect=never nh_outside_account=build7 source_release=at_arrival
+EBAR_R event=RETIRE_POLICY t_ns=900000000 enabled=0 requires_task_isolation=1 t_ret_ms=2000 settlement=certificate
+EBAR_R event=RETIRE_MODE t_ns=900000000 mode=L3 cross_association_settlement=reset_ack
+EBAR_R event=RETIRE_ORDINARY_POLICY t_ns=900000000 enabled=0 requires_retire=1 trigger=ordinary_timeout action=core_release_plus_du_release
+EBAR_R event=RETIRE_ORDINARY_RETURN_POLICY t_ns=900000000 enabled=0 requires_retire_ordinary=1 action=route_booking_release_on_live_cookie evidence=du_release_complete
+EBAR_R event=T7_FIX_POLICY t_ns=900000000 enabled=0 never_dispatched=execution_failed_no_claim qualification_instance=off
+EBAR_R event=SC_INSTANCE_POLICY t_ns=900000000 enabled=0 instance=samecell_exchange_context gnb_du_id=recorded_at_query requires=release_table
+EBAR_R event=RS_AGE_FLOOR_POLICY t_ns=900000000 enabled=0 floor_ms=2000
+EBAR_R event=RELEASE_STATE_POLICY t_ns=900000000 enabled=0 key=ue_object+association_epoch+du_ue_id evidence=release_complete_of_recorded_command
+EBAR_DL event=RELEASE_RESUME_POLICY t_ns=900000000 enabled=0 trigger=attributed_release check=all_claims hard_stop=sticky failed_record=retained
+EBAR_DL event=ORDINARY_ISOLATION_POLICY t_ns=900000000 enabled=1 unknown_release=infinite_claim validation=all_commitments
+EBAR_DL event=ROLLBACK_GATE t_ns=900000000 compiled_in=0 corpus=16 eligible_points=1 permitted_points=0 selfcheck=1
+EBAR_DL event=ENABLED t_ns=900000000 session=10327914992201693335 ue=0 context=0 handle=0 operation=0 version=0 code=0 phase=-1 due_ns=0 exposure_ns=0 endpoint_deadline_ns=0 local=0 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=2 bg=0 carrier=0 generation=0 ncc=-1
+EBAR_DL event=PREPARED t_ns=900000000 session=10327914992201693335 ue=11 context=4098 handle=4097 operation=4099 version=0 code=0 phase=0 due_ns=0 exposure_ns=900000000 endpoint_deadline_ns=4000000000 local=0 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=2 bg=0 carrier=3 generation=0 ncc=0
+EBAR_DL event=F1_IDENTITY_RESERVE_TAKEN t_ns=900000000 session=10327914992201693335 ue=11 assoc=5 du=77 operation=4099 version=0 code=0 reason=qualified_admission identity_used=0 identity_reserved=1 identity_max=40
+EBAR_DL event=ARMED t_ns=900000000 session=10327914992201693335 ue=11 context=4098 handle=4097 operation=4099 version=1 code=0 phase=1 due_ns=2600000000 exposure_ns=900000000 endpoint_deadline_ns=4000000000 local=1 ride=1 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=2 bg=0 carrier=3 generation=0 ncc=0
+EBAR_DL event=MOVE_FIRST_POLICY t_ns=900000000 session=10327914992201693335 ue=11 context=4098 handle=4097 operation=4099 version=1 code=0 phase=1 due_ns=2600000000 exposure_ns=900000000 endpoint_deadline_ns=4000000000 local=1 ride=1 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=2 bg=0 carrier=3 generation=0 ncc=0
+EBAR_RIDE_CHECK ue=11 operation=4099 stage=resource passed=1 code=0 t_ns=1300000000 cap_k=2 cap_c=2
+EBAR_DL event=OPPORTUNITY_AUTHORIZED t_ns=1300000000 session=10327914992201693335 ue=11 context=4098 handle=4097 operation=4099 version=1 code=0 phase=2 due_ns=2600000000 exposure_ns=900000000 endpoint_deadline_ns=4000000000 local=1 ride=1 held=1 confirmed=0 ticket=0 cap_c=2 cap_k=2 bg=0 carrier=3 generation=0 ncc=0
+EBAR_DL event=F1_ROUTE_DISPATCH ue=11 source_cell=100 target_cell=300 ride=1
+EBAR_DL event=F1_IDENTITY_RESERVED t_ns=1300000000 session=10327914992201693335 ue=11 assoc=5 du=77 operation=4099 version=1 code=0 reason=obligation_reserved identity_used=1 identity_reserved=0 identity_max=40
+EBAR_DL event=ORDINARY_HO_RIDE t_ns=1300000000 session=10327914992201693335 ue=11 context=4098 handle=4097 operation=4099 version=1 code=0 phase=2 due_ns=2600000000 exposure_ns=900000000 endpoint_deadline_ns=4000000000 local=1 ride=1 held=1 confirmed=0 ticket=0 cap_c=2 cap_k=2 bg=0 carrier=3 generation=0 ncc=0
+  ok   real common entry commits one F1 consumer
+EBAR_DL event=OBLIGATION_FAILED t_ns=2101000000 session=10327914992201693335 ue=11 context=4098 handle=4097 operation=4099 version=2 code=6 phase=4 due_ns=2600000000 exposure_ns=900000000 endpoint_deadline_ns=4000000000 local=1 ride=1 obligation_held=1 confirmed=0 ticket=0 cap_c=2 cap_k=2 bg=0 carrier=3 generation=0 ncc=0 reported_on_break_edge=0 condition_at_report=occupancy_overrun source_release=checked_now ledger_broken=0 failure_scope=task holding_unknown=1
+EBAR_DL event=SOURCE_RELEASE_SKIPPED_OWNER_MISMATCH t_ns=2101000000 session=10327914992201693335 ue=11 context=4098 handle=4097 operation=4099 version=2 code=2 phase=4 due_ns=2600000000 exposure_ns=900000000 endpoint_deadline_ns=4000000000 local=1 ride=1 held=1 confirmed=0 ticket=0 cap_c=2 cap_k=2 bg=0 carrier=3 generation=0 ncc=0
+  ok   unconfirmed consumed procedure fails before endpoint with owner retained
+  ok   no second activation or unsafe restoration after submitted consumer failure
+EBAR_DL event=RELEASE_REQUESTED t_ns=2600000000 session=10327914992201693335 ue=11 context=4098 handle=4097 operation=4099 version=2 code=0 phase=4 due_ns=2600000000 exposure_ns=900000000 endpoint_deadline_ns=4000000000 local=1 ride=1 held=1 confirmed=0 ticket=0 cap_c=2 cap_k=2 bg=0 carrier=3 generation=0 ncc=0
+EBAR_DL event=RESOURCE_RELEASED t_ns=2600000000 session=10327914992201693335 ue=11 context=4098 handle=4097 operation=4099 version=3 code=3 phase=4 due_ns=2600000000 exposure_ns=900000000 endpoint_deadline_ns=4000000000 local=1 ride=1 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=2 bg=0 carrier=3 generation=0 ncc=0
+EBAR_R5_CU event=REL_EVIDENCE_ROUTED t_ns=2600000000 ue=11 assoc=5 assoc_epoch=1 du_ue=77 tracked=1 cookie=1 claim_certified=0 branch=obligation_release rc=3
+EBAR_DL event=F1_IDENTITY_COLLECTED cookie=1 retained=0
+  ok   attributed release cannot convert failed key to success
+CONTRACT_CHECKS checks=13 failures=0
+PHASE,ED,-1,1,1,0,240,-1,0,1,0,3
+PHASE,WD,-1,1,1,0,1900,-1,0,1,0,3
+PHASE,MR,-1,1,1,0,1900,-1,0,1,0,3
+PHASE,WC,-1,1,1,0,1900,-1,0,1,0,3
+PHASE,ED,400,1,1,0,240,700,1,1,2,3
+PHASE,WD,400,1,1,0,1900,2200,1,1,17,3
+PHASE,MR,400,1,1,0,840,600,1,1,1,3
+PHASE,WC,400,1,1,0,600,600,1,0,1,3
+PHASE,ED,850,1,1,0,240,1050,1,1,1,3
+PHASE,WD,850,1,1,0,1900,2150,1,1,12,3
+PHASE,MR,850,1,1,0,1290,1050,1,1,1,3
+PHASE,WC,850,1,1,0,1050,1050,1,0,1,3
+PHASE,ED,900,1,1,0,240,1100,1,1,1,3
+PHASE,WD,900,1,1,0,1900,2200,1,1,12,3
+PHASE,MR,900,1,1,0,1550,1100,1,1,1,3
+PHASE,WC,900,1,1,0,1100,1100,1,0,1,3
+PHASE,ED,1699,1,1,0,240,1899,1,1,1,3
+PHASE,WD,1699,1,1,0,1900,2199,1,1,4,3
+PHASE,MR,1699,1,1,0,1900,2199,1,1,4,3
+PHASE,WC,1699,1,1,0,1899,1899,1,0,1,3
+PHASE,ED,1700,1,1,0,240,1900,1,1,1,3
+PHASE,ED,1700,1,1,1,240,1900,1,1,1,3
+PHASE,WD,1700,1,1,0,1900,2200,1,1,4,3
+PHASE,WD,1700,1,1,1,1900,2200,1,1,4,3
+PHASE,MR,1700,1,1,0,1900,2200,1,1,4,3
+PHASE,MR,1700,1,1,1,1900,2200,1,1,4,3
+PHASE,WC,1700,1,1,0,1900,2200,1,1,4,3
+PHASE,WC,1700,1,1,1,1900,1900,1,0,1,3
+PHASE,ED,1701,1,1,0,240,1901,1,1,1,3
+PHASE,WD,1701,1,1,0,1900,2201,1,1,4,3
+PHASE,MR,1701,1,1,0,1900,2201,1,1,4,3
+PHASE,WC,1701,1,1,0,1900,2201,1,1,4,3
+PHASE,ED,1800,1,1,0,240,2000,1,1,1,3
+PHASE,WD,1800,1,1,0,1900,2200,1,1,3,3
+PHASE,MR,1800,1,1,0,1900,2200,1,1,3,3
+PHASE,WC,1800,1,1,0,1900,2200,1,1,3,3
+PHASE,ED,2100,1,1,0,240,2300,1,1,1,3
+PHASE,WD,2100,1,1,0,1900,2300,1,1,1,3
+PHASE,MR,2100,1,1,0,1900,2300,1,1,1,3
+PHASE,WC,2100,1,1,0,1900,2300,1,1,1,3
+PHASE,ED,-1,1,2,0,240,-1,0,1,0,3
+PHASE,WD,-1,1,2,0,1900,-1,0,1,0,3
+PHASE,MR,-1,1,2,0,1900,-1,0,1,0,3
+PHASE,WC,-1,1,2,0,1900,-1,0,1,0,3
+PHASE,ED,400,1,2,0,240,600,1,1,1,3
+PHASE,WD,400,1,2,0,1900,2200,1,1,17,3
+PHASE,MR,400,1,2,0,840,600,1,1,1,3
+PHASE,WC,400,1,2,0,600,600,1,0,1,3
+PHASE,ED,850,1,2,0,240,1050,1,1,1,3
+PHASE,WD,850,1,2,0,1900,2150,1,1,12,3
+PHASE,MR,850,1,2,0,1290,1050,1,1,1,3
+PHASE,WC,850,1,2,0,1050,1050,1,0,1,3
+PHASE,ED,900,1,2,0,240,1100,1,1,1,3
+PHASE,WD,900,1,2,0,1900,2200,1,1,12,3
+PHASE,MR,900,1,2,0,1340,1100,1,1,1,3
+PHASE,WC,900,1,2,0,1100,1100,1,0,1,3
+PHASE,ED,1699,1,2,0,240,1899,1,1,1,3
+PHASE,WD,1699,1,2,0,1900,2199,1,1,4,3
+PHASE,MR,1699,1,2,0,1900,2199,1,1,4,3
+PHASE,WC,1699,1,2,0,1899,1899,1,0,1,3
+PHASE,ED,1700,1,2,0,240,1900,1,1,1,3
+PHASE,ED,1700,1,2,1,240,1900,1,1,1,3
+PHASE,WD,1700,1,2,0,1900,2200,1,1,4,3
+PHASE,WD,1700,1,2,1,1900,2200,1,1,4,3
+PHASE,MR,1700,1,2,0,1900,2200,1,1,4,3
+PHASE,MR,1700,1,2,1,1900,2200,1,1,4,3
+PHASE,WC,1700,1,2,0,1900,2200,1,1,4,3
+PHASE,WC,1700,1,2,1,1900,1900,1,0,1,3
+PHASE,ED,1701,1,2,0,240,1901,1,1,1,3
+PHASE,WD,1701,1,2,0,1900,2201,1,1,4,3
+PHASE,MR,1701,1,2,0,1900,2201,1,1,4,3
+PHASE,WC,1701,1,2,0,1900,2201,1,1,4,3
+PHASE,ED,1800,1,2,0,240,2000,1,1,1,3
+PHASE,WD,1800,1,2,0,1900,2200,1,1,3,3
+PHASE,MR,1800,1,2,0,1900,2200,1,1,3,3
+PHASE,WC,1800,1,2,0,1900,2200,1,1,3,3
+PHASE,ED,2100,1,2,0,240,2300,1,1,1,3
+PHASE,WD,2100,1,2,0,1900,2300,1,1,1,3
+PHASE,MR,2100,1,2,0,1900,2300,1,1,1,3
+PHASE,WC,2100,1,2,0,1900,2300,1,1,1,3
+PHASE,ED,-1,1,32,0,240,-1,0,1,0,3
+PHASE,WD,-1,1,32,0,1900,-1,0,1,0,3
+PHASE,MR,-1,1,32,0,1900,-1,0,1,0,3
+PHASE,WC,-1,1,32,0,1900,-1,0,1,0,3
+PHASE,ED,400,1,32,0,240,600,1,1,1,3
+PHASE,WD,400,1,32,0,1900,2200,1,1,17,3
+PHASE,MR,400,1,32,0,840,600,1,1,1,3
+PHASE,WC,400,1,32,0,600,600,1,0,1,3
+PHASE,ED,850,1,32,0,240,1050,1,1,1,3
+PHASE,WD,850,1,32,0,1900,2150,1,1,12,3
+PHASE,MR,850,1,32,0,1290,1050,1,1,1,3
+PHASE,WC,850,1,32,0,1050,1050,1,0,1,3
+PHASE,ED,900,1,32,0,240,1100,1,1,1,3
+PHASE,WD,900,1,32,0,1900,2200,1,1,12,3
+PHASE,MR,900,1,32,0,1340,1100,1,1,1,3
+PHASE,WC,900,1,32,0,1100,1100,1,0,1,3
+PHASE,ED,1699,1,32,0,240,1899,1,1,1,3
+PHASE,WD,1699,1,32,0,1900,2199,1,1,4,3
+PHASE,MR,1699,1,32,0,1900,2199,1,1,4,3
+PHASE,WC,1699,1,32,0,1899,1899,1,0,1,3
+PHASE,ED,1700,1,32,0,240,1900,1,1,1,3
+PHASE,ED,1700,1,32,1,240,1900,1,1,1,3
+PHASE,WD,1700,1,32,0,1900,2200,1,1,4,3
+PHASE,WD,1700,1,32,1,1900,2200,1,1,4,3
+PHASE,MR,1700,1,32,0,1900,2200,1,1,4,3
+PHASE,MR,1700,1,32,1,1900,2200,1,1,4,3
+PHASE,WC,1700,1,32,0,1900,2200,1,1,4,3
+PHASE,WC,1700,1,32,1,1900,1900,1,0,1,3
+PHASE,ED,1701,1,32,0,240,1901,1,1,1,3
+PHASE,WD,1701,1,32,0,1900,2201,1,1,4,3
+PHASE,MR,1701,1,32,0,1900,2201,1,1,4,3
+PHASE,WC,1701,1,32,0,1900,2201,1,1,4,3
+PHASE,ED,1800,1,32,0,240,2000,1,1,1,3
+PHASE,WD,1800,1,32,0,1900,2200,1,1,3,3
+PHASE,MR,1800,1,32,0,1900,2200,1,1,3,3
+PHASE,WC,1800,1,32,0,1900,2200,1,1,3,3
+PHASE,ED,2100,1,32,0,240,2300,1,1,1,3
+PHASE,WD,2100,1,32,0,1900,2300,1,1,1,3
+PHASE,MR,2100,1,32,0,1900,2300,1,1,1,3
+PHASE,WC,2100,1,32,0,1900,2300,1,1,1,3
+PHASE,ED,-1,2,1,0,240,-1,0,1,0,3
+PHASE,WD,-1,2,1,0,1900,-1,0,1,0,3
+PHASE,MR,-1,2,1,0,1900,-1,0,1,0,3
+PHASE,WC,-1,2,1,0,1900,-1,0,1,0,3
+PHASE,ED,400,2,1,0,240,700,1,1,2,3
+PHASE,WD,400,2,1,0,1900,2200,1,1,17,3
+PHASE,MR,400,2,1,0,840,600,1,1,1,3
+PHASE,WC,400,2,1,0,600,600,1,0,1,3
+PHASE,ED,850,2,1,0,240,1050,1,1,1,3
+PHASE,WD,850,2,1,0,1900,2150,1,1,12,3
+PHASE,MR,850,2,1,0,1290,1050,1,1,1,3
+PHASE,WC,850,2,1,0,1050,1050,1,0,1,3
+PHASE,ED,900,2,1,0,240,1100,1,1,1,3
+PHASE,WD,900,2,1,0,1900,2200,1,1,12,3
+PHASE,MR,900,2,1,0,1550,1100,1,1,1,3
+PHASE,WC,900,2,1,0,1100,1100,1,0,1,3
+PHASE,ED,1699,2,1,0,240,1899,1,1,1,3
+PHASE,WD,1699,2,1,0,1900,2199,1,1,4,3
+PHASE,MR,1699,2,1,0,1900,2199,1,1,4,3
+PHASE,WC,1699,2,1,0,1899,1899,1,0,1,3
+PHASE,ED,1700,2,1,0,240,1900,1,1,1,3
+PHASE,ED,1700,2,1,1,240,1900,1,1,1,3
+PHASE,WD,1700,2,1,0,1900,2200,1,1,4,3
+PHASE,WD,1700,2,1,1,1900,2200,1,1,4,3
+PHASE,MR,1700,2,1,0,1900,2200,1,1,4,3
+PHASE,MR,1700,2,1,1,1900,2200,1,1,4,3
+PHASE,WC,1700,2,1,0,1900,2200,1,1,4,3
+PHASE,WC,1700,2,1,1,1900,1900,1,0,1,3
+PHASE,ED,1701,2,1,0,240,1901,1,1,1,3
+PHASE,WD,1701,2,1,0,1900,2201,1,1,4,3
+PHASE,MR,1701,2,1,0,1900,2201,1,1,4,3
+PHASE,WC,1701,2,1,0,1900,2201,1,1,4,3
+PHASE,ED,1800,2,1,0,240,2000,1,1,1,3
+PHASE,WD,1800,2,1,0,1900,2200,1,1,3,3
+PHASE,MR,1800,2,1,0,1900,2200,1,1,3,3
+PHASE,WC,1800,2,1,0,1900,2200,1,1,3,3
+PHASE,ED,2100,2,1,0,240,2300,1,1,1,3
+PHASE,WD,2100,2,1,0,1900,2300,1,1,1,3
+PHASE,MR,2100,2,1,0,1900,2300,1,1,1,3
+PHASE,WC,2100,2,1,0,1900,2300,1,1,1,3
+PHASE,ED,-1,2,2,0,240,-1,0,1,0,3
+PHASE,WD,-1,2,2,0,1900,-1,0,1,0,3
+PHASE,MR,-1,2,2,0,1900,-1,0,1,0,3
+PHASE,WC,-1,2,2,0,1900,-1,0,1,0,3
+PHASE,ED,400,2,2,0,240,600,1,1,1,3
+PHASE,WD,400,2,2,0,1900,2200,1,1,17,3
+PHASE,MR,400,2,2,0,840,600,1,1,1,3
+PHASE,WC,400,2,2,0,600,600,1,0,1,3
+PHASE,ED,850,2,2,0,240,1050,1,1,1,3
+PHASE,WD,850,2,2,0,1900,2150,1,1,12,3
+PHASE,MR,850,2,2,0,1290,1050,1,1,1,3
+PHASE,WC,850,2,2,0,1050,1050,1,0,1,3
+PHASE,ED,900,2,2,0,240,1100,1,1,1,3
+PHASE,WD,900,2,2,0,1900,2200,1,1,12,3
+PHASE,MR,900,2,2,0,1340,1100,1,1,1,3
+PHASE,WC,900,2,2,0,1100,1100,1,0,1,3
+PHASE,ED,1699,2,2,0,240,1899,1,1,1,3
+PHASE,WD,1699,2,2,0,1900,2199,1,1,4,3
+PHASE,MR,1699,2,2,0,1900,2199,1,1,4,3
+PHASE,WC,1699,2,2,0,1899,1899,1,0,1,3
+PHASE,ED,1700,2,2,0,240,1900,1,1,1,3
+PHASE,ED,1700,2,2,1,240,1900,1,1,1,3
+PHASE,WD,1700,2,2,0,1900,2200,1,1,4,3
+PHASE,WD,1700,2,2,1,1900,2200,1,1,4,3
+PHASE,MR,1700,2,2,0,1900,2200,1,1,4,3
+PHASE,MR,1700,2,2,1,1900,2200,1,1,4,3
+PHASE,WC,1700,2,2,0,1900,2200,1,1,4,3
+PHASE,WC,1700,2,2,1,1900,1900,1,0,1,3
+PHASE,ED,1701,2,2,0,240,1901,1,1,1,3
+PHASE,WD,1701,2,2,0,1900,2201,1,1,4,3
+PHASE,MR,1701,2,2,0,1900,2201,1,1,4,3
+PHASE,WC,1701,2,2,0,1900,2201,1,1,4,3
+PHASE,ED,1800,2,2,0,240,2000,1,1,1,3
+PHASE,WD,1800,2,2,0,1900,2200,1,1,3,3
+PHASE,MR,1800,2,2,0,1900,2200,1,1,3,3
+PHASE,WC,1800,2,2,0,1900,2200,1,1,3,3
+PHASE,ED,2100,2,2,0,240,2300,1,1,1,3
+PHASE,WD,2100,2,2,0,1900,2300,1,1,1,3
+PHASE,MR,2100,2,2,0,1900,2300,1,1,1,3
+PHASE,WC,2100,2,2,0,1900,2300,1,1,1,3
+PHASE,ED,-1,2,32,0,240,-1,0,1,0,3
+PHASE,WD,-1,2,32,0,1900,-1,0,1,0,3
+PHASE,MR,-1,2,32,0,1900,-1,0,1,0,3
+PHASE,WC,-1,2,32,0,1900,-1,0,1,0,3
+PHASE,ED,400,2,32,0,240,600,1,1,1,3
+PHASE,WD,400,2,32,0,1900,2200,1,1,17,3
+PHASE,MR,400,2,32,0,840,600,1,1,1,3
+PHASE,WC,400,2,32,0,600,600,1,0,1,3
+PHASE,ED,850,2,32,0,240,1050,1,1,1,3
+PHASE,WD,850,2,32,0,1900,2150,1,1,12,3
+PHASE,MR,850,2,32,0,1290,1050,1,1,1,3
+PHASE,WC,850,2,32,0,1050,1050,1,0,1,3
+PHASE,ED,900,2,32,0,240,1100,1,1,1,3
+PHASE,WD,900,2,32,0,1900,2200,1,1,12,3
+PHASE,MR,900,2,32,0,1340,1100,1,1,1,3
+PHASE,WC,900,2,32,0,1100,1100,1,0,1,3
+PHASE,ED,1699,2,32,0,240,1899,1,1,1,3
+PHASE,WD,1699,2,32,0,1900,2199,1,1,4,3
+PHASE,MR,1699,2,32,0,1900,2199,1,1,4,3
+PHASE,WC,1699,2,32,0,1899,1899,1,0,1,3
+PHASE,ED,1700,2,32,0,240,1900,1,1,1,3
+PHASE,ED,1700,2,32,1,240,1900,1,1,1,3
+PHASE,WD,1700,2,32,0,1900,2200,1,1,4,3
+PHASE,WD,1700,2,32,1,1900,2200,1,1,4,3
+PHASE,MR,1700,2,32,0,1900,2200,1,1,4,3
+PHASE,MR,1700,2,32,1,1900,2200,1,1,4,3
+PHASE,WC,1700,2,32,0,1900,2200,1,1,4,3
+PHASE,WC,1700,2,32,1,1900,1900,1,0,1,3
+PHASE,ED,1701,2,32,0,240,1901,1,1,1,3
+PHASE,WD,1701,2,32,0,1900,2201,1,1,4,3
+PHASE,MR,1701,2,32,0,1900,2201,1,1,4,3
+PHASE,WC,1701,2,32,0,1900,2201,1,1,4,3
+PHASE,ED,1800,2,32,0,240,2000,1,1,1,3
+PHASE,WD,1800,2,32,0,1900,2200,1,1,3,3
+PHASE,MR,1800,2,32,0,1900,2200,1,1,3,3
+PHASE,WC,1800,2,32,0,1900,2200,1,1,3,3
+PHASE,ED,2100,2,32,0,240,2300,1,1,1,3
+PHASE,WD,2100,2,32,0,1900,2300,1,1,1,3
+PHASE,MR,2100,2,32,0,1900,2300,1,1,1,3
+PHASE,WC,2100,2,32,0,1900,2300,1,1,1,3
+PHASE,ED,-1,3,1,0,240,-1,0,1,0,3
+PHASE,WD,-1,3,1,0,1900,-1,0,1,0,3
+PHASE,MR,-1,3,1,0,1900,-1,0,1,0,3
+PHASE,WC,-1,3,1,0,1900,-1,0,1,0,3
+PHASE,ED,400,3,1,0,240,700,1,1,2,3
+PHASE,WD,400,3,1,0,1900,2200,1,1,17,3
+PHASE,MR,400,3,1,0,840,600,1,1,1,3
+PHASE,WC,400,3,1,0,600,600,1,0,1,3
+PHASE,ED,850,3,1,0,240,1050,1,1,1,3
+PHASE,WD,850,3,1,0,1900,2150,1,1,12,3
+PHASE,MR,850,3,1,0,1290,1050,1,1,1,3
+PHASE,WC,850,3,1,0,1050,1050,1,0,1,3
+PHASE,ED,900,3,1,0,240,1100,1,1,1,3
+PHASE,WD,900,3,1,0,1900,2200,1,1,12,3
+PHASE,MR,900,3,1,0,1550,1100,1,1,1,3
+PHASE,WC,900,3,1,0,1100,1100,1,0,1,3
+PHASE,ED,1699,3,1,0,240,1899,1,1,1,3
+PHASE,WD,1699,3,1,0,1900,2199,1,1,4,3
+PHASE,MR,1699,3,1,0,1900,2199,1,1,4,3
+PHASE,WC,1699,3,1,0,1899,1899,1,0,1,3
+PHASE,ED,1700,3,1,0,240,1900,1,1,1,3
+PHASE,ED,1700,3,1,1,240,1900,1,1,1,3
+PHASE,WD,1700,3,1,0,1900,2200,1,1,4,3
+PHASE,WD,1700,3,1,1,1900,2200,1,1,4,3
+PHASE,MR,1700,3,1,0,1900,2200,1,1,4,3
+PHASE,MR,1700,3,1,1,1900,2200,1,1,4,3
+PHASE,WC,1700,3,1,0,1900,2200,1,1,4,3
+PHASE,WC,1700,3,1,1,1900,1900,1,0,1,3
+PHASE,ED,1701,3,1,0,240,1901,1,1,1,3
+PHASE,WD,1701,3,1,0,1900,2201,1,1,4,3
+PHASE,MR,1701,3,1,0,1900,2201,1,1,4,3
+PHASE,WC,1701,3,1,0,1900,2201,1,1,4,3
+PHASE,ED,1800,3,1,0,240,2000,1,1,1,3
+PHASE,WD,1800,3,1,0,1900,2200,1,1,3,3
+PHASE,MR,1800,3,1,0,1900,2200,1,1,3,3
+PHASE,WC,1800,3,1,0,1900,2200,1,1,3,3
+PHASE,ED,2100,3,1,0,240,2300,1,1,1,3
+PHASE,WD,2100,3,1,0,1900,2300,1,1,1,3
+PHASE,MR,2100,3,1,0,1900,2300,1,1,1,3
+PHASE,WC,2100,3,1,0,1900,2300,1,1,1,3
+PHASE,ED,-1,3,2,0,240,-1,0,1,0,3
+PHASE,WD,-1,3,2,0,1900,-1,0,1,0,3
+PHASE,MR,-1,3,2,0,1900,-1,0,1,0,3
+PHASE,WC,-1,3,2,0,1900,-1,0,1,0,3
+PHASE,ED,400,3,2,0,240,600,1,1,1,3
+PHASE,WD,400,3,2,0,1900,2200,1,1,17,3
+PHASE,MR,400,3,2,0,840,600,1,1,1,3
+PHASE,WC,400,3,2,0,600,600,1,0,1,3
+PHASE,ED,850,3,2,0,240,1050,1,1,1,3
+PHASE,WD,850,3,2,0,1900,2150,1,1,12,3
+PHASE,MR,850,3,2,0,1290,1050,1,1,1,3
+PHASE,WC,850,3,2,0,1050,1050,1,0,1,3
+PHASE,ED,900,3,2,0,240,1100,1,1,1,3
+PHASE,WD,900,3,2,0,1900,2200,1,1,12,3
+PHASE,MR,900,3,2,0,1340,1100,1,1,1,3
+PHASE,WC,900,3,2,0,1100,1100,1,0,1,3
+PHASE,ED,1699,3,2,0,240,1899,1,1,1,3
+PHASE,WD,1699,3,2,0,1900,2199,1,1,4,3
+PHASE,MR,1699,3,2,0,1900,2199,1,1,4,3
+PHASE,WC,1699,3,2,0,1899,1899,1,0,1,3
+PHASE,ED,1700,3,2,0,240,1900,1,1,1,3
+PHASE,ED,1700,3,2,1,240,1900,1,1,1,3
+PHASE,WD,1700,3,2,0,1900,2200,1,1,4,3
+PHASE,WD,1700,3,2,1,1900,2200,1,1,4,3
+PHASE,MR,1700,3,2,0,1900,2200,1,1,4,3
+PHASE,MR,1700,3,2,1,1900,2200,1,1,4,3
+PHASE,WC,1700,3,2,0,1900,2200,1,1,4,3
+PHASE,WC,1700,3,2,1,1900,1900,1,0,1,3
+PHASE,ED,1701,3,2,0,240,1901,1,1,1,3
+PHASE,WD,1701,3,2,0,1900,2201,1,1,4,3
+PHASE,MR,1701,3,2,0,1900,2201,1,1,4,3
+PHASE,WC,1701,3,2,0,1900,2201,1,1,4,3
+PHASE,ED,1800,3,2,0,240,2000,1,1,1,3
+PHASE,WD,1800,3,2,0,1900,2200,1,1,3,3
+PHASE,MR,1800,3,2,0,1900,2200,1,1,3,3
+PHASE,WC,1800,3,2,0,1900,2200,1,1,3,3
+PHASE,ED,2100,3,2,0,240,2300,1,1,1,3
+PHASE,WD,2100,3,2,0,1900,2300,1,1,1,3
+PHASE,MR,2100,3,2,0,1900,2300,1,1,1,3
+PHASE,WC,2100,3,2,0,1900,2300,1,1,1,3
+PHASE,ED,-1,3,32,0,240,-1,0,1,0,3
+PHASE,WD,-1,3,32,0,1900,-1,0,1,0,3
+PHASE,MR,-1,3,32,0,1900,-1,0,1,0,3
+PHASE,WC,-1,3,32,0,1900,-1,0,1,0,3
+PHASE,ED,400,3,32,0,240,600,1,1,1,3
+PHASE,WD,400,3,32,0,1900,2200,1,1,17,3
+PHASE,MR,400,3,32,0,840,600,1,1,1,3
+PHASE,WC,400,3,32,0,600,600,1,0,1,3
+PHASE,ED,850,3,32,0,240,1050,1,1,1,3
+PHASE,WD,850,3,32,0,1900,2150,1,1,12,3
+PHASE,MR,850,3,32,0,1290,1050,1,1,1,3
+PHASE,WC,850,3,32,0,1050,1050,1,0,1,3
+PHASE,ED,900,3,32,0,240,1100,1,1,1,3
+PHASE,WD,900,3,32,0,1900,2200,1,1,12,3
+PHASE,MR,900,3,32,0,1340,1100,1,1,1,3
+PHASE,WC,900,3,32,0,1100,1100,1,0,1,3
+PHASE,ED,1699,3,32,0,240,1899,1,1,1,3
+PHASE,WD,1699,3,32,0,1900,2199,1,1,4,3
+PHASE,MR,1699,3,32,0,1900,2199,1,1,4,3
+PHASE,WC,1699,3,32,0,1899,1899,1,0,1,3
+PHASE,ED,1700,3,32,0,240,1900,1,1,1,3
+PHASE,ED,1700,3,32,1,240,1900,1,1,1,3
+PHASE,WD,1700,3,32,0,1900,2200,1,1,4,3
+PHASE,WD,1700,3,32,1,1900,2200,1,1,4,3
+PHASE,MR,1700,3,32,0,1900,2200,1,1,4,3
+PHASE,MR,1700,3,32,1,1900,2200,1,1,4,3
+PHASE,WC,1700,3,32,0,1900,2200,1,1,4,3
+PHASE,WC,1700,3,32,1,1900,1900,1,0,1,3
+PHASE,ED,1701,3,32,0,240,1901,1,1,1,3
+PHASE,WD,1701,3,32,0,1900,2201,1,1,4,3
+PHASE,MR,1701,3,32,0,1900,2201,1,1,4,3
+PHASE,WC,1701,3,32,0,1900,2201,1,1,4,3
+PHASE,ED,1800,3,32,0,240,2000,1,1,1,3
+PHASE,WD,1800,3,32,0,1900,2200,1,1,3,3
+PHASE,MR,1800,3,32,0,1900,2200,1,1,3,3
+PHASE,WC,1800,3,32,0,1900,2200,1,1,3,3
+PHASE,ED,2100,3,32,0,240,2300,1,1,1,3
+PHASE,WD,2100,3,32,0,1900,2300,1,1,1,3
+PHASE,MR,2100,3,32,0,1900,2300,1,1,1,3
+PHASE,WC,2100,3,32,0,1900,2300,1,1,1,3
+ALL checks=1453 failures=0

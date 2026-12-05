@@ -1,0 +1,30 @@
+Property 5: CU-visible event sequences (ghost {..} removed)
+
+A: DU released, answer lost (no timer)                       | B: DU still live, timer fires
+-----------------------------------------------------------------------------------------------------------------------------
+dispatch claim 0: send SETUP(id=0), epoch 0                  | dispatch claim 0: send SETUP(id=0), epoch 0
+claim 0 completes normally: send REL_CMD(id=0)               | claim 0 completes normally: send REL_CMD(id=0)
+association abort observed (all in-flight messages lost)     | association abort observed (all in-flight messages lost)
+claim 0 fails: HELD -> QUAR                                  | claim 0 fails: HELD -> QUAR
+                                                             | timer expires: claim 0 settled without evidence
+
+identical up to the timer: True
+timer events in B: ['timer expires: claim 0 settled without evidence']
+
+Full A (all events):
+  CU    | dispatch claim 0: send SETUP(id=0), epoch 0
+  CU    | claim 0 completes normally: send REL_CMD(id=0)
+  DU    | SETUP(id=0): create context
+  DU    | REL_CMD(id=0): release context, send REL_CMPL
+  CU    | association abort observed (all in-flight messages lost)
+  CU    | claim 0 fails: HELD -> QUAR
+  --    | <<< start of cycle (repeats forever) >>>
+
+Full B (all events):
+  CU    | dispatch claim 0: send SETUP(id=0), epoch 0
+  CU    | claim 0 completes normally: send REL_CMD(id=0)
+  DU    | SETUP(id=0): create context
+  CU    | association abort observed (all in-flight messages lost)
+  CU    | claim 0 fails: HELD -> QUAR
+  CU    | timer expires: claim 0 settled without evidence
+  !!    | VIOLATION: assert(!(v_sound))

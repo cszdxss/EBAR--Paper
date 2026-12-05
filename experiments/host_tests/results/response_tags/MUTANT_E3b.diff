@@ -1,0 +1,11 @@
+--- response_extract.inc (ORIGINAL, rrc_gNB.c:5244-5370 @ final)
++++ response_mutant_E3b.inc (E3b)
+@@ -58,7 +58,7 @@
+     if(!owned){LOG_E(NR_RRC,"EBAR_SC event=REPLY_REJECTED ue=%u reason=owner\n",UE->rrc_ue_id);return;}
+     LOG_A(NR_RRC,"EBAR_SC event=RESPONSE_CONSUMED ue=%u operation=%"PRIu64" exchange=%"PRIu64" step=%u phase=%u\n",
+           UE->rrc_ue_id,resp->ebar_exchange.operation,resp->ebar_exchange.exchange,resp->ebar_exchange.step,UE->ebar_samecell.phase);
+-    if(resp->ebar_exchange.step==1 && resp->du_to_cu_rrc_info) {
++    if(UE->ebar_samecell.phase==1 && resp->du_to_cu_rrc_info) {
+       byte_array_t *cg=&resp->du_to_cu_rrc_info->cell_group_config;
+       NR_CellGroupConfig_t *decoded=NULL;
+       asn_dec_rval_t d=uper_decode_complete(NULL,&asn_DEF_NR_CellGroupConfig,(void **)&decoded,cg->buf,cg->len);

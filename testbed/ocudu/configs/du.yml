@@ -1,0 +1,68 @@
+# OCUDU DU ("odu") serving TWO cells (PCI 1, PCI 2) on the same carrier, one ZMQ stream per cell.
+# Derived from ocudu_docs tutorials oaiue/assets/gnb_zmq.yaml (cell for OAI UE), cu_du_split/assets/du_zmq.yml (F1)
+# and handover/assets/handover_x310.yml (two cells in one DU).
+gnb_id: 411
+gnb_id_bit_length: 32
+
+f1ap:
+  addrs: 10.78.0.3
+  bind_addrs: 10.78.0.4
+
+f1u:
+  socket:
+    - bind_addr: 10.78.0.4
+
+ru_sdr:
+  device_driver: zmq
+  device_args: tx_port0=tcp://*:2000,rx_port0=tcp://10.77.0.5:2001,tx_port1=tcp://*:2010,rx_port1=tcp://10.77.0.5:2011
+  srate: 23.04
+  tx_gain: 0
+  rx_gain: 0
+
+cell_cfg:
+  dl_arfcn: 632628
+  band: 78
+  channel_bandwidth_MHz: 20
+  common_scs: 30
+  nof_antennas_dl: 1
+  nof_antennas_ul: 1
+  plmn: "00101"
+  tac: 7
+  tdd_ul_dl_cfg:
+    dl_ul_tx_period: 5
+    nof_dl_slots: 3
+    nof_dl_symbols: 10
+    nof_ul_slots: 1
+    nof_ul_symbols: 2
+  csi:
+    csi_rs_enabled: true
+  pucch:
+    nof_cell_csi_res: 1
+  pdcch:
+    dedicated:
+      dci_format_0_1_and_1_1: ${DCI01}
+      #CS1
+  pdsch:
+    mcs_table: ${MCSTAB}
+  pusch:
+    mcs_table: ${MCSTAB}
+
+cells:
+  - pci: 1
+    prach:
+      prach_root_sequence_index: 0
+  - pci: 2
+    prach:
+      prach_root_sequence_index: 64
+
+log:
+  filename: /mc/du.log
+  all_level: warning
+  du_level: info
+  f1ap_level: info
+  mac_level: info
+  hex_max_size: 0
+
+pcap:
+  f1ap_enable: true
+  f1ap_filename: /mc/du_f1ap.pcap

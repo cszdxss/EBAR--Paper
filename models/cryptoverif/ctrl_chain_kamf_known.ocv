@@ -1,0 +1,40 @@
+(* This control has no refused preparations (no oracle Oprep): the model it names is taken with
+   Np = 0, and one thing is changed. *)
+(* Must-fail control for keysec_chain.ocv: the adversary also learns K_AMF.
+   Identical to keysec_chain.ocv except that Ostart returns k_amf as well.
+   Expected: CryptoVerif cannot prove secrecy of k_new. *)
+
+param N.
+
+type key [large, fixed].
+type count [bounded].
+type pci [bounded].
+type arfcn [bounded].
+
+proba Pprf.
+
+expand PRF(key, bitstring, key, kdf, Pprf).
+
+fun in_kgnb(count): bitstring [data].        (* FC = 0x6E *)
+fun in_nh(key): bitstring [data].            (* FC = 0x6F *)
+fun in_star(pci, arfcn): bitstring [data].   (* FC = 0x70 *)
+
+equation forall c: count, x: key; in_kgnb(c) <> in_nh(x).
+equation forall c: count, p: pci, a: arfcn; in_kgnb(c) <> in_star(p, a).
+equation forall x: key, p: pci, a: arfcn; in_nh(x) <> in_star(p, a).
+
+query secret k_new.
+
+process
+  foreach i <= N do
+  Ostart(nas_count: count, pci_T: pci, arfcn_T: arfcn) :=
+    k_amf <-R key;
+    k_gnb0: key <- kdf(k_amf, in_kgnb(nas_count));
+    nh_1: key <- kdf(k_amf, in_nh(k_gnb0));
+    nh_prev: key <- kdf(k_amf, in_nh(nh_1));
+    k_target: key <- kdf(nh_prev, in_star(pci_T, arfcn_T));
+    return(k_gnb0, nh_1, nh_prev, k_target, k_amf);   (* control: K_AMF leaked *)
+  Orefresh(pci_C: pci, arfcn_C: arfcn) :=
+    nh_fresh: key <- kdf(k_amf, in_nh(nh_prev));
+    k_new: key <- kdf(nh_fresh, in_star(pci_C, arfcn_C));
+    return()

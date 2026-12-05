@@ -1,0 +1,234 @@
+Process 0 (that is, the initial process):
+{1}new k_amf: key;
+{2}new nh_prev: key;
+{3}new k_target: key;
+{4}out(c, k_target);
+{5}out(c, nh_prev);
+{6}let nh_fresh: key = kdf_nh(k_amf,nh_prev) in
+{7}let k_ded: key = kdf_gnb(nh_fresh,pci_A,arfcn_A) in
+{8}let k_con: key = kdf_gnb(nh_fresh,pci_C,arfcn_C) in
+{9}let k_hor: key = kdf_gnb(k_target,pci_C,arfcn_C) in
+{10}let k_sta: key = kdf_gnb(nh_prev,pci_C,arfcn_C) in
+{11}out(c, senc(m_dedicated,k_ded));
+{12}out(c, senc(m_consuming,k_con));
+{13}out(c, senc(m_retained,k_target));
+{14}out(c, senc(m_horizontal,k_hor));
+{15}out(c, senc(m_stale,k_sta))
+
+--  Process 1 (that is, process 0, with let moved downwards):
+{1}new k_amf: key;
+{2}new nh_prev: key;
+{3}new k_target: key;
+{4}out(c, k_target);
+{5}out(c, nh_prev);
+{6}let nh_fresh: key = kdf_nh(k_amf,nh_prev) in
+{7}let k_ded: key = kdf_gnb(nh_fresh,pci_A,arfcn_A) in
+{11}out(c, senc(m_dedicated,k_ded));
+{8}let k_con: key = kdf_gnb(nh_fresh,pci_C,arfcn_C) in
+{12}out(c, senc(m_consuming,k_con));
+{13}out(c, senc(m_retained,k_target));
+{9}let k_hor: key = kdf_gnb(k_target,pci_C,arfcn_C) in
+{14}out(c, senc(m_horizontal,k_hor));
+{10}let k_sta: key = kdf_gnb(nh_prev,pci_C,arfcn_C) in
+{15}out(c, senc(m_stale,k_sta))
+
+-- Query not attacker(m_dedicated[]) in process 1.
+Translating the process into Horn clauses...
+Completing...
+Starting query not attacker(m_dedicated[])
+RESULT not attacker(m_dedicated[]) is true.
+-- Query not attacker(m_consuming[]) in process 1.
+Translating the process into Horn clauses...
+Completing...
+Starting query not attacker(m_consuming[])
+RESULT not attacker(m_consuming[]) is true.
+-- Query not attacker(m_retained[]) in process 1.
+Translating the process into Horn clauses...
+Completing...
+Starting query not attacker(m_retained[])
+goal reachable: attacker(m_retained[])
+
+Derivation:
+
+1. The message k_target[] may be sent to the attacker at output {4}.
+attacker(k_target[]).
+
+2. The message senc(m_retained[],k_target[]) may be sent to the attacker at output {13}.
+attacker(senc(m_retained[],k_target[])).
+
+3. By 2, the attacker may know senc(m_retained[],k_target[]).
+By 1, the attacker may know k_target[].
+Using the function sdec the attacker may obtain m_retained[].
+attacker(m_retained[]).
+
+4. By 3, attacker(m_retained[]).
+The goal is reached, represented in the following fact:
+attacker(m_retained[]).
+
+
+A more detailed output of the traces is available with
+  set traceDisplay = long.
+
+new k_amf: key creating k_amf_1 at {1}
+
+new nh_prev: key creating nh_prev_1 at {2}
+
+new k_target: key creating k_target_1 at {3}
+
+out(c, ~M) with ~M = k_target_1 at {4}
+
+out(c, ~M_1) with ~M_1 = nh_prev_1 at {5}
+
+out(c, ~M_2) with ~M_2 = senc(m_dedicated,kdf_gnb(kdf_nh(k_amf_1,nh_prev_1),pci_A,arfcn_A)) at {11}
+
+out(c, ~M_3) with ~M_3 = senc(m_consuming,kdf_gnb(kdf_nh(k_amf_1,nh_prev_1),pci_C,arfcn_C)) at {12}
+
+out(c, ~M_4) with ~M_4 = senc(m_retained,k_target_1) at {13}
+
+out(c, ~M_5) with ~M_5 = senc(m_horizontal,kdf_gnb(k_target_1,pci_C,arfcn_C)) at {14}
+
+out(c, ~M_6) with ~M_6 = senc(m_stale,kdf_gnb(nh_prev_1,pci_C,arfcn_C)) at {15}
+
+The attacker has the message sdec(~M_4,~M) = m_retained.
+A trace has been found.
+RESULT not attacker(m_retained[]) is false.
+-- Query not attacker(m_horizontal[]) in process 1.
+Translating the process into Horn clauses...
+Completing...
+Starting query not attacker(m_horizontal[])
+goal reachable: attacker(m_horizontal[])
+
+Derivation:
+
+1. The attacker initially knows arfcn_C[].
+attacker(arfcn_C[]).
+
+2. The attacker initially knows pci_C[].
+attacker(pci_C[]).
+
+3. The message k_target[] may be sent to the attacker at output {4}.
+attacker(k_target[]).
+
+4. By 3, the attacker may know k_target[].
+By 2, the attacker may know pci_C[].
+By 1, the attacker may know arfcn_C[].
+Using the function kdf_gnb the attacker may obtain kdf_gnb(k_target[],pci_C[],arfcn_C[]).
+attacker(kdf_gnb(k_target[],pci_C[],arfcn_C[])).
+
+5. The message senc(m_horizontal[],kdf_gnb(k_target[],pci_C[],arfcn_C[])) may be sent to the attacker at output {14}.
+attacker(senc(m_horizontal[],kdf_gnb(k_target[],pci_C[],arfcn_C[]))).
+
+6. By 5, the attacker may know senc(m_horizontal[],kdf_gnb(k_target[],pci_C[],arfcn_C[])).
+By 4, the attacker may know kdf_gnb(k_target[],pci_C[],arfcn_C[]).
+Using the function sdec the attacker may obtain m_horizontal[].
+attacker(m_horizontal[]).
+
+7. By 6, attacker(m_horizontal[]).
+The goal is reached, represented in the following fact:
+attacker(m_horizontal[]).
+
+
+A more detailed output of the traces is available with
+  set traceDisplay = long.
+
+new k_amf: key creating k_amf_1 at {1}
+
+new nh_prev: key creating nh_prev_1 at {2}
+
+new k_target: key creating k_target_1 at {3}
+
+out(c, ~M) with ~M = k_target_1 at {4}
+
+out(c, ~M_1) with ~M_1 = nh_prev_1 at {5}
+
+out(c, ~M_2) with ~M_2 = senc(m_dedicated,kdf_gnb(kdf_nh(k_amf_1,nh_prev_1),pci_A,arfcn_A)) at {11}
+
+out(c, ~M_3) with ~M_3 = senc(m_consuming,kdf_gnb(kdf_nh(k_amf_1,nh_prev_1),pci_C,arfcn_C)) at {12}
+
+out(c, ~M_4) with ~M_4 = senc(m_retained,k_target_1) at {13}
+
+out(c, ~M_5) with ~M_5 = senc(m_horizontal,kdf_gnb(k_target_1,pci_C,arfcn_C)) at {14}
+
+out(c, ~M_6) with ~M_6 = senc(m_stale,kdf_gnb(nh_prev_1,pci_C,arfcn_C)) at {15}
+
+The attacker has the message sdec(~M_5,kdf_gnb(~M,pci_C,arfcn_C)) = m_horizontal.
+A trace has been found.
+RESULT not attacker(m_horizontal[]) is false.
+-- Query not attacker(m_stale[]) in process 1.
+Translating the process into Horn clauses...
+Completing...
+Starting query not attacker(m_stale[])
+goal reachable: attacker(m_stale[])
+
+Derivation:
+
+1. The attacker initially knows arfcn_C[].
+attacker(arfcn_C[]).
+
+2. The attacker initially knows pci_C[].
+attacker(pci_C[]).
+
+3. The message nh_prev[] may be sent to the attacker at output {5}.
+attacker(nh_prev[]).
+
+4. By 3, the attacker may know nh_prev[].
+By 2, the attacker may know pci_C[].
+By 1, the attacker may know arfcn_C[].
+Using the function kdf_gnb the attacker may obtain kdf_gnb(nh_prev[],pci_C[],arfcn_C[]).
+attacker(kdf_gnb(nh_prev[],pci_C[],arfcn_C[])).
+
+5. The message senc(m_stale[],kdf_gnb(nh_prev[],pci_C[],arfcn_C[])) may be sent to the attacker at output {15}.
+attacker(senc(m_stale[],kdf_gnb(nh_prev[],pci_C[],arfcn_C[]))).
+
+6. By 5, the attacker may know senc(m_stale[],kdf_gnb(nh_prev[],pci_C[],arfcn_C[])).
+By 4, the attacker may know kdf_gnb(nh_prev[],pci_C[],arfcn_C[]).
+Using the function sdec the attacker may obtain m_stale[].
+attacker(m_stale[]).
+
+7. By 6, attacker(m_stale[]).
+The goal is reached, represented in the following fact:
+attacker(m_stale[]).
+
+
+A more detailed output of the traces is available with
+  set traceDisplay = long.
+
+new k_amf: key creating k_amf_1 at {1}
+
+new nh_prev: key creating nh_prev_1 at {2}
+
+new k_target: key creating k_target_1 at {3}
+
+out(c, ~M) with ~M = k_target_1 at {4}
+
+out(c, ~M_1) with ~M_1 = nh_prev_1 at {5}
+
+out(c, ~M_2) with ~M_2 = senc(m_dedicated,kdf_gnb(kdf_nh(k_amf_1,nh_prev_1),pci_A,arfcn_A)) at {11}
+
+out(c, ~M_3) with ~M_3 = senc(m_consuming,kdf_gnb(kdf_nh(k_amf_1,nh_prev_1),pci_C,arfcn_C)) at {12}
+
+out(c, ~M_4) with ~M_4 = senc(m_retained,k_target_1) at {13}
+
+out(c, ~M_5) with ~M_5 = senc(m_horizontal,kdf_gnb(k_target_1,pci_C,arfcn_C)) at {14}
+
+out(c, ~M_6) with ~M_6 = senc(m_stale,kdf_gnb(nh_prev_1,pci_C,arfcn_C)) at {15}
+
+The attacker has the message sdec(~M_6,kdf_gnb(~M_1,pci_C,arfcn_C)) = m_stale.
+A trace has been found.
+RESULT not attacker(m_stale[]) is false.
+
+--------------------------------------------------------------
+Verification summary:
+
+Query not attacker(m_dedicated[]) is true.
+
+Query not attacker(m_consuming[]) is true.
+
+Query not attacker(m_retained[]) is false.
+
+Query not attacker(m_horizontal[]) is false.
+
+Query not attacker(m_stale[]) is false.
+
+--------------------------------------------------------------
+

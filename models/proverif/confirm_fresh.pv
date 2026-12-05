@@ -1,0 +1,28 @@
+(* Key confirmation. The UE's RRCReconfigurationComplete is integrity-protected under
+   the newly derived key; the CU records key confirmation only if the MAC verifies.
+   The new key is fresh and unknown to the attacker (keysep.pv, fresh-NH variants).
+   Expected: every confirmation is preceded by the UE applying that key (true). *)
+
+type key.
+
+fun mac(bitstring, key): bitstring.
+
+free c: channel.
+const complete: bitstring.
+
+event UEapplied(key).
+event CUconfirms(key).
+
+query k: key; inj-event(CUconfirms(k)) ==> inj-event(UEapplied(k)).
+
+let UE(k: key) =
+  event UEapplied(k);
+  out(c, (complete, mac(complete, k))).
+
+let CU(k: key) =
+  in(c, (=complete, t: bitstring));
+  if t = mac(complete, k) then
+  event CUconfirms(k).
+
+process
+  ! (new k_new: key; (UE(k_new) | CU(k_new)))

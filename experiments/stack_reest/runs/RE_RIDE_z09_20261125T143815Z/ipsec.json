@@ -1,0 +1,1132 @@
+{
+ "tag": "RE_RIDE_z09_20261125T143815Z",
+ "verdict": "PROTECTED",
+ "verdict_reasons": [],
+ "pairs_both_ends_up": 9,
+ "pairs_total": 9,
+ "transform": {
+  "protocol": "ESP",
+  "mode": "transport",
+  "aead": "rfc4106(gcm(aes))",
+  "key_bits": 128,
+  "salt_bits": 32,
+  "icv_bits": 128,
+  "replay_window_requested": 64,
+  "selector": "proto 132 (SCTP) between the two addresses of each pair, policies dir out and dir in, level required",
+  "keys": "random per run, per pair and per direction (python secrets), in memory only, passed to ip -batch on stdin"
+ },
+ "helper_image": "nicolaka/netshoot:v0.14",
+ "esp_packets": {
+  "N2 target-cucp<->amf": {
+   "target-cucp->amf": 28,
+   "amf->target-cucp": 24
+  },
+  "N2 source-cucp<->amf": {
+   "source-cucp->amf": 27,
+   "amf->source-cucp": 21
+  },
+  "Xn source-cucp<->target-cucp": {
+   "source-cucp->target-cucp": 11,
+   "target-cucp->source-cucp": 10
+  },
+  "E1 target-cucp<->target-cuup": {
+   "target-cucp->target-cuup": 20,
+   "target-cuup->target-cucp": 15
+  },
+  "E1 source-cucp<->source-cuup": {
+   "source-cucp->source-cuup": 13,
+   "source-cuup->source-cucp": 11
+  },
+  "F1-C target-cucp<->target-du": {
+   "target-cucp->target-du": 52,
+   "target-du->target-cucp": 72
+  },
+  "F1-C target-cucp<->target-du2": {
+   "target-cucp->target-du2": 6,
+   "target-du2->target-cucp": 8
+  },
+  "F1-C target-cucp<->target-du3": {
+   "target-cucp->target-du3": 15,
+   "target-du3->target-cucp": 17
+  },
+  "F1-C source-cucp<->source-du": {
+   "source-cucp->source-du": 34,
+   "source-du->source-cucp": 53
+  }
+ },
+ "pairs": [
+  {
+   "pair": "N2 target-cucp<->amf",
+   "interface": "N2",
+   "a": [
+    "ebarxn-target-cucp",
+    "192.168.75.180"
+   ],
+   "b": [
+    "ebarxn-amf",
+    "192.168.75.132"
+   ],
+   "both_ends_up": true,
+   "generations": [
+    {
+     "gen": 1,
+     "target-cucp->amf": {
+      "spi": "0x35c29919",
+      "sender_out_packets": 28,
+      "receiver_in_packets": 28,
+      "replay_window": [
+       64
+      ],
+      "replay_errors": 0,
+      "integrity_failed": 0
+     },
+     "amf->target-cucp": {
+      "spi": "0x2e840c48",
+      "sender_out_packets": 24,
+      "receiver_in_packets": 24,
+      "replay_window": [
+       64
+      ],
+      "replay_errors": 0,
+      "integrity_failed": 0
+     }
+    }
+   ],
+   "capture": {
+    "esp_target-cucp->amf": 22,
+    "esp_amf->target-cucp": 19,
+    "plain_sctp": 0
+   }
+  },
+  {
+   "pair": "N2 source-cucp<->amf",
+   "interface": "N2",
+   "a": [
+    "ebarxn-source-cucp",
+    "192.168.75.150"
+   ],
+   "b": [
+    "ebarxn-amf",
+    "192.168.75.132"
+   ],
+   "both_ends_up": true,
+   "generations": [
+    {
+     "gen": 1,
+     "source-cucp->amf": {
+      "spi": "0x775e251c",
+      "sender_out_packets": 27,
+      "receiver_in_packets": 27,
+      "replay_window": [
+       64
+      ],
+      "replay_errors": 0,
+      "integrity_failed": 0
+     },
+     "amf->source-cucp": {
+      "spi": "0x16e1bdab",
+      "sender_out_packets": 21,
+      "receiver_in_packets": 21,
+      "replay_window": [
+       64
+      ],
+      "replay_errors": 0,
+      "integrity_failed": 0
+     }
+    }
+   ],
+   "capture": {
+    "esp_source-cucp->amf": 24,
+    "esp_amf->source-cucp": 19,
+    "plain_sctp": 0
+   }
+  },
+  {
+   "pair": "Xn source-cucp<->target-cucp",
+   "interface": "Xn",
+   "a": [
+    "ebarxn-source-cucp",
+    "192.168.75.150"
+   ],
+   "b": [
+    "ebarxn-target-cucp",
+    "192.168.75.180"
+   ],
+   "both_ends_up": true,
+   "generations": [
+    {
+     "gen": 1,
+     "source-cucp->target-cucp": {
+      "spi": "0x4d96b4f4",
+      "sender_out_packets": 11,
+      "receiver_in_packets": 11,
+      "replay_window": [
+       64
+      ],
+      "replay_errors": 0,
+      "integrity_failed": 0
+     },
+     "target-cucp->source-cucp": {
+      "spi": "0x2721711e",
+      "sender_out_packets": 10,
+      "receiver_in_packets": 10,
+      "replay_window": [
+       64
+      ],
+      "replay_errors": 0,
+      "integrity_failed": 0
+     }
+    }
+   ],
+   "capture": {
+    "esp_source-cucp->target-cucp": 9,
+    "esp_target-cucp->source-cucp": 9,
+    "plain_sctp": 0
+   }
+  },
+  {
+   "pair": "E1 target-cucp<->target-cuup",
+   "interface": "E1",
+   "a": [
+    "ebarxn-target-cucp",
+    "192.168.75.180"
+   ],
+   "b": [
+    "ebarxn-target-cuup",
+    "192.168.75.181"
+   ],
+   "both_ends_up": true,
+   "generations": [
+    {
+     "gen": 1,
+     "target-cucp->target-cuup": {
+      "spi": "0x27b8f824",
+      "sender_out_packets": 20,
+      "receiver_in_packets": 20,
+      "replay_window": [
+       64
+      ],
+      "replay_errors": 0,
+      "integrity_failed": 0
+     },
+     "target-cuup->target-cucp": {
+      "spi": "0x258494e2",
+      "sender_out_packets": 15,
+      "receiver_in_packets": 15,
+      "replay_window": [
+       64
+      ],
+      "replay_errors": 0,
+      "integrity_failed": 0
+     }
+    }
+   ],
+   "capture": {
+    "esp_target-cucp->target-cuup": 15,
+    "esp_target-cuup->target-cucp": 11,
+    "plain_sctp": 0
+   }
+  },
+  {
+   "pair": "E1 source-cucp<->source-cuup",
+   "interface": "E1",
+   "a": [
+    "ebarxn-source-cucp",
+    "192.168.75.150"
+   ],
+   "b": [
+    "ebarxn-source-cuup",
+    "192.168.75.151"
+   ],
+   "both_ends_up": true,
+   "generations": [
+    {
+     "gen": 1,
+     "source-cucp->source-cuup": {
+      "spi": "0x3436bb2b",
+      "sender_out_packets": 13,
+      "receiver_in_packets": 13,
+      "replay_window": [
+       64
+      ],
+      "replay_errors": 0,
+      "integrity_failed": 0
+     },
+     "source-cuup->source-cucp": {
+      "spi": "0x615239e6",
+      "sender_out_packets": 11,
+      "receiver_in_packets": 11,
+      "replay_window": [
+       64
+      ],
+      "replay_errors": 0,
+      "integrity_failed": 0
+     }
+    }
+   ],
+   "capture": {
+    "esp_source-cucp->source-cuup": 12,
+    "esp_source-cuup->source-cucp": 9,
+    "plain_sctp": 0
+   }
+  },
+  {
+   "pair": "F1-C target-cucp<->target-du",
+   "interface": "F1-C",
+   "a": [
+    "ebarxn-target-cucp",
+    "192.168.75.180"
+   ],
+   "b": [
+    "ebarxn-target-du",
+    "192.168.75.182"
+   ],
+   "both_ends_up": true,
+   "generations": [
+    {
+     "gen": 1,
+     "target-cucp->target-du": {
+      "spi": "0x3ee676d5",
+      "sender_out_packets": 52,
+      "receiver_in_packets": 52,
+      "replay_window": [
+       64
+      ],
+      "replay_errors": 0,
+      "integrity_failed": 0
+     },
+     "target-du->target-cucp": {
+      "spi": "0x44d88f7e",
+      "sender_out_packets": 72,
+      "receiver_in_packets": 72,
+      "replay_window": [
+       64
+      ],
+      "replay_errors": 0,
+      "integrity_failed": 0
+     }
+    }
+   ],
+   "capture": {
+    "esp_target-cucp->target-du": 51,
+    "esp_target-du->target-cucp": 70,
+    "plain_sctp": 0
+   }
+  },
+  {
+   "pair": "F1-C target-cucp<->target-du2",
+   "interface": "F1-C",
+   "a": [
+    "ebarxn-target-cucp",
+    "192.168.75.180"
+   ],
+   "b": [
+    "ebarxn-target-du2",
+    "192.168.75.183"
+   ],
+   "both_ends_up": true,
+   "generations": [
+    {
+     "gen": 1,
+     "target-cucp->target-du2": {
+      "spi": "0x42d4075a",
+      "sender_out_packets": 6,
+      "receiver_in_packets": 6,
+      "replay_window": [
+       64
+      ],
+      "replay_errors": 0,
+      "integrity_failed": 0
+     },
+     "target-du2->target-cucp": {
+      "spi": "0x7ef3820b",
+      "sender_out_packets": 8,
+      "receiver_in_packets": 8,
+      "replay_window": [
+       64
+      ],
+      "replay_errors": 0,
+      "integrity_failed": 0
+     }
+    }
+   ],
+   "capture": {
+    "esp_target-cucp->target-du2": 5,
+    "esp_target-du2->target-cucp": 6,
+    "plain_sctp": 0
+   }
+  },
+  {
+   "pair": "F1-C target-cucp<->target-du3",
+   "interface": "F1-C",
+   "a": [
+    "ebarxn-target-cucp",
+    "192.168.75.180"
+   ],
+   "b": [
+    "ebarxn-target-du3",
+    "192.168.75.184"
+   ],
+   "both_ends_up": true,
+   "generations": [
+    {
+     "gen": 1,
+     "target-cucp->target-du3": {
+      "spi": "0x051fc07c",
+      "sender_out_packets": 15,
+      "receiver_in_packets": 15,
+      "replay_window": [
+       64
+      ],
+      "replay_errors": 0,
+      "integrity_failed": 0
+     },
+     "target-du3->target-cucp": {
+      "spi": "0x29fa4eff",
+      "sender_out_packets": 17,
+      "receiver_in_packets": 17,
+      "replay_window": [
+       64
+      ],
+      "replay_errors": 0,
+      "integrity_failed": 0
+     }
+    }
+   ],
+   "capture": {
+    "esp_target-cucp->target-du3": 14,
+    "esp_target-du3->target-cucp": 15,
+    "plain_sctp": 0
+   }
+  },
+  {
+   "pair": "F1-C source-cucp<->source-du",
+   "interface": "F1-C",
+   "a": [
+    "ebarxn-source-cucp",
+    "192.168.75.150"
+   ],
+   "b": [
+    "ebarxn-source-du",
+    "192.168.75.171"
+   ],
+   "both_ends_up": true,
+   "generations": [
+    {
+     "gen": 1,
+     "source-cucp->source-du": {
+      "spi": "0x7598acf3",
+      "sender_out_packets": 34,
+      "receiver_in_packets": 34,
+      "replay_window": [
+       64
+      ],
+      "replay_errors": 0,
+      "integrity_failed": 0
+     },
+     "source-du->source-cucp": {
+      "spi": "0x69af1a3b",
+      "sender_out_packets": 53,
+      "receiver_in_packets": 53,
+      "replay_window": [
+       64
+      ],
+      "replay_errors": 0,
+      "integrity_failed": 0
+     }
+    }
+   ],
+   "capture": {
+    "esp_source-cucp->source-du": 33,
+    "esp_source-du->source-cucp": 51,
+    "plain_sctp": 0
+   }
+  }
+ ],
+ "namespaces": [
+  {
+   "container": "ebarxn-amf",
+   "helper_generation": 1,
+   "netns": "net:[4026533649]",
+   "start_ms": 6174.4,
+   "sa_installed_ms": 6603.8,
+   "released_ms": null,
+   "gated": false,
+   "policies": 4,
+   "states": 4,
+   "xfrm_stat_nonzero": {},
+   "xfrm_stat_selected": {
+    "XfrmInNoStates": 0,
+    "XfrmInStateSeqError": 0,
+    "XfrmInStateProtoError": 0,
+    "XfrmInTmplMismatch": 0,
+    "XfrmInNoPols": 0,
+    "XfrmInPolBlock": 0,
+    "XfrmOutNoStates": 0,
+    "XfrmOutPolBlock": 0,
+    "XfrmOutError": 0
+   },
+   "rekey_reads": 0,
+   "read_error": null
+  },
+  {
+   "container": "ebarxn-target-cucp",
+   "helper_generation": 1,
+   "netns": "net:[4026533736]",
+   "start_ms": 15239.8,
+   "sa_installed_ms": 15903.3,
+   "released_ms": 15980.4,
+   "gated": true,
+   "policies": 12,
+   "states": 12,
+   "xfrm_stat_nonzero": {},
+   "xfrm_stat_selected": {
+    "XfrmInNoStates": 0,
+    "XfrmInStateSeqError": 0,
+    "XfrmInStateProtoError": 0,
+    "XfrmInTmplMismatch": 0,
+    "XfrmInNoPols": 0,
+    "XfrmInPolBlock": 0,
+    "XfrmOutNoStates": 0,
+    "XfrmOutPolBlock": 0,
+    "XfrmOutError": 0
+   },
+   "rekey_reads": 0,
+   "read_error": null
+  },
+  {
+   "container": "ebarxn-source-cucp",
+   "helper_generation": 1,
+   "netns": "net:[4026533823]",
+   "start_ms": 15980.6,
+   "sa_installed_ms": 16640.2,
+   "released_ms": 16705.2,
+   "gated": true,
+   "policies": 8,
+   "states": 8,
+   "xfrm_stat_nonzero": {},
+   "xfrm_stat_selected": {
+    "XfrmInNoStates": 0,
+    "XfrmInStateSeqError": 0,
+    "XfrmInStateProtoError": 0,
+    "XfrmInTmplMismatch": 0,
+    "XfrmInNoPols": 0,
+    "XfrmInPolBlock": 0,
+    "XfrmOutNoStates": 0,
+    "XfrmOutPolBlock": 0,
+    "XfrmOutError": 0
+   },
+   "rekey_reads": 0,
+   "read_error": null
+  },
+  {
+   "container": "ebarxn-source-cuup",
+   "helper_generation": 1,
+   "netns": "net:[4026533904]",
+   "start_ms": 16705.4,
+   "sa_installed_ms": 17184.7,
+   "released_ms": 17249.6,
+   "gated": true,
+   "policies": 2,
+   "states": 2,
+   "xfrm_stat_nonzero": {},
+   "xfrm_stat_selected": {
+    "XfrmInNoStates": 0,
+    "XfrmInStateSeqError": 0,
+    "XfrmInStateProtoError": 0,
+    "XfrmInTmplMismatch": 0,
+    "XfrmInNoPols": 0,
+    "XfrmInPolBlock": 0,
+    "XfrmOutNoStates": 0,
+    "XfrmOutPolBlock": 0,
+    "XfrmOutError": 0
+   },
+   "rekey_reads": 0,
+   "read_error": null
+  },
+  {
+   "container": "ebarxn-target-cuup",
+   "helper_generation": 1,
+   "netns": "net:[4026533991]",
+   "start_ms": 17249.7,
+   "sa_installed_ms": 17735.0,
+   "released_ms": 17801.2,
+   "gated": true,
+   "policies": 2,
+   "states": 2,
+   "xfrm_stat_nonzero": {},
+   "xfrm_stat_selected": {
+    "XfrmInNoStates": 0,
+    "XfrmInStateSeqError": 0,
+    "XfrmInStateProtoError": 0,
+    "XfrmInTmplMismatch": 0,
+    "XfrmInNoPols": 0,
+    "XfrmInPolBlock": 0,
+    "XfrmOutNoStates": 0,
+    "XfrmOutPolBlock": 0,
+    "XfrmOutError": 0
+   },
+   "rekey_reads": 0,
+   "read_error": null
+  },
+  {
+   "container": "ebarxn-source-du",
+   "helper_generation": 1,
+   "netns": "net:[4026534246]",
+   "start_ms": 18990.7,
+   "sa_installed_ms": 19469.5,
+   "released_ms": 19536.6,
+   "gated": true,
+   "policies": 2,
+   "states": 2,
+   "xfrm_stat_nonzero": {},
+   "xfrm_stat_selected": {
+    "XfrmInNoStates": 0,
+    "XfrmInStateSeqError": 0,
+    "XfrmInStateProtoError": 0,
+    "XfrmInTmplMismatch": 0,
+    "XfrmInNoPols": 0,
+    "XfrmInPolBlock": 0,
+    "XfrmOutNoStates": 0,
+    "XfrmOutPolBlock": 0,
+    "XfrmOutError": 0
+   },
+   "rekey_reads": 0,
+   "read_error": null
+  },
+  {
+   "container": "ebarxn-target-du",
+   "helper_generation": 1,
+   "netns": "net:[4026532617]",
+   "start_ms": 29480.4,
+   "sa_installed_ms": 30002.0,
+   "released_ms": 30074.9,
+   "gated": true,
+   "policies": 2,
+   "states": 2,
+   "xfrm_stat_nonzero": {},
+   "xfrm_stat_selected": {
+    "XfrmInNoStates": 0,
+    "XfrmInStateSeqError": 0,
+    "XfrmInStateProtoError": 0,
+    "XfrmInTmplMismatch": 0,
+    "XfrmInNoPols": 0,
+    "XfrmInPolBlock": 0,
+    "XfrmOutNoStates": 0,
+    "XfrmOutPolBlock": 0,
+    "XfrmOutError": 0
+   },
+   "rekey_reads": 0,
+   "read_error": null
+  },
+  {
+   "container": "ebarxn-target-du2",
+   "helper_generation": 1,
+   "netns": "net:[4026532940]",
+   "start_ms": 37546.7,
+   "sa_installed_ms": 38090.6,
+   "released_ms": 38170.1,
+   "gated": true,
+   "policies": 2,
+   "states": 2,
+   "xfrm_stat_nonzero": {},
+   "xfrm_stat_selected": {
+    "XfrmInNoStates": 0,
+    "XfrmInStateSeqError": 0,
+    "XfrmInStateProtoError": 0,
+    "XfrmInTmplMismatch": 0,
+    "XfrmInNoPols": 0,
+    "XfrmInPolBlock": 0,
+    "XfrmOutNoStates": 0,
+    "XfrmOutPolBlock": 0,
+    "XfrmOutError": 0
+   },
+   "rekey_reads": 0,
+   "read_error": null
+  },
+  {
+   "container": "ebarxn-target-du3",
+   "helper_generation": 1,
+   "netns": "net:[4026534363]",
+   "start_ms": 40197.9,
+   "sa_installed_ms": 40822.0,
+   "released_ms": 40905.7,
+   "gated": true,
+   "policies": 2,
+   "states": 2,
+   "xfrm_stat_nonzero": {},
+   "xfrm_stat_selected": {
+    "XfrmInNoStates": 0,
+    "XfrmInStateSeqError": 0,
+    "XfrmInStateProtoError": 0,
+    "XfrmInTmplMismatch": 0,
+    "XfrmInNoPols": 0,
+    "XfrmInPolBlock": 0,
+    "XfrmOutNoStates": 0,
+    "XfrmOutPolBlock": 0,
+    "XfrmOutError": 0
+   },
+   "rekey_reads": 0,
+   "read_error": null
+  }
+ ],
+ "capture": {
+  "filter": "ip proto 132 or ip proto 50",
+  "where": "eth0 inside the namespace of each CU-CP",
+  "points": [
+   {
+    "packets_captured": 246,
+    "received_by_filter": 246,
+    "dropped_by_kernel": 0,
+    "esp_total": 246,
+    "plain_sctp_total": 0,
+    "unclassified_lines": 0,
+    "esp_by_direction": {
+     "192.168.75.132>192.168.75.180": 19,
+     "192.168.75.150>192.168.75.180": 9,
+     "192.168.75.180>192.168.75.132": 22,
+     "192.168.75.180>192.168.75.150": 9,
+     "192.168.75.180>192.168.75.181": 15,
+     "192.168.75.180>192.168.75.182": 51,
+     "192.168.75.180>192.168.75.183": 5,
+     "192.168.75.180>192.168.75.184": 14,
+     "192.168.75.181>192.168.75.180": 11,
+     "192.168.75.182>192.168.75.180": 70,
+     "192.168.75.183>192.168.75.180": 6,
+     "192.168.75.184>192.168.75.180": 15
+    },
+    "esp_spis_by_direction": {
+     "192.168.75.132>192.168.75.180": [
+      "0x2e840c48"
+     ],
+     "192.168.75.150>192.168.75.180": [
+      "0x4d96b4f4"
+     ],
+     "192.168.75.180>192.168.75.132": [
+      "0x35c29919"
+     ],
+     "192.168.75.180>192.168.75.150": [
+      "0x2721711e"
+     ],
+     "192.168.75.180>192.168.75.181": [
+      "0x27b8f824"
+     ],
+     "192.168.75.180>192.168.75.182": [
+      "0x3ee676d5"
+     ],
+     "192.168.75.180>192.168.75.183": [
+      "0x42d4075a"
+     ],
+     "192.168.75.180>192.168.75.184": [
+      "0x051fc07c"
+     ],
+     "192.168.75.181>192.168.75.180": [
+      "0x258494e2"
+     ],
+     "192.168.75.182>192.168.75.180": [
+      "0x44d88f7e"
+     ],
+     "192.168.75.183>192.168.75.180": [
+      "0x7ef3820b"
+     ],
+     "192.168.75.184>192.168.75.180": [
+      "0x29fa4eff"
+     ]
+    },
+    "plain_sctp_by_direction": {},
+    "container": "ebarxn-target-cucp",
+    "helper_generation": 1,
+    "listening_ms": 15757.6,
+    "stopped_ms": 68929.1,
+    "listening_before_release": true
+   },
+   {
+    "packets_captured": 166,
+    "received_by_filter": 166,
+    "dropped_by_kernel": 0,
+    "esp_total": 166,
+    "plain_sctp_total": 0,
+    "unclassified_lines": 0,
+    "esp_by_direction": {
+     "192.168.75.132>192.168.75.150": 19,
+     "192.168.75.150>192.168.75.132": 24,
+     "192.168.75.150>192.168.75.151": 12,
+     "192.168.75.150>192.168.75.171": 33,
+     "192.168.75.150>192.168.75.180": 9,
+     "192.168.75.151>192.168.75.150": 9,
+     "192.168.75.171>192.168.75.150": 51,
+     "192.168.75.180>192.168.75.150": 9
+    },
+    "esp_spis_by_direction": {
+     "192.168.75.132>192.168.75.150": [
+      "0x16e1bdab"
+     ],
+     "192.168.75.150>192.168.75.132": [
+      "0x775e251c"
+     ],
+     "192.168.75.150>192.168.75.151": [
+      "0x3436bb2b"
+     ],
+     "192.168.75.150>192.168.75.171": [
+      "0x7598acf3"
+     ],
+     "192.168.75.150>192.168.75.180": [
+      "0x4d96b4f4"
+     ],
+     "192.168.75.151>192.168.75.150": [
+      "0x615239e6"
+     ],
+     "192.168.75.171>192.168.75.150": [
+      "0x69af1a3b"
+     ],
+     "192.168.75.180>192.168.75.150": [
+      "0x2721711e"
+     ]
+    },
+    "plain_sctp_by_direction": {},
+    "container": "ebarxn-source-cucp",
+    "helper_generation": 1,
+    "listening_ms": 16515.0,
+    "stopped_ms": 69497.1,
+    "listening_before_release": true
+   }
+  ],
+  "listening_before_first_release": true,
+  "packets_captured": 412,
+  "dropped_by_kernel": 0,
+  "esp_total": 412,
+  "plain_sctp_total": 0,
+  "unclassified_lines": 0,
+  "esp_by_direction": {
+   "192.168.75.132>192.168.75.180": 19,
+   "192.168.75.150>192.168.75.180": 9,
+   "192.168.75.180>192.168.75.132": 22,
+   "192.168.75.180>192.168.75.150": 9,
+   "192.168.75.180>192.168.75.181": 15,
+   "192.168.75.180>192.168.75.182": 51,
+   "192.168.75.180>192.168.75.183": 5,
+   "192.168.75.180>192.168.75.184": 14,
+   "192.168.75.181>192.168.75.180": 11,
+   "192.168.75.182>192.168.75.180": 70,
+   "192.168.75.183>192.168.75.180": 6,
+   "192.168.75.184>192.168.75.180": 15,
+   "192.168.75.132>192.168.75.150": 19,
+   "192.168.75.150>192.168.75.132": 24,
+   "192.168.75.150>192.168.75.151": 12,
+   "192.168.75.150>192.168.75.171": 33,
+   "192.168.75.151>192.168.75.150": 9,
+   "192.168.75.171>192.168.75.150": 51
+  },
+  "plain_sctp_by_direction": {},
+  "stopped_by": "kill ebarxn-target-du3"
+ },
+ "first_release_ms": 15980.4,
+ "events": [
+  {
+   "ms": 701.0,
+   "event": "guard_ready",
+   "image": "nicolaka/netshoot:v0.14"
+  },
+  {
+   "ms": 1220.8,
+   "event": "network_create"
+  },
+  {
+   "ms": 6174.3,
+   "event": "start",
+   "container": "ebarxn-amf"
+  },
+  {
+   "ms": 6603.8,
+   "event": "sa_installed",
+   "container": "ebarxn-amf",
+   "helper": "ebarp-h-amf-1",
+   "netns": "net:[4026533649]",
+   "pairs": 2,
+   "restart": false,
+   "ms_after_start": 429.4
+  },
+  {
+   "ms": 15239.7,
+   "event": "start",
+   "container": "ebarxn-target-cucp"
+  },
+  {
+   "ms": 15757.7,
+   "event": "capture_listening",
+   "container": "ebarxn-target-cucp"
+  },
+  {
+   "ms": 15903.3,
+   "event": "sa_installed",
+   "container": "ebarxn-target-cucp",
+   "helper": "ebarp-h-target-cucp-1",
+   "netns": "net:[4026533736]",
+   "pairs": 6,
+   "restart": false,
+   "ms_after_start": 663.5
+  },
+  {
+   "ms": 15980.4,
+   "event": "released",
+   "container": "ebarxn-target-cucp",
+   "netns": "net:[4026533736]",
+   "ms_after_start": 740.6
+  },
+  {
+   "ms": 15980.5,
+   "event": "start",
+   "container": "ebarxn-source-cucp"
+  },
+  {
+   "ms": 16515.0,
+   "event": "capture_listening",
+   "container": "ebarxn-source-cucp"
+  },
+  {
+   "ms": 16640.2,
+   "event": "sa_installed",
+   "container": "ebarxn-source-cucp",
+   "helper": "ebarp-h-source-cucp-1",
+   "netns": "net:[4026533823]",
+   "pairs": 4,
+   "restart": false,
+   "ms_after_start": 659.6
+  },
+  {
+   "ms": 16705.2,
+   "event": "released",
+   "container": "ebarxn-source-cucp",
+   "netns": "net:[4026533823]",
+   "ms_after_start": 724.6
+  },
+  {
+   "ms": 16705.3,
+   "event": "start",
+   "container": "ebarxn-source-cuup"
+  },
+  {
+   "ms": 17184.8,
+   "event": "sa_installed",
+   "container": "ebarxn-source-cuup",
+   "helper": "ebarp-h-source-cuup-1",
+   "netns": "net:[4026533904]",
+   "pairs": 1,
+   "restart": false,
+   "ms_after_start": 479.4
+  },
+  {
+   "ms": 17249.6,
+   "event": "released",
+   "container": "ebarxn-source-cuup",
+   "netns": "net:[4026533904]",
+   "ms_after_start": 544.2
+  },
+  {
+   "ms": 17249.7,
+   "event": "start",
+   "container": "ebarxn-target-cuup"
+  },
+  {
+   "ms": 17735.0,
+   "event": "sa_installed",
+   "container": "ebarxn-target-cuup",
+   "helper": "ebarp-h-target-cuup-1",
+   "netns": "net:[4026533991]",
+   "pairs": 1,
+   "restart": false,
+   "ms_after_start": 485.3
+  },
+  {
+   "ms": 17801.2,
+   "event": "released",
+   "container": "ebarxn-target-cuup",
+   "netns": "net:[4026533991]",
+   "ms_after_start": 551.5
+  },
+  {
+   "ms": 18990.7,
+   "event": "start",
+   "container": "ebarxn-source-du"
+  },
+  {
+   "ms": 19469.5,
+   "event": "sa_installed",
+   "container": "ebarxn-source-du",
+   "helper": "ebarp-h-source-du-1",
+   "netns": "net:[4026534246]",
+   "pairs": 1,
+   "restart": false,
+   "ms_after_start": 478.8
+  },
+  {
+   "ms": 19536.7,
+   "event": "released",
+   "container": "ebarxn-source-du",
+   "netns": "net:[4026534246]",
+   "ms_after_start": 546.0
+  },
+  {
+   "ms": 29480.3,
+   "event": "start",
+   "container": "ebarxn-target-du"
+  },
+  {
+   "ms": 30002.0,
+   "event": "sa_installed",
+   "container": "ebarxn-target-du",
+   "helper": "ebarp-h-target-du-1",
+   "netns": "net:[4026532617]",
+   "pairs": 1,
+   "restart": false,
+   "ms_after_start": 521.6
+  },
+  {
+   "ms": 30074.9,
+   "event": "released",
+   "container": "ebarxn-target-du",
+   "netns": "net:[4026532617]",
+   "ms_after_start": 594.5
+  },
+  {
+   "ms": 37546.6,
+   "event": "start",
+   "container": "ebarxn-target-du2"
+  },
+  {
+   "ms": 38090.6,
+   "event": "sa_installed",
+   "container": "ebarxn-target-du2",
+   "helper": "ebarp-h-target-du2-1",
+   "netns": "net:[4026532940]",
+   "pairs": 1,
+   "restart": false,
+   "ms_after_start": 543.9
+  },
+  {
+   "ms": 38170.1,
+   "event": "released",
+   "container": "ebarxn-target-du2",
+   "netns": "net:[4026532940]",
+   "ms_after_start": 623.4
+  },
+  {
+   "ms": 40197.8,
+   "event": "start",
+   "container": "ebarxn-target-du3"
+  },
+  {
+   "ms": 40822.0,
+   "event": "sa_installed",
+   "container": "ebarxn-target-du3",
+   "helper": "ebarp-h-target-du3-1",
+   "netns": "net:[4026534363]",
+   "pairs": 1,
+   "restart": false,
+   "ms_after_start": 624.1
+  },
+  {
+   "ms": 40905.7,
+   "event": "released",
+   "container": "ebarxn-target-du3",
+   "netns": "net:[4026534363]",
+   "ms_after_start": 707.8
+  },
+  {
+   "ms": 68363.5,
+   "event": "kill",
+   "container": "ebarxn-target-du3"
+  },
+  {
+   "ms": 69497.1,
+   "event": "capture_stopped",
+   "why": "kill ebarxn-target-du3"
+  },
+  {
+   "ms": 69497.2,
+   "event": "die",
+   "container": "ebarxn-target-du3"
+  },
+  {
+   "ms": 69497.3,
+   "event": "kill",
+   "container": "ebarxn-target-du2"
+  },
+  {
+   "ms": 69497.3,
+   "event": "die",
+   "container": "ebarxn-target-du2"
+  },
+  {
+   "ms": 69497.3,
+   "event": "kill",
+   "container": "ebarxn-target-du"
+  },
+  {
+   "ms": 69497.3,
+   "event": "die",
+   "container": "ebarxn-target-du"
+  },
+  {
+   "ms": 69497.3,
+   "event": "kill",
+   "container": "ebarxn-source-du"
+  },
+  {
+   "ms": 69497.4,
+   "event": "die",
+   "container": "ebarxn-source-du"
+  },
+  {
+   "ms": 69946.5,
+   "event": "kill",
+   "container": "ebarxn-source-cuup"
+  },
+  {
+   "ms": 70137.5,
+   "event": "die",
+   "container": "ebarxn-source-cuup"
+  },
+  {
+   "ms": 70147.9,
+   "event": "kill",
+   "container": "ebarxn-target-cuup"
+  },
+  {
+   "ms": 70305.8,
+   "event": "die",
+   "container": "ebarxn-target-cuup"
+  },
+  {
+   "ms": 70319.2,
+   "event": "kill",
+   "container": "ebarxn-source-cucp"
+  },
+  {
+   "ms": 70681.1,
+   "event": "die",
+   "container": "ebarxn-source-cucp"
+  },
+  {
+   "ms": 70695.4,
+   "event": "kill",
+   "container": "ebarxn-target-cucp"
+  },
+  {
+   "ms": 70890.5,
+   "event": "die",
+   "container": "ebarxn-target-cucp"
+  },
+  {
+   "ms": 70903.7,
+   "event": "kill",
+   "container": "ebarxn-amf"
+  },
+  {
+   "ms": 71114.4,
+   "event": "die",
+   "container": "ebarxn-amf"
+  }
+ ],
+ "errors": []
+}

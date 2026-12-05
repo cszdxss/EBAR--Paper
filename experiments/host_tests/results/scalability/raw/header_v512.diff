@@ -1,0 +1,20 @@
+--- a/openair2/RRC/NR/nr_ebar_deadline.h
++++ b/openair2/RRC/NR/nr_ebar_deadline.h
+@@ -4,7 +4,7 @@
+ #include <stdbool.h>
+ #include <stddef.h>
+ #include <stdint.h>
+-#define EBAR_DL_MAX 32
++#define EBAR_DL_MAX 512
+ /* How many ORDINARY mobility
+  * occupancies the ledger can carry at once.  One per UE context is the
+  * shape the gate produces, so 8 is well above what the two-UE F1 test bed
+@@ -41,7 +41,7 @@
+ 
+ 
+ 
+-#define EBAR_DL_ORD_MAX 8
++#define EBAR_DL_ORD_MAX 128
+ /* Both admission gates decide over ONE claim family that now holds the
+  * obligation records AND the ordinary bookings.  The "+ 1" is the CANDIDATE
+  * claim: ord_feasible_at() and authorize_check() put the request being decided

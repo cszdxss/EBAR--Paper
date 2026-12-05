@@ -1,0 +1,20 @@
+# MVA2f: shortest trace to a violation of QUAL (breadth-first search)
+t=0     TICK                    
+      ebar_dl_watchdog -> OK
+t=0     OFFER                    UE0 refresh0 due=3 deadline=10
+      ebar_dl_collect_completed -> OK collected=0
+      ebar_dl_register op1 handle1 -> OK
+      ebar_dl_install -> OK
+t=0     OWN_MOVE_REQUEST         UE0 ebar_dl_ordinary_check -> OK; ebar_dl_ordinary_book -> OK RELOCATION_ADMITTED
+t=0     ADVANCE                 
+t=1     TICK                    
+      ebar_dl_watchdog -> OK
+t=1     ADVANCE                 
+t=2     TICK                    
+      ebar_dl_watchdog -> OK
+t=2     ADVANCE                 
+t=3     OWN_MOVE_COMPLETED       UE0
+t=3     TICK                    
+      UE0 op1 dedicated ebar_dl_authorize -> OK
+      ebar_dl_watchdog -> OK
+trace length: 10 transitions (7 not counting time advances)

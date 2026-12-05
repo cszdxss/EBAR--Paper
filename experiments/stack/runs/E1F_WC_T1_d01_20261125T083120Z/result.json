@@ -1,0 +1,5238 @@
+{
+  "probe_secs": 9,
+  "scenario": "E1F_WC_T1",
+  "cfg": {
+    "local": 7,
+    "move": "retry",
+    "e1x": true,
+    "fix": true,
+    "env": {
+      "E1X_MODE": "T1",
+      "E1X_DELAY_MS": "1500",
+      "E1X_REQUIRE_UP": "1"
+    }
+  },
+  "tag": "E1F_WC_T1_d01_20261125T083120Z",
+  "fixed_env": {
+    "R6_CAP_K": "1",
+    "R6_ISOLATE": "1",
+    "R6_RESUME": "1",
+    "R6_RETIRE": "1",
+    "R6_RETIRE_ORD": "1",
+    "R6_RETIRE_RETURN": "1",
+    "RF_DROP_CONFIRM": "0",
+    "RF_TRET_MS": "2000",
+    "RF_SUPPRESS": "0",
+    "RF_MODE": "L3"
+  },
+  "env_changed_by_this_condition": {
+    "E1X_MODE": "T1",
+    "E1X_DELAY_MS": "1500",
+    "E1X_REQUIRE_UP": "1"
+  },
+  "ue1_ignore_ho": 0,
+  "status": "OK",
+  "e1_gate_campaign": true,
+  "timing_ms": {
+    "due_offset": 1700,
+    "move_offset": 850,
+    "move_retry": 100,
+    "move_last": 4350,
+    "contend_ue1": 780,
+    "observation": 5000
+  },
+  "obligation_local": 7,
+  "started_utc": "2026-11-25T08:31:21.429582+00:00",
+  "steps": [
+    {
+      "name": "bringup_done",
+      "mono_ns": 1727073038678
+    },
+    {
+      "armed": true,
+      "event": "ARMED",
+      "code": "0",
+      "ms": 8.1,
+      "name": "reservation",
+      "mono_ns": 1739663793388
+    },
+    {
+      "where": "arrival",
+      "name": "set_up",
+      "mono_ns": 1739663862491
+    },
+    {
+      "requests_sent": 1,
+      "taken_up_line": "1740.503683 [NR_RRC] A EBAR_DL event=ORDINARY_HO_RIDE t_ns=1740503683888 session=10493920552380973272 ue=2 context=4 handle=3 operation=6 version=1 code=0 phase",
+      "taken_up_ms": 850.8,
+      "name": "movement",
+      "mono_ns": 1740601094436
+    },
+    {
+      "all_running": true,
+      "not_running": {},
+      "exempt": [],
+      "name": "ran_processes_end",
+      "mono_ns": 1745136646363
+    },
+    {
+      "confirmed": false,
+      "ue2_removed": true,
+      "name": "observed",
+      "mono_ns": 1745136899776
+    },
+    {
+      "label": "ue1_ordinary_handover",
+      "ue": 1,
+      "cell": 11111111,
+      "first": "1745.942205 [NR_RRC] A EBAR_DL event=ORDINARY_BOOKED t_ns=1745942204155 session=10493920552380973272 ue=1 context=9223372036854775809 handle=2 operation=1 version=3 code=0 reason=admitted ord_start_ns=1745942198954 ord_e",
+      "name": "admission",
+      "mono_ns": 1746232154585
+    }
+  ],
+  "bringup": {
+    "segments": [
+      {
+        "index": 1,
+        "desc": "mongo",
+        "seconds": 0.98
+      },
+      {
+        "index": 2,
+        "desc": "provision",
+        "seconds": 1.43
+      },
+      {
+        "index": 3,
+        "desc": "core",
+        "seconds": 11.83
+      },
+      {
+        "index": 4,
+        "desc": "target CU-CP",
+        "seconds": 0.37
+      },
+      {
+        "index": 5,
+        "desc": "source CU-CP",
+        "seconds": 0.4
+      },
+      {
+        "index": 6,
+        "desc": "CU-UPs, NG + Xn",
+        "seconds": 2.36
+      },
+      {
+        "index": 7,
+        "desc": "UEs",
+        "seconds": 0.61
+      },
+      {
+        "index": 8,
+        "desc": "source-du + UE2 attach",
+        "seconds": 10.48
+      },
+      {
+        "index": 9,
+        "desc": "target-du + UE1 attach",
+        "seconds": 8.08
+      },
+      {
+        "index": 10,
+        "desc": "target-du2",
+        "seconds": 2.61
+      },
+      {
+        "index": 11,
+        "desc": "target-du3",
+        "seconds": 2.71
+      }
+    ],
+    "started_utc": 1795595481.5951068,
+    "radio_advancing_after_bringup": true,
+    "finished_utc": 1795595525.8969495
+  },
+  "target_cucp_env": {
+    "OAI_EBAR_ARMED_FAILURE_FREE": "1",
+    "OAI_EBAR_DEADLINE_BG": "0",
+    "OAI_EBAR_DEADLINE_CAP_C": "2",
+    "OAI_EBAR_DEADLINE_CAP_K": "1",
+    "OAI_EBAR_DEADLINE_CARRIER": "samecell-fallback",
+    "OAI_EBAR_DEADLINE_ENABLE": "1",
+    "OAI_EBAR_DL_ISOLATE_ORDINARY_OVERRUN": "1",
+    "OAI_EBAR_DL_ISOLATE_TASK_FAILURE": "1",
+    "OAI_EBAR_DL_RESUME_AFTER_RELEASE": "1",
+    "OAI_EBAR_E1X_DELAY_MS": "1500",
+    "OAI_EBAR_E1X_MODE": "T1",
+    "OAI_EBAR_E1X_NTH": "1",
+    "OAI_EBAR_E1X_REQUIRE_UP": "1",
+    "OAI_EBAR_E1X_T_E1_MS": "",
+    "OAI_EBAR_E1X_UE": "2",
+    "OAI_EBAR_E1_SINGLE": "1",
+    "OAI_EBAR_F1_COST_TRACE": "1",
+    "OAI_EBAR_PHASE_A0_CAMPAIGN": "0",
+    "OAI_EBAR_PHASE_A0_ENABLE": "1",
+    "OAI_EBAR_PHASE_A0_MULTIUE": "1",
+    "OAI_EBAR_PHASE_A0_RUN_ID": "21bcb775d354e6d3ed8c50beb5362722",
+    "OAI_EBAR_QUERY_BIND_AT_DISPATCH": "1",
+    "OAI_EBAR_QUERY_PENDING": "16",
+    "OAI_EBAR_R_MODE": "L3",
+    "OAI_EBAR_R_RELEASE_STATE": "1",
+    "OAI_EBAR_R_RETIRE": "1",
+    "OAI_EBAR_R_RETIRE_ORDINARY": "1",
+    "OAI_EBAR_R_RETIRE_ORDINARY_RETURN": "1",
+    "OAI_EBAR_R_RS_AGE_FLOOR": "1",
+    "OAI_EBAR_R_SC_INSTANCE": "1",
+    "OAI_EBAR_R_SUPPRESS_RELEASE": "0",
+    "OAI_EBAR_R_T7_FIX": "1",
+    "OAI_EBAR_R_TRET_MS": "2000",
+    "OAI_EBAR_SAMECELL_SYNC": "1",
+    "OAI_EBAR_SC_RESPONSE_GATE": "off",
+    "OAI_EBAR_V728_MEASURE": "1",
+    "OAI_EBAR_V76C_DROP_UL_SN7": "0",
+    "OAI_EBAR_V76F_SKIP_FIRST_CFRA_RAR": "0",
+    "OAI_EBAR_V76_RELEASE_AT_FILE": "/opt/ebar-v720/target_ns",
+    "OAI_EBAR_V76_RELEASE_GATE": "off",
+    "OAI_EBAR_V76_TRACE": "1",
+    "OAI_EBAR_V8_DISPOSAL": "1",
+    "OAI_EBAR_V8_DROP_CONFIRM": "0",
+    "OAI_EBAR_XN_TAKEOVER": "1",
+    "OAI_EBAR_XN_VERTICAL_NH": "1"
+  },
+  "containers": {
+    "ebarp-h-target-du3-1": {
+      "oai_ebar_env": {}
+    },
+    "ebarxn-target-du3": {
+      "oai_ebar_env": {
+        "OAI_EBAR_E1_SINGLE": "1",
+        "OAI_EBAR_F1_COST_TRACE": "1",
+        "OAI_EBAR_QUERY_BIND_AT_DISPATCH": "1",
+        "OAI_EBAR_QUERY_PENDING": "16",
+        "OAI_EBAR_R_RELEASE_STATE": "1",
+        "OAI_EBAR_R_RS_AGE_FLOOR": "1",
+        "OAI_EBAR_R_SC_INSTANCE": "1",
+        "OAI_EBAR_R_T7_FIX": "1",
+        "OAI_EBAR_SAMECELL_SYNC": "1",
+        "OAI_EBAR_SC_RESPONSE_GATE": "off",
+        "OAI_EBAR_V728_MEASURE": "1",
+        "OAI_EBAR_V76_TRACE": "1"
+      }
+    },
+    "ebarp-h-target-du2-1": {
+      "oai_ebar_env": {}
+    },
+    "ebarxn-target-du2": {
+      "oai_ebar_env": {
+        "OAI_EBAR_E1_SINGLE": "1",
+        "OAI_EBAR_F1_COST_TRACE": "1",
+        "OAI_EBAR_QUERY_BIND_AT_DISPATCH": "1",
+        "OAI_EBAR_QUERY_PENDING": "16",
+        "OAI_EBAR_R_RELEASE_STATE": "1",
+        "OAI_EBAR_R_RS_AGE_FLOOR": "1",
+        "OAI_EBAR_R_SC_INSTANCE": "1",
+        "OAI_EBAR_R_T7_FIX": "1",
+        "OAI_EBAR_SAMECELL_SYNC": "1",
+        "OAI_EBAR_SC_RESPONSE_GATE": "off",
+        "OAI_EBAR_V728_MEASURE": "1",
+        "OAI_EBAR_V76_TRACE": "1"
+      }
+    },
+    "ebarp-h-target-du-1": {
+      "oai_ebar_env": {}
+    },
+    "ebarxn-target-du": {
+      "oai_ebar_env": {
+        "OAI_EBAR_E1_SINGLE": "1",
+        "OAI_EBAR_F1_COST_TRACE": "1",
+        "OAI_EBAR_QUERY_BIND_AT_DISPATCH": "1",
+        "OAI_EBAR_QUERY_PENDING": "16",
+        "OAI_EBAR_R_RELEASE_STATE": "1",
+        "OAI_EBAR_R_RS_AGE_FLOOR": "1",
+        "OAI_EBAR_R_SC_INSTANCE": "1",
+        "OAI_EBAR_R_T7_FIX": "1",
+        "OAI_EBAR_SAMECELL_SYNC": "1",
+        "OAI_EBAR_SC_RESPONSE_GATE": "off",
+        "OAI_EBAR_TEST_MOD_FAIL_STEP": "off",
+        "OAI_EBAR_V728_MEASURE": "1",
+        "OAI_EBAR_V76_TRACE": "1"
+      }
+    },
+    "ebarp-h-source-du-1": {
+      "oai_ebar_env": {}
+    },
+    "ebarxn-source-du": {
+      "oai_ebar_env": {
+        "OAI_EBAR_E1_SINGLE": "1",
+        "OAI_EBAR_F1_COST_TRACE": "1",
+        "OAI_EBAR_QUERY_BIND_AT_DISPATCH": "1",
+        "OAI_EBAR_QUERY_PENDING": "16",
+        "OAI_EBAR_R_RELEASE_STATE": "1",
+        "OAI_EBAR_R_RS_AGE_FLOOR": "1",
+        "OAI_EBAR_R_SC_INSTANCE": "1",
+        "OAI_EBAR_R_T7_FIX": "1",
+        "OAI_EBAR_SAMECELL_SYNC": "1",
+        "OAI_EBAR_SC_RESPONSE_GATE": "off",
+        "OAI_EBAR_V728_MEASURE": "1",
+        "OAI_EBAR_V76_TRACE": "1"
+      }
+    },
+    "ebarxn-ue": {
+      "oai_ebar_env": {
+        "OAI_EBAR_E1_SINGLE": "1",
+        "OAI_EBAR_F1_COST_TRACE": "1",
+        "OAI_EBAR_QUERY_BIND_AT_DISPATCH": "1",
+        "OAI_EBAR_QUERY_PENDING": "16",
+        "OAI_EBAR_R_RELEASE_STATE": "1",
+        "OAI_EBAR_R_RS_AGE_FLOOR": "1",
+        "OAI_EBAR_R_SC_INSTANCE": "1",
+        "OAI_EBAR_R_T7_FIX": "1",
+        "OAI_EBAR_SAMECELL_SYNC": "1",
+        "OAI_EBAR_SC_RESPONSE_GATE": "off",
+        "OAI_EBAR_UE_IGNORE_HO": "0",
+        "OAI_EBAR_V728_MEASURE": "1",
+        "OAI_EBAR_V76_TRACE": "1"
+      }
+    },
+    "ebarxn-ue2": {
+      "oai_ebar_env": {
+        "OAI_EBAR_E1X_UE_PDU_LOG": "1",
+        "OAI_EBAR_E1_SINGLE": "1",
+        "OAI_EBAR_F1_COST_TRACE": "1",
+        "OAI_EBAR_QUERY_BIND_AT_DISPATCH": "1",
+        "OAI_EBAR_QUERY_PENDING": "16",
+        "OAI_EBAR_R_RELEASE_STATE": "1",
+        "OAI_EBAR_R_RS_AGE_FLOOR": "1",
+        "OAI_EBAR_R_SC_INSTANCE": "1",
+        "OAI_EBAR_R_T7_FIX": "1",
+        "OAI_EBAR_SAMECELL_SYNC": "1",
+        "OAI_EBAR_SC_RESPONSE_GATE": "off",
+        "OAI_EBAR_V728_MEASURE": "1",
+        "OAI_EBAR_V76_TRACE": "1"
+      }
+    },
+    "ebarp-h-target-cuup-1": {
+      "oai_ebar_env": {}
+    },
+    "ebarp-h-source-cuup-1": {
+      "oai_ebar_env": {}
+    },
+    "ebarp-h-source-cucp-1": {
+      "oai_ebar_env": {}
+    },
+    "ebarxn-source-cuup": {
+      "oai_ebar_env": {
+        "OAI_EBAR_E1_SINGLE": "1",
+        "OAI_EBAR_F1_COST_TRACE": "1",
+        "OAI_EBAR_QUERY_BIND_AT_DISPATCH": "1",
+        "OAI_EBAR_QUERY_PENDING": "16",
+        "OAI_EBAR_R_RELEASE_STATE": "1",
+        "OAI_EBAR_R_RS_AGE_FLOOR": "1",
+        "OAI_EBAR_R_SC_INSTANCE": "1",
+        "OAI_EBAR_R_T7_FIX": "1",
+        "OAI_EBAR_SAMECELL_SYNC": "1",
+        "OAI_EBAR_SC_RESPONSE_GATE": "off",
+        "OAI_EBAR_V728_MEASURE": "1",
+        "OAI_EBAR_V76_TRACE": "1"
+      }
+    },
+    "ebarxn-target-cuup": {
+      "oai_ebar_env": {
+        "OAI_EBAR_E1X_DELAY_MS": "1500",
+        "OAI_EBAR_E1X_MODE": "T1",
+        "OAI_EBAR_E1X_NTH": "1",
+        "OAI_EBAR_E1X_UE": "2",
+        "OAI_EBAR_E1_SINGLE": "1",
+        "OAI_EBAR_F1_COST_TRACE": "1",
+        "OAI_EBAR_QUERY_BIND_AT_DISPATCH": "1",
+        "OAI_EBAR_QUERY_PENDING": "16",
+        "OAI_EBAR_R_RELEASE_STATE": "1",
+        "OAI_EBAR_R_RS_AGE_FLOOR": "1",
+        "OAI_EBAR_R_SC_INSTANCE": "1",
+        "OAI_EBAR_R_T7_FIX": "1",
+        "OAI_EBAR_SAMECELL_SYNC": "1",
+        "OAI_EBAR_SC_RESPONSE_GATE": "off",
+        "OAI_EBAR_V728_MEASURE": "1",
+        "OAI_EBAR_V76_TRACE": "1"
+      }
+    },
+    "ebarxn-source-cucp": {
+      "oai_ebar_env": {
+        "OAI_EBAR_ARMED_FAILURE_FREE": "1",
+        "OAI_EBAR_E1_SINGLE": "1",
+        "OAI_EBAR_F1_COST_TRACE": "1",
+        "OAI_EBAR_QUERY_BIND_AT_DISPATCH": "1",
+        "OAI_EBAR_QUERY_PENDING": "16",
+        "OAI_EBAR_R_RELEASE_STATE": "1",
+        "OAI_EBAR_R_RS_AGE_FLOOR": "1",
+        "OAI_EBAR_R_SC_INSTANCE": "1",
+        "OAI_EBAR_R_T7_FIX": "1",
+        "OAI_EBAR_SAMECELL_SYNC": "1",
+        "OAI_EBAR_SC_RESPONSE_GATE": "off",
+        "OAI_EBAR_V728_MEASURE": "1",
+        "OAI_EBAR_V76_TRACE": "1",
+        "OAI_EBAR_XN_TAKEOVER": "1"
+      }
+    },
+    "ebarp-h-target-cucp-1": {
+      "oai_ebar_env": {}
+    },
+    "ebarxn-target-cucp": {
+      "oai_ebar_env": {
+        "OAI_EBAR_ARMED_FAILURE_FREE": "1",
+        "OAI_EBAR_DEADLINE_BG": "0",
+        "OAI_EBAR_DEADLINE_CAP_C": "2",
+        "OAI_EBAR_DEADLINE_CAP_K": "1",
+        "OAI_EBAR_DEADLINE_CARRIER": "samecell-fallback",
+        "OAI_EBAR_DEADLINE_ENABLE": "1",
+        "OAI_EBAR_DL_ISOLATE_ORDINARY_OVERRUN": "1",
+        "OAI_EBAR_DL_ISOLATE_TASK_FAILURE": "1",
+        "OAI_EBAR_DL_RESUME_AFTER_RELEASE": "1",
+        "OAI_EBAR_E1X_DELAY_MS": "1500",
+        "OAI_EBAR_E1X_MODE": "T1",
+        "OAI_EBAR_E1X_NTH": "1",
+        "OAI_EBAR_E1X_REQUIRE_UP": "1",
+        "OAI_EBAR_E1X_T_E1_MS": "",
+        "OAI_EBAR_E1X_UE": "2",
+        "OAI_EBAR_E1_SINGLE": "1",
+        "OAI_EBAR_F1_COST_TRACE": "1",
+        "OAI_EBAR_PHASE_A0_CAMPAIGN": "0",
+        "OAI_EBAR_PHASE_A0_ENABLE": "1",
+        "OAI_EBAR_PHASE_A0_MULTIUE": "1",
+        "OAI_EBAR_PHASE_A0_RUN_ID": "21bcb775d354e6d3ed8c50beb5362722",
+        "OAI_EBAR_QUERY_BIND_AT_DISPATCH": "1",
+        "OAI_EBAR_QUERY_PENDING": "16",
+        "OAI_EBAR_R_MODE": "L3",
+        "OAI_EBAR_R_RELEASE_STATE": "1",
+        "OAI_EBAR_R_RETIRE": "1",
+        "OAI_EBAR_R_RETIRE_ORDINARY": "1",
+        "OAI_EBAR_R_RETIRE_ORDINARY_RETURN": "1",
+        "OAI_EBAR_R_RS_AGE_FLOOR": "1",
+        "OAI_EBAR_R_SC_INSTANCE": "1",
+        "OAI_EBAR_R_SUPPRESS_RELEASE": "0",
+        "OAI_EBAR_R_T7_FIX": "1",
+        "OAI_EBAR_R_TRET_MS": "2000",
+        "OAI_EBAR_SAMECELL_SYNC": "1",
+        "OAI_EBAR_SC_RESPONSE_GATE": "off",
+        "OAI_EBAR_V728_MEASURE": "1",
+        "OAI_EBAR_V76C_DROP_UL_SN7": "0",
+        "OAI_EBAR_V76F_SKIP_FIRST_CFRA_RAR": "0",
+        "OAI_EBAR_V76_RELEASE_AT_FILE": "/opt/ebar-v720/target_ns",
+        "OAI_EBAR_V76_RELEASE_GATE": "off",
+        "OAI_EBAR_V76_TRACE": "1",
+        "OAI_EBAR_V8_DISPOSAL": "1",
+        "OAI_EBAR_V8_DROP_CONFIRM": "0",
+        "OAI_EBAR_XN_TAKEOVER": "1",
+        "OAI_EBAR_XN_VERTICAL_NH": "1"
+      }
+    },
+    "ebarp-h-amf-1": {
+      "oai_ebar_env": {}
+    },
+    "ebarxn-amf": {
+      "oai_ebar_env": {}
+    },
+    "ebarxn-ausf": {
+      "oai_ebar_env": {}
+    },
+    "ebarxn-pcf": {
+      "oai_ebar_env": {}
+    },
+    "ebarxn-smf": {
+      "oai_ebar_env": {}
+    },
+    "ebarxn-nssf": {
+      "oai_ebar_env": {}
+    },
+    "ebarxn-udr": {
+      "oai_ebar_env": {}
+    },
+    "ebarxn-udm": {
+      "oai_ebar_env": {}
+    },
+    "ebarxn-extdn": {
+      "oai_ebar_env": {}
+    },
+    "ebarxn-scp": {
+      "oai_ebar_env": {}
+    },
+    "ebarxn-upf": {
+      "oai_ebar_env": {}
+    },
+    "ebarxn-nrf": {
+      "oai_ebar_env": {}
+    },
+    "ebarxn-mongo": {
+      "oai_ebar_env": {}
+    }
+  },
+  "source_cucp_env": {
+    "OAI_EBAR_ARMED_FAILURE_FREE": "1",
+    "OAI_EBAR_E1_SINGLE": "1",
+    "OAI_EBAR_F1_COST_TRACE": "1",
+    "OAI_EBAR_QUERY_BIND_AT_DISPATCH": "1",
+    "OAI_EBAR_QUERY_PENDING": "16",
+    "OAI_EBAR_R_RELEASE_STATE": "1",
+    "OAI_EBAR_R_RS_AGE_FLOOR": "1",
+    "OAI_EBAR_R_SC_INSTANCE": "1",
+    "OAI_EBAR_R_T7_FIX": "1",
+    "OAI_EBAR_SAMECELL_SYNC": "1",
+    "OAI_EBAR_SC_RESPONSE_GATE": "off",
+    "OAI_EBAR_V728_MEASURE": "1",
+    "OAI_EBAR_V76_TRACE": "1",
+    "OAI_EBAR_XN_TAKEOVER": "1"
+  },
+  "part_b_switches": {
+    "target": {
+      "OAI_EBAR_XN_TAKEOVER": "1",
+      "OAI_EBAR_ARMED_FAILURE_FREE": "1",
+      "OAI_EBAR_T_HOLD_DISPATCH_UE": null,
+      "OAI_EBAR_XN_VERTICAL_NH": "1"
+    },
+    "source": {
+      "OAI_EBAR_XN_TAKEOVER": "1",
+      "OAI_EBAR_ARMED_FAILURE_FREE": "1",
+      "OAI_EBAR_T_XN_REFUSE_HO_N": null,
+      "OAI_EBAR_T_XN_REFUSE_HO_DELAY_MS": null
+    }
+  },
+  "part_b_policy_lines": [
+    "1699.233925 [NR_RRC] I EBAR_DL event=XN_TAKEOVER_POLICY t_ns=1699233925136 enabled=1 vertical_switch=1 preparation_hold_ms=775 rollback=runtime settlement=source_du_release_complete pairs=kept_with_material",
+    "1699.233943 [NR_RRC] I EBAR_DL event=ARMED_FAILURE_POLICY t_ns=1699233942937 enabled=1 collect=unauthorized_failed nh_outside_account=refused_from_first_offer source_release=at_arrival"
+  ],
+  "ue1_env_ignore_ho": "0",
+  "fixture": "RFX",
+  "ue_image_identity_checked": true,
+  "target_cuup_env": {
+    "OAI_EBAR_E1X_DELAY_MS": "1500",
+    "OAI_EBAR_E1X_MODE": "T1",
+    "OAI_EBAR_E1X_NTH": "1",
+    "OAI_EBAR_E1X_UE": "2",
+    "OAI_EBAR_E1_SINGLE": "1",
+    "OAI_EBAR_F1_COST_TRACE": "1",
+    "OAI_EBAR_QUERY_BIND_AT_DISPATCH": "1",
+    "OAI_EBAR_QUERY_PENDING": "16",
+    "OAI_EBAR_R_RELEASE_STATE": "1",
+    "OAI_EBAR_R_RS_AGE_FLOOR": "1",
+    "OAI_EBAR_R_SC_INSTANCE": "1",
+    "OAI_EBAR_R_T7_FIX": "1",
+    "OAI_EBAR_SAMECELL_SYNC": "1",
+    "OAI_EBAR_SC_RESPONSE_GATE": "off",
+    "OAI_EBAR_V728_MEASURE": "1",
+    "OAI_EBAR_V76_TRACE": "1"
+  },
+  "e1_readback": {
+    "source": "docker inspect Config.Env of the running containers, after bring-up",
+    "target_cucp": {
+      "OAI_EBAR_E1X_REQUIRE_UP": "1",
+      "OAI_EBAR_E1X_T_E1_MS": "",
+      "OAI_EBAR_R_RETIRE": "1",
+      "OAI_EBAR_DEADLINE_ENABLE": "1",
+      "OAI_EBAR_DL_ISOLATE_TASK_FAILURE": "1"
+    },
+    "target_cuup": {
+      "OAI_EBAR_E1X_MODE": "T1",
+      "OAI_EBAR_E1X_UE": "2",
+      "OAI_EBAR_E1X_NTH": "1",
+      "OAI_EBAR_E1X_DELAY_MS": "1500"
+    },
+    "requested": {
+      "E1X_REQUIRE_UP": "1",
+      "E1X_T_E1_MS": "",
+      "E1X_MODE": "T1",
+      "E1X_DELAY_MS": "1500"
+    }
+  },
+  "e1x_env": {
+    "E1X_MODE": "T1",
+    "E1X_UE": "2",
+    "E1X_NTH": "1",
+    "E1X_DELAY_MS": "1500",
+    "E1X_UE_PDU_LOG": "1",
+    "E1X_REQUIRE_UP": "1",
+    "E1X_T_E1_MS": ""
+  },
+  "e1_gate_option": false,
+  "e1_t_ms_option": null,
+  "ue_ids": {
+    "UE1_target": 1,
+    "UE2_source": 1,
+    "UE2_target": 2
+  },
+  "ping_before": {
+    "UE1": {
+      "returncode": 0
+    },
+    "UE2": {
+      "returncode": 0
+    }
+  },
+  "policy": {
+    "RETIRE_POLICY": "1699.233946 [NR_RRC] I EBAR_R event=RETIRE_POLICY t_ns=1699233946637 enabled=1 requires_task_isolation=1 t_ret_ms=2000 settlement=certificate",
+    "RETIRE_MODE": "1699.233950 [NR_RRC] I EBAR_R event=RETIRE_MODE t_ns=1699233950838 mode=L3 cross_association_settlement=reset_ack",
+    "RETIRE_ORDINARY_POLICY": "1699.233952 [NR_RRC] I EBAR_R event=RETIRE_ORDINARY_POLICY t_ns=1699233952438 enabled=1 requires_retire=1 trigger=ordinary_timeout action=core_release_plus_du_release",
+    "RETIRE_ORDINARY_RETURN_POLICY": "1699.233954 [NR_RRC] I EBAR_R event=RETIRE_ORDINARY_RETURN_POLICY t_ns=1699233954338 enabled=1 requires_retire_ordinary=1 action=route_booking_release_on_live_cookie evidence=du_release_complete",
+    "T7_FIX_POLICY": "1699.233955 [NR_RRC] I EBAR_R event=T7_FIX_POLICY t_ns=1699233955838 enabled=1 never_dispatched=execution_failed_no_claim qualification_instance=off",
+    "SC_INSTANCE_POLICY": "1699.233957 [NR_RRC] I EBAR_R event=SC_INSTANCE_POLICY t_ns=1699233957438 enabled=1 instance=samecell_exchange_context gnb_du_id=recorded_at_query requires=release_table",
+    "RS_AGE_FLOOR_POLICY": "1699.233959 [NR_RRC] I EBAR_R event=RS_AGE_FLOOR_POLICY t_ns=1699233958938 enabled=1 floor_ms=2000",
+    "RELEASE_STATE_POLICY": "1699.233965 [NR_RRC] I EBAR_R event=RELEASE_STATE_POLICY t_ns=1699233965638 enabled=1 key=ue_object+association_epoch+du_ue_id evidence=release_complete_of_recorded_command",
+    "TASK_ISOLATION_POLICY": "1699.233898 [NR_RRC] I EBAR_DL event=TASK_ISOLATION_POLICY t_ns=1699233898035 enabled=1 unknown_release=infinite_claim validation=all_commitments failed_context=fenced recovery=none",
+    "RELEASE_RESUME_POLICY": "1699.233976 [NR_RRC] I EBAR_DL event=RELEASE_RESUME_POLICY t_ns=1699233976039 enabled=1 trigger=attributed_release check=all_claims hard_stop=sticky failed_record=retained",
+    "ORDINARY_ISOLATION_POLICY": "1699.233977 [NR_RRC] I EBAR_DL event=ORDINARY_ISOLATION_POLICY t_ns=1699233977339 enabled=1 unknown_release=infinite_claim validation=all_commitments",
+    "ENABLED": "1699.233982 [NR_RRC] A EBAR_DL event=ENABLED t_ns=1699233981939 session=10493920552380973272 ue=0 context=0 handle=0 operation=0 version=0 code=0 phase=-1 due_ns=0 exposure_ns=0 endpoint_deadline_ns=0 local=0 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=0 ncc=-1"
+  },
+  "e1x4_policy": {
+    "POLICY": "1699.233990 [NR_RRC] A EBAR_E1X4 event=POLICY t_ns=1699233990640 enabled=1 t_e1_ms=500 release_hold_max_ms=10000",
+    "REQUIRE_UP_POLICY": "1699.233985 [NR_RRC] A EBAR_E1X event=REQUIRE_UP_POLICY t_ns=1699233985139 enabled=1"
+  },
+  "log_cursor_before_procedure": {
+    "ebarxn-target-cucp": 16294,
+    "ebarxn-target-du": 504,
+    "ebarxn-target-du2": 414,
+    "ebarxn-target-du3": 413,
+    "ebarxn-target-cuup": 106,
+    "ebarxn-ue": 710,
+    "ebarxn-ue2": 317
+  },
+  "probe": {
+    "target_ip_is_ue2": true,
+    "interval_s": 0.002,
+    "secs": 9,
+    "start_monotonic_ns": 1739231665151,
+    "mono_minus_wall_ns_start": -1795593798823936400,
+    "mono_minus_wall_ns_end": -1795593798823930600,
+    "raw_file": "probe_raw.txt",
+    "conversion": "reply_ms = (wall_stamp_ns + (offset_start + offset_end)//2 - t_h_ns)/1e6; send_ms = reply_ms - rtt_ms; offsets are monotonic minus wall clock"
+  },
+  "xn_trigger": {
+    "reply_tail": "Xn handover queued for RRC UE ID 1 and neighbour PCI 1; the CU gate decides on the RRC thread, inspect EBAR_DL and XNAP_STAGE logs\n",
+    "accepted": true,
+    "mono_ns": 1740380982981
+  },
+  "e1x_test_ue_matches": true,
+  "install_command_ms": 6.3,
+  "material": {
+    "target_ue2": 2,
+    "generation": "1",
+    "ncc": "2",
+    "nonce_match": "true",
+    "t_ns": 2583629
+  },
+  "obligation": {
+    "session": "10493920552380973272",
+    "operation": "6",
+    "version_at_prepared": "0",
+    "carrier": "3",
+    "key_generation": "1",
+    "ncc": "2",
+    "exposure_ns_t_h": 1739652929547,
+    "prepared_t_ns": 1739656062403,
+    "due_ns": 1741352929547,
+    "requested_due_ns": 1741352929547,
+    "endpoint_deadline_ns": 1742752929547,
+    "trigger_to_ack_ms": 2.584
+  },
+  "prepared_line": "1739.656062 [NR_RRC] A EBAR_DL event=PREPARED t_ns=1739656062403 session=10493920552380973272 ue=2 context=4 handle=3 operation=6 version=0 code=0 phase=0 due_ns=0 exposure_ns=1739652929547 endpoint_deadline_ns=1742752929547 local=0 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=1 ncc=2",
+  "reservation": {
+    "line": "1739.661020 [NR_RRC] A EBAR_DL event=ARMED t_ns=1739661020050 session=10493920552380973272 ue=2 context=4 handle=3 operation=6 version=1 code=0 phase=1 due_ns=1741352929547 exposure_ns=1739652929547 endpoint_deadline_ns=1742752929547 local=1 ride=1 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=1 ncc=2",
+    "event": "ARMED",
+    "code": "0",
+    "armed": true,
+    "armed_due_ns": "1741352929547",
+    "local_echo": "1",
+    "ride_echo": "1",
+    "move_first_echo": "1",
+    "mode_echo_matches": true,
+    "due_not_reset_by_install": true,
+    "ms_from_t_h": 8.1,
+    "late_install": false
+  },
+  "set_up": true,
+  "set_up_at": {
+    "where": "arrival",
+    "mono_ns": 1739663859391,
+    "radio_required": [
+      "ebarxn-target-du",
+      "ebarxn-target-du2",
+      "ebarxn-target-du3"
+    ],
+    "radio_last_frame_slot_ms_before": {
+      "ebarxn-target-du": 383.5,
+      "ebarxn-target-du2": 383.4,
+      "ebarxn-target-du3": 383.9
+    }
+  },
+  "outcome_checks": {
+    "mode_echo_matches": true,
+    "armed": true
+  },
+  "schedule": [
+    {
+      "what": "ue2_movement_request",
+      "scheduled_ms": 850,
+      "sent_ms": 850.1
+    }
+  ],
+  "movement": {
+    "requests_sent": 1,
+    "taken_up_line": "1740.503683 [NR_RRC] A EBAR_DL event=ORDINARY_HO_RIDE t_ns=1740503683888 session=10493920552380973272 ue=2 context=4 handle=3 operation=6 version=1 code=0 phase=2 due_ns=1741352929547 exposure_ns=1739652929547 endpoint_deadline_ns=1742752929547 local=1 ride=1 held=1 confirmed=0 ticket=0 cap_c=2 cap_",
+    "taken_up_ms": 850.8
+  },
+  "ran_processes_at_end": {
+    "checked_at_ms": 5483.7,
+    "all_running": true,
+    "containers": {
+      "ebarxn-source-cucp": {
+        "status": "running",
+        "running": true,
+        "exit_code": 0,
+        "finished_at": "0001-01-01T00:00:00Z",
+        "started_at": "2026-11-25T08:31:36.515037914Z",
+        "oom_killed": false
+      },
+      "ebarxn-source-cuup": {
+        "status": "running",
+        "running": true,
+        "exit_code": 0,
+        "finished_at": "0001-01-01T00:00:00Z",
+        "started_at": "2026-11-25T08:31:37.005365392Z",
+        "oom_killed": false
+      },
+      "ebarxn-target-cucp": {
+        "status": "running",
+        "running": true,
+        "exit_code": 0,
+        "finished_at": "0001-01-01T00:00:00Z",
+        "started_at": "2026-11-25T08:31:36.122272106Z",
+        "oom_killed": false
+      },
+      "ebarxn-target-cuup": {
+        "status": "running",
+        "running": true,
+        "exit_code": 0,
+        "finished_at": "0001-01-01T00:00:00Z",
+        "started_at": "2026-11-25T08:31:37.209399179Z",
+        "oom_killed": false
+      },
+      "ebarxn-source-du": {
+        "status": "running",
+        "running": true,
+        "exit_code": 0,
+        "finished_at": "0001-01-01T00:00:00Z",
+        "started_at": "2026-11-25T08:31:39.865680576Z",
+        "oom_killed": false
+      },
+      "ebarxn-target-du": {
+        "status": "running",
+        "running": true,
+        "exit_code": 0,
+        "finished_at": "0001-01-01T00:00:00Z",
+        "started_at": "2026-11-25T08:31:50.355632813Z",
+        "oom_killed": false
+      },
+      "ebarxn-target-du2": {
+        "status": "running",
+        "running": true,
+        "exit_code": 0,
+        "finished_at": "0001-01-01T00:00:00Z",
+        "started_at": "2026-11-25T08:31:58.450921607Z",
+        "oom_killed": false
+      },
+      "ebarxn-target-du3": {
+        "status": "running",
+        "running": true,
+        "exit_code": 0,
+        "finished_at": "0001-01-01T00:00:00Z",
+        "started_at": "2026-11-25T08:32:01.09578843Z",
+        "oom_killed": false
+      },
+      "ebarxn-ue": {
+        "status": "running",
+        "running": true,
+        "exit_code": 0,
+        "finished_at": "0001-01-01T00:00:00Z",
+        "started_at": "2026-11-25T08:31:39.481239186Z",
+        "oom_killed": false
+      },
+      "ebarxn-ue2": {
+        "status": "running",
+        "running": true,
+        "exit_code": 0,
+        "finished_at": "0001-01-01T00:00:00Z",
+        "started_at": "2026-11-25T08:31:39.335581216Z",
+        "oom_killed": false
+      }
+    },
+    "not_running": {},
+    "exempt_by_scenario": []
+  },
+  "key_confirmed": null,
+  "ue2_removed": true,
+  "snapshots": {
+    "after_refresh": [
+      "1745.638430 [NR_RRC] I EBAR_V76_SNAPSHOT t_ns=1745638428036 broken=0 records=1 ordinary=0 active_identity=0 reserved_identity=0",
+      "1745.638434 [NR_RRC] I EBAR_V76_RECORD t_ns=1745638428036 operation=6 phase=4 due=1741352929547 authorized=1740503585083 end=1741303585083 confirmed=0 holding=0 released=1"
+    ],
+    "final": [
+      "1747.033894 [NR_RRC] I EBAR_V76_SNAPSHOT t_ns=1747033893286 broken=0 records=1 ordinary=1 active_identity=0 reserved_identity=0",
+      "1747.033897 [NR_RRC] I EBAR_V76_RECORD t_ns=1747033893286 operation=6 phase=4 due=1741352929547 authorized=1740503585083 end=1741303585083 confirmed=0 holding=0 released=1",
+      "1747.033899 [NR_RRC] I EBAR_V76_ORDINARY t_ns=1747033893286 operation=1 state=2 start=1745942198954 end=1746742198954 released=1746230704113 carried=0 late=0"
+    ]
+  },
+  "admission": {
+    "ue1_ordinary_handover": {
+      "ue": 1,
+      "cell": 11111111,
+      "first": "1745.942205 [NR_RRC] A EBAR_DL event=ORDINARY_BOOKED t_ns=1745942204155 session=10493920552380973272 ue=1 context=9223372036854775809 handle=2 operation=1 version=3 code=0 reason=admitted ord_start_ns=1745942198954 ord_end_ns=1746742198954 next_free_ns=0 ord_inflight=1 cap_c=2 cap_k=1 bg=0",
+      "released": "1746.230712 [NR_RRC] A EBAR_DL event=ORDINARY_RELEASED t_ns=1746230709113 session=10493920552380973272 ue=1 context=9223372036854775809 handle=2 operation=1 version=3 code=0 reason=release_complete ord_start_ns=1745942198954 ord_end_ns=1746742198954 next_free_ns=0 ord_inflight=0 cap_c=2 cap_k=1 bg=0",
+      "event_lines": [
+        "1745.942195 [NR_RRC] A EBAR_DL event=ORDINARY_HO_NO_OBLIGATION t_ns=1745942195554 session=10493920552380973272 ue=1 context=0 handle=0 operation=0 version=2 code=0 phase=-1 due_ns=0 exposure_ns=0 endpoint_deadline_ns=0 local=0 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=0 ncc=-1",
+        "1745.942205 [NR_RRC] A EBAR_DL event=ORDINARY_BOOKED t_ns=1745942204155 session=10493920552380973272 ue=1 context=9223372036854775809 handle=2 operation=1 version=3 code=0 reason=admitted ord_start_ns=1745942198954 ord_end_ns=1746742198954 next_free_ns=0 ord_inflight=1 cap_c=2 cap_k=1 bg=0",
+        "1746.230712 [NR_RRC] A EBAR_DL event=ORDINARY_RELEASED t_ns=1746230709113 session=10493920552380973272 ue=1 context=9223372036854775809 handle=2 operation=1 version=3 code=0 reason=release_complete ord_start_ns=1745942198954 ord_end_ns=1746742198954 next_free_ns=0 ord_inflight=0 cap_c=2 cap_k=1 bg=0"
+      ],
+      "reconf_complete": true
+    }
+  },
+  "obligation_events": [
+    {
+      "event": "PREPARED",
+      "code": "0",
+      "phase": "0",
+      "reason": null,
+      "ms_from_t_h": 3.1
+    },
+    {
+      "event": "F1_IDENTITY_RESERVE_TAKEN",
+      "code": "0",
+      "phase": null,
+      "reason": "qualified_admission",
+      "ms_from_t_h": 8.1
+    },
+    {
+      "event": "ARMED",
+      "code": "0",
+      "phase": "1",
+      "reason": null,
+      "ms_from_t_h": 8.1
+    },
+    {
+      "event": "MOVE_FIRST_POLICY",
+      "code": "1",
+      "phase": "1",
+      "reason": null,
+      "ms_from_t_h": 8.1
+    },
+    {
+      "event": "OPPORTUNITY_AUTHORIZED",
+      "code": "0",
+      "phase": "2",
+      "reason": null,
+      "ms_from_t_h": 850.7
+    },
+    {
+      "event": "F1_IDENTITY_RESERVED",
+      "code": "0",
+      "phase": null,
+      "reason": "obligation_reserved",
+      "ms_from_t_h": 850.7
+    },
+    {
+      "event": "ORDINARY_HO_RIDE",
+      "code": "0",
+      "phase": "2",
+      "reason": null,
+      "ms_from_t_h": 850.8
+    },
+    {
+      "event": "RRC_SENT_BOUND",
+      "code": "0",
+      "phase": "2",
+      "reason": null,
+      "ms_from_t_h": 852.8
+    },
+    {
+      "event": "RELEASE_REQUESTED",
+      "code": "0",
+      "phase": "2",
+      "reason": null,
+      "ms_from_t_h": 1102.1
+    },
+    {
+      "event": "RESOURCE_RELEASED",
+      "code": "0",
+      "phase": "2",
+      "reason": null,
+      "ms_from_t_h": 1104.6
+    },
+    {
+      "event": "OBLIGATION_FAILED",
+      "code": "6",
+      "phase": "4",
+      "reason": null,
+      "ms_from_t_h": 3101.1
+    },
+    {
+      "event": "CONTEXT_CLEARED",
+      "code": "1",
+      "phase": "4",
+      "reason": null,
+      "ms_from_t_h": 3246.6
+    }
+  ],
+  "endpoints": {
+    "extraction_version": 2,
+    "t_h_ns": 1739652929547,
+    "ue2_cu_ue": "2",
+    "reservation": "ARMED",
+    "reservation_code": "0",
+    "E1_cu_key_confirmed": null,
+    "E1_ue_key_updates": [
+      {
+        "ms": -261.9,
+        "ncc": "0"
+      },
+      {
+        "ms": 859.6,
+        "ncc": "2"
+      }
+    ],
+    "E5_ue": {
+      "rrc_release_ms": [
+        3108.4
+      ],
+      "idle_ms": [
+        3196.8
+      ],
+      "last_stats_ms": 1486.2,
+      "stats_after_t_h": [
+        {
+          "ms": 1486.2,
+          "rnti": "23b9"
+        }
+      ],
+      "rnti_changes_after_t_h": [
+        [
+          -261.9,
+          "9aa3"
+        ],
+        [
+          859.6,
+          "23b9"
+        ]
+      ]
+    },
+    "E4_cuup": {
+      "ue2_cu_up_ue": "2",
+      "mapping_found": true,
+      "mapping_ms": -278.6,
+      "number_reused_at_ms": null,
+      "bearer_updates": [
+        {
+          "ms": -265.2,
+          "pdcp_reestablished": true
+        },
+        {
+          "ms": -260.4,
+          "pdcp_reestablished": false
+        }
+      ],
+      "security_updates_after_t_h_ms": []
+    },
+    "E2_stop": {
+      "cuup_bearer_release_complete": [
+        {
+          "ms": 864.1,
+          "cu_up_ue": "2",
+          "same_lifecycle": true
+        },
+        {
+          "ms": 3102.1,
+          "cu_up_ue": "2",
+          "same_lifecycle": true
+        },
+        {
+          "ms": 3104.0,
+          "cu_up_ue": "2",
+          "same_lifecycle": true
+        },
+        {
+          "ms": 3114.8,
+          "cu_up_ue": "2",
+          "same_lifecycle": true
+        }
+      ],
+      "cu_f1_release_commands": [
+        {
+          "ms": 1102.3,
+          "gnb_du_id": "1234",
+          "du_ue": "9aa3",
+          "assoc": "343"
+        },
+        {
+          "ms": 3103.8,
+          "gnb_du_id": "1236",
+          "du_ue": "23b9",
+          "assoc": "347"
+        }
+      ],
+      "du_removals_of_this_number": [
+        {
+          "du": "du",
+          "gnb_du_id": "1234",
+          "du_ue": "9aa3",
+          "cause": "release_cmd_ue_in_ul_failure",
+          "ms": 1104.3,
+          "ue2_rnti_at_that_time": "23b9",
+          "is_serving_instance": false,
+          "cu_f1_release_cmd_ms": 1102.3
+        },
+        {
+          "du": "du3",
+          "gnb_du_id": "1236",
+          "du_ue": "23b9",
+          "cause": "release_cmd_deferred",
+          "ms": 3244.6,
+          "ue2_rnti_at_that_time": "23b9",
+          "is_serving_instance": true,
+          "cu_f1_release_cmd_ms": 3103.8
+        }
+      ],
+      "t_exec_ms": 3244.6,
+      "chain": {
+        "cu_up_release_ms": 864.1,
+        "cu_up_ue": "2",
+        "du_removal": {
+          "du": "du3",
+          "gnb_du_id": "1236",
+          "du_ue": "23b9",
+          "cause": "release_cmd_deferred",
+          "ms": 3244.6,
+          "ue2_rnti_at_that_time": "23b9",
+          "is_serving_instance": true,
+          "cu_f1_release_cmd_ms": 3103.8
+        }
+      },
+      "execution_not_verified": null
+    },
+    "aux": {
+      "rel_req_ignored": [],
+      "stop_decisions": [
+        {
+          "ms": 3101.2,
+          "cause": "obligation_failure_retire",
+          "ue": "2"
+        }
+      ],
+      "ordinary_retire_requested": 0
+    },
+    "E3_probe": {
+      "ran": true,
+      "timestamped": true,
+      "transmitted": 898,
+      "received": 99,
+      "replies": [
+        {
+          "seq": 1,
+          "send_ms": -316.4,
+          "reply_ms": -265.5,
+          "rtt_ms": 50.9
+        },
+        {
+          "seq": 2,
+          "send_ms": -306.1,
+          "reply_ms": -265.3,
+          "rtt_ms": 40.8
+        },
+        {
+          "seq": 3,
+          "send_ms": -296.0,
+          "reply_ms": -265.3,
+          "rtt_ms": 30.7
+        },
+        {
+          "seq": 4,
+          "send_ms": -285.9,
+          "reply_ms": -265.3,
+          "rtt_ms": 20.6
+        },
+        {
+          "seq": 33,
+          "send_ms": 10.9,
+          "reply_ms": 279.9,
+          "rtt_ms": 269.0
+        },
+        {
+          "seq": 34,
+          "send_ms": 20.9,
+          "reply_ms": 279.9,
+          "rtt_ms": 259.0
+        },
+        {
+          "seq": 35,
+          "send_ms": 30.9,
+          "reply_ms": 279.9,
+          "rtt_ms": 249.0
+        },
+        {
+          "seq": 36,
+          "send_ms": 40.9,
+          "reply_ms": 279.9,
+          "rtt_ms": 239.0
+        },
+        {
+          "seq": 37,
+          "send_ms": 51.9,
+          "reply_ms": 279.9,
+          "rtt_ms": 228.0
+        },
+        {
+          "seq": 38,
+          "send_ms": 61.9,
+          "reply_ms": 279.9,
+          "rtt_ms": 218.0
+        },
+        {
+          "seq": 39,
+          "send_ms": 71.9,
+          "reply_ms": 279.9,
+          "rtt_ms": 208.0
+        },
+        {
+          "seq": 40,
+          "send_ms": 81.9,
+          "reply_ms": 279.9,
+          "rtt_ms": 198.0
+        },
+        {
+          "seq": 41,
+          "send_ms": 91.9,
+          "reply_ms": 279.9,
+          "rtt_ms": 188.0
+        },
+        {
+          "seq": 42,
+          "send_ms": 101.9,
+          "reply_ms": 279.9,
+          "rtt_ms": 178.0
+        },
+        {
+          "seq": 43,
+          "send_ms": 111.9,
+          "reply_ms": 279.9,
+          "rtt_ms": 168.0
+        },
+        {
+          "seq": 44,
+          "send_ms": 122.9,
+          "reply_ms": 279.9,
+          "rtt_ms": 157.0
+        },
+        {
+          "seq": 45,
+          "send_ms": 132.9,
+          "reply_ms": 279.9,
+          "rtt_ms": 147.0
+        },
+        {
+          "seq": 46,
+          "send_ms": 142.9,
+          "reply_ms": 279.9,
+          "rtt_ms": 137.0
+        },
+        {
+          "seq": 47,
+          "send_ms": 152.9,
+          "reply_ms": 279.9,
+          "rtt_ms": 127.0
+        },
+        {
+          "seq": 48,
+          "send_ms": 162.9,
+          "reply_ms": 279.9,
+          "rtt_ms": 117.0
+        },
+        {
+          "seq": 49,
+          "send_ms": 172.9,
+          "reply_ms": 279.9,
+          "rtt_ms": 107.0
+        },
+        {
+          "seq": 50,
+          "send_ms": 183.2,
+          "reply_ms": 279.9,
+          "rtt_ms": 96.7
+        },
+        {
+          "seq": 51,
+          "send_ms": 193.4,
+          "reply_ms": 279.9,
+          "rtt_ms": 86.5
+        },
+        {
+          "seq": 52,
+          "send_ms": 203.4,
+          "reply_ms": 279.9,
+          "rtt_ms": 76.5
+        },
+        {
+          "seq": 53,
+          "send_ms": 213.6,
+          "reply_ms": 279.9,
+          "rtt_ms": 66.3
+        },
+        {
+          "seq": 54,
+          "send_ms": 223.7,
+          "reply_ms": 279.9,
+          "rtt_ms": 56.2
+        },
+        {
+          "seq": 55,
+          "send_ms": 233.8,
+          "reply_ms": 279.9,
+          "rtt_ms": 46.1
+        },
+        {
+          "seq": 56,
+          "send_ms": 244.2,
+          "reply_ms": 290.6,
+          "rtt_ms": 46.4
+        },
+        {
+          "seq": 57,
+          "send_ms": 254.3,
+          "reply_ms": 290.6,
+          "rtt_ms": 36.3
+        },
+        {
+          "seq": 58,
+          "send_ms": 264.4,
+          "reply_ms": 290.6,
+          "rtt_ms": 26.2
+        },
+        {
+          "seq": 59,
+          "send_ms": 274.5,
+          "reply_ms": 290.6,
+          "rtt_ms": 16.1
+        },
+        {
+          "seq": 60,
+          "send_ms": 280.0,
+          "reply_ms": 295.3,
+          "rtt_ms": 15.3
+        },
+        {
+          "seq": 61,
+          "send_ms": 290.4,
+          "reply_ms": 306.1,
+          "rtt_ms": 15.7
+        },
+        {
+          "seq": 62,
+          "send_ms": 295.4,
+          "reply_ms": 353.7,
+          "rtt_ms": 58.3
+        },
+        {
+          "seq": 63,
+          "send_ms": 305.5,
+          "reply_ms": 353.7,
+          "rtt_ms": 48.2
+        },
+        {
+          "seq": 64,
+          "send_ms": 316.3,
+          "reply_ms": 353.8,
+          "rtt_ms": 37.5
+        },
+        {
+          "seq": 65,
+          "send_ms": 326.4,
+          "reply_ms": 353.8,
+          "rtt_ms": 27.4
+        },
+        {
+          "seq": 66,
+          "send_ms": 336.6,
+          "reply_ms": 370.5,
+          "rtt_ms": 33.9
+        },
+        {
+          "seq": 67,
+          "send_ms": 346.8,
+          "reply_ms": 385.2,
+          "rtt_ms": 38.4
+        },
+        {
+          "seq": 68,
+          "send_ms": 353.8,
+          "reply_ms": 386.9,
+          "rtt_ms": 33.1
+        },
+        {
+          "seq": 69,
+          "send_ms": 363.9,
+          "reply_ms": 387.0,
+          "rtt_ms": 23.1
+        },
+        {
+          "seq": 70,
+          "send_ms": 370.6,
+          "reply_ms": 390.2,
+          "rtt_ms": 19.6
+        },
+        {
+          "seq": 71,
+          "send_ms": 380.7,
+          "reply_ms": 391.7,
+          "rtt_ms": 11.0
+        },
+        {
+          "seq": 72,
+          "send_ms": 385.2,
+          "reply_ms": 400.2,
+          "rtt_ms": 15.0
+        },
+        {
+          "seq": 73,
+          "send_ms": 390.3,
+          "reply_ms": 414.3,
+          "rtt_ms": 24.0
+        },
+        {
+          "seq": 74,
+          "send_ms": 400.7,
+          "reply_ms": 427.0,
+          "rtt_ms": 26.3
+        },
+        {
+          "seq": 75,
+          "send_ms": 410.5,
+          "reply_ms": 435.4,
+          "rtt_ms": 24.9
+        },
+        {
+          "seq": 76,
+          "send_ms": 414.6,
+          "reply_ms": 441.3,
+          "rtt_ms": 26.7
+        },
+        {
+          "seq": 77,
+          "send_ms": 424.6,
+          "reply_ms": 443.3,
+          "rtt_ms": 18.7
+        },
+        {
+          "seq": 78,
+          "send_ms": 427.1,
+          "reply_ms": 443.4,
+          "rtt_ms": 16.3
+        },
+        {
+          "seq": 79,
+          "send_ms": 435.6,
+          "reply_ms": 451.0,
+          "rtt_ms": 15.4
+        },
+        {
+          "seq": 80,
+          "send_ms": 441.5,
+          "reply_ms": 494.3,
+          "rtt_ms": 52.8
+        },
+        {
+          "seq": 81,
+          "send_ms": 443.5,
+          "reply_ms": 494.3,
+          "rtt_ms": 50.8
+        },
+        {
+          "seq": 82,
+          "send_ms": 451.0,
+          "reply_ms": 494.3,
+          "rtt_ms": 43.3
+        },
+        {
+          "seq": 83,
+          "send_ms": 461.1,
+          "reply_ms": 494.3,
+          "rtt_ms": 33.2
+        },
+        {
+          "seq": 84,
+          "send_ms": 471.2,
+          "reply_ms": 494.3,
+          "rtt_ms": 23.1
+        },
+        {
+          "seq": 85,
+          "send_ms": 481.5,
+          "reply_ms": 501.4,
+          "rtt_ms": 19.9
+        },
+        {
+          "seq": 86,
+          "send_ms": 492.1,
+          "reply_ms": 503.0,
+          "rtt_ms": 10.9
+        },
+        {
+          "seq": 87,
+          "send_ms": 494.4,
+          "reply_ms": 522.9,
+          "rtt_ms": 28.5
+        },
+        {
+          "seq": 88,
+          "send_ms": 501.5,
+          "reply_ms": 535.0,
+          "rtt_ms": 33.5
+        },
+        {
+          "seq": 89,
+          "send_ms": 514.5,
+          "reply_ms": 544.7,
+          "rtt_ms": 30.2
+        },
+        {
+          "seq": 90,
+          "send_ms": 523.2,
+          "reply_ms": 547.3,
+          "rtt_ms": 24.1
+        },
+        {
+          "seq": 91,
+          "send_ms": 533.1,
+          "reply_ms": 547.4,
+          "rtt_ms": 14.3
+        },
+        {
+          "seq": 92,
+          "send_ms": 544.9,
+          "reply_ms": 614.1,
+          "rtt_ms": 69.2
+        },
+        {
+          "seq": 93,
+          "send_ms": 547.3,
+          "reply_ms": 614.1,
+          "rtt_ms": 66.8
+        },
+        {
+          "seq": 94,
+          "send_ms": 557.8,
+          "reply_ms": 614.1,
+          "rtt_ms": 56.3
+        },
+        {
+          "seq": 95,
+          "send_ms": 567.9,
+          "reply_ms": 614.1,
+          "rtt_ms": 46.2
+        },
+        {
+          "seq": 96,
+          "send_ms": 578.0,
+          "reply_ms": 614.1,
+          "rtt_ms": 36.1
+        },
+        {
+          "seq": 97,
+          "send_ms": 588.7,
+          "reply_ms": 617.7,
+          "rtt_ms": 29.0
+        },
+        {
+          "seq": 98,
+          "send_ms": 598.9,
+          "reply_ms": 617.8,
+          "rtt_ms": 18.9
+        },
+        {
+          "seq": 99,
+          "send_ms": 609.1,
+          "reply_ms": 625.3,
+          "rtt_ms": 16.2
+        },
+        {
+          "seq": 100,
+          "send_ms": 614.2,
+          "reply_ms": 626.5,
+          "rtt_ms": 12.3
+        },
+        {
+          "seq": 101,
+          "send_ms": 617.9,
+          "reply_ms": 667.0,
+          "rtt_ms": 49.1
+        },
+        {
+          "seq": 102,
+          "send_ms": 625.4,
+          "reply_ms": 667.0,
+          "rtt_ms": 41.6
+        },
+        {
+          "seq": 103,
+          "send_ms": 636.8,
+          "reply_ms": 667.0,
+          "rtt_ms": 30.2
+        },
+        {
+          "seq": 104,
+          "send_ms": 647.0,
+          "reply_ms": 667.0,
+          "rtt_ms": 20.0
+        },
+        {
+          "seq": 105,
+          "send_ms": 657.1,
+          "reply_ms": 672.3,
+          "rtt_ms": 15.2
+        },
+        {
+          "seq": 106,
+          "send_ms": 667.1,
+          "reply_ms": 688.7,
+          "rtt_ms": 21.6
+        },
+        {
+          "seq": 107,
+          "send_ms": 672.4,
+          "reply_ms": 701.4,
+          "rtt_ms": 29.0
+        },
+        {
+          "seq": 108,
+          "send_ms": 682.5,
+          "reply_ms": 713.7,
+          "rtt_ms": 31.2
+        },
+        {
+          "seq": 109,
+          "send_ms": 688.7,
+          "reply_ms": 719.2,
+          "rtt_ms": 30.5
+        },
+        {
+          "seq": 110,
+          "send_ms": 699.1,
+          "reply_ms": 726.2,
+          "rtt_ms": 27.1
+        },
+        {
+          "seq": 111,
+          "send_ms": 701.4,
+          "reply_ms": 726.4,
+          "rtt_ms": 25.0
+        },
+        {
+          "seq": 112,
+          "send_ms": 711.5,
+          "reply_ms": 726.5,
+          "rtt_ms": 15.0
+        },
+        {
+          "seq": 113,
+          "send_ms": 713.9,
+          "reply_ms": 735.6,
+          "rtt_ms": 21.7
+        },
+        {
+          "seq": 114,
+          "send_ms": 719.3,
+          "reply_ms": 736.5,
+          "rtt_ms": 17.2
+        },
+        {
+          "seq": 115,
+          "send_ms": 726.3,
+          "reply_ms": 756.0,
+          "rtt_ms": 29.7
+        },
+        {
+          "seq": 116,
+          "send_ms": 735.7,
+          "reply_ms": 770.3,
+          "rtt_ms": 34.6
+        },
+        {
+          "seq": 117,
+          "send_ms": 746.5,
+          "reply_ms": 770.6,
+          "rtt_ms": 24.1
+        },
+        {
+          "seq": 118,
+          "send_ms": 756.1,
+          "reply_ms": 770.7,
+          "rtt_ms": 14.6
+        },
+        {
+          "seq": 119,
+          "send_ms": 766.4,
+          "reply_ms": 779.4,
+          "rtt_ms": 13.0
+        },
+        {
+          "seq": 120,
+          "send_ms": 770.4,
+          "reply_ms": 824.6,
+          "rtt_ms": 54.2
+        },
+        {
+          "seq": 121,
+          "send_ms": 779.5,
+          "reply_ms": 824.7,
+          "rtt_ms": 45.2
+        },
+        {
+          "seq": 122,
+          "send_ms": 789.9,
+          "reply_ms": 824.7,
+          "rtt_ms": 34.8
+        },
+        {
+          "seq": 123,
+          "send_ms": 800.0,
+          "reply_ms": 824.7,
+          "rtt_ms": 24.7
+        },
+        {
+          "seq": 124,
+          "send_ms": 810.1,
+          "reply_ms": 842.6,
+          "rtt_ms": 32.5
+        },
+        {
+          "seq": 125,
+          "send_ms": 820.4,
+          "reply_ms": 858.6,
+          "rtt_ms": 38.2
+        },
+        {
+          "seq": 126,
+          "send_ms": 824.7,
+          "reply_ms": 858.9,
+          "rtt_ms": 34.2
+        },
+        {
+          "seq": 127,
+          "send_ms": 834.9,
+          "reply_ms": 858.9,
+          "rtt_ms": 24.0
+        }
+      ],
+      "lost": [
+        {
+          "seq": 5,
+          "est_send_ms": 483.6
+        },
+        {
+          "seq": 6,
+          "est_send_ms": 683.6
+        },
+        {
+          "seq": 7,
+          "est_send_ms": 883.6
+        },
+        {
+          "seq": 8,
+          "est_send_ms": 1083.6
+        },
+        {
+          "seq": 9,
+          "est_send_ms": 1283.6
+        },
+        {
+          "seq": 10,
+          "est_send_ms": 1483.6
+        },
+        {
+          "seq": 11,
+          "est_send_ms": 1683.6
+        },
+        {
+          "seq": 12,
+          "est_send_ms": 1883.6
+        },
+        {
+          "seq": 13,
+          "est_send_ms": 2083.6
+        },
+        {
+          "seq": 14,
+          "est_send_ms": 2283.6
+        },
+        {
+          "seq": 15,
+          "est_send_ms": 2483.6
+        },
+        {
+          "seq": 16,
+          "est_send_ms": 2683.6
+        },
+        {
+          "seq": 17,
+          "est_send_ms": 2883.6
+        },
+        {
+          "seq": 18,
+          "est_send_ms": 3083.6
+        },
+        {
+          "seq": 19,
+          "est_send_ms": 3283.6
+        },
+        {
+          "seq": 20,
+          "est_send_ms": 3483.6
+        },
+        {
+          "seq": 21,
+          "est_send_ms": 3683.6
+        },
+        {
+          "seq": 22,
+          "est_send_ms": 3883.6
+        },
+        {
+          "seq": 23,
+          "est_send_ms": 4083.6
+        },
+        {
+          "seq": 24,
+          "est_send_ms": 4283.6
+        },
+        {
+          "seq": 25,
+          "est_send_ms": 4483.6
+        },
+        {
+          "seq": 26,
+          "est_send_ms": 4683.6
+        },
+        {
+          "seq": 27,
+          "est_send_ms": 4883.6
+        },
+        {
+          "seq": 28,
+          "est_send_ms": 5083.6
+        },
+        {
+          "seq": 29,
+          "est_send_ms": 5283.6
+        },
+        {
+          "seq": 30,
+          "est_send_ms": 5483.6
+        },
+        {
+          "seq": 31,
+          "est_send_ms": 5683.6
+        },
+        {
+          "seq": 32,
+          "est_send_ms": 5883.6
+        },
+        {
+          "seq": 128,
+          "est_send_ms": 25083.6
+        },
+        {
+          "seq": 129,
+          "est_send_ms": 25283.6
+        },
+        {
+          "seq": 130,
+          "est_send_ms": 25483.6
+        },
+        {
+          "seq": 131,
+          "est_send_ms": 25683.6
+        },
+        {
+          "seq": 132,
+          "est_send_ms": 25883.6
+        },
+        {
+          "seq": 133,
+          "est_send_ms": 26083.6
+        },
+        {
+          "seq": 134,
+          "est_send_ms": 26283.6
+        },
+        {
+          "seq": 135,
+          "est_send_ms": 26483.6
+        },
+        {
+          "seq": 136,
+          "est_send_ms": 26683.6
+        },
+        {
+          "seq": 137,
+          "est_send_ms": 26883.6
+        },
+        {
+          "seq": 138,
+          "est_send_ms": 27083.6
+        },
+        {
+          "seq": 139,
+          "est_send_ms": 27283.6
+        },
+        {
+          "seq": 140,
+          "est_send_ms": 27483.6
+        },
+        {
+          "seq": 141,
+          "est_send_ms": 27683.6
+        },
+        {
+          "seq": 142,
+          "est_send_ms": 27883.6
+        },
+        {
+          "seq": 143,
+          "est_send_ms": 28083.6
+        },
+        {
+          "seq": 144,
+          "est_send_ms": 28283.6
+        },
+        {
+          "seq": 145,
+          "est_send_ms": 28483.6
+        },
+        {
+          "seq": 146,
+          "est_send_ms": 28683.6
+        },
+        {
+          "seq": 147,
+          "est_send_ms": 28883.6
+        },
+        {
+          "seq": 148,
+          "est_send_ms": 29083.6
+        },
+        {
+          "seq": 149,
+          "est_send_ms": 29283.6
+        },
+        {
+          "seq": 150,
+          "est_send_ms": 29483.6
+        },
+        {
+          "seq": 151,
+          "est_send_ms": 29683.6
+        },
+        {
+          "seq": 152,
+          "est_send_ms": 29883.6
+        },
+        {
+          "seq": 153,
+          "est_send_ms": 30083.6
+        },
+        {
+          "seq": 154,
+          "est_send_ms": 30283.6
+        },
+        {
+          "seq": 155,
+          "est_send_ms": 30483.6
+        },
+        {
+          "seq": 156,
+          "est_send_ms": 30683.6
+        },
+        {
+          "seq": 157,
+          "est_send_ms": 30883.6
+        },
+        {
+          "seq": 158,
+          "est_send_ms": 31083.6
+        },
+        {
+          "seq": 159,
+          "est_send_ms": 31283.6
+        },
+        {
+          "seq": 160,
+          "est_send_ms": 31483.6
+        },
+        {
+          "seq": 161,
+          "est_send_ms": 31683.6
+        },
+        {
+          "seq": 162,
+          "est_send_ms": 31883.6
+        },
+        {
+          "seq": 163,
+          "est_send_ms": 32083.6
+        },
+        {
+          "seq": 164,
+          "est_send_ms": 32283.6
+        },
+        {
+          "seq": 165,
+          "est_send_ms": 32483.6
+        },
+        {
+          "seq": 166,
+          "est_send_ms": 32683.6
+        },
+        {
+          "seq": 167,
+          "est_send_ms": 32883.6
+        },
+        {
+          "seq": 168,
+          "est_send_ms": 33083.6
+        },
+        {
+          "seq": 169,
+          "est_send_ms": 33283.6
+        },
+        {
+          "seq": 170,
+          "est_send_ms": 33483.6
+        },
+        {
+          "seq": 171,
+          "est_send_ms": 33683.6
+        },
+        {
+          "seq": 172,
+          "est_send_ms": 33883.6
+        },
+        {
+          "seq": 173,
+          "est_send_ms": 34083.6
+        },
+        {
+          "seq": 174,
+          "est_send_ms": 34283.6
+        },
+        {
+          "seq": 175,
+          "est_send_ms": 34483.6
+        },
+        {
+          "seq": 176,
+          "est_send_ms": 34683.6
+        },
+        {
+          "seq": 177,
+          "est_send_ms": 34883.6
+        },
+        {
+          "seq": 178,
+          "est_send_ms": 35083.6
+        },
+        {
+          "seq": 179,
+          "est_send_ms": 35283.6
+        },
+        {
+          "seq": 180,
+          "est_send_ms": 35483.6
+        },
+        {
+          "seq": 181,
+          "est_send_ms": 35683.6
+        },
+        {
+          "seq": 182,
+          "est_send_ms": 35883.6
+        },
+        {
+          "seq": 183,
+          "est_send_ms": 36083.6
+        },
+        {
+          "seq": 184,
+          "est_send_ms": 36283.6
+        },
+        {
+          "seq": 185,
+          "est_send_ms": 36483.6
+        },
+        {
+          "seq": 186,
+          "est_send_ms": 36683.6
+        },
+        {
+          "seq": 187,
+          "est_send_ms": 36883.6
+        },
+        {
+          "seq": 188,
+          "est_send_ms": 37083.6
+        },
+        {
+          "seq": 189,
+          "est_send_ms": 37283.6
+        },
+        {
+          "seq": 190,
+          "est_send_ms": 37483.6
+        },
+        {
+          "seq": 191,
+          "est_send_ms": 37683.6
+        },
+        {
+          "seq": 192,
+          "est_send_ms": 37883.6
+        },
+        {
+          "seq": 193,
+          "est_send_ms": 38083.6
+        },
+        {
+          "seq": 194,
+          "est_send_ms": 38283.6
+        },
+        {
+          "seq": 195,
+          "est_send_ms": 38483.6
+        },
+        {
+          "seq": 196,
+          "est_send_ms": 38683.6
+        },
+        {
+          "seq": 197,
+          "est_send_ms": 38883.6
+        },
+        {
+          "seq": 198,
+          "est_send_ms": 39083.6
+        },
+        {
+          "seq": 199,
+          "est_send_ms": 39283.6
+        },
+        {
+          "seq": 200,
+          "est_send_ms": 39483.6
+        },
+        {
+          "seq": 201,
+          "est_send_ms": 39683.6
+        },
+        {
+          "seq": 202,
+          "est_send_ms": 39883.6
+        },
+        {
+          "seq": 203,
+          "est_send_ms": 40083.6
+        },
+        {
+          "seq": 204,
+          "est_send_ms": 40283.6
+        },
+        {
+          "seq": 205,
+          "est_send_ms": 40483.6
+        },
+        {
+          "seq": 206,
+          "est_send_ms": 40683.6
+        },
+        {
+          "seq": 207,
+          "est_send_ms": 40883.6
+        },
+        {
+          "seq": 208,
+          "est_send_ms": 41083.6
+        },
+        {
+          "seq": 209,
+          "est_send_ms": 41283.6
+        },
+        {
+          "seq": 210,
+          "est_send_ms": 41483.6
+        },
+        {
+          "seq": 211,
+          "est_send_ms": 41683.6
+        },
+        {
+          "seq": 212,
+          "est_send_ms": 41883.6
+        },
+        {
+          "seq": 213,
+          "est_send_ms": 42083.6
+        },
+        {
+          "seq": 214,
+          "est_send_ms": 42283.6
+        },
+        {
+          "seq": 215,
+          "est_send_ms": 42483.6
+        },
+        {
+          "seq": 216,
+          "est_send_ms": 42683.6
+        },
+        {
+          "seq": 217,
+          "est_send_ms": 42883.6
+        },
+        {
+          "seq": 218,
+          "est_send_ms": 43083.6
+        },
+        {
+          "seq": 219,
+          "est_send_ms": 43283.6
+        },
+        {
+          "seq": 220,
+          "est_send_ms": 43483.6
+        },
+        {
+          "seq": 221,
+          "est_send_ms": 43683.6
+        },
+        {
+          "seq": 222,
+          "est_send_ms": 43883.6
+        },
+        {
+          "seq": 223,
+          "est_send_ms": 44083.6
+        },
+        {
+          "seq": 224,
+          "est_send_ms": 44283.6
+        },
+        {
+          "seq": 225,
+          "est_send_ms": 44483.6
+        },
+        {
+          "seq": 226,
+          "est_send_ms": 44683.6
+        },
+        {
+          "seq": 227,
+          "est_send_ms": 44883.6
+        },
+        {
+          "seq": 228,
+          "est_send_ms": 45083.6
+        },
+        {
+          "seq": 229,
+          "est_send_ms": 45283.6
+        },
+        {
+          "seq": 230,
+          "est_send_ms": 45483.6
+        },
+        {
+          "seq": 231,
+          "est_send_ms": 45683.6
+        },
+        {
+          "seq": 232,
+          "est_send_ms": 45883.6
+        },
+        {
+          "seq": 233,
+          "est_send_ms": 46083.6
+        },
+        {
+          "seq": 234,
+          "est_send_ms": 46283.6
+        },
+        {
+          "seq": 235,
+          "est_send_ms": 46483.6
+        },
+        {
+          "seq": 236,
+          "est_send_ms": 46683.6
+        },
+        {
+          "seq": 237,
+          "est_send_ms": 46883.6
+        },
+        {
+          "seq": 238,
+          "est_send_ms": 47083.6
+        },
+        {
+          "seq": 239,
+          "est_send_ms": 47283.6
+        },
+        {
+          "seq": 240,
+          "est_send_ms": 47483.6
+        },
+        {
+          "seq": 241,
+          "est_send_ms": 47683.6
+        },
+        {
+          "seq": 242,
+          "est_send_ms": 47883.6
+        },
+        {
+          "seq": 243,
+          "est_send_ms": 48083.6
+        },
+        {
+          "seq": 244,
+          "est_send_ms": 48283.6
+        },
+        {
+          "seq": 245,
+          "est_send_ms": 48483.6
+        },
+        {
+          "seq": 246,
+          "est_send_ms": 48683.6
+        },
+        {
+          "seq": 247,
+          "est_send_ms": 48883.6
+        },
+        {
+          "seq": 248,
+          "est_send_ms": 49083.6
+        },
+        {
+          "seq": 249,
+          "est_send_ms": 49283.6
+        },
+        {
+          "seq": 250,
+          "est_send_ms": 49483.6
+        },
+        {
+          "seq": 251,
+          "est_send_ms": 49683.6
+        },
+        {
+          "seq": 252,
+          "est_send_ms": 49883.6
+        },
+        {
+          "seq": 253,
+          "est_send_ms": 50083.6
+        },
+        {
+          "seq": 254,
+          "est_send_ms": 50283.6
+        },
+        {
+          "seq": 255,
+          "est_send_ms": 50483.6
+        },
+        {
+          "seq": 256,
+          "est_send_ms": 50683.6
+        },
+        {
+          "seq": 257,
+          "est_send_ms": 50883.6
+        },
+        {
+          "seq": 258,
+          "est_send_ms": 51083.6
+        },
+        {
+          "seq": 259,
+          "est_send_ms": 51283.6
+        },
+        {
+          "seq": 260,
+          "est_send_ms": 51483.6
+        },
+        {
+          "seq": 261,
+          "est_send_ms": 51683.6
+        },
+        {
+          "seq": 262,
+          "est_send_ms": 51883.6
+        },
+        {
+          "seq": 263,
+          "est_send_ms": 52083.6
+        },
+        {
+          "seq": 264,
+          "est_send_ms": 52283.6
+        },
+        {
+          "seq": 265,
+          "est_send_ms": 52483.6
+        },
+        {
+          "seq": 266,
+          "est_send_ms": 52683.6
+        },
+        {
+          "seq": 267,
+          "est_send_ms": 52883.6
+        },
+        {
+          "seq": 268,
+          "est_send_ms": 53083.6
+        },
+        {
+          "seq": 269,
+          "est_send_ms": 53283.6
+        },
+        {
+          "seq": 270,
+          "est_send_ms": 53483.6
+        },
+        {
+          "seq": 271,
+          "est_send_ms": 53683.6
+        },
+        {
+          "seq": 272,
+          "est_send_ms": 53883.6
+        },
+        {
+          "seq": 273,
+          "est_send_ms": 54083.6
+        },
+        {
+          "seq": 274,
+          "est_send_ms": 54283.6
+        },
+        {
+          "seq": 275,
+          "est_send_ms": 54483.6
+        },
+        {
+          "seq": 276,
+          "est_send_ms": 54683.6
+        },
+        {
+          "seq": 277,
+          "est_send_ms": 54883.6
+        },
+        {
+          "seq": 278,
+          "est_send_ms": 55083.6
+        },
+        {
+          "seq": 279,
+          "est_send_ms": 55283.6
+        },
+        {
+          "seq": 280,
+          "est_send_ms": 55483.6
+        },
+        {
+          "seq": 281,
+          "est_send_ms": 55683.6
+        },
+        {
+          "seq": 282,
+          "est_send_ms": 55883.6
+        },
+        {
+          "seq": 283,
+          "est_send_ms": 56083.6
+        },
+        {
+          "seq": 284,
+          "est_send_ms": 56283.6
+        },
+        {
+          "seq": 285,
+          "est_send_ms": 56483.6
+        },
+        {
+          "seq": 286,
+          "est_send_ms": 56683.6
+        },
+        {
+          "seq": 287,
+          "est_send_ms": 56883.6
+        },
+        {
+          "seq": 288,
+          "est_send_ms": 57083.6
+        },
+        {
+          "seq": 289,
+          "est_send_ms": 57283.6
+        },
+        {
+          "seq": 290,
+          "est_send_ms": 57483.6
+        },
+        {
+          "seq": 291,
+          "est_send_ms": 57683.6
+        },
+        {
+          "seq": 292,
+          "est_send_ms": 57883.6
+        },
+        {
+          "seq": 293,
+          "est_send_ms": 58083.6
+        },
+        {
+          "seq": 294,
+          "est_send_ms": 58283.6
+        },
+        {
+          "seq": 295,
+          "est_send_ms": 58483.6
+        },
+        {
+          "seq": 296,
+          "est_send_ms": 58683.6
+        },
+        {
+          "seq": 297,
+          "est_send_ms": 58883.6
+        },
+        {
+          "seq": 298,
+          "est_send_ms": 59083.6
+        },
+        {
+          "seq": 299,
+          "est_send_ms": 59283.6
+        },
+        {
+          "seq": 300,
+          "est_send_ms": 59483.6
+        },
+        {
+          "seq": 301,
+          "est_send_ms": 59683.6
+        },
+        {
+          "seq": 302,
+          "est_send_ms": 59883.6
+        },
+        {
+          "seq": 303,
+          "est_send_ms": 60083.6
+        },
+        {
+          "seq": 304,
+          "est_send_ms": 60283.6
+        },
+        {
+          "seq": 305,
+          "est_send_ms": 60483.6
+        },
+        {
+          "seq": 306,
+          "est_send_ms": 60683.6
+        },
+        {
+          "seq": 307,
+          "est_send_ms": 60883.6
+        },
+        {
+          "seq": 308,
+          "est_send_ms": 61083.6
+        },
+        {
+          "seq": 309,
+          "est_send_ms": 61283.6
+        },
+        {
+          "seq": 310,
+          "est_send_ms": 61483.6
+        },
+        {
+          "seq": 311,
+          "est_send_ms": 61683.6
+        },
+        {
+          "seq": 312,
+          "est_send_ms": 61883.6
+        },
+        {
+          "seq": 313,
+          "est_send_ms": 62083.6
+        },
+        {
+          "seq": 314,
+          "est_send_ms": 62283.6
+        },
+        {
+          "seq": 315,
+          "est_send_ms": 62483.6
+        },
+        {
+          "seq": 316,
+          "est_send_ms": 62683.6
+        },
+        {
+          "seq": 317,
+          "est_send_ms": 62883.6
+        },
+        {
+          "seq": 318,
+          "est_send_ms": 63083.6
+        },
+        {
+          "seq": 319,
+          "est_send_ms": 63283.6
+        },
+        {
+          "seq": 320,
+          "est_send_ms": 63483.6
+        },
+        {
+          "seq": 321,
+          "est_send_ms": 63683.6
+        },
+        {
+          "seq": 322,
+          "est_send_ms": 63883.6
+        },
+        {
+          "seq": 323,
+          "est_send_ms": 64083.6
+        },
+        {
+          "seq": 324,
+          "est_send_ms": 64283.6
+        },
+        {
+          "seq": 325,
+          "est_send_ms": 64483.6
+        },
+        {
+          "seq": 326,
+          "est_send_ms": 64683.6
+        },
+        {
+          "seq": 327,
+          "est_send_ms": 64883.6
+        },
+        {
+          "seq": 328,
+          "est_send_ms": 65083.6
+        },
+        {
+          "seq": 329,
+          "est_send_ms": 65283.6
+        },
+        {
+          "seq": 330,
+          "est_send_ms": 65483.6
+        },
+        {
+          "seq": 331,
+          "est_send_ms": 65683.6
+        },
+        {
+          "seq": 332,
+          "est_send_ms": 65883.6
+        },
+        {
+          "seq": 333,
+          "est_send_ms": 66083.6
+        },
+        {
+          "seq": 334,
+          "est_send_ms": 66283.6
+        },
+        {
+          "seq": 335,
+          "est_send_ms": 66483.6
+        },
+        {
+          "seq": 336,
+          "est_send_ms": 66683.6
+        },
+        {
+          "seq": 337,
+          "est_send_ms": 66883.6
+        },
+        {
+          "seq": 338,
+          "est_send_ms": 67083.6
+        },
+        {
+          "seq": 339,
+          "est_send_ms": 67283.6
+        },
+        {
+          "seq": 340,
+          "est_send_ms": 67483.6
+        },
+        {
+          "seq": 341,
+          "est_send_ms": 67683.6
+        },
+        {
+          "seq": 342,
+          "est_send_ms": 67883.6
+        },
+        {
+          "seq": 343,
+          "est_send_ms": 68083.6
+        },
+        {
+          "seq": 344,
+          "est_send_ms": 68283.6
+        },
+        {
+          "seq": 345,
+          "est_send_ms": 68483.6
+        },
+        {
+          "seq": 346,
+          "est_send_ms": 68683.6
+        },
+        {
+          "seq": 347,
+          "est_send_ms": 68883.6
+        },
+        {
+          "seq": 348,
+          "est_send_ms": 69083.6
+        },
+        {
+          "seq": 349,
+          "est_send_ms": 69283.6
+        },
+        {
+          "seq": 350,
+          "est_send_ms": 69483.6
+        },
+        {
+          "seq": 351,
+          "est_send_ms": 69683.6
+        },
+        {
+          "seq": 352,
+          "est_send_ms": 69883.6
+        },
+        {
+          "seq": 353,
+          "est_send_ms": 70083.6
+        },
+        {
+          "seq": 354,
+          "est_send_ms": 70283.6
+        },
+        {
+          "seq": 355,
+          "est_send_ms": 70483.6
+        },
+        {
+          "seq": 356,
+          "est_send_ms": 70683.6
+        },
+        {
+          "seq": 357,
+          "est_send_ms": 70883.6
+        },
+        {
+          "seq": 358,
+          "est_send_ms": 71083.6
+        },
+        {
+          "seq": 359,
+          "est_send_ms": 71283.6
+        },
+        {
+          "seq": 360,
+          "est_send_ms": 71483.6
+        },
+        {
+          "seq": 361,
+          "est_send_ms": 71683.6
+        },
+        {
+          "seq": 362,
+          "est_send_ms": 71883.6
+        },
+        {
+          "seq": 363,
+          "est_send_ms": 72083.6
+        },
+        {
+          "seq": 364,
+          "est_send_ms": 72283.6
+        },
+        {
+          "seq": 365,
+          "est_send_ms": 72483.6
+        },
+        {
+          "seq": 366,
+          "est_send_ms": 72683.6
+        },
+        {
+          "seq": 367,
+          "est_send_ms": 72883.6
+        },
+        {
+          "seq": 368,
+          "est_send_ms": 73083.6
+        },
+        {
+          "seq": 369,
+          "est_send_ms": 73283.6
+        },
+        {
+          "seq": 370,
+          "est_send_ms": 73483.6
+        },
+        {
+          "seq": 371,
+          "est_send_ms": 73683.6
+        },
+        {
+          "seq": 372,
+          "est_send_ms": 73883.6
+        },
+        {
+          "seq": 373,
+          "est_send_ms": 74083.6
+        },
+        {
+          "seq": 374,
+          "est_send_ms": 74283.6
+        },
+        {
+          "seq": 375,
+          "est_send_ms": 74483.6
+        },
+        {
+          "seq": 376,
+          "est_send_ms": 74683.6
+        },
+        {
+          "seq": 377,
+          "est_send_ms": 74883.6
+        },
+        {
+          "seq": 378,
+          "est_send_ms": 75083.6
+        },
+        {
+          "seq": 379,
+          "est_send_ms": 75283.6
+        },
+        {
+          "seq": 380,
+          "est_send_ms": 75483.6
+        },
+        {
+          "seq": 381,
+          "est_send_ms": 75683.6
+        },
+        {
+          "seq": 382,
+          "est_send_ms": 75883.6
+        },
+        {
+          "seq": 383,
+          "est_send_ms": 76083.6
+        },
+        {
+          "seq": 384,
+          "est_send_ms": 76283.6
+        },
+        {
+          "seq": 385,
+          "est_send_ms": 76483.6
+        },
+        {
+          "seq": 386,
+          "est_send_ms": 76683.6
+        },
+        {
+          "seq": 387,
+          "est_send_ms": 76883.6
+        },
+        {
+          "seq": 388,
+          "est_send_ms": 77083.6
+        },
+        {
+          "seq": 389,
+          "est_send_ms": 77283.6
+        },
+        {
+          "seq": 390,
+          "est_send_ms": 77483.6
+        },
+        {
+          "seq": 391,
+          "est_send_ms": 77683.6
+        },
+        {
+          "seq": 392,
+          "est_send_ms": 77883.6
+        },
+        {
+          "seq": 393,
+          "est_send_ms": 78083.6
+        },
+        {
+          "seq": 394,
+          "est_send_ms": 78283.6
+        },
+        {
+          "seq": 395,
+          "est_send_ms": 78483.6
+        },
+        {
+          "seq": 396,
+          "est_send_ms": 78683.6
+        },
+        {
+          "seq": 397,
+          "est_send_ms": 78883.6
+        },
+        {
+          "seq": 398,
+          "est_send_ms": 79083.6
+        },
+        {
+          "seq": 399,
+          "est_send_ms": 79283.6
+        },
+        {
+          "seq": 400,
+          "est_send_ms": 79483.6
+        },
+        {
+          "seq": 401,
+          "est_send_ms": 79683.6
+        },
+        {
+          "seq": 402,
+          "est_send_ms": 79883.6
+        },
+        {
+          "seq": 403,
+          "est_send_ms": 80083.6
+        },
+        {
+          "seq": 404,
+          "est_send_ms": 80283.6
+        },
+        {
+          "seq": 405,
+          "est_send_ms": 80483.6
+        },
+        {
+          "seq": 406,
+          "est_send_ms": 80683.6
+        },
+        {
+          "seq": 407,
+          "est_send_ms": 80883.6
+        },
+        {
+          "seq": 408,
+          "est_send_ms": 81083.6
+        },
+        {
+          "seq": 409,
+          "est_send_ms": 81283.6
+        },
+        {
+          "seq": 410,
+          "est_send_ms": 81483.6
+        },
+        {
+          "seq": 411,
+          "est_send_ms": 81683.6
+        },
+        {
+          "seq": 412,
+          "est_send_ms": 81883.6
+        },
+        {
+          "seq": 413,
+          "est_send_ms": 82083.6
+        },
+        {
+          "seq": 414,
+          "est_send_ms": 82283.6
+        },
+        {
+          "seq": 415,
+          "est_send_ms": 82483.6
+        },
+        {
+          "seq": 416,
+          "est_send_ms": 82683.6
+        },
+        {
+          "seq": 417,
+          "est_send_ms": 82883.6
+        },
+        {
+          "seq": 418,
+          "est_send_ms": 83083.6
+        },
+        {
+          "seq": 419,
+          "est_send_ms": 83283.6
+        },
+        {
+          "seq": 420,
+          "est_send_ms": 83483.6
+        },
+        {
+          "seq": 421,
+          "est_send_ms": 83683.6
+        },
+        {
+          "seq": 422,
+          "est_send_ms": 83883.6
+        },
+        {
+          "seq": 423,
+          "est_send_ms": 84083.6
+        },
+        {
+          "seq": 424,
+          "est_send_ms": 84283.6
+        },
+        {
+          "seq": 425,
+          "est_send_ms": 84483.6
+        },
+        {
+          "seq": 426,
+          "est_send_ms": 84683.6
+        },
+        {
+          "seq": 427,
+          "est_send_ms": 84883.6
+        },
+        {
+          "seq": 428,
+          "est_send_ms": 85083.6
+        },
+        {
+          "seq": 429,
+          "est_send_ms": 85283.6
+        },
+        {
+          "seq": 430,
+          "est_send_ms": 85483.6
+        },
+        {
+          "seq": 431,
+          "est_send_ms": 85683.6
+        },
+        {
+          "seq": 432,
+          "est_send_ms": 85883.6
+        },
+        {
+          "seq": 433,
+          "est_send_ms": 86083.6
+        },
+        {
+          "seq": 434,
+          "est_send_ms": 86283.6
+        },
+        {
+          "seq": 435,
+          "est_send_ms": 86483.6
+        },
+        {
+          "seq": 436,
+          "est_send_ms": 86683.6
+        },
+        {
+          "seq": 437,
+          "est_send_ms": 86883.6
+        },
+        {
+          "seq": 438,
+          "est_send_ms": 87083.6
+        },
+        {
+          "seq": 439,
+          "est_send_ms": 87283.6
+        },
+        {
+          "seq": 440,
+          "est_send_ms": 87483.6
+        },
+        {
+          "seq": 441,
+          "est_send_ms": 87683.6
+        },
+        {
+          "seq": 442,
+          "est_send_ms": 87883.6
+        },
+        {
+          "seq": 443,
+          "est_send_ms": 88083.6
+        },
+        {
+          "seq": 444,
+          "est_send_ms": 88283.6
+        },
+        {
+          "seq": 445,
+          "est_send_ms": 88483.6
+        },
+        {
+          "seq": 446,
+          "est_send_ms": 88683.6
+        },
+        {
+          "seq": 447,
+          "est_send_ms": 88883.6
+        },
+        {
+          "seq": 448,
+          "est_send_ms": 89083.6
+        },
+        {
+          "seq": 449,
+          "est_send_ms": 89283.6
+        },
+        {
+          "seq": 450,
+          "est_send_ms": 89483.6
+        },
+        {
+          "seq": 451,
+          "est_send_ms": 89683.6
+        },
+        {
+          "seq": 452,
+          "est_send_ms": 89883.6
+        },
+        {
+          "seq": 453,
+          "est_send_ms": 90083.6
+        },
+        {
+          "seq": 454,
+          "est_send_ms": 90283.6
+        },
+        {
+          "seq": 455,
+          "est_send_ms": 90483.6
+        },
+        {
+          "seq": 456,
+          "est_send_ms": 90683.6
+        },
+        {
+          "seq": 457,
+          "est_send_ms": 90883.6
+        },
+        {
+          "seq": 458,
+          "est_send_ms": 91083.6
+        },
+        {
+          "seq": 459,
+          "est_send_ms": 91283.6
+        },
+        {
+          "seq": 460,
+          "est_send_ms": 91483.6
+        },
+        {
+          "seq": 461,
+          "est_send_ms": 91683.6
+        },
+        {
+          "seq": 462,
+          "est_send_ms": 91883.6
+        },
+        {
+          "seq": 463,
+          "est_send_ms": 92083.6
+        },
+        {
+          "seq": 464,
+          "est_send_ms": 92283.6
+        },
+        {
+          "seq": 465,
+          "est_send_ms": 92483.6
+        },
+        {
+          "seq": 466,
+          "est_send_ms": 92683.6
+        },
+        {
+          "seq": 467,
+          "est_send_ms": 92883.6
+        },
+        {
+          "seq": 468,
+          "est_send_ms": 93083.6
+        },
+        {
+          "seq": 469,
+          "est_send_ms": 93283.6
+        },
+        {
+          "seq": 470,
+          "est_send_ms": 93483.6
+        },
+        {
+          "seq": 471,
+          "est_send_ms": 93683.6
+        },
+        {
+          "seq": 472,
+          "est_send_ms": 93883.6
+        },
+        {
+          "seq": 473,
+          "est_send_ms": 94083.6
+        },
+        {
+          "seq": 474,
+          "est_send_ms": 94283.6
+        },
+        {
+          "seq": 475,
+          "est_send_ms": 94483.6
+        },
+        {
+          "seq": 476,
+          "est_send_ms": 94683.6
+        },
+        {
+          "seq": 477,
+          "est_send_ms": 94883.6
+        },
+        {
+          "seq": 478,
+          "est_send_ms": 95083.6
+        },
+        {
+          "seq": 479,
+          "est_send_ms": 95283.6
+        },
+        {
+          "seq": 480,
+          "est_send_ms": 95483.6
+        },
+        {
+          "seq": 481,
+          "est_send_ms": 95683.6
+        },
+        {
+          "seq": 482,
+          "est_send_ms": 95883.6
+        },
+        {
+          "seq": 483,
+          "est_send_ms": 96083.6
+        },
+        {
+          "seq": 484,
+          "est_send_ms": 96283.6
+        },
+        {
+          "seq": 485,
+          "est_send_ms": 96483.6
+        },
+        {
+          "seq": 486,
+          "est_send_ms": 96683.6
+        },
+        {
+          "seq": 487,
+          "est_send_ms": 96883.6
+        },
+        {
+          "seq": 488,
+          "est_send_ms": 97083.6
+        },
+        {
+          "seq": 489,
+          "est_send_ms": 97283.6
+        },
+        {
+          "seq": 490,
+          "est_send_ms": 97483.6
+        },
+        {
+          "seq": 491,
+          "est_send_ms": 97683.6
+        },
+        {
+          "seq": 492,
+          "est_send_ms": 97883.6
+        },
+        {
+          "seq": 493,
+          "est_send_ms": 98083.6
+        },
+        {
+          "seq": 494,
+          "est_send_ms": 98283.6
+        },
+        {
+          "seq": 495,
+          "est_send_ms": 98483.6
+        },
+        {
+          "seq": 496,
+          "est_send_ms": 98683.6
+        },
+        {
+          "seq": 497,
+          "est_send_ms": 98883.6
+        },
+        {
+          "seq": 498,
+          "est_send_ms": 99083.6
+        },
+        {
+          "seq": 499,
+          "est_send_ms": 99283.6
+        },
+        {
+          "seq": 500,
+          "est_send_ms": 99483.6
+        },
+        {
+          "seq": 501,
+          "est_send_ms": 99683.6
+        },
+        {
+          "seq": 502,
+          "est_send_ms": 99883.6
+        },
+        {
+          "seq": 503,
+          "est_send_ms": 100083.6
+        },
+        {
+          "seq": 504,
+          "est_send_ms": 100283.6
+        },
+        {
+          "seq": 505,
+          "est_send_ms": 100483.6
+        },
+        {
+          "seq": 506,
+          "est_send_ms": 100683.6
+        },
+        {
+          "seq": 507,
+          "est_send_ms": 100883.6
+        },
+        {
+          "seq": 508,
+          "est_send_ms": 101083.6
+        },
+        {
+          "seq": 509,
+          "est_send_ms": 101283.6
+        },
+        {
+          "seq": 510,
+          "est_send_ms": 101483.6
+        },
+        {
+          "seq": 511,
+          "est_send_ms": 101683.6
+        },
+        {
+          "seq": 512,
+          "est_send_ms": 101883.6
+        },
+        {
+          "seq": 513,
+          "est_send_ms": 102083.6
+        },
+        {
+          "seq": 514,
+          "est_send_ms": 102283.6
+        },
+        {
+          "seq": 515,
+          "est_send_ms": 102483.6
+        },
+        {
+          "seq": 516,
+          "est_send_ms": 102683.6
+        },
+        {
+          "seq": 517,
+          "est_send_ms": 102883.6
+        },
+        {
+          "seq": 518,
+          "est_send_ms": 103083.6
+        },
+        {
+          "seq": 519,
+          "est_send_ms": 103283.6
+        },
+        {
+          "seq": 520,
+          "est_send_ms": 103483.6
+        },
+        {
+          "seq": 521,
+          "est_send_ms": 103683.6
+        },
+        {
+          "seq": 522,
+          "est_send_ms": 103883.6
+        },
+        {
+          "seq": 523,
+          "est_send_ms": 104083.6
+        },
+        {
+          "seq": 524,
+          "est_send_ms": 104283.6
+        },
+        {
+          "seq": 525,
+          "est_send_ms": 104483.6
+        },
+        {
+          "seq": 526,
+          "est_send_ms": 104683.6
+        },
+        {
+          "seq": 527,
+          "est_send_ms": 104883.6
+        },
+        {
+          "seq": 528,
+          "est_send_ms": 105083.6
+        },
+        {
+          "seq": 529,
+          "est_send_ms": 105283.6
+        },
+        {
+          "seq": 530,
+          "est_send_ms": 105483.6
+        },
+        {
+          "seq": 531,
+          "est_send_ms": 105683.6
+        },
+        {
+          "seq": 532,
+          "est_send_ms": 105883.6
+        },
+        {
+          "seq": 533,
+          "est_send_ms": 106083.6
+        },
+        {
+          "seq": 534,
+          "est_send_ms": 106283.6
+        },
+        {
+          "seq": 535,
+          "est_send_ms": 106483.6
+        },
+        {
+          "seq": 536,
+          "est_send_ms": 106683.6
+        },
+        {
+          "seq": 537,
+          "est_send_ms": 106883.6
+        },
+        {
+          "seq": 538,
+          "est_send_ms": 107083.6
+        },
+        {
+          "seq": 539,
+          "est_send_ms": 107283.6
+        },
+        {
+          "seq": 540,
+          "est_send_ms": 107483.6
+        },
+        {
+          "seq": 541,
+          "est_send_ms": 107683.6
+        },
+        {
+          "seq": 542,
+          "est_send_ms": 107883.6
+        },
+        {
+          "seq": 543,
+          "est_send_ms": 108083.6
+        },
+        {
+          "seq": 544,
+          "est_send_ms": 108283.6
+        },
+        {
+          "seq": 545,
+          "est_send_ms": 108483.6
+        },
+        {
+          "seq": 546,
+          "est_send_ms": 108683.6
+        },
+        {
+          "seq": 547,
+          "est_send_ms": 108883.6
+        },
+        {
+          "seq": 548,
+          "est_send_ms": 109083.6
+        },
+        {
+          "seq": 549,
+          "est_send_ms": 109283.6
+        },
+        {
+          "seq": 550,
+          "est_send_ms": 109483.6
+        },
+        {
+          "seq": 551,
+          "est_send_ms": 109683.6
+        },
+        {
+          "seq": 552,
+          "est_send_ms": 109883.6
+        },
+        {
+          "seq": 553,
+          "est_send_ms": 110083.6
+        },
+        {
+          "seq": 554,
+          "est_send_ms": 110283.6
+        },
+        {
+          "seq": 555,
+          "est_send_ms": 110483.6
+        },
+        {
+          "seq": 556,
+          "est_send_ms": 110683.6
+        },
+        {
+          "seq": 557,
+          "est_send_ms": 110883.6
+        },
+        {
+          "seq": 558,
+          "est_send_ms": 111083.6
+        },
+        {
+          "seq": 559,
+          "est_send_ms": 111283.6
+        },
+        {
+          "seq": 560,
+          "est_send_ms": 111483.6
+        },
+        {
+          "seq": 561,
+          "est_send_ms": 111683.6
+        },
+        {
+          "seq": 562,
+          "est_send_ms": 111883.6
+        },
+        {
+          "seq": 563,
+          "est_send_ms": 112083.6
+        },
+        {
+          "seq": 564,
+          "est_send_ms": 112283.6
+        },
+        {
+          "seq": 565,
+          "est_send_ms": 112483.6
+        },
+        {
+          "seq": 566,
+          "est_send_ms": 112683.6
+        },
+        {
+          "seq": 567,
+          "est_send_ms": 112883.6
+        },
+        {
+          "seq": 568,
+          "est_send_ms": 113083.6
+        },
+        {
+          "seq": 569,
+          "est_send_ms": 113283.6
+        },
+        {
+          "seq": 570,
+          "est_send_ms": 113483.6
+        },
+        {
+          "seq": 571,
+          "est_send_ms": 113683.6
+        },
+        {
+          "seq": 572,
+          "est_send_ms": 113883.6
+        },
+        {
+          "seq": 573,
+          "est_send_ms": 114083.6
+        },
+        {
+          "seq": 574,
+          "est_send_ms": 114283.6
+        },
+        {
+          "seq": 575,
+          "est_send_ms": 114483.6
+        },
+        {
+          "seq": 576,
+          "est_send_ms": 114683.6
+        },
+        {
+          "seq": 577,
+          "est_send_ms": 114883.6
+        },
+        {
+          "seq": 578,
+          "est_send_ms": 115083.6
+        },
+        {
+          "seq": 579,
+          "est_send_ms": 115283.6
+        },
+        {
+          "seq": 580,
+          "est_send_ms": 115483.6
+        },
+        {
+          "seq": 581,
+          "est_send_ms": 115683.6
+        },
+        {
+          "seq": 582,
+          "est_send_ms": 115883.6
+        },
+        {
+          "seq": 583,
+          "est_send_ms": 116083.6
+        },
+        {
+          "seq": 584,
+          "est_send_ms": 116283.6
+        },
+        {
+          "seq": 585,
+          "est_send_ms": 116483.6
+        },
+        {
+          "seq": 586,
+          "est_send_ms": 116683.6
+        },
+        {
+          "seq": 587,
+          "est_send_ms": 116883.6
+        },
+        {
+          "seq": 588,
+          "est_send_ms": 117083.6
+        },
+        {
+          "seq": 589,
+          "est_send_ms": 117283.6
+        },
+        {
+          "seq": 590,
+          "est_send_ms": 117483.6
+        },
+        {
+          "seq": 591,
+          "est_send_ms": 117683.6
+        },
+        {
+          "seq": 592,
+          "est_send_ms": 117883.6
+        },
+        {
+          "seq": 593,
+          "est_send_ms": 118083.6
+        },
+        {
+          "seq": 594,
+          "est_send_ms": 118283.6
+        },
+        {
+          "seq": 595,
+          "est_send_ms": 118483.6
+        },
+        {
+          "seq": 596,
+          "est_send_ms": 118683.6
+        },
+        {
+          "seq": 597,
+          "est_send_ms": 118883.6
+        },
+        {
+          "seq": 598,
+          "est_send_ms": 119083.6
+        },
+        {
+          "seq": 599,
+          "est_send_ms": 119283.6
+        },
+        {
+          "seq": 600,
+          "est_send_ms": 119483.6
+        },
+        {
+          "seq": 601,
+          "est_send_ms": 119683.6
+        },
+        {
+          "seq": 602,
+          "est_send_ms": 119883.6
+        },
+        {
+          "seq": 603,
+          "est_send_ms": 120083.6
+        },
+        {
+          "seq": 604,
+          "est_send_ms": 120283.6
+        },
+        {
+          "seq": 605,
+          "est_send_ms": 120483.6
+        },
+        {
+          "seq": 606,
+          "est_send_ms": 120683.6
+        },
+        {
+          "seq": 607,
+          "est_send_ms": 120883.6
+        },
+        {
+          "seq": 608,
+          "est_send_ms": 121083.6
+        },
+        {
+          "seq": 609,
+          "est_send_ms": 121283.6
+        },
+        {
+          "seq": 610,
+          "est_send_ms": 121483.6
+        },
+        {
+          "seq": 611,
+          "est_send_ms": 121683.6
+        },
+        {
+          "seq": 612,
+          "est_send_ms": 121883.6
+        },
+        {
+          "seq": 613,
+          "est_send_ms": 122083.6
+        },
+        {
+          "seq": 614,
+          "est_send_ms": 122283.6
+        },
+        {
+          "seq": 615,
+          "est_send_ms": 122483.6
+        },
+        {
+          "seq": 616,
+          "est_send_ms": 122683.6
+        },
+        {
+          "seq": 617,
+          "est_send_ms": 122883.6
+        },
+        {
+          "seq": 618,
+          "est_send_ms": 123083.6
+        },
+        {
+          "seq": 619,
+          "est_send_ms": 123283.6
+        },
+        {
+          "seq": 620,
+          "est_send_ms": 123483.6
+        },
+        {
+          "seq": 621,
+          "est_send_ms": 123683.6
+        },
+        {
+          "seq": 622,
+          "est_send_ms": 123883.6
+        },
+        {
+          "seq": 623,
+          "est_send_ms": 124083.6
+        },
+        {
+          "seq": 624,
+          "est_send_ms": 124283.6
+        },
+        {
+          "seq": 625,
+          "est_send_ms": 124483.6
+        },
+        {
+          "seq": 626,
+          "est_send_ms": 124683.6
+        },
+        {
+          "seq": 627,
+          "est_send_ms": 124883.6
+        },
+        {
+          "seq": 628,
+          "est_send_ms": 125083.6
+        },
+        {
+          "seq": 629,
+          "est_send_ms": 125283.6
+        },
+        {
+          "seq": 630,
+          "est_send_ms": 125483.6
+        },
+        {
+          "seq": 631,
+          "est_send_ms": 125683.6
+        },
+        {
+          "seq": 632,
+          "est_send_ms": 125883.6
+        },
+        {
+          "seq": 633,
+          "est_send_ms": 126083.6
+        },
+        {
+          "seq": 634,
+          "est_send_ms": 126283.6
+        },
+        {
+          "seq": 635,
+          "est_send_ms": 126483.6
+        },
+        {
+          "seq": 636,
+          "est_send_ms": 126683.6
+        },
+        {
+          "seq": 637,
+          "est_send_ms": 126883.6
+        },
+        {
+          "seq": 638,
+          "est_send_ms": 127083.6
+        },
+        {
+          "seq": 639,
+          "est_send_ms": 127283.6
+        },
+        {
+          "seq": 640,
+          "est_send_ms": 127483.6
+        },
+        {
+          "seq": 641,
+          "est_send_ms": 127683.6
+        },
+        {
+          "seq": 642,
+          "est_send_ms": 127883.6
+        },
+        {
+          "seq": 643,
+          "est_send_ms": 128083.6
+        },
+        {
+          "seq": 644,
+          "est_send_ms": 128283.6
+        },
+        {
+          "seq": 645,
+          "est_send_ms": 128483.6
+        },
+        {
+          "seq": 646,
+          "est_send_ms": 128683.6
+        },
+        {
+          "seq": 647,
+          "est_send_ms": 128883.6
+        },
+        {
+          "seq": 648,
+          "est_send_ms": 129083.6
+        },
+        {
+          "seq": 649,
+          "est_send_ms": 129283.6
+        },
+        {
+          "seq": 650,
+          "est_send_ms": 129483.6
+        },
+        {
+          "seq": 651,
+          "est_send_ms": 129683.6
+        },
+        {
+          "seq": 652,
+          "est_send_ms": 129883.6
+        },
+        {
+          "seq": 653,
+          "est_send_ms": 130083.6
+        },
+        {
+          "seq": 654,
+          "est_send_ms": 130283.6
+        },
+        {
+          "seq": 655,
+          "est_send_ms": 130483.6
+        },
+        {
+          "seq": 656,
+          "est_send_ms": 130683.6
+        },
+        {
+          "seq": 657,
+          "est_send_ms": 130883.6
+        },
+        {
+          "seq": 658,
+          "est_send_ms": 131083.6
+        },
+        {
+          "seq": 659,
+          "est_send_ms": 131283.6
+        },
+        {
+          "seq": 660,
+          "est_send_ms": 131483.6
+        },
+        {
+          "seq": 661,
+          "est_send_ms": 131683.6
+        },
+        {
+          "seq": 662,
+          "est_send_ms": 131883.6
+        },
+        {
+          "seq": 663,
+          "est_send_ms": 132083.6
+        },
+        {
+          "seq": 664,
+          "est_send_ms": 132283.6
+        },
+        {
+          "seq": 665,
+          "est_send_ms": 132483.6
+        },
+        {
+          "seq": 666,
+          "est_send_ms": 132683.6
+        },
+        {
+          "seq": 667,
+          "est_send_ms": 132883.6
+        },
+        {
+          "seq": 668,
+          "est_send_ms": 133083.6
+        },
+        {
+          "seq": 669,
+          "est_send_ms": 133283.6
+        },
+        {
+          "seq": 670,
+          "est_send_ms": 133483.6
+        },
+        {
+          "seq": 671,
+          "est_send_ms": 133683.6
+        },
+        {
+          "seq": 672,
+          "est_send_ms": 133883.6
+        },
+        {
+          "seq": 673,
+          "est_send_ms": 134083.6
+        },
+        {
+          "seq": 674,
+          "est_send_ms": 134283.6
+        },
+        {
+          "seq": 675,
+          "est_send_ms": 134483.6
+        },
+        {
+          "seq": 676,
+          "est_send_ms": 134683.6
+        },
+        {
+          "seq": 677,
+          "est_send_ms": 134883.6
+        },
+        {
+          "seq": 678,
+          "est_send_ms": 135083.6
+        },
+        {
+          "seq": 679,
+          "est_send_ms": 135283.6
+        },
+        {
+          "seq": 680,
+          "est_send_ms": 135483.6
+        },
+        {
+          "seq": 681,
+          "est_send_ms": 135683.6
+        },
+        {
+          "seq": 682,
+          "est_send_ms": 135883.6
+        },
+        {
+          "seq": 683,
+          "est_send_ms": 136083.6
+        },
+        {
+          "seq": 684,
+          "est_send_ms": 136283.6
+        },
+        {
+          "seq": 685,
+          "est_send_ms": 136483.6
+        },
+        {
+          "seq": 686,
+          "est_send_ms": 136683.6
+        },
+        {
+          "seq": 687,
+          "est_send_ms": 136883.6
+        },
+        {
+          "seq": 688,
+          "est_send_ms": 137083.6
+        },
+        {
+          "seq": 689,
+          "est_send_ms": 137283.6
+        },
+        {
+          "seq": 690,
+          "est_send_ms": 137483.6
+        },
+        {
+          "seq": 691,
+          "est_send_ms": 137683.6
+        },
+        {
+          "seq": 692,
+          "est_send_ms": 137883.6
+        },
+        {
+          "seq": 693,
+          "est_send_ms": 138083.6
+        },
+        {
+          "seq": 694,
+          "est_send_ms": 138283.6
+        },
+        {
+          "seq": 695,
+          "est_send_ms": 138483.6
+        },
+        {
+          "seq": 696,
+          "est_send_ms": 138683.6
+        },
+        {
+          "seq": 697,
+          "est_send_ms": 138883.6
+        },
+        {
+          "seq": 698,
+          "est_send_ms": 139083.6
+        },
+        {
+          "seq": 699,
+          "est_send_ms": 139283.6
+        },
+        {
+          "seq": 700,
+          "est_send_ms": 139483.6
+        },
+        {
+          "seq": 701,
+          "est_send_ms": 139683.6
+        },
+        {
+          "seq": 702,
+          "est_send_ms": 139883.6
+        },
+        {
+          "seq": 703,
+          "est_send_ms": 140083.6
+        },
+        {
+          "seq": 704,
+          "est_send_ms": 140283.6
+        },
+        {
+          "seq": 705,
+          "est_send_ms": 140483.6
+        },
+        {
+          "seq": 706,
+          "est_send_ms": 140683.6
+        },
+        {
+          "seq": 707,
+          "est_send_ms": 140883.6
+        },
+        {
+          "seq": 708,
+          "est_send_ms": 141083.6
+        },
+        {
+          "seq": 709,
+          "est_send_ms": 141283.6
+        },
+        {
+          "seq": 710,
+          "est_send_ms": 141483.6
+        },
+        {
+          "seq": 711,
+          "est_send_ms": 141683.6
+        },
+        {
+          "seq": 712,
+          "est_send_ms": 141883.6
+        },
+        {
+          "seq": 713,
+          "est_send_ms": 142083.6
+        },
+        {
+          "seq": 714,
+          "est_send_ms": 142283.6
+        },
+        {
+          "seq": 715,
+          "est_send_ms": 142483.6
+        },
+        {
+          "seq": 716,
+          "est_send_ms": 142683.6
+        },
+        {
+          "seq": 717,
+          "est_send_ms": 142883.6
+        },
+        {
+          "seq": 718,
+          "est_send_ms": 143083.6
+        },
+        {
+          "seq": 719,
+          "est_send_ms": 143283.6
+        },
+        {
+          "seq": 720,
+          "est_send_ms": 143483.6
+        },
+        {
+          "seq": 721,
+          "est_send_ms": 143683.6
+        },
+        {
+          "seq": 722,
+          "est_send_ms": 143883.6
+        },
+        {
+          "seq": 723,
+          "est_send_ms": 144083.6
+        },
+        {
+          "seq": 724,
+          "est_send_ms": 144283.6
+        },
+        {
+          "seq": 725,
+          "est_send_ms": 144483.6
+        },
+        {
+          "seq": 726,
+          "est_send_ms": 144683.6
+        },
+        {
+          "seq": 727,
+          "est_send_ms": 144883.6
+        },
+        {
+          "seq": 728,
+          "est_send_ms": 145083.6
+        },
+        {
+          "seq": 729,
+          "est_send_ms": 145283.6
+        },
+        {
+          "seq": 730,
+          "est_send_ms": 145483.6
+        },
+        {
+          "seq": 731,
+          "est_send_ms": 145683.6
+        },
+        {
+          "seq": 732,
+          "est_send_ms": 145883.6
+        },
+        {
+          "seq": 733,
+          "est_send_ms": 146083.6
+        },
+        {
+          "seq": 734,
+          "est_send_ms": 146283.6
+        },
+        {
+          "seq": 735,
+          "est_send_ms": 146483.6
+        },
+        {
+          "seq": 736,
+          "est_send_ms": 146683.6
+        },
+        {
+          "seq": 737,
+          "est_send_ms": 146883.6
+        },
+        {
+          "seq": 738,
+          "est_send_ms": 147083.6
+        },
+        {
+          "seq": 739,
+          "est_send_ms": 147283.6
+        },
+        {
+          "seq": 740,
+          "est_send_ms": 147483.6
+        },
+        {
+          "seq": 741,
+          "est_send_ms": 147683.6
+        },
+        {
+          "seq": 742,
+          "est_send_ms": 147883.6
+        },
+        {
+          "seq": 743,
+          "est_send_ms": 148083.6
+        },
+        {
+          "seq": 744,
+          "est_send_ms": 148283.6
+        },
+        {
+          "seq": 745,
+          "est_send_ms": 148483.6
+        },
+        {
+          "seq": 746,
+          "est_send_ms": 148683.6
+        },
+        {
+          "seq": 747,
+          "est_send_ms": 148883.6
+        },
+        {
+          "seq": 748,
+          "est_send_ms": 149083.6
+        },
+        {
+          "seq": 749,
+          "est_send_ms": 149283.6
+        },
+        {
+          "seq": 750,
+          "est_send_ms": 149483.6
+        },
+        {
+          "seq": 751,
+          "est_send_ms": 149683.6
+        },
+        {
+          "seq": 752,
+          "est_send_ms": 149883.6
+        },
+        {
+          "seq": 753,
+          "est_send_ms": 150083.6
+        },
+        {
+          "seq": 754,
+          "est_send_ms": 150283.6
+        },
+        {
+          "seq": 755,
+          "est_send_ms": 150483.6
+        },
+        {
+          "seq": 756,
+          "est_send_ms": 150683.6
+        },
+        {
+          "seq": 757,
+          "est_send_ms": 150883.6
+        },
+        {
+          "seq": 758,
+          "est_send_ms": 151083.6
+        },
+        {
+          "seq": 759,
+          "est_send_ms": 151283.6
+        },
+        {
+          "seq": 760,
+          "est_send_ms": 151483.6
+        },
+        {
+          "seq": 761,
+          "est_send_ms": 151683.6
+        },
+        {
+          "seq": 762,
+          "est_send_ms": 151883.6
+        },
+        {
+          "seq": 763,
+          "est_send_ms": 152083.6
+        },
+        {
+          "seq": 764,
+          "est_send_ms": 152283.6
+        },
+        {
+          "seq": 765,
+          "est_send_ms": 152483.6
+        },
+        {
+          "seq": 766,
+          "est_send_ms": 152683.6
+        },
+        {
+          "seq": 767,
+          "est_send_ms": 152883.6
+        },
+        {
+          "seq": 768,
+          "est_send_ms": 153083.6
+        },
+        {
+          "seq": 769,
+          "est_send_ms": 153283.6
+        },
+        {
+          "seq": 770,
+          "est_send_ms": 153483.6
+        },
+        {
+          "seq": 771,
+          "est_send_ms": 153683.6
+        },
+        {
+          "seq": 772,
+          "est_send_ms": 153883.6
+        },
+        {
+          "seq": 773,
+          "est_send_ms": 154083.6
+        },
+        {
+          "seq": 774,
+          "est_send_ms": 154283.6
+        },
+        {
+          "seq": 775,
+          "est_send_ms": 154483.6
+        },
+        {
+          "seq": 776,
+          "est_send_ms": 154683.6
+        },
+        {
+          "seq": 777,
+          "est_send_ms": 154883.6
+        },
+        {
+          "seq": 778,
+          "est_send_ms": 155083.6
+        },
+        {
+          "seq": 779,
+          "est_send_ms": 155283.6
+        },
+        {
+          "seq": 780,
+          "est_send_ms": 155483.6
+        },
+        {
+          "seq": 781,
+          "est_send_ms": 155683.6
+        },
+        {
+          "seq": 782,
+          "est_send_ms": 155883.6
+        },
+        {
+          "seq": 783,
+          "est_send_ms": 156083.6
+        },
+        {
+          "seq": 784,
+          "est_send_ms": 156283.6
+        },
+        {
+          "seq": 785,
+          "est_send_ms": 156483.6
+        },
+        {
+          "seq": 786,
+          "est_send_ms": 156683.6
+        },
+        {
+          "seq": 787,
+          "est_send_ms": 156883.6
+        },
+        {
+          "seq": 788,
+          "est_send_ms": 157083.6
+        },
+        {
+          "seq": 789,
+          "est_send_ms": 157283.6
+        },
+        {
+          "seq": 790,
+          "est_send_ms": 157483.6
+        },
+        {
+          "seq": 791,
+          "est_send_ms": 157683.6
+        },
+        {
+          "seq": 792,
+          "est_send_ms": 157883.6
+        },
+        {
+          "seq": 793,
+          "est_send_ms": 158083.6
+        },
+        {
+          "seq": 794,
+          "est_send_ms": 158283.6
+        },
+        {
+          "seq": 795,
+          "est_send_ms": 158483.6
+        },
+        {
+          "seq": 796,
+          "est_send_ms": 158683.6
+        },
+        {
+          "seq": 797,
+          "est_send_ms": 158883.6
+        },
+        {
+          "seq": 798,
+          "est_send_ms": 159083.6
+        },
+        {
+          "seq": 799,
+          "est_send_ms": 159283.6
+        },
+        {
+          "seq": 800,
+          "est_send_ms": 159483.6
+        },
+        {
+          "seq": 801,
+          "est_send_ms": 159683.6
+        },
+        {
+          "seq": 802,
+          "est_send_ms": 159883.6
+        },
+        {
+          "seq": 803,
+          "est_send_ms": 160083.6
+        },
+        {
+          "seq": 804,
+          "est_send_ms": 160283.6
+        },
+        {
+          "seq": 805,
+          "est_send_ms": 160483.6
+        },
+        {
+          "seq": 806,
+          "est_send_ms": 160683.6
+        },
+        {
+          "seq": 807,
+          "est_send_ms": 160883.6
+        },
+        {
+          "seq": 808,
+          "est_send_ms": 161083.6
+        },
+        {
+          "seq": 809,
+          "est_send_ms": 161283.6
+        },
+        {
+          "seq": 810,
+          "est_send_ms": 161483.6
+        },
+        {
+          "seq": 811,
+          "est_send_ms": 161683.6
+        },
+        {
+          "seq": 812,
+          "est_send_ms": 161883.6
+        },
+        {
+          "seq": 813,
+          "est_send_ms": 162083.6
+        },
+        {
+          "seq": 814,
+          "est_send_ms": 162283.6
+        },
+        {
+          "seq": 815,
+          "est_send_ms": 162483.6
+        },
+        {
+          "seq": 816,
+          "est_send_ms": 162683.6
+        },
+        {
+          "seq": 817,
+          "est_send_ms": 162883.6
+        },
+        {
+          "seq": 818,
+          "est_send_ms": 163083.6
+        },
+        {
+          "seq": 819,
+          "est_send_ms": 163283.6
+        },
+        {
+          "seq": 820,
+          "est_send_ms": 163483.6
+        },
+        {
+          "seq": 821,
+          "est_send_ms": 163683.6
+        },
+        {
+          "seq": 822,
+          "est_send_ms": 163883.6
+        },
+        {
+          "seq": 823,
+          "est_send_ms": 164083.6
+        },
+        {
+          "seq": 824,
+          "est_send_ms": 164283.6
+        },
+        {
+          "seq": 825,
+          "est_send_ms": 164483.6
+        },
+        {
+          "seq": 826,
+          "est_send_ms": 164683.6
+        },
+        {
+          "seq": 827,
+          "est_send_ms": 164883.6
+        },
+        {
+          "seq": 828,
+          "est_send_ms": 165083.6
+        },
+        {
+          "seq": 829,
+          "est_send_ms": 165283.6
+        },
+        {
+          "seq": 830,
+          "est_send_ms": 165483.6
+        },
+        {
+          "seq": 831,
+          "est_send_ms": 165683.6
+        },
+        {
+          "seq": 832,
+          "est_send_ms": 165883.6
+        },
+        {
+          "seq": 833,
+          "est_send_ms": 166083.6
+        },
+        {
+          "seq": 834,
+          "est_send_ms": 166283.6
+        },
+        {
+          "seq": 835,
+          "est_send_ms": 166483.6
+        },
+        {
+          "seq": 836,
+          "est_send_ms": 166683.6
+        },
+        {
+          "seq": 837,
+          "est_send_ms": 166883.6
+        },
+        {
+          "seq": 838,
+          "est_send_ms": 167083.6
+        },
+        {
+          "seq": 839,
+          "est_send_ms": 167283.6
+        },
+        {
+          "seq": 840,
+          "est_send_ms": 167483.6
+        },
+        {
+          "seq": 841,
+          "est_send_ms": 167683.6
+        },
+        {
+          "seq": 842,
+          "est_send_ms": 167883.6
+        },
+        {
+          "seq": 843,
+          "est_send_ms": 168083.6
+        },
+        {
+          "seq": 844,
+          "est_send_ms": 168283.6
+        },
+        {
+          "seq": 845,
+          "est_send_ms": 168483.6
+        },
+        {
+          "seq": 846,
+          "est_send_ms": 168683.6
+        },
+        {
+          "seq": 847,
+          "est_send_ms": 168883.6
+        },
+        {
+          "seq": 848,
+          "est_send_ms": 169083.6
+        },
+        {
+          "seq": 849,
+          "est_send_ms": 169283.6
+        },
+        {
+          "seq": 850,
+          "est_send_ms": 169483.6
+        },
+        {
+          "seq": 851,
+          "est_send_ms": 169683.6
+        },
+        {
+          "seq": 852,
+          "est_send_ms": 169883.6
+        },
+        {
+          "seq": 853,
+          "est_send_ms": 170083.6
+        },
+        {
+          "seq": 854,
+          "est_send_ms": 170283.6
+        },
+        {
+          "seq": 855,
+          "est_send_ms": 170483.6
+        },
+        {
+          "seq": 856,
+          "est_send_ms": 170683.6
+        },
+        {
+          "seq": 857,
+          "est_send_ms": 170883.6
+        },
+        {
+          "seq": 858,
+          "est_send_ms": 171083.6
+        },
+        {
+          "seq": 859,
+          "est_send_ms": 171283.6
+        },
+        {
+          "seq": 860,
+          "est_send_ms": 171483.6
+        },
+        {
+          "seq": 861,
+          "est_send_ms": 171683.6
+        },
+        {
+          "seq": 862,
+          "est_send_ms": 171883.6
+        },
+        {
+          "seq": 863,
+          "est_send_ms": 172083.6
+        },
+        {
+          "seq": 864,
+          "est_send_ms": 172283.6
+        },
+        {
+          "seq": 865,
+          "est_send_ms": 172483.6
+        },
+        {
+          "seq": 866,
+          "est_send_ms": 172683.6
+        },
+        {
+          "seq": 867,
+          "est_send_ms": 172883.6
+        },
+        {
+          "seq": 868,
+          "est_send_ms": 173083.6
+        },
+        {
+          "seq": 869,
+          "est_send_ms": 173283.6
+        },
+        {
+          "seq": 870,
+          "est_send_ms": 173483.6
+        },
+        {
+          "seq": 871,
+          "est_send_ms": 173683.6
+        },
+        {
+          "seq": 872,
+          "est_send_ms": 173883.6
+        },
+        {
+          "seq": 873,
+          "est_send_ms": 174083.6
+        },
+        {
+          "seq": 874,
+          "est_send_ms": 174283.6
+        },
+        {
+          "seq": 875,
+          "est_send_ms": 174483.6
+        },
+        {
+          "seq": 876,
+          "est_send_ms": 174683.6
+        },
+        {
+          "seq": 877,
+          "est_send_ms": 174883.6
+        },
+        {
+          "seq": 878,
+          "est_send_ms": 175083.6
+        },
+        {
+          "seq": 879,
+          "est_send_ms": 175283.6
+        },
+        {
+          "seq": 880,
+          "est_send_ms": 175483.6
+        },
+        {
+          "seq": 881,
+          "est_send_ms": 175683.6
+        },
+        {
+          "seq": 882,
+          "est_send_ms": 175883.6
+        },
+        {
+          "seq": 883,
+          "est_send_ms": 176083.6
+        },
+        {
+          "seq": 884,
+          "est_send_ms": 176283.6
+        },
+        {
+          "seq": 885,
+          "est_send_ms": 176483.6
+        },
+        {
+          "seq": 886,
+          "est_send_ms": 176683.6
+        },
+        {
+          "seq": 887,
+          "est_send_ms": 176883.6
+        },
+        {
+          "seq": 888,
+          "est_send_ms": 177083.6
+        },
+        {
+          "seq": 889,
+          "est_send_ms": 177283.6
+        },
+        {
+          "seq": 890,
+          "est_send_ms": 177483.6
+        },
+        {
+          "seq": 891,
+          "est_send_ms": 177683.6
+        },
+        {
+          "seq": 892,
+          "est_send_ms": 177883.6
+        },
+        {
+          "seq": 893,
+          "est_send_ms": 178083.6
+        },
+        {
+          "seq": 894,
+          "est_send_ms": 178283.6
+        },
+        {
+          "seq": 895,
+          "est_send_ms": 178483.6
+        },
+        {
+          "seq": 896,
+          "est_send_ms": 178683.6
+        },
+        {
+          "seq": 897,
+          "est_send_ms": 178883.6
+        },
+        {
+          "seq": 898,
+          "est_send_ms": 179083.6
+        }
+      ],
+      "first_send_ms": -316.4,
+      "last_send_ms": 834.9
+    },
+    "E4_security_events_after_t_h_ms": [
+      859.6
+    ],
+    "deadline_ms": 3100.0,
+    "state_at_deadline": {
+      "state": "UNKNOWN",
+      "why": [
+        "no request/reply pair in the window and no positive evidence of attachment after d"
+      ],
+      "pairs": {
+        "in_window": 0,
+        "pre_refresh_at_reply": 0,
+        "spanning_a_security_update": 0,
+        "after_a_security_update": 0,
+        "seqs_pre_refresh": []
+      },
+      "confirmed_later": false
+    },
+    "state_at_ms": {
+      "2500": {
+        "state": "UNKNOWN",
+        "why": [
+          "no request/reply pair in the window and no positive evidence of attachment after d"
+        ],
+        "pairs": {
+          "in_window": 0,
+          "pre_refresh_at_reply": 0,
+          "spanning_a_security_update": 0,
+          "after_a_security_update": 0,
+          "seqs_pre_refresh": []
+        },
+        "confirmed_later": false
+      },
+      "3000": {
+        "state": "UNKNOWN",
+        "why": [
+          "no request/reply pair in the window and no positive evidence of attachment after d"
+        ],
+        "pairs": {
+          "in_window": 0,
+          "pre_refresh_at_reply": 0,
+          "spanning_a_security_update": 0,
+          "after_a_security_update": 0,
+          "seqs_pre_refresh": []
+        },
+        "confirmed_later": false
+      }
+    },
+    "window_ms": 4100.0
+  },
+  "ended_utc": "2026-11-25T08:32:27.652835+00:00",
+  "timeline": [
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 2583629,
+      "line": "1739.656026 [NR_RRC] W EBAR_A0_META event=pending outcome=ACKED_PENDING_XN generation=1 nonce_match=true ran_ue_id=2 amf_ue_id=1 request_assoc=329 tx_stream=1 expected_rx_stream=1 actual_rx_stream=1 pdu_count=1 pdu_id=1 sst=1 sd=ffffff nh_len=32 ncc=2 nsci=false t_req_ns=1739652929547 t_pending_ns=1739655513176 T_ps_rtt_ns=2583629 handler_did_not_activate=true clock=CLOCK_MONOTONIC timing_scope=queue_handoff_proxy"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 1739656059503,
+      "line": "1739.656059 [NR_RRC] A EBAR_DL event=MATERIAL_REGISTERED t_ns=1739656059503 session=10493920552380973272 ue=2 context=4 handle=3 pairs=0 last_authorize_ns=1742252929547 note=first_offer"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 1739656062403,
+      "line": "1739.656062 [NR_RRC] A EBAR_DL event=PREPARED t_ns=1739656062403 session=10493920552380973272 ue=2 context=4 handle=3 operation=6 version=0 code=0 phase=0 due_ns=0 exposure_ns=1739652929547 endpoint_deadline_ns=1742752929547 local=0 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=1 ncc=2"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 1739661011750,
+      "line": "1739.661012 [NR_RRC] A EBAR_DL event=F1_IDENTITY_RESERVE_TAKEN t_ns=1739661011750 session=10493920552380973272 ue=2 assoc=343 du=39587 operation=6 version=0 code=0 reason=qualified_admission identity_used=0 identity_reserved=1 identity_max=40"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 1739661020050,
+      "line": "1739.661020 [NR_RRC] A EBAR_DL event=ARMED t_ns=1739661020050 session=10493920552380973272 ue=2 context=4 handle=3 operation=6 version=1 code=0 phase=1 due_ns=1741352929547 exposure_ns=1739652929547 endpoint_deadline_ns=1742752929547 local=1 ride=1 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=1 ncc=2"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 1739661023650,
+      "line": "1739.661023 [NR_RRC] A EBAR_DL event=MOVE_FIRST_POLICY t_ns=1739661023650 session=10493920552380973272 ue=2 context=4 handle=3 operation=6 version=1 code=1 phase=1 due_ns=1741352929547 exposure_ns=1739652929547 endpoint_deadline_ns=1742752929547 local=1 ride=1 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=1 ncc=2"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 1740503571982,
+      "line": "1740.503572 [NR_RRC] I EBAR_RIDE_CHECK ue=2 operation=6 stage=resource passed=1 code=0 t_ns=1740503571982 cap_k=1 cap_c=2"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 1740503585583,
+      "line": "1740.503585 [NR_RRC] A EBAR_DL event=OPPORTUNITY_AUTHORIZED t_ns=1740503585583 session=10493920552380973272 ue=2 context=4 handle=3 operation=6 version=1 code=0 phase=2 due_ns=1741352929547 exposure_ns=1739652929547 endpoint_deadline_ns=1742752929547 local=1 ride=1 held=1 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=1 ncc=2"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 1740503604184,
+      "line": "1740.503604 [NR_RRC] A EBAR_DL event=F1_IDENTITY_RESERVED t_ns=1740503604184 session=10493920552380973272 ue=2 assoc=343 du=39587 operation=6 version=1 code=0 reason=obligation_reserved identity_used=1 identity_reserved=0 identity_max=40"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 1740503683888,
+      "line": "1740.503683 [NR_RRC] A EBAR_DL event=ORDINARY_HO_RIDE t_ns=1740503683888 session=10493920552380973272 ue=2 context=4 handle=3 operation=6 version=1 code=0 phase=2 due_ns=1741352929547 exposure_ns=1739652929547 endpoint_deadline_ns=1742752929547 local=1 ride=1 held=1 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=1 ncc=2"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 1740505079257,
+      "line": "1740.505079 [NR_RRC] A EBAR_DL event=DERIVATION_PAIR_STORED t_ns=1740505079257 ue=2 context=4 handle=3 pci=3 arfcn_ssb=645312 pairs=1"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 1740505761691,
+      "line": "1740.505761 [NR_RRC] A EBAR_DL event=RRC_SENT_BOUND t_ns=1740505761691 session=10493920552380973272 ue=2 context=4 handle=3 operation=6 version=1 code=0 phase=2 due_ns=1741352929547 exposure_ns=1739652929547 endpoint_deadline_ns=1742752929547 local=1 ride=1 held=1 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=1 ncc=2"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 1740516388320,
+      "line": "1740.516388 [NR_RRC] A EBAR_R5_CU event=E1_BEARER_RELEASE_CMD_SENT t_ns=1740516388320 ue=2 cu_up_ue=2 e1_assoc=337 cause=e1x4_connection_end stop_evidence=0"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 1740517321567,
+      "line": "1740.517321 [NR_RRC] A EBAR_R5_CU event=E1_BEARER_RELEASE_COMPLETE_RECEIVED t_ns=1740517321567 ue=2 cu_cp_ue=2 cu_up_ue=2"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 1740517323867,
+      "line": "1740.517323 [NR_RRC] A EBAR_V8 ue=2 DISPOSAL_EFFECTED t_ns=1740517323867 scope=network_side_cuup"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 1740754994595,
+      "line": "1740.754995 [NR_RRC] A EBAR_DL event=RELEASE_REQUESTED t_ns=1740754994595 session=10493920552380973272 ue=2 context=4 handle=3 operation=6 version=1 code=0 phase=2 due_ns=1741352929547 exposure_ns=1739652929547 endpoint_deadline_ns=1742752929547 local=1 ride=1 held=1 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=1 ncc=2"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 1740755009296,
+      "line": "1740.755009 [NR_RRC] A EBAR_R5_CU event=REL_CMD_RECORDED t_ns=1740755009296 cu_ue=2 du_ue=39587 assoc=343 assoc_epoch=2 sender=S7 reason=send serial=1 object=2 note=-"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 1740755034797,
+      "line": "1740.755036 [NR_RRC] A EBAR_R5_CU event=F1_REL_CMD_QUEUED t_ns=1740755034797 cu_ue=2 du_ue=39587 assoc=343 assoc_epoch=2 gnb_du_id_registry=1234 cookie=1 tracked=1 cause_value=5 rrc_container=0 reason=handed_to_f1_task"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 1740755254008,
+      "line": "1740.755255 [F1AP]   A EBAR_R5_CU event=F1_REL_CMD_TRANSMITTED t_ns=1740755254008 cu_ue=2 du_ue=39587 assoc=343 assoc_epoch=2 gnb_du_id_registry=1234 cookie=1 tracked=1 accepted=0 stop_evidence=0"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 1740757449618,
+      "line": "1740.757451 [F1AP]   A EBAR_R5_CU event=F1_REL_COMPLETE_RECEIVED t_ns=1740757449618 cu_ue=2 du_ue=39587 assoc=343 assoc_epoch=2 gnb_du_id_registry=1234 cookie=1 tracked=1 accepted=1 disposition=forwarded_tracked du_removal_proven=0"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 1740757537522,
+      "line": "1740.757537 [NR_RRC] A EBAR_R5_CU event=REL_COMPLETE_MATCHED t_ns=1740757537522 cu_ue=2 du_ue=39587 assoc=343 assoc_epoch=2 serial=1 sender=S7 object=2"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 1740757570224,
+      "line": "1740.757571 [NR_RRC] A EBAR_DL event=RESOURCE_RELEASED t_ns=1740757570224 session=10493920552380973272 ue=2 context=4 handle=3 operation=6 version=1 code=0 phase=2 due_ns=1741352929547 exposure_ns=1739652929547 endpoint_deadline_ns=1742752929547 local=1 ride=1 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=1 ncc=2"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 1740757575624,
+      "line": "1740.757575 [NR_RRC] A EBAR_R5_CU event=REL_EVIDENCE_ROUTED t_ns=1740757575624 ue=2 assoc=343 assoc_epoch=2 du_ue=39587 tracked=1 cookie=1 claim_certified=0 branch=obligation_release rc=0"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 1742754039785,
+      "line": "1742.754040 [NR_RRC] A EBAR_DL event=OBLIGATION_FAILED t_ns=1742754039785 session=10493920552380973272 ue=2 context=4 handle=3 operation=6 version=2 code=6 phase=4 due_ns=1741352929547 exposure_ns=1739652929547 endpoint_deadline_ns=1742752929547 local=1 ride=1 obligation_held=0 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=1 ncc=2 reported_on_break_edge=0 condition_at_report=endpoint_unconfirmed source_release=checked_now ledger_broken=0 failure_scope=task holding_unknown=0"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 1742754045485,
+      "line": "1742.754071 [NR_RRC] A EBAR_R5_CU event=E1_BEARER_RELEASE_CMD_SENT t_ns=1742754045485 ue=2 cu_up_ue=2 e1_assoc=337 cause=v8_disposal stop_evidence=0"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 1742754045485,
+      "line": "1742.754073 [NR_RRC] A EBAR_V8 ue=2 DISPOSAL_ISSUED operation=6 t_ns=1742754045485 reason=unconfirmed_committed_consumer scope=network_side_cuup"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 1742754077687,
+      "line": "1742.754077 [NR_RRC] A EBAR_R event=RETIRE_REQUESTED t_ns=1742754077687 session=10493920552380973272 ue=2 context=4 operation=6 t_ret_ns=2000000000 claim_instances=0 table=1 suppress=0"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 1742754079587,
+      "line": "1742.754079 [NR_RRC] A EBAR_R5_CU event=STOP_DECISION t_ns=1742754079587 ue=2 cause=obligation_failure_retire operation=6 ue_context=1 cuup_bearer=1 ho_context=0"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 1742754082587,
+      "line": "1742.754082 [NR_RRC] A EBAR_R5_CU event=STOP_SCOPE t_ns=1742754082587 ue=2 role=f1_current assoc=347 assoc_epoch=6 gnb_du_id=1236 du_ue=9145"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 1742754085387,
+      "line": "1742.754085 [NR_RRC] A EBAR_R event=RETIRE_CLAIM_INSTANCE t_ns=1742754085387 ue=2 assoc=343 epoch=2 gnb_du_id=1234 du_ue=39587"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 1742754090587,
+      "line": "1742.754091 [NR_RRC] A EBAR_R5_CU event=REL_CMD_SUPPRESSED t_ns=1742754090587 cu_ue=2 du_ue=39587 assoc=343 assoc_epoch=2 sender=S4 reason=already_released serial=1 object=2 note=-"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 1742754102588,
+      "line": "1742.754102 [NR_RRC] A EBAR_R event=RELEASE_ALREADY_RECORDED t_ns=1742754102588 session=10493920552380973272 ue=2 assoc=343 assoc_epoch=2 du_ue=39587 gnb_du_id=1234 claim_release_sent_flag=1 cookie=0 serial=1 verdict=already_released"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 1742754115588,
+      "line": "1742.754115 [NR_RRC] A EBAR_R5_CU event=CORE_RELEASE_REQUESTED t_ns=1742754115588 ue=2 ngap=ue_context_release_request"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 1742755190342,
+      "line": "1742.755190 [NR_RRC] A EBAR_R5_CU event=E1_BEARER_RELEASE_COMPLETE_RECEIVED t_ns=1742755190342 ue=2 cu_cp_ue=2 cu_up_ue=2"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 1742755191942,
+      "line": "1742.755192 [NR_RRC] A EBAR_V8 ue=2 DISPOSAL_EFFECTED t_ns=1742755191942 scope=network_side_cuup"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 1742756504607,
+      "line": "1742.756507 [NR_RRC] A EBAR_R5_CU event=NGAP_RELEASE_COMMAND_RECEIVED t_ns=1742756504607 ue=2 cuup_bearer=1 ho_context=0"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 1742756531109,
+      "line": "1742.756531 [NR_RRC] A EBAR_R5_CU event=E1_BEARER_RELEASE_CMD_SENT t_ns=1742756531109 ue=2 cu_up_ue=2 e1_assoc=337 cause=ngap_ue_context_release_command stop_evidence=0"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 1742756606912,
+      "line": "1742.756607 [NR_RRC] A EBAR_R5_CU event=REL_CMD_RECORDED t_ns=1742756606912 cu_ue=2 du_ue=9145 assoc=347 assoc_epoch=6 sender=S6 reason=send serial=2 object=2 note=-"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 1742756619313,
+      "line": "1742.756621 [NR_RRC] A EBAR_R5_CU event=F1_REL_CMD_QUEUED t_ns=1742756619313 cu_ue=2 du_ue=9145 assoc=347 assoc_epoch=6 gnb_du_id_registry=1236 cookie=0 tracked=0 cause_value=10 rrc_container=1 reason=handed_to_f1_task"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 1742756702517,
+      "line": "1742.756703 [F1AP]   A EBAR_R5_CU event=F1_REL_CMD_TRANSMITTED t_ns=1742756702517 cu_ue=2 du_ue=9145 assoc=347 assoc_epoch=6 gnb_du_id_registry=1236 cookie=0 tracked=0 accepted=0 stop_evidence=0"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 1742757106937,
+      "line": "1742.757107 [NR_RRC] A EBAR_R5_CU event=E1_BEARER_RELEASE_COMPLETE_RECEIVED t_ns=1742757106937 ue=2 cu_cp_ue=2 cu_up_ue=2"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 1742757114238,
+      "line": "1742.757114 [NR_RRC] A EBAR_V8 ue=2 DISPOSAL_EFFECTED t_ns=1742757114238 scope=network_side_cuup"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 1742759151439,
+      "line": "1742.759155 [NR_RRC] A EBAR_R event=HOLDING_SETTLED t_ns=1742759151439 session=10493920552380973272 ue=2 operation=6 certificate=crel_recorded release_rc=1 ue_context_released=0 context_released_rc=0 table=1"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 1742767431251,
+      "line": "1742.767435 [NR_RRC] A EBAR_R5_CU event=NGAP_RELEASE_COMMAND_RECEIVED t_ns=1742767431251 ue=2 cuup_bearer=1 ho_context=0"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 1742767461153,
+      "line": "1742.767461 [NR_RRC] A EBAR_R5_CU event=E1_BEARER_RELEASE_CMD_SENT t_ns=1742767461153 ue=2 cu_up_ue=2 e1_assoc=337 cause=ngap_ue_context_release_command stop_evidence=0"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 1742767468253,
+      "line": "1742.767468 [NR_RRC] A EBAR_R5_CU event=REL_CMD_SUPPRESSED t_ns=1742767468253 cu_ue=2 du_ue=9145 assoc=347 sender=S6 reason=already_commanded action=wait_for_outstanding_complete"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 1742767985479,
+      "line": "1742.767986 [NR_RRC] A EBAR_R5_CU event=E1_BEARER_RELEASE_COMPLETE_RECEIVED t_ns=1742767985479 ue=2 cu_cp_ue=2 cu_up_ue=2"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 1742767989179,
+      "line": "1742.767989 [NR_RRC] A EBAR_V8 ue=2 DISPOSAL_EFFECTED t_ns=1742767989179 scope=network_side_cuup"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 1742898105955,
+      "line": "1742.898107 [F1AP]   A EBAR_R5_CU event=F1_REL_COMPLETE_RECEIVED t_ns=1742898105955 cu_ue=2 du_ue=9145 assoc=347 assoc_epoch=6 gnb_du_id_registry=1236 cookie=0 tracked=0 accepted=0 disposition=forwarded_untracked du_removal_proven=0"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 1742898299664,
+      "line": "1742.898301 [NR_RRC] A EBAR_R5_CU event=REL_COMPLETE_MATCHED t_ns=1742898299664 cu_ue=2 du_ue=9145 assoc=347 assoc_epoch=6 serial=2 sender=S6 object=2"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 1742898315165,
+      "line": "1742.898315 [NR_RRC] A EBAR_R5_CU event=REL_EVIDENCE_ROUTED t_ns=1742898315165 ue=2 assoc=347 assoc_epoch=6 du_ue=9145 tracked=0 cookie=0 claim_certified=0 branch=untracked_no_booking_effect rc=0"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 1742899447521,
+      "line": "1742.899448 [NR_RRC] A EBAR_DL event=MATERIAL_ENDED t_ns=1742899447521 session=10493920552380973272 ue=2 context=4 handle=3 pairs=1 last_authorize_ns=1742252929547 note=ue_context_cleared"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 1742899522625,
+      "line": "1742.899523 [NR_RRC] A EBAR_DL event=CONTEXT_CLEARED t_ns=1742899522625 session=10493920552380973272 ue=2 context=4 handle=3 operation=6 version=2 code=1 phase=4 due_ns=1741352929547 exposure_ns=1739652929547 endpoint_deadline_ns=1742752929547 local=1 ride=1 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=1 ncc=2"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 1744754093724,
+      "line": "1744.754094 [NR_RRC] A EBAR_R event=RETIRE_LOCAL_BOUND t_ns=1744754093724 session=10493920552380973272 ue=2 operation=6 t_ret_ns=2000000000"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 1745638435937,
+      "line": "1745.638436 [NR_RRC] A EBAR_DL event=COMMAND_BAD_ID t_ns=1745638435937 session=10493920552380973272 ue=0 context=0 handle=0 operation=0 version=2 code=2 phase=-1 due_ns=0 exposure_ns=0 endpoint_deadline_ns=0 local=0 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=0 ncc=-1"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 1745638439937,
+      "line": "1745.638440 [NR_RRC] A EBAR_DL event=COMMAND_BAD_ID_DETAIL t_ns=1745638439937 kind=2 ue=2 operation=0 session_match=0 reason=no_such_operation"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 1745942195554,
+      "line": "1745.942195 [NR_RRC] A EBAR_DL event=ORDINARY_HO_NO_OBLIGATION t_ns=1745942195554 session=10493920552380973272 ue=1 context=0 handle=0 operation=0 version=2 code=0 phase=-1 due_ns=0 exposure_ns=0 endpoint_deadline_ns=0 local=0 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=0 ncc=-1"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 1745942204155,
+      "line": "1745.942205 [NR_RRC] A EBAR_DL event=ORDINARY_BOOKED t_ns=1745942204155 session=10493920552380973272 ue=1 context=9223372036854775809 handle=2 operation=1 version=3 code=0 reason=admitted ord_start_ns=1745942198954 ord_end_ns=1746742198954 next_free_ns=0 ord_inflight=1 cap_c=2 cap_k=1 bg=0"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 1745942232956,
+      "line": "1745.942233 [NR_RRC] A EBAR_DL event=F1_IDENTITY_RESERVED t_ns=1745942232956 session=10493920552380973272 ue=1 assoc=343 du=25116 operation=1 version=3 code=0 reason=ordinary identity_used=1 identity_reserved=0 identity_max=40"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 1746227394948,
+      "line": "1746.227395 [NR_RRC] A EBAR_R5_CU event=REL_CMD_RECORDED t_ns=1746227394948 cu_ue=1 du_ue=25116 assoc=343 assoc_epoch=2 sender=S7 reason=send serial=3 object=1 note=-"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 1746227401948,
+      "line": "1746.227402 [NR_RRC] A EBAR_R5_CU event=F1_REL_CMD_QUEUED t_ns=1746227401948 cu_ue=1 du_ue=25116 assoc=343 assoc_epoch=2 gnb_du_id_registry=1234 cookie=2 tracked=1 cause_value=5 rrc_container=0 reason=handed_to_f1_task"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 1746227596558,
+      "line": "1746.227597 [F1AP]   A EBAR_R5_CU event=F1_REL_CMD_TRANSMITTED t_ns=1746227596558 cu_ue=1 du_ue=25116 assoc=343 assoc_epoch=2 gnb_du_id_registry=1234 cookie=2 tracked=1 accepted=0 stop_evidence=0"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 1746230587407,
+      "line": "1746.230589 [F1AP]   A EBAR_R5_CU event=F1_REL_COMPLETE_RECEIVED t_ns=1746230587407 cu_ue=1 du_ue=25116 assoc=343 assoc_epoch=2 gnb_du_id_registry=1234 cookie=2 tracked=1 accepted=1 disposition=forwarded_tracked du_removal_proven=0"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 1746230692712,
+      "line": "1746.230693 [NR_RRC] A EBAR_R5_CU event=REL_COMPLETE_MATCHED t_ns=1746230692712 cu_ue=1 du_ue=25116 assoc=343 assoc_epoch=2 serial=3 sender=S7 object=1"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 1746230709113,
+      "line": "1746.230712 [NR_RRC] A EBAR_DL event=ORDINARY_RELEASED t_ns=1746230709113 session=10493920552380973272 ue=1 context=9223372036854775809 handle=2 operation=1 version=3 code=0 reason=release_complete ord_start_ns=1745942198954 ord_end_ns=1746742198954 next_free_ns=0 ord_inflight=0 cap_c=2 cap_k=1 bg=0"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 1746230730414,
+      "line": "1746.230730 [NR_RRC] A EBAR_R5_CU event=REL_EVIDENCE_ROUTED t_ns=1746230730414 ue=1 assoc=343 assoc_epoch=2 du_ue=25116 tracked=1 cookie=2 claim_certified=0 branch=ordinary_release rc=0"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 1747033901387,
+      "line": "1747.033901 [NR_RRC] A EBAR_DL event=COMMAND_BAD_ID t_ns=1747033901387 session=10493920552380973272 ue=0 context=0 handle=0 operation=0 version=3 code=2 phase=-1 due_ns=0 exposure_ns=0 endpoint_deadline_ns=0 local=0 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=0 ncc=-1"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 1747033917087,
+      "line": "1747.033917 [NR_RRC] A EBAR_DL event=COMMAND_BAD_ID_DETAIL t_ns=1747033917087 kind=2 ue=2 operation=0 session_match=0 reason=no_such_operation"
+    }
+  ],
+  "fast_down_seconds": 6.5,
+  "teardown": {
+    "attempts": [
+      {
+        "attempt": 1,
+        "returncode": 0,
+        "stderr_tail": ""
+      }
+    ],
+    "cleanup_success": true,
+    "volumes_requested": true,
+    "compose_project": "ebarxn-abc",
+    "down_returncode": 0,
+    "down_attempted": true
+  }
+}

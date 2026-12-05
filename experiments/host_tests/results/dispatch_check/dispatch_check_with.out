@@ -1,0 +1,18 @@
+D1 ordinary dispatch for a UE that is not being released (stock behaviour)
+  ok    D1 both gates consulted and the source identity registered once
+  ok    D1 handover initiated with the registry cookie of its source
+D2 dispatch for a UE whose release the core has commanded
+  ok    D2 the source identity is NOT registered (no tracked procedure starts)
+  ok    D2 nothing is deferred, no ticket is consumed, nothing is booked, no handover context exists
+D3 the same while a configuration query is pending
+  ok    D3 no retained movement attempt is left behind for a UE under release
+  ok    D3 no other effect
+D4 pending configuration query, UE not being released (stock behaviour)
+  ok    D4 stock behaviour kept: the attempt is deferred
+D5 adapter gate refuses, UE not being released (stock behaviour)
+  ok    D5 stock behaviour kept: refused by the gate, nothing registered
+D6 registry refuses the source identity, UE not being released (stock behaviour)
+  ok    D6 stock behaviour kept: provisional booking cancelled
+D7 [patched only] the refusal is logged with the UE number and its reason
+  ok    D7 HO_DISPATCH_REFUSED line present
+TOTAL handover-trigger checks=10 failed=0

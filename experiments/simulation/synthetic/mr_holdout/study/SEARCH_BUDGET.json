@@ -1,0 +1,22 @@
+{
+  "purpose": "Step 5 (diagnostic, after the held-out study): wall-clock cost of the MR 1 ms search.\n\nThe adapter stops its search after guard/2 of wall time (5 ms with its 10 ms guard) and\nthen keeps the old due.  The emulation's virtual clock never reaches that budget.  This\nreplays the held-out MR runs on the test seeds (same code, same inputs; outcomes are\nchecked to be identical to study/ALL_RUNS) and times every model_mr_search call on this\nhost.  It is indicative only: the adapter is compiled inside OAI with other flags and runs\non the RRC thread next to other work.\n",
+  "replayed_runs": 400,
+  "summaries_identical_to_study": 400,
+  "dues_ms": [
+    100,
+    900,
+    1500,
+    1700,
+    2580
+  ],
+  "search_calls": 1801,
+  "iterations_max": 1786,
+  "iterations_median": 1,
+  "wall_us_median": 1.8,
+  "wall_us_max": 448.122,
+  "wall_ns_per_candidate_median_for_calls_with_50plus_candidates": 162.33888048411498,
+  "calls_over_5ms": 0,
+  "calls_over_2_5ms": 0,
+  "calls_over_10ms": 0,
+  "adapter_budget": "guard/2 = 5 ms wall time (adapter guard 10 ms); the synthetic model uses guard 20 ms, i.e. a 10 ms budget and a first candidate 40 ms after requalification"
+}

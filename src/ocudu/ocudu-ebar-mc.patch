@@ -1,0 +1,601 @@
+diff --git a/include/ocudu/security/security.h b/include/ocudu/security/security.h
+index c9ce6d9..60032f6 100644
+--- a/include/ocudu/security/security.h
++++ b/include/ocudu/security/security.h
+@@ -16,6 +16,7 @@
+ #include "fmt/format.h"
+ #include <array>
+ #include <cstdint>
++#include <string>
+ 
+ namespace ocudu::security {
+ 
+@@ -243,6 +244,10 @@ struct security_context {
+   sec_selected_algos             sel_algos           = {};
+   sec_as_keys                    as_keys             = {};
+   security_state                 state               = security_state::not_enabled;
++  /// EBAR-MC: unused {NH, NCC} pair received from the AMF (e.g. Path Switch Request Acknowledge), TS 33.501 6.9.2.3.1.
++  security::sec_key              unused_nh           = {};
++  uint8_t                        unused_nh_ncc       = 0;
++  bool                           has_unused_nh       = false;
+ 
+   security_context() = default;
+ 
+@@ -253,7 +258,10 @@ struct security_context {
+     supported_enc_algos(sec_ctxt.supported_enc_algos),
+     sel_algos(sec_ctxt.sel_algos),
+     as_keys(sec_ctxt.as_keys),
+-    state(sec_ctxt.state)
++    state(sec_ctxt.state),
++    unused_nh(sec_ctxt.unused_nh),
++    unused_nh_ncc(sec_ctxt.unused_nh_ncc),
++    has_unused_nh(sec_ctxt.has_unused_nh)
+   {
+   }
+ 
+@@ -269,6 +277,9 @@ struct security_context {
+     sel_algos           = sec_ctxt.sel_algos;
+     as_keys             = sec_ctxt.as_keys;
+     state               = sec_ctxt.state;
++    unused_nh           = sec_ctxt.unused_nh;
++    unused_nh_ncc       = sec_ctxt.unused_nh_ncc;
++    has_unused_nh       = sec_ctxt.has_unused_nh;
+     return *this;
+   }
+ 
+@@ -277,8 +288,16 @@ struct security_context {
+   [[nodiscard]] sec_as_config     get_as_config(sec_domain domain) const;
+   [[nodiscard]] sec_128_as_config get_128_as_config(sec_domain domain) const;
+   void                            horizontal_key_derivation(pci_t target_pci, unsigned target_ssb_arfcn);
++  /// EBAR-MC: K_NG-RAN* from the unused NH (vertical derivation, TS 33.501 Annex A.11); NCC becomes the NH's NCC and
++  /// the pair is marked used.
++  void vertical_key_derivation(pci_t target_pci, unsigned target_ssb_arfcn);
++  /// EBAR-MC: non-reversible 4-byte tag of the current K_gNB: HMAC-SHA-256(K_gNB, "EBAR-MC-TAG")[0..3], as hex.
++  [[nodiscard]] std::string key_tag() const;
+ };
+ 
++/// EBAR-MC runtime switch (environment variable EBAR_MC_NH_INTRA_CU=1). Default (unset/0): upstream behaviour.
++bool ebar_mc_nh_intra_cu_enabled();
++
+ /******************************************************************************
+  * Helper Functions
+  *****************************************************************************/
+diff --git a/lib/cu_cp/routines/mobility/inter_cu_handover_execution_target_routine.cpp b/lib/cu_cp/routines/mobility/inter_cu_handover_execution_target_routine.cpp
+index cd843d9..67e4e0b 100644
+--- a/lib/cu_cp/routines/mobility/inter_cu_handover_execution_target_routine.cpp
++++ b/lib/cu_cp/routines/mobility/inter_cu_handover_execution_target_routine.cpp
+@@ -115,6 +115,21 @@ void inter_cu_handover_execution_target_routine::operator()(coro_context<async_t
+       CORO_EARLY_RETURN();
+     }
+ 
++    // EBAR-MC: the Path Switch Request Acknowledge carries a fresh {NH, NCC} pair (TS 33.501 6.9.2.3.2). Without the
++    // switch it is not kept; with EBAR_MC_NH_INTRA_CU=1 it is kept as an unused pair for the next intra-CU handover.
++    {
++      const auto& ps_ack = std::get<cu_cp_path_switch_request_ack>(path_switch_response);
++      logger.warning("ue={}: EBAR-MC key: Path Switch Ack NCC={} (current ncc={}){}",
++                     ue->get_ue_index(),
++                     ps_ack.security_context.ncc,
++                     ue->get_security_manager().get_ncc(),
++                     security::ebar_mc_nh_intra_cu_enabled() ? "" : " - NH discarded (upstream behaviour)");
++      if (security::ebar_mc_nh_intra_cu_enabled() &&
++          ps_ack.security_context.ncc != ue->get_security_manager().get_ncc()) {
++        ue->get_security_manager().store_unused_nh(ps_ack.security_context.k, ps_ack.security_context.ncc);
++      }
++    }
++
+     // Inform CU-UP of new UL NG-U tunnel endpoints and any PDU sessions released by the AMF.
+     fill_e1ap_bearer_context_tunnel_update_request(std::get<cu_cp_path_switch_request_ack>(path_switch_response));
+     if (!tunnel_context_modification_request.ng_ran_bearer_context_mod_request->pdu_session_res_to_modify_list
+diff --git a/lib/cu_cp/routines/mobility/intra_cu_handover_routine.cpp b/lib/cu_cp/routines/mobility/intra_cu_handover_routine.cpp
+index d03b305..dd77f9e 100644
+--- a/lib/cu_cp/routines/mobility/intra_cu_handover_routine.cpp
++++ b/lib/cu_cp/routines/mobility/intra_cu_handover_routine.cpp
+@@ -183,6 +183,31 @@ void intra_cu_handover_routine::operator()(coro_context<async_task<cu_cp_intra_c
+   target_ue->get_rrc_ue()->update_cell_group_config(
+       target_ue_context_setup_response.du_to_cu_rrc_info.cell_group_cfg.copy());
+ 
++  // EBAR-MC: with the switch, a held unused {NH, NCC} pair (TS 33.501 6.9.2.3.1) is used here. Without the
++  // switch the target key is derived horizontally (in the target RRC UE constructor). With
++  // EBAR_MC_NH_INTRA_CU=1 the target key is re-derived vertically from the NH for the target cell, and the pair is
++  // marked used at the source so that it can never enter a second derivation. CHO candidates are excluded.
++  {
++    const rrc_cell_context tgt_cell = target_ue->get_rrc_ue()->get_cell_context();
++    const bool use_nh = not is_cho_preparation and security::ebar_mc_nh_intra_cu_enabled() and
++                        source_ue->get_security_manager().has_unused_nh();
++    logger.warning("ue={}: EBAR-MC HO dispatch: target_ue={} target_pci={} same_du={} key={} (target tag={})",
++                   request.source_ue_index,
++                   target_ue->get_ue_index(),
++                   request.target_pci,
++                   source_ue->get_du_index() == request.target_du_index,
++                   use_nh ? "vertical-from-unused-NH" : "horizontal (upstream rule)",
++                   target_ue->get_security_manager().key_tag());
++    if (use_nh) {
++      security::security_context src_ctx = source_ue->get_security_manager().get_security_context();
++      target_ue->get_security_manager().update_security_context(src_ctx);
++      target_ue->get_security_manager().perform_vertical_key_derivation(tgt_cell.pci, tgt_cell.ssb_arfcn.value());
++      src_ctx.has_unused_nh = false;
++      src_ctx.unused_nh     = {};
++      source_ue->get_security_manager().update_security_context(src_ctx);
++    }
++  }
++
+   // Setup SRB1 and initialize security context in RRC.
+   {
+     for (const auto& srb_id : source_rrc_context.srbs) {
+diff --git a/lib/cu_cp/ue_security_manager/ue_security_manager_impl.cpp b/lib/cu_cp/ue_security_manager/ue_security_manager_impl.cpp
+index 5b49057..0872821 100644
+--- a/lib/cu_cp/ue_security_manager/ue_security_manager_impl.cpp
++++ b/lib/cu_cp/ue_security_manager/ue_security_manager_impl.cpp
+@@ -152,3 +152,19 @@ void ue_security_manager::perform_horizontal_key_derivation(pci_t target_pci, un
+ {
+   sec_context.horizontal_key_derivation(target_pci, target_ssb_arfcn);
+ }
++
++void ue_security_manager::store_unused_nh(const security::sec_key& nh, uint8_t nh_ncc)
++{
++  sec_context.unused_nh     = nh;
++  sec_context.unused_nh_ncc = nh_ncc;
++  sec_context.has_unused_nh = true;
++  logger.warning("EBAR-MC key: stored unused NH with ncc={} (current ncc={} tag={})",
++                 nh_ncc,
++                 sec_context.ncc,
++                 sec_context.key_tag());
++}
++
++void ue_security_manager::perform_vertical_key_derivation(pci_t target_pci, unsigned target_ssb_arfcn)
++{
++  sec_context.vertical_key_derivation(target_pci, target_ssb_arfcn);
++}
+diff --git a/lib/cu_cp/ue_security_manager/ue_security_manager_impl.h b/lib/cu_cp/ue_security_manager/ue_security_manager_impl.h
+index 167c823..2f70623 100644
+--- a/lib/cu_cp/ue_security_manager/ue_security_manager_impl.h
++++ b/lib/cu_cp/ue_security_manager/ue_security_manager_impl.h
+@@ -64,6 +64,12 @@ public:
+   [[nodiscard]] security::sec_128_as_config  get_rrc_128_as_config() const;
+   void                                       update_security_context(const security::security_context& sec_ctxt);
+   void perform_horizontal_key_derivation(pci_t target_pci, unsigned target_ssb_arfcn);
++  /// EBAR-MC: store an unused {NH, NCC} pair received from the AMF (TS 33.501 6.9.2.3.1).
++  void store_unused_nh(const security::sec_key& nh, uint8_t nh_ncc);
++  [[nodiscard]] bool has_unused_nh() const { return sec_context.has_unused_nh; }
++  /// EBAR-MC: derive K_NG-RAN* from the unused NH for the target cell (vertical derivation).
++  void perform_vertical_key_derivation(pci_t target_pci, unsigned target_ssb_arfcn);
++  [[nodiscard]] std::string key_tag() const { return sec_context.key_tag(); }
+ 
+ private:
+   security_manager_config    cfg;
+diff --git a/lib/ngap/ngap_asn1_converters.h b/lib/ngap/ngap_asn1_converters.h
+index 75c8495..cbb36bf 100644
+--- a/lib/ngap/ngap_asn1_converters.h
++++ b/lib/ngap/ngap_asn1_converters.h
+@@ -667,7 +667,7 @@ inline bool asn1_to_security_context(security::security_context&           sec_c
+   sec_ctxt.ncc = asn1_sec_ctxt.next_hop_chaining_count;
+   security::asn1_to_supported_algorithms(sec_ctxt.supported_int_algos, asn1_sec_cap.nr_integrity_protection_algorithms);
+   security::asn1_to_supported_algorithms(sec_ctxt.supported_enc_algos, asn1_sec_cap.nr_encryption_algorithms);
+-  ocudulog::fetch_basic_logger("NGAP").debug(asn1_sec_ctxt.next_hop_nh.data(), 32, "K_gnb");
++  ocudulog::fetch_basic_logger("NGAP").debug("K_gnb <redacted>");
+   ocudulog::fetch_basic_logger("NGAP").debug("Supported integrity algorithms: {}", sec_ctxt.supported_int_algos);
+   ocudulog::fetch_basic_logger("NGAP").debug("Supported ciphering algorithms: {}", sec_ctxt.supported_enc_algos);
+ 
+diff --git a/lib/ngap/ngap_impl.cpp b/lib/ngap/ngap_impl.cpp
+index 949f76b..b5f225c 100644
+--- a/lib/ngap/ngap_impl.cpp
++++ b/lib/ngap/ngap_impl.cpp
+@@ -1043,7 +1043,7 @@ void ngap_impl::handle_initial_context_setup_request(const asn1::ngap::init_cont
+   }
+ 
+   // Log security context.
+-  ue_ctxt.logger.log_debug(request->security_key.data(), 32, "K_gnb");
++  ue_ctxt.logger.log_debug("K_gnb <redacted>");
+   ue_ctxt.logger.log_debug("Supported integrity algorithms: {}",
+                            init_ctxt_setup_req.security_context.supported_int_algos);
+   ue_ctxt.logger.log_debug("Supported ciphering algorithms: {}",
+diff --git a/lib/ngap/procedures/ngap_path_switch_procedure.cpp b/lib/ngap/procedures/ngap_path_switch_procedure.cpp
+index 86cf519..9e56b0b 100644
+--- a/lib/ngap/procedures/ngap_path_switch_procedure.cpp
++++ b/lib/ngap/procedures/ngap_path_switch_procedure.cpp
+@@ -208,7 +208,7 @@ ngap_path_switch_procedure::handle_successful_outcome(const asn1::ngap::path_swi
+   }
+ 
+   // Log security context.
+-  logger.log_debug(request_ack.security_context.k.data(), 32, "K_gnb");
++  logger.log_debug("K_gnb <redacted>");
+   logger.log_debug("Supported integrity algorithms: {}", request_ack.security_context.supported_int_algos);
+   logger.log_debug("Supported ciphering algorithms: {}", request_ack.security_context.supported_enc_algos);
+ 
+diff --git a/lib/pdcp/pdcp_entity_rx.cpp b/lib/pdcp/pdcp_entity_rx.cpp
+index 85157b4..2ecc2e4 100644
+--- a/lib/pdcp/pdcp_entity_rx.cpp
++++ b/lib/pdcp/pdcp_entity_rx.cpp
+@@ -830,9 +830,9 @@ void pdcp_entity_rx::configure_security(security::sec_128_as_config sec_cfg,
+                   ciphering_enabled,
+                   sec_cfg.domain);
+   if (sec_cfg.k_128_int.has_value()) {
+-    logger.log_info("128 K_int: {}", sec_cfg.k_128_int);
++    logger.log_info("128 K_int: <redacted>");
+   }
+-  logger.log_info("128 K_enc: {}", sec_cfg.k_128_enc);
++  logger.log_info("128 K_enc: <redacted>");
+ }
+ 
+ /*
+diff --git a/lib/pdcp/pdcp_entity_tx.cpp b/lib/pdcp/pdcp_entity_tx.cpp
+index 1e87450..ff880d2 100644
+--- a/lib/pdcp/pdcp_entity_tx.cpp
++++ b/lib/pdcp/pdcp_entity_tx.cpp
+@@ -964,9 +964,9 @@ void pdcp_entity_tx::configure_security(security::sec_128_as_config sec_cfg,
+                   ciphering_enabled,
+                   sec_cfg.domain);
+   if (sec_cfg.k_128_int.has_value()) {
+-    logger.log_info("128 K_int: {}", sec_cfg.k_128_int.value());
++    logger.log_info("128 K_int: <redacted>");
+   }
+-  logger.log_info("128 K_enc: {}", sec_cfg.k_128_enc);
++  logger.log_info("128 K_enc: <redacted>");
+ }
+ 
+ /*
+diff --git a/lib/security/ciphering_engine_nea1.cpp b/lib/security/ciphering_engine_nea1.cpp
+index baa22d4..f0e2754 100644
+--- a/lib/security/ciphering_engine_nea1.cpp
++++ b/lib/security/ciphering_engine_nea1.cpp
+@@ -22,7 +22,7 @@ security_status ciphering_engine_nea1::apply_ciphering(byte_buffer& buf, size_t
+   byte_buffer_view msg{buf.begin() + offset, buf.end()};
+ 
+   logger.debug("Applying ciphering. count={}", count);
+-  logger.debug("K_enc: {}", k_128_enc);
++  logger.debug("K_enc: <redacted>");
+   logger.debug(msg.begin(), msg.end(), "Ciphering input:");
+   security_nea1(k_128_enc, count, bearer_id, direction, msg);
+   logger.debug(msg.begin(), msg.end(), "Ciphering output:");
+diff --git a/lib/security/ciphering_engine_nea2.cpp b/lib/security/ciphering_engine_nea2.cpp
+index 2e6e190..f491e4a 100644
+--- a/lib/security/ciphering_engine_nea2.cpp
++++ b/lib/security/ciphering_engine_nea2.cpp
+@@ -26,7 +26,7 @@ security_status ciphering_engine_nea2::apply_ciphering(byte_buffer& buf, size_t
+   byte_buffer_view msg{buf.begin() + offset, buf.end()};
+ 
+   logger.debug("Applying ciphering. count={}", count);
+-  logger.debug("K_enc: {}", k_128_enc);
++  logger.debug("K_enc: <redacted>");
+   logger.debug(msg.begin(), msg.end(), "Ciphering input:");
+ 
+   unsigned char stream_blk[16] = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
+diff --git a/lib/security/ciphering_engine_nea2_ipsec_mb.cpp b/lib/security/ciphering_engine_nea2_ipsec_mb.cpp
+index 3e757a6..0d06ba1 100644
+--- a/lib/security/ciphering_engine_nea2_ipsec_mb.cpp
++++ b/lib/security/ciphering_engine_nea2_ipsec_mb.cpp
+@@ -40,7 +40,7 @@ security_status ciphering_engine_nea2_ipsec_mb::apply_ciphering(byte_buffer& buf
+   }
+ 
+   logger.debug("Applying ciphering. count={}", count);
+-  logger.debug("K_enc: {}", k_128_enc);
++  logger.debug("K_enc: <redacted>");
+   logger.debug(msg.begin(), msg.end(), "Ciphering input:");
+ 
+   // Linearize buffer.
+diff --git a/lib/security/ciphering_engine_nea2_psa.cpp b/lib/security/ciphering_engine_nea2_psa.cpp
+index a6edc17..fd8eee3 100644
+--- a/lib/security/ciphering_engine_nea2_psa.cpp
++++ b/lib/security/ciphering_engine_nea2_psa.cpp
+@@ -31,7 +31,7 @@ security_status ciphering_engine_nea2_psa::apply_ciphering(byte_buffer& buf, siz
+   byte_buffer_view msg{buf.begin() + offset, buf.end()};
+ 
+   logger.debug("Applying ciphering. count={}", count);
+-  logger.debug("K_enc: {}", k_128_enc);
++  logger.debug("K_enc: <redacted>");
+   logger.debug(msg.begin(), msg.end(), "Ciphering input:");
+ 
+   unsigned char nonce_cnt[16] = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
+diff --git a/lib/security/ciphering_engine_nea3.cpp b/lib/security/ciphering_engine_nea3.cpp
+index 1794d41..ad9b4be 100644
+--- a/lib/security/ciphering_engine_nea3.cpp
++++ b/lib/security/ciphering_engine_nea3.cpp
+@@ -21,7 +21,7 @@ security_status ciphering_engine_nea3::apply_ciphering(byte_buffer& buf, size_t
+   byte_buffer_view msg{buf.begin() + offset, buf.end()};
+ 
+   logger.debug("Applying ciphering. count={}", count);
+-  logger.debug("K_enc: {}", k_128_enc);
++  logger.debug("K_enc: <redacted>");
+   logger.debug(msg.begin(), msg.end(), "Ciphering input:");
+   security_nea3(k_128_enc, count, bearer_id, direction, msg);
+   logger.debug(msg.begin(), msg.end(), "Ciphering output:");
+diff --git a/lib/security/integrity_engine_generic.cpp b/lib/security/integrity_engine_generic.cpp
+index d47e7c7..e838b25 100644
+--- a/lib/security/integrity_engine_generic.cpp
++++ b/lib/security/integrity_engine_generic.cpp
+@@ -59,7 +59,7 @@ security_status integrity_engine_generic::protect_integrity(byte_buffer& buf, ui
+   }
+ 
+   logger.debug("Integrity protection applied. count={}", count);
+-  logger.debug("K_int: {}", k_128_int);
++  logger.debug("K_int: <redacted>");
+   logger.debug("MAC-I: {}", mac);
+   logger.debug(buf.begin(), buf.end(), "Message output:");
+ 
+@@ -105,7 +105,7 @@ security_status integrity_engine_generic::verify_integrity(byte_buffer& buf, uin
+       if (std::equal(zero_mac.begin(), zero_mac.end(), m.begin(), m.end())) {
+         // Integrity passed (as unprotected).
+         logger.debug("Integrity check passed as unprotected with zero MAC-I. count={}", count);
+-        logger.debug("K_int: {}", k_128_int);
++        logger.debug("K_int: <redacted>");
+         logger.debug(v.begin(), v.end(), "Message input:");
+ 
+         // Trim MAC-I from PDU.
+@@ -118,7 +118,7 @@ security_status integrity_engine_generic::verify_integrity(byte_buffer& buf, uin
+     std::copy(m.begin(), m.end(), mac_rx.begin());
+     span m_rx{mac.data(), sec_mac_len};
+     logger.warning("Integrity check failed. count={}", count);
+-    logger.warning("K_int: {}", k_128_int);
++    logger.warning("K_int: <redacted>");
+     logger.warning("MAC-I received: {}", mac_rx);
+     logger.warning("MAC-I expected: {}", mac);
+     logger.warning(v.begin(), v.end(), "Message input:");
+@@ -126,7 +126,7 @@ security_status integrity_engine_generic::verify_integrity(byte_buffer& buf, uin
+   }
+   // Integrity passed (as protected).
+   logger.debug("Integrity check passed. count={}", count);
+-  logger.debug("K_int: {}", k_128_int);
++  logger.debug("K_int: <redacted>");
+   logger.debug("MAC-I: {}", mac);
+   logger.debug(v.begin(), v.end(), "Message input:");
+ 
+diff --git a/lib/security/integrity_engine_nia2_cmac.cpp b/lib/security/integrity_engine_nia2_cmac.cpp
+index 3077f45..a7f9fd0 100644
+--- a/lib/security/integrity_engine_nia2_cmac.cpp
++++ b/lib/security/integrity_engine_nia2_cmac.cpp
+@@ -110,7 +110,7 @@ security_status integrity_engine_nia2_cmac::protect_integrity(byte_buffer& buf,
+     return security_status::buffer_failure;
+   }
+ 
+-  logger.debug("K_int: {}", k_128_int);
++  logger.debug("K_int: <redacted>");
+   logger.debug("MAC-I: {}", mac);
+   logger.debug(buf.begin(), buf.end(), "Message output:");
+ 
+@@ -142,7 +142,7 @@ security_status integrity_engine_nia2_cmac::verify_integrity(byte_buffer& buf, u
+       if (std::equal(zero_mac.begin(), zero_mac.end(), m.begin(), m.end())) {
+         // Integrity passed (as unprotected).
+         logger.debug("Integrity check passed as unprotected with zero MAC-I. count={}", count);
+-        logger.debug("K_int: {}", k_128_int);
++        logger.debug("K_int: <redacted>");
+         logger.debug(v.begin(), v.end(), "Message input:");
+ 
+         // Trim MAC-I from PDU.
+@@ -154,7 +154,7 @@ security_status integrity_engine_nia2_cmac::verify_integrity(byte_buffer& buf, u
+     security::sec_mac mac_rx;
+     std::copy(m.begin(), m.end(), mac_rx.begin());
+     logger.warning("Integrity check failed. count={}", count);
+-    logger.warning("K_int: {}", k_128_int);
++    logger.warning("K_int: <redacted>");
+     logger.warning("MAC-I received: {}", mac_rx);
+     logger.warning("MAC-I expected: {}", mac);
+     logger.warning(v.begin(), v.end(), "Message input:");
+@@ -162,7 +162,7 @@ security_status integrity_engine_nia2_cmac::verify_integrity(byte_buffer& buf, u
+   }
+   // Integrity passed (as protected).
+   logger.debug("Integrity check passed. count={}", count);
+-  logger.debug("K_int: {}", k_128_int);
++  logger.debug("K_int: <redacted>");
+   logger.debug("MAC-I: {}", mac);
+   logger.debug(v.begin(), v.end(), "Message input:");
+ 
+diff --git a/lib/security/integrity_engine_nia2_ipsec_mb.cpp b/lib/security/integrity_engine_nia2_ipsec_mb.cpp
+index 3a49d32..cb5a010 100644
+--- a/lib/security/integrity_engine_nia2_ipsec_mb.cpp
++++ b/lib/security/integrity_engine_nia2_ipsec_mb.cpp
+@@ -111,7 +111,7 @@ security_status integrity_engine_nia2_ipsec_mb::protect_integrity(byte_buffer& b
+     return security_status::buffer_failure;
+   }
+ 
+-  logger.debug("K_int: {}", k_128_int);
++  logger.debug("K_int: <redacted>");
+   logger.debug("MAC-I: {}", mac);
+   logger.debug(buf.begin(), buf.end(), "Message output:");
+ 
+@@ -143,7 +143,7 @@ security_status integrity_engine_nia2_ipsec_mb::verify_integrity(byte_buffer& bu
+       if (std::equal(zero_mac.begin(), zero_mac.end(), m.begin(), m.end())) {
+         // Integrity passed (as unprotected).
+         logger.debug("Integrity check passed as unprotected with zero MAC-I. count={}", count);
+-        logger.debug("K_int: {}", k_128_int);
++        logger.debug("K_int: <redacted>");
+         logger.debug(v.begin(), v.end(), "Message input:");
+ 
+         // Trim MAC-I from PDU.
+@@ -155,7 +155,7 @@ security_status integrity_engine_nia2_ipsec_mb::verify_integrity(byte_buffer& bu
+     security::sec_mac mac_rx;
+     std::copy(m.begin(), m.end(), mac_rx.begin());
+     logger.warning("Integrity check failed. count={}", count);
+-    logger.warning("K_int: {}", k_128_int);
++    logger.warning("K_int: <redacted>");
+     logger.warning("MAC-I received: {}", mac_rx);
+     logger.warning("MAC-I expected: {}", mac);
+     logger.warning(v.begin(), v.end(), "Message input:");
+@@ -163,7 +163,7 @@ security_status integrity_engine_nia2_ipsec_mb::verify_integrity(byte_buffer& bu
+   }
+   // Integrity passed (as protected).
+   logger.debug("Integrity check passed. count={}", count);
+-  logger.debug("K_int: {}", k_128_int);
++  logger.debug("K_int: <redacted>");
+   logger.debug("MAC-I: {}", mac);
+   logger.debug(v.begin(), v.end(), "Message input:");
+ 
+diff --git a/lib/security/integrity_engine_nia2_non_cmac.cpp b/lib/security/integrity_engine_nia2_non_cmac.cpp
+index 2508d92..afbb3f7 100644
+--- a/lib/security/integrity_engine_nia2_non_cmac.cpp
++++ b/lib/security/integrity_engine_nia2_non_cmac.cpp
+@@ -133,7 +133,7 @@ security_status integrity_engine_nia2_non_cmac::protect_integrity(byte_buffer& b
+     return security_status::buffer_failure;
+   }
+ 
+-  logger.debug("K_int: {}", k_128_int);
++  logger.debug("K_int: <redacted>");
+   logger.debug("MAC-I: {}", mac);
+   logger.debug(buf.begin(), buf.end(), "Message output:");
+ 
+@@ -166,7 +166,7 @@ security_status integrity_engine_nia2_non_cmac::verify_integrity(byte_buffer& bu
+       if (std::equal(zero_mac.begin(), zero_mac.end(), m_rx.begin(), m_rx.end())) {
+         // Integrity passed (as unprotected).
+         logger.debug("Integrity check passed as unprotected with zero MAC-I. count={}", count);
+-        logger.debug("K_int: {}", k_128_int);
++        logger.debug("K_int: <redacted>");
+         logger.debug(v.begin(), v.end(), "Message input:");
+ 
+         // Trim MAC-I from PDU.
+@@ -178,7 +178,7 @@ security_status integrity_engine_nia2_non_cmac::verify_integrity(byte_buffer& bu
+     security::sec_mac mac_rx;
+     std::copy(m_rx.begin(), m_rx.end(), mac_rx.begin());
+     logger.warning("Integrity check failed. count={}", count);
+-    logger.warning("K_int: {}", k_128_int);
++    logger.warning("K_int: <redacted>");
+     logger.warning("MAC-I received: {}", mac_rx);
+     logger.warning("MAC-I expected: {}", m_exp);
+     logger.warning(v.begin(), v.end(), "Message input:");
+@@ -186,7 +186,7 @@ security_status integrity_engine_nia2_non_cmac::verify_integrity(byte_buffer& bu
+   }
+   // Integrity passed (as protected).
+   logger.debug("Integrity check passed. count={}", count);
+-  logger.debug("K_int: {}", k_128_int);
++  logger.debug("K_int: <redacted>");
+   logger.debug("MAC-I: {}", mac);
+   logger.debug(v.begin(), v.end(), "Message input:");
+ 
+diff --git a/lib/security/integrity_engine_nia2_psa.cpp b/lib/security/integrity_engine_nia2_psa.cpp
+index 9afda12..9c2ba5f 100644
+--- a/lib/security/integrity_engine_nia2_psa.cpp
++++ b/lib/security/integrity_engine_nia2_psa.cpp
+@@ -99,7 +99,7 @@ security_status integrity_engine_nia2_psa::protect_integrity(byte_buffer& buf, u
+     return security_status::buffer_failure;
+   }
+ 
+-  logger.debug("K_int: {}", k_128_int);
++  logger.debug("K_int: <redacted>");
+   logger.debug("MAC-I: {}", mac);
+   logger.debug(buf.begin(), buf.end(), "Message output:");
+ 
+@@ -131,7 +131,7 @@ security_status integrity_engine_nia2_psa::verify_integrity(byte_buffer& buf, ui
+       if (std::equal(zero_mac.begin(), zero_mac.end(), m.begin(), m.end())) {
+         // Integrity passed (as unprotected).
+         logger.debug("Integrity check passed as unprotected with zero MAC-I. count={}", count);
+-        logger.debug("K_int: {}", k_128_int);
++        logger.debug("K_int: <redacted>");
+         logger.debug(v.begin(), v.end(), "Message input:");
+ 
+         // Trim MAC-I from PDU.
+@@ -143,7 +143,7 @@ security_status integrity_engine_nia2_psa::verify_integrity(byte_buffer& buf, ui
+     security::sec_mac mac_rx;
+     std::copy(m.begin(), m.end(), mac_rx.begin());
+     logger.warning("Integrity check failed. count={}", count);
+-    logger.warning("K_int: {}", k_128_int);
++    logger.warning("K_int: <redacted>");
+     logger.warning("MAC-I received: {}", mac_rx);
+     logger.warning("MAC-I expected: {}", mac);
+     logger.warning(v.begin(), v.end(), "Message input:");
+@@ -151,7 +151,7 @@ security_status integrity_engine_nia2_psa::verify_integrity(byte_buffer& buf, ui
+   }
+   // Integrity passed (as protected).
+   logger.debug("Integrity check passed. count={}", count);
+-  logger.debug("K_int: {}", k_128_int);
++  logger.debug("K_int: <redacted>");
+   logger.debug("MAC-I: {}", mac);
+   logger.debug(v.begin(), v.end(), "Message input:");
+ 
+diff --git a/lib/security/security.cpp b/lib/security/security.cpp
+index cca48f2..373f42a 100644
+--- a/lib/security/security.cpp
++++ b/lib/security/security.cpp
+@@ -8,6 +8,7 @@
+ #include "ocudu/security/ssl.h"
+ #include "ocudu/support/error_handling.h"
+ #include <arpa/inet.h>
++#include <cstdlib>
+ 
+ using namespace ocudu;
+ using namespace ocudu::security;
+@@ -67,17 +68,14 @@ void security_context::generate_as_keys()
+   // Generate K_up_enc and K_up_int
+   security::generate_k_up(as_keys.k_up_enc, as_keys.k_up_int, k, sel_algos.cipher_algo, sel_algos.integ_algo);
+ 
+-  logger.info("K_gNB: {}", k);
+-  logger.info("RRC Integrity Key: {}", as_keys.k_rrc_int);
+-  logger.info("RRC Encryption Key: {}", as_keys.k_rrc_enc);
+-  logger.info("UP Integrity Key: {}", as_keys.k_up_int);
+-  logger.info("UP Encryption Key: {}", as_keys.k_up_enc);
++  // EBAR-MC: key bytes are never logged; a non-reversible tag is logged instead.
++  logger.info("AS keys generated from K_gNB tag={} ncc={}", key_tag(), ncc);
+ }
+ 
+ void security_context::horizontal_key_derivation(pci_t target_pci, unsigned target_ssb_arfcn)
+ {
+   logger.info("Regenerating KgNB with PCI={}, SSB-ARFCN={}", target_pci, target_ssb_arfcn);
+-  logger.info("Old K_gNB: {}", k);
++  std::string old_tag = key_tag();
+ 
+   // Generate K_NG-RAN*
+   sec_key k_ng_ran_star = {};
+@@ -88,6 +86,53 @@ void security_context::horizontal_key_derivation(pci_t target_pci, unsigned targ
+   k = k_ng_ran_star;
+ 
+   generate_as_keys();
++  ocudulog::fetch_basic_logger("CU-CP").warning(
++      "EBAR-MC key: horizontal derivation pci={} ssb_arfcn={} ncc={} tag {} -> {} unused_nh={}",
++      target_pci,
++      target_ssb_arfcn,
++      ncc,
++      old_tag,
++      key_tag(),
++      has_unused_nh ? fmt::format("ncc{}", unused_nh_ncc) : std::string("none"));
++}
++
++void security_context::vertical_key_derivation(pci_t target_pci, unsigned target_ssb_arfcn)
++{
++  ocudu_assert(has_unused_nh, "vertical derivation requested without an unused NH");
++  std::string old_tag = key_tag();
++  uint8_t     old_ncc = ncc;
++  sec_key     k_ng_ran_star = {};
++  generate_k_ng_ran_star(k_ng_ran_star, unused_nh, target_pci, target_ssb_arfcn);
++  k             = k_ng_ran_star;
++  ncc           = unused_nh_ncc;
++  has_unused_nh = false;
++  unused_nh     = {};
++  generate_as_keys();
++  ocudulog::fetch_basic_logger("CU-CP").warning(
++      "EBAR-MC key: vertical derivation from unused NH pci={} ssb_arfcn={} ncc {} -> {} tag {} -> {}",
++      target_pci,
++      target_ssb_arfcn,
++      old_ncc,
++      ncc,
++      old_tag,
++      key_tag());
++}
++
++std::string security_context::key_tag() const
++{
++  static const char label[] = "EBAR-MC-TAG";
++  std::array<uint8_t, 32> out = {};
++  security::sha256(k.data(), k.size(), reinterpret_cast<const uint8_t*>(label), sizeof(label) - 1, out.data(), 0);
++  return fmt::format("{:02x}{:02x}{:02x}{:02x}", out[0], out[1], out[2], out[3]);
++}
++
++bool ocudu::security::ebar_mc_nh_intra_cu_enabled()
++{
++  static const bool enabled = [] {
++    const char* v = std::getenv("EBAR_MC_NH_INTRA_CU");
++    return v != nullptr && v[0] == '1';
++  }();
++  return enabled;
+ }
+ 
+ sec_128_as_config security_context::get_128_as_config(sec_domain domain) const
+diff --git a/lib/xnap/xnap_asn1_converters.h b/lib/xnap/xnap_asn1_converters.h
+index 88d5eb6..c8898ff 100644
+--- a/lib/xnap/xnap_asn1_converters.h
++++ b/lib/xnap/xnap_asn1_converters.h
+@@ -148,7 +148,7 @@ inline bool asn1_to_security_context(security::security_context&           sec_c
+   sec_ctxt.ncc = asn1_sec_info.ncc;
+   security::asn1_to_supported_algorithms(sec_ctxt.supported_int_algos, asn1_sec_cap.nr_integrity_protection_algorithms);
+   security::asn1_to_supported_algorithms(sec_ctxt.supported_enc_algos, asn1_sec_cap.nr_encyption_algorithms);
+-  ocudulog::fetch_basic_logger("XNAP").debug(asn1_sec_info.key_ng_ran_star.data(), 32, "K_gnb");
++  ocudulog::fetch_basic_logger("XNAP").debug("K_gnb <redacted>");
+   ocudulog::fetch_basic_logger("XNAP").debug("Supported integrity algorithms: {}", sec_ctxt.supported_int_algos);
+   ocudulog::fetch_basic_logger("XNAP").debug("Supported ciphering algorithms: {}", sec_ctxt.supported_enc_algos);
+ 

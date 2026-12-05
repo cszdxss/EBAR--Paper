@@ -1,0 +1,47 @@
+Process 0 (that is, the initial process):
+{1}!
+{2}new k_new: key;
+(
+    {3}let k: key = k_new in
+    {4}event UEapplied(k);
+    {5}out(c, (complete,mac(complete,k)))
+) | (
+    {6}let k_1: key = k_new in
+    {7}in(c, (=complete,t: bitstring));
+    {8}if (t = mac(complete,k_1)) then
+    {9}event CUconfirms(k_1)
+)
+
+--  Process 1 (that is, process 0, with let moved downwards):
+{1}!
+{2}new k_new: key;
+(
+    {3}let k: key = k_new in
+    {4}event UEapplied(k);
+    {5}out(c, (complete,mac(complete,k)))
+) | (
+    {7}in(c, (=complete,t: bitstring));
+    {6}let k_1: key = k_new in
+    {8}if (t = mac(complete,k_1)) then
+    {9}event CUconfirms(k_1)
+)
+
+-- Query inj-event(CUconfirms(k_2)) ==> inj-event(UEapplied(k_2)) in process 1.
+Translating the process into Horn clauses...
+Completing...
+Starting query inj-event(CUconfirms(k_2)) ==> inj-event(UEapplied(k_2))
+goal reachable: b-inj-event(UEapplied(k_new_1),@occ4_1) -> inj-event(CUconfirms(k_new_1),@occ9_1)
+The hypothesis occurs strictly before the conclusion.
+Abbreviations:
+k_new_1 = k_new[!1 = @sid]
+@occ9_1 = @occ9[t = mac(complete,k_new_1),!1 = @sid]
+@occ4_1 = @occ4[!1 = @sid]
+RESULT inj-event(CUconfirms(k_2)) ==> inj-event(UEapplied(k_2)) is true.
+
+--------------------------------------------------------------
+Verification summary:
+
+Query inj-event(CUconfirms(k_2)) ==> inj-event(UEapplied(k_2)) is true.
+
+--------------------------------------------------------------
+

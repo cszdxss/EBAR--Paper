@@ -1,0 +1,3977 @@
+(* Matching by the CU and DU UE identifiers alone, two DUs.
+
+   Scenario (bounded).  UE context C1 has its source DU context on association A (DU UE id
+   du1) and an open holding for its consuming handover P1.  The CU sends the UE Context
+   Release Command for that source context, retires C1, and creates C2, which receives C1's
+   CU UE F1AP id.  C2's DU context is set up on a second DU, association B; the DU chooses its DU UE id (DU B may give it du1, the number C1 had on DU A).
+   C2 is dispatched on a consuming handover P2 and the CU sends the Release Command for C2's
+   source context.  The adversary schedules every step: CU steps, DU steps and each delivery.
+   The target DU, the RRC exchange with the UE and the booking timer are not modelled: they
+   only decide when the CU sends a Release Command, and the adversary chooses that time.
+
+   CU rule.  No entry per command, no binding to the context object and no association
+   check: a Release Complete settles the open holding whose source context has the
+   Complete's CU and DU UE identifiers.  F1-C protected as in entry_two_du.  Expected: Q1 fails. *)
+
+
+set preciseActions = true.
+
+type key.
+fun mac(bitstring, key): bitstring.
+
+free c: channel.                       (* F1-C of both associations, adversary-scheduled *)
+free kA, kB: key [private].            (* protection key of association A (source DU of C1) and B *)
+free eA, eB: bitstring.                (* association epochs *)
+free cuid: bitstring.                  (* the gNB-CU UE F1AP ID: C2 receives C1's former number *)
+free du1, du2, nodu: bitstring.        (* gNB-DU UE F1AP IDs; a DU may give du1 to a new context *)
+(* Model-only names.  C1, C2 stand for the CU's local UE-context nonces, P1, P2 for the
+   procedures.  The CU never sends them and never compares them with anything it receives.
+   The DUs carry the owner of each DU context as a ghost field g, protected like the rest
+   of the message, so that the queries can name the true origin of a message; no
+   participant branches on it. *)
+free C1, C2, P1, P2, nobody: bitstring.
+const relcmd, relcmpl, setupreq, setupresp, relreq: bitstring.   (* F1AP message types *)
+
+event Dispatched(bitstring, bitstring).                          (* context, procedure *)
+event Commanded(bitstring, bitstring, bitstring, bitstring, bitstring).  (* ctx, proc, epoch, cuId, duId *)
+event Retired(bitstring).
+event DuAlloc(bitstring).
+event DuReleased(bitstring, bitstring, bitstring, bitstring).    (* epoch, cuId, duId, owner *)
+event Settled(bitstring, bitstring).
+event SettledOn(bitstring, bitstring, bitstring).                (* ctx, proc, owner of the accepted Complete *)
+event DuRequested(bitstring, bitstring, bitstring, bitstring).
+event CuReleaseOnRequest(bitstring).
+
+const m_A_1: bitstring.
+const m_B_1: bitstring.
+const m_B_2: bitstring.
+const n_A_1: bitstring.
+const n_B_1: bitstring.
+const n_B_2: bitstring.
+const pick_C1: bitstring.
+const pick_du1: bitstring.
+const pick_rxA: bitstring.
+const pick_step: bitstring.
+
+
+(* Q0 sanity: settlement of each holding is reachable *)
+query event(Settled(C1, P1)).
+query event(Settled(C2, P2)).
+(* Q1 main: every settlement of (c,p) follows P's Release Command for (e,cu,du) and a distinct
+   DU release of the context (e,cu,du) owned by c (injective agreement) *)
+query cc, p, e, cu, du: bitstring;
+  inj-event(Settled(cc, p)) ==> (inj-event(Commanded(cc, p, e, cu, du)) && inj-event(DuReleased(e, cu, du, cc))).
+(* Q2 the same, non-injective *)
+query cc, p, e, cu, du: bitstring;
+  event(Settled(cc, p)) ==> (event(Commanded(cc, p, e, cu, du)) && event(DuReleased(e, cu, du, cc))).
+(* Q3 secondary: the Complete that settles c's holding was sent for a DU context owned by c *)
+query cc, p, g: bitstring; event(SettledOn(cc, p, g)) ==> cc = g.
+(* Q5 the reuse case is exercised: DU B gave C2 the DU UE identifier C1 had on DU A *)
+query event(DuAlloc(du1)) && event(Settled(C2, P2)) ==> false.
+
+process
+(
+event Dispatched(C1, P1);
+event Commanded(C1, P1, eA, cuid, du1);
+out(c, (relcmd, eA, cuid, du1, m_A_1, mac((relcmd, eA, cuid, du1, m_A_1), kA)));
+in(c, sel_541: bitstring);
+if sel_541 = pick_step then
+(
+event Retired(C1);
+out(c, (setupreq, eB, cuid, nodu, m_B_1, mac((setupreq, eB, cuid, nodu, m_B_1), kB)));
+in(c, sel_458: bitstring);
+if sel_458 = pick_rxA then
+(
+in(c, (mt_1: bitstring, =eA, =cuid, d_2: bitstring, g_3: bitstring, =n_A_1, t_4: bitstring));
+if t_4 = mac((mt_1, eA, cuid, d_2, g_3, n_A_1), kA) then
+if mt_1 = relcmpl then
+(
+if d_2 = du1 then
+(
+event Settled(C1, P1);
+event SettledOn(C1, P1, g_3);
+in(c, (mt_5: bitstring, =eB, =cuid, d_6: bitstring, g_7: bitstring, =n_B_1, t_8: bitstring));
+if t_8 = mac((mt_5, eB, cuid, d_6, g_7, n_B_1), kB) then
+if mt_5 = relcmpl then
+(
+in(c, (mt_9: bitstring, =eB, =cuid, d_10: bitstring, g_11: bitstring, =n_B_2, t_12: bitstring));
+if t_12 = mac((mt_9, eB, cuid, d_10, g_11, n_B_2), kB) then
+if mt_9 = relcmpl then
+(
+0
+)
+else if mt_9 = setupresp then
+(
+let dX: bitstring = d_10 in
+event Dispatched(C2, P2);
+event Commanded(C2, P2, eB, cuid, dX);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+else 0
+)
+else if mt_5 = setupresp then
+(
+let dX: bitstring = d_6 in
+in(c, sel_26: bitstring);
+if sel_26 = pick_step then
+(
+event Dispatched(C2, P2);
+in(c, sel_21: bitstring);
+if sel_21 = pick_step then
+(
+event Commanded(C2, P2, eB, cuid, dX);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+in(c, (mt_13: bitstring, =eB, =cuid, d_14: bitstring, g_15: bitstring, =n_B_2, t_16: bitstring));
+if t_16 = mac((mt_13, eB, cuid, d_14, g_15, n_B_2), kB) then
+if mt_13 = relcmpl then
+(
+if d_14 = dX then
+(
+event Settled(C2, P2);
+event SettledOn(C2, P2, g_15);
+0
+)
+else
+(
+0
+)
+)
+else if mt_13 = setupresp then
+(
+0
+)
+else 0
+)
+else
+(
+in(c, (mt_17: bitstring, =eB, =cuid, d_18: bitstring, g_19: bitstring, =n_B_2, t_20: bitstring));
+if t_20 = mac((mt_17, eB, cuid, d_18, g_19, n_B_2), kB) then
+if mt_17 = relcmpl then
+(
+if d_18 = dX then
+(
+event Settled(C2, P2);
+event SettledOn(C2, P2, g_19);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+else
+(
+event Commanded(C2, P2, eB, cuid, dX);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+)
+else if mt_17 = setupresp then
+(
+event Commanded(C2, P2, eB, cuid, dX);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+else 0
+)
+)
+else
+(
+in(c, (mt_22: bitstring, =eB, =cuid, d_23: bitstring, g_24: bitstring, =n_B_2, t_25: bitstring));
+if t_25 = mac((mt_22, eB, cuid, d_23, g_24, n_B_2), kB) then
+if mt_22 = relcmpl then
+(
+event Dispatched(C2, P2);
+event Commanded(C2, P2, eB, cuid, dX);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+else if mt_22 = setupresp then
+(
+event Dispatched(C2, P2);
+event Commanded(C2, P2, eB, cuid, dX);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+else 0
+)
+)
+else 0
+)
+else
+(
+in(c, (mt_27: bitstring, =eB, =cuid, d_28: bitstring, g_29: bitstring, =n_B_1, t_30: bitstring));
+if t_30 = mac((mt_27, eB, cuid, d_28, g_29, n_B_1), kB) then
+if mt_27 = relcmpl then
+(
+if d_28 = du1 then
+(
+event Settled(C1, P1);
+event SettledOn(C1, P1, g_29);
+in(c, (mt_31: bitstring, =eB, =cuid, d_32: bitstring, g_33: bitstring, =n_B_2, t_34: bitstring));
+if t_34 = mac((mt_31, eB, cuid, d_32, g_33, n_B_2), kB) then
+if mt_31 = relcmpl then
+(
+0
+)
+else if mt_31 = setupresp then
+(
+let dX: bitstring = d_32 in
+event Dispatched(C2, P2);
+event Commanded(C2, P2, eB, cuid, dX);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+else 0
+)
+else
+(
+in(c, (mt_35: bitstring, =eB, =cuid, d_36: bitstring, g_37: bitstring, =n_B_2, t_38: bitstring));
+if t_38 = mac((mt_35, eB, cuid, d_36, g_37, n_B_2), kB) then
+if mt_35 = relcmpl then
+(
+if d_36 = du1 then
+(
+event Settled(C1, P1);
+event SettledOn(C1, P1, g_37);
+0
+)
+else
+(
+0
+)
+)
+else if mt_35 = setupresp then
+(
+let dX: bitstring = d_36 in
+event Dispatched(C2, P2);
+event Commanded(C2, P2, eB, cuid, dX);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+else 0
+)
+)
+else if mt_27 = setupresp then
+(
+let dX: bitstring = d_28 in
+in(c, sel_54: bitstring);
+if sel_54 = pick_step then
+(
+event Dispatched(C2, P2);
+in(c, sel_49: bitstring);
+if sel_49 = pick_step then
+(
+event Commanded(C2, P2, eB, cuid, dX);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+in(c, (mt_39: bitstring, =eB, =cuid, d_40: bitstring, g_41: bitstring, =n_B_2, t_42: bitstring));
+if t_42 = mac((mt_39, eB, cuid, d_40, g_41, n_B_2), kB) then
+if mt_39 = relcmpl then
+(
+if d_40 = du1 then
+(
+if d_40 = dX then
+(
+in(c, sel_43: bitstring);
+if sel_43 = pick_C1 then
+(
+event Settled(C1, P1);
+event SettledOn(C1, P1, g_41);
+0
+)
+else
+(
+event Settled(C2, P2);
+event SettledOn(C2, P2, g_41);
+0
+)
+)
+else
+(
+event Settled(C1, P1);
+event SettledOn(C1, P1, g_41);
+0
+)
+)
+else
+(
+if d_40 = dX then
+(
+event Settled(C2, P2);
+event SettledOn(C2, P2, g_41);
+0
+)
+else
+(
+0
+)
+)
+)
+else if mt_39 = setupresp then
+(
+0
+)
+else 0
+)
+else
+(
+in(c, (mt_44: bitstring, =eB, =cuid, d_45: bitstring, g_46: bitstring, =n_B_2, t_47: bitstring));
+if t_47 = mac((mt_44, eB, cuid, d_45, g_46, n_B_2), kB) then
+if mt_44 = relcmpl then
+(
+if d_45 = du1 then
+(
+if d_45 = dX then
+(
+in(c, sel_48: bitstring);
+if sel_48 = pick_C1 then
+(
+event Settled(C1, P1);
+event SettledOn(C1, P1, g_46);
+event Commanded(C2, P2, eB, cuid, dX);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+else
+(
+event Settled(C2, P2);
+event SettledOn(C2, P2, g_46);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+)
+else
+(
+event Settled(C1, P1);
+event SettledOn(C1, P1, g_46);
+event Commanded(C2, P2, eB, cuid, dX);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+)
+else
+(
+if d_45 = dX then
+(
+event Settled(C2, P2);
+event SettledOn(C2, P2, g_46);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+else
+(
+event Commanded(C2, P2, eB, cuid, dX);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+)
+)
+else if mt_44 = setupresp then
+(
+event Commanded(C2, P2, eB, cuid, dX);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+else 0
+)
+)
+else
+(
+in(c, (mt_50: bitstring, =eB, =cuid, d_51: bitstring, g_52: bitstring, =n_B_2, t_53: bitstring));
+if t_53 = mac((mt_50, eB, cuid, d_51, g_52, n_B_2), kB) then
+if mt_50 = relcmpl then
+(
+if d_51 = du1 then
+(
+event Settled(C1, P1);
+event SettledOn(C1, P1, g_52);
+event Dispatched(C2, P2);
+event Commanded(C2, P2, eB, cuid, dX);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+else
+(
+event Dispatched(C2, P2);
+event Commanded(C2, P2, eB, cuid, dX);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+)
+else if mt_50 = setupresp then
+(
+event Dispatched(C2, P2);
+event Commanded(C2, P2, eB, cuid, dX);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+else 0
+)
+)
+else 0
+)
+)
+else if mt_1 = setupresp then
+(
+in(c, (mt_55: bitstring, =eB, =cuid, d_56: bitstring, g_57: bitstring, =n_B_1, t_58: bitstring));
+if t_58 = mac((mt_55, eB, cuid, d_56, g_57, n_B_1), kB) then
+if mt_55 = relcmpl then
+(
+if d_56 = du1 then
+(
+event Settled(C1, P1);
+event SettledOn(C1, P1, g_57);
+in(c, (mt_59: bitstring, =eB, =cuid, d_60: bitstring, g_61: bitstring, =n_B_2, t_62: bitstring));
+if t_62 = mac((mt_59, eB, cuid, d_60, g_61, n_B_2), kB) then
+if mt_59 = relcmpl then
+(
+0
+)
+else if mt_59 = setupresp then
+(
+let dX: bitstring = d_60 in
+event Dispatched(C2, P2);
+event Commanded(C2, P2, eB, cuid, dX);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+else 0
+)
+else
+(
+in(c, (mt_63: bitstring, =eB, =cuid, d_64: bitstring, g_65: bitstring, =n_B_2, t_66: bitstring));
+if t_66 = mac((mt_63, eB, cuid, d_64, g_65, n_B_2), kB) then
+if mt_63 = relcmpl then
+(
+if d_64 = du1 then
+(
+event Settled(C1, P1);
+event SettledOn(C1, P1, g_65);
+0
+)
+else
+(
+0
+)
+)
+else if mt_63 = setupresp then
+(
+let dX: bitstring = d_64 in
+event Dispatched(C2, P2);
+event Commanded(C2, P2, eB, cuid, dX);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+else 0
+)
+)
+else if mt_55 = setupresp then
+(
+let dX: bitstring = d_56 in
+in(c, sel_82: bitstring);
+if sel_82 = pick_step then
+(
+event Dispatched(C2, P2);
+in(c, sel_77: bitstring);
+if sel_77 = pick_step then
+(
+event Commanded(C2, P2, eB, cuid, dX);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+in(c, (mt_67: bitstring, =eB, =cuid, d_68: bitstring, g_69: bitstring, =n_B_2, t_70: bitstring));
+if t_70 = mac((mt_67, eB, cuid, d_68, g_69, n_B_2), kB) then
+if mt_67 = relcmpl then
+(
+if d_68 = du1 then
+(
+if d_68 = dX then
+(
+in(c, sel_71: bitstring);
+if sel_71 = pick_C1 then
+(
+event Settled(C1, P1);
+event SettledOn(C1, P1, g_69);
+0
+)
+else
+(
+event Settled(C2, P2);
+event SettledOn(C2, P2, g_69);
+0
+)
+)
+else
+(
+event Settled(C1, P1);
+event SettledOn(C1, P1, g_69);
+0
+)
+)
+else
+(
+if d_68 = dX then
+(
+event Settled(C2, P2);
+event SettledOn(C2, P2, g_69);
+0
+)
+else
+(
+0
+)
+)
+)
+else if mt_67 = setupresp then
+(
+0
+)
+else 0
+)
+else
+(
+in(c, (mt_72: bitstring, =eB, =cuid, d_73: bitstring, g_74: bitstring, =n_B_2, t_75: bitstring));
+if t_75 = mac((mt_72, eB, cuid, d_73, g_74, n_B_2), kB) then
+if mt_72 = relcmpl then
+(
+if d_73 = du1 then
+(
+if d_73 = dX then
+(
+in(c, sel_76: bitstring);
+if sel_76 = pick_C1 then
+(
+event Settled(C1, P1);
+event SettledOn(C1, P1, g_74);
+event Commanded(C2, P2, eB, cuid, dX);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+else
+(
+event Settled(C2, P2);
+event SettledOn(C2, P2, g_74);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+)
+else
+(
+event Settled(C1, P1);
+event SettledOn(C1, P1, g_74);
+event Commanded(C2, P2, eB, cuid, dX);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+)
+else
+(
+if d_73 = dX then
+(
+event Settled(C2, P2);
+event SettledOn(C2, P2, g_74);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+else
+(
+event Commanded(C2, P2, eB, cuid, dX);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+)
+)
+else if mt_72 = setupresp then
+(
+event Commanded(C2, P2, eB, cuid, dX);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+else 0
+)
+)
+else
+(
+in(c, (mt_78: bitstring, =eB, =cuid, d_79: bitstring, g_80: bitstring, =n_B_2, t_81: bitstring));
+if t_81 = mac((mt_78, eB, cuid, d_79, g_80, n_B_2), kB) then
+if mt_78 = relcmpl then
+(
+if d_79 = du1 then
+(
+event Settled(C1, P1);
+event SettledOn(C1, P1, g_80);
+event Dispatched(C2, P2);
+event Commanded(C2, P2, eB, cuid, dX);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+else
+(
+event Dispatched(C2, P2);
+event Commanded(C2, P2, eB, cuid, dX);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+)
+else if mt_78 = setupresp then
+(
+event Dispatched(C2, P2);
+event Commanded(C2, P2, eB, cuid, dX);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+else 0
+)
+)
+else 0
+)
+else 0
+)
+else
+(
+in(c, (mt_83: bitstring, =eB, =cuid, d_84: bitstring, g_85: bitstring, =n_B_1, t_86: bitstring));
+if t_86 = mac((mt_83, eB, cuid, d_84, g_85, n_B_1), kB) then
+if mt_83 = relcmpl then
+(
+if d_84 = du1 then
+(
+event Settled(C1, P1);
+event SettledOn(C1, P1, g_85);
+in(c, sel_121: bitstring);
+if sel_121 = pick_rxA then
+(
+in(c, (mt_87: bitstring, =eA, =cuid, d_88: bitstring, g_89: bitstring, =n_A_1, t_90: bitstring));
+if t_90 = mac((mt_87, eA, cuid, d_88, g_89, n_A_1), kA) then
+if mt_87 = relcmpl then
+(
+in(c, (mt_91: bitstring, =eB, =cuid, d_92: bitstring, g_93: bitstring, =n_B_2, t_94: bitstring));
+if t_94 = mac((mt_91, eB, cuid, d_92, g_93, n_B_2), kB) then
+if mt_91 = relcmpl then
+(
+0
+)
+else if mt_91 = setupresp then
+(
+let dX: bitstring = d_92 in
+event Dispatched(C2, P2);
+event Commanded(C2, P2, eB, cuid, dX);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+else 0
+)
+else if mt_87 = setupresp then
+(
+in(c, (mt_95: bitstring, =eB, =cuid, d_96: bitstring, g_97: bitstring, =n_B_2, t_98: bitstring));
+if t_98 = mac((mt_95, eB, cuid, d_96, g_97, n_B_2), kB) then
+if mt_95 = relcmpl then
+(
+0
+)
+else if mt_95 = setupresp then
+(
+let dX: bitstring = d_96 in
+event Dispatched(C2, P2);
+event Commanded(C2, P2, eB, cuid, dX);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+else 0
+)
+else 0
+)
+else
+(
+in(c, (mt_99: bitstring, =eB, =cuid, d_100: bitstring, g_101: bitstring, =n_B_2, t_102: bitstring));
+if t_102 = mac((mt_99, eB, cuid, d_100, g_101, n_B_2), kB) then
+if mt_99 = relcmpl then
+(
+in(c, (mt_103: bitstring, =eA, =cuid, d_104: bitstring, g_105: bitstring, =n_A_1, t_106: bitstring));
+if t_106 = mac((mt_103, eA, cuid, d_104, g_105, n_A_1), kA) then
+if mt_103 = relcmpl then
+(
+0
+)
+else if mt_103 = setupresp then
+(
+0
+)
+else 0
+)
+else if mt_99 = setupresp then
+(
+let dX: bitstring = d_100 in
+in(c, sel_120: bitstring);
+if sel_120 = pick_step then
+(
+event Dispatched(C2, P2);
+in(c, sel_115: bitstring);
+if sel_115 = pick_step then
+(
+event Commanded(C2, P2, eB, cuid, dX);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+in(c, (mt_107: bitstring, =eA, =cuid, d_108: bitstring, g_109: bitstring, =n_A_1, t_110: bitstring));
+if t_110 = mac((mt_107, eA, cuid, d_108, g_109, n_A_1), kA) then
+if mt_107 = relcmpl then
+(
+if d_108 = dX then
+(
+event Settled(C2, P2);
+event SettledOn(C2, P2, g_109);
+0
+)
+else
+(
+0
+)
+)
+else if mt_107 = setupresp then
+(
+0
+)
+else 0
+)
+else
+(
+in(c, (mt_111: bitstring, =eA, =cuid, d_112: bitstring, g_113: bitstring, =n_A_1, t_114: bitstring));
+if t_114 = mac((mt_111, eA, cuid, d_112, g_113, n_A_1), kA) then
+if mt_111 = relcmpl then
+(
+if d_112 = dX then
+(
+event Settled(C2, P2);
+event SettledOn(C2, P2, g_113);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+else
+(
+event Commanded(C2, P2, eB, cuid, dX);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+)
+else if mt_111 = setupresp then
+(
+event Commanded(C2, P2, eB, cuid, dX);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+else 0
+)
+)
+else
+(
+in(c, (mt_116: bitstring, =eA, =cuid, d_117: bitstring, g_118: bitstring, =n_A_1, t_119: bitstring));
+if t_119 = mac((mt_116, eA, cuid, d_117, g_118, n_A_1), kA) then
+if mt_116 = relcmpl then
+(
+event Dispatched(C2, P2);
+event Commanded(C2, P2, eB, cuid, dX);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+else if mt_116 = setupresp then
+(
+event Dispatched(C2, P2);
+event Commanded(C2, P2, eB, cuid, dX);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+else 0
+)
+)
+else 0
+)
+)
+else
+(
+in(c, sel_166: bitstring);
+if sel_166 = pick_rxA then
+(
+in(c, (mt_122: bitstring, =eA, =cuid, d_123: bitstring, g_124: bitstring, =n_A_1, t_125: bitstring));
+if t_125 = mac((mt_122, eA, cuid, d_123, g_124, n_A_1), kA) then
+if mt_122 = relcmpl then
+(
+if d_123 = du1 then
+(
+event Settled(C1, P1);
+event SettledOn(C1, P1, g_124);
+in(c, (mt_126: bitstring, =eB, =cuid, d_127: bitstring, g_128: bitstring, =n_B_2, t_129: bitstring));
+if t_129 = mac((mt_126, eB, cuid, d_127, g_128, n_B_2), kB) then
+if mt_126 = relcmpl then
+(
+0
+)
+else if mt_126 = setupresp then
+(
+let dX: bitstring = d_127 in
+event Dispatched(C2, P2);
+event Commanded(C2, P2, eB, cuid, dX);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+else 0
+)
+else
+(
+in(c, (mt_130: bitstring, =eB, =cuid, d_131: bitstring, g_132: bitstring, =n_B_2, t_133: bitstring));
+if t_133 = mac((mt_130, eB, cuid, d_131, g_132, n_B_2), kB) then
+if mt_130 = relcmpl then
+(
+if d_131 = du1 then
+(
+event Settled(C1, P1);
+event SettledOn(C1, P1, g_132);
+0
+)
+else
+(
+0
+)
+)
+else if mt_130 = setupresp then
+(
+let dX: bitstring = d_131 in
+event Dispatched(C2, P2);
+event Commanded(C2, P2, eB, cuid, dX);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+else 0
+)
+)
+else if mt_122 = setupresp then
+(
+in(c, (mt_134: bitstring, =eB, =cuid, d_135: bitstring, g_136: bitstring, =n_B_2, t_137: bitstring));
+if t_137 = mac((mt_134, eB, cuid, d_135, g_136, n_B_2), kB) then
+if mt_134 = relcmpl then
+(
+if d_135 = du1 then
+(
+event Settled(C1, P1);
+event SettledOn(C1, P1, g_136);
+0
+)
+else
+(
+0
+)
+)
+else if mt_134 = setupresp then
+(
+let dX: bitstring = d_135 in
+event Dispatched(C2, P2);
+event Commanded(C2, P2, eB, cuid, dX);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+else 0
+)
+else 0
+)
+else
+(
+in(c, (mt_138: bitstring, =eB, =cuid, d_139: bitstring, g_140: bitstring, =n_B_2, t_141: bitstring));
+if t_141 = mac((mt_138, eB, cuid, d_139, g_140, n_B_2), kB) then
+if mt_138 = relcmpl then
+(
+if d_139 = du1 then
+(
+event Settled(C1, P1);
+event SettledOn(C1, P1, g_140);
+in(c, (mt_142: bitstring, =eA, =cuid, d_143: bitstring, g_144: bitstring, =n_A_1, t_145: bitstring));
+if t_145 = mac((mt_142, eA, cuid, d_143, g_144, n_A_1), kA) then
+if mt_142 = relcmpl then
+(
+0
+)
+else if mt_142 = setupresp then
+(
+0
+)
+else 0
+)
+else
+(
+in(c, (mt_146: bitstring, =eA, =cuid, d_147: bitstring, g_148: bitstring, =n_A_1, t_149: bitstring));
+if t_149 = mac((mt_146, eA, cuid, d_147, g_148, n_A_1), kA) then
+if mt_146 = relcmpl then
+(
+if d_147 = du1 then
+(
+event Settled(C1, P1);
+event SettledOn(C1, P1, g_148);
+0
+)
+else
+(
+0
+)
+)
+else if mt_146 = setupresp then
+(
+0
+)
+else 0
+)
+)
+else if mt_138 = setupresp then
+(
+let dX: bitstring = d_139 in
+in(c, sel_165: bitstring);
+if sel_165 = pick_step then
+(
+event Dispatched(C2, P2);
+in(c, sel_160: bitstring);
+if sel_160 = pick_step then
+(
+event Commanded(C2, P2, eB, cuid, dX);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+in(c, (mt_150: bitstring, =eA, =cuid, d_151: bitstring, g_152: bitstring, =n_A_1, t_153: bitstring));
+if t_153 = mac((mt_150, eA, cuid, d_151, g_152, n_A_1), kA) then
+if mt_150 = relcmpl then
+(
+if d_151 = du1 then
+(
+if d_151 = dX then
+(
+in(c, sel_154: bitstring);
+if sel_154 = pick_C1 then
+(
+event Settled(C1, P1);
+event SettledOn(C1, P1, g_152);
+0
+)
+else
+(
+event Settled(C2, P2);
+event SettledOn(C2, P2, g_152);
+0
+)
+)
+else
+(
+event Settled(C1, P1);
+event SettledOn(C1, P1, g_152);
+0
+)
+)
+else
+(
+if d_151 = dX then
+(
+event Settled(C2, P2);
+event SettledOn(C2, P2, g_152);
+0
+)
+else
+(
+0
+)
+)
+)
+else if mt_150 = setupresp then
+(
+0
+)
+else 0
+)
+else
+(
+in(c, (mt_155: bitstring, =eA, =cuid, d_156: bitstring, g_157: bitstring, =n_A_1, t_158: bitstring));
+if t_158 = mac((mt_155, eA, cuid, d_156, g_157, n_A_1), kA) then
+if mt_155 = relcmpl then
+(
+if d_156 = du1 then
+(
+if d_156 = dX then
+(
+in(c, sel_159: bitstring);
+if sel_159 = pick_C1 then
+(
+event Settled(C1, P1);
+event SettledOn(C1, P1, g_157);
+event Commanded(C2, P2, eB, cuid, dX);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+else
+(
+event Settled(C2, P2);
+event SettledOn(C2, P2, g_157);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+)
+else
+(
+event Settled(C1, P1);
+event SettledOn(C1, P1, g_157);
+event Commanded(C2, P2, eB, cuid, dX);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+)
+else
+(
+if d_156 = dX then
+(
+event Settled(C2, P2);
+event SettledOn(C2, P2, g_157);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+else
+(
+event Commanded(C2, P2, eB, cuid, dX);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+)
+)
+else if mt_155 = setupresp then
+(
+event Commanded(C2, P2, eB, cuid, dX);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+else 0
+)
+)
+else
+(
+in(c, (mt_161: bitstring, =eA, =cuid, d_162: bitstring, g_163: bitstring, =n_A_1, t_164: bitstring));
+if t_164 = mac((mt_161, eA, cuid, d_162, g_163, n_A_1), kA) then
+if mt_161 = relcmpl then
+(
+if d_162 = du1 then
+(
+event Settled(C1, P1);
+event SettledOn(C1, P1, g_163);
+event Dispatched(C2, P2);
+event Commanded(C2, P2, eB, cuid, dX);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+else
+(
+event Dispatched(C2, P2);
+event Commanded(C2, P2, eB, cuid, dX);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+)
+else if mt_161 = setupresp then
+(
+event Dispatched(C2, P2);
+event Commanded(C2, P2, eB, cuid, dX);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+else 0
+)
+)
+else 0
+)
+)
+)
+else if mt_83 = setupresp then
+(
+let dX: bitstring = d_84 in
+in(c, sel_457: bitstring);
+if sel_457 = pick_step then
+(
+event Dispatched(C2, P2);
+in(c, sel_356: bitstring);
+if sel_356 = pick_step then
+(
+event Commanded(C2, P2, eB, cuid, dX);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+in(c, sel_229: bitstring);
+if sel_229 = pick_rxA then
+(
+in(c, (mt_167: bitstring, =eA, =cuid, d_168: bitstring, g_169: bitstring, =n_A_1, t_170: bitstring));
+if t_170 = mac((mt_167, eA, cuid, d_168, g_169, n_A_1), kA) then
+if mt_167 = relcmpl then
+(
+if d_168 = du1 then
+(
+if d_168 = dX then
+(
+in(c, sel_179: bitstring);
+if sel_179 = pick_C1 then
+(
+event Settled(C1, P1);
+event SettledOn(C1, P1, g_169);
+in(c, (mt_171: bitstring, =eB, =cuid, d_172: bitstring, g_173: bitstring, =n_B_2, t_174: bitstring));
+if t_174 = mac((mt_171, eB, cuid, d_172, g_173, n_B_2), kB) then
+if mt_171 = relcmpl then
+(
+if d_172 = dX then
+(
+event Settled(C2, P2);
+event SettledOn(C2, P2, g_173);
+0
+)
+else
+(
+0
+)
+)
+else if mt_171 = setupresp then
+(
+0
+)
+else 0
+)
+else
+(
+event Settled(C2, P2);
+event SettledOn(C2, P2, g_169);
+in(c, (mt_175: bitstring, =eB, =cuid, d_176: bitstring, g_177: bitstring, =n_B_2, t_178: bitstring));
+if t_178 = mac((mt_175, eB, cuid, d_176, g_177, n_B_2), kB) then
+if mt_175 = relcmpl then
+(
+if d_176 = du1 then
+(
+event Settled(C1, P1);
+event SettledOn(C1, P1, g_177);
+0
+)
+else
+(
+0
+)
+)
+else if mt_175 = setupresp then
+(
+0
+)
+else 0
+)
+)
+else
+(
+event Settled(C1, P1);
+event SettledOn(C1, P1, g_169);
+in(c, (mt_180: bitstring, =eB, =cuid, d_181: bitstring, g_182: bitstring, =n_B_2, t_183: bitstring));
+if t_183 = mac((mt_180, eB, cuid, d_181, g_182, n_B_2), kB) then
+if mt_180 = relcmpl then
+(
+if d_181 = dX then
+(
+event Settled(C2, P2);
+event SettledOn(C2, P2, g_182);
+0
+)
+else
+(
+0
+)
+)
+else if mt_180 = setupresp then
+(
+0
+)
+else 0
+)
+)
+else
+(
+if d_168 = dX then
+(
+event Settled(C2, P2);
+event SettledOn(C2, P2, g_169);
+in(c, (mt_184: bitstring, =eB, =cuid, d_185: bitstring, g_186: bitstring, =n_B_2, t_187: bitstring));
+if t_187 = mac((mt_184, eB, cuid, d_185, g_186, n_B_2), kB) then
+if mt_184 = relcmpl then
+(
+if d_185 = du1 then
+(
+event Settled(C1, P1);
+event SettledOn(C1, P1, g_186);
+0
+)
+else
+(
+0
+)
+)
+else if mt_184 = setupresp then
+(
+0
+)
+else 0
+)
+else
+(
+in(c, (mt_188: bitstring, =eB, =cuid, d_189: bitstring, g_190: bitstring, =n_B_2, t_191: bitstring));
+if t_191 = mac((mt_188, eB, cuid, d_189, g_190, n_B_2), kB) then
+if mt_188 = relcmpl then
+(
+if d_189 = du1 then
+(
+if d_189 = dX then
+(
+in(c, sel_192: bitstring);
+if sel_192 = pick_C1 then
+(
+event Settled(C1, P1);
+event SettledOn(C1, P1, g_190);
+0
+)
+else
+(
+event Settled(C2, P2);
+event SettledOn(C2, P2, g_190);
+0
+)
+)
+else
+(
+event Settled(C1, P1);
+event SettledOn(C1, P1, g_190);
+0
+)
+)
+else
+(
+if d_189 = dX then
+(
+event Settled(C2, P2);
+event SettledOn(C2, P2, g_190);
+0
+)
+else
+(
+0
+)
+)
+)
+else if mt_188 = setupresp then
+(
+0
+)
+else 0
+)
+)
+)
+else if mt_167 = setupresp then
+(
+in(c, (mt_193: bitstring, =eB, =cuid, d_194: bitstring, g_195: bitstring, =n_B_2, t_196: bitstring));
+if t_196 = mac((mt_193, eB, cuid, d_194, g_195, n_B_2), kB) then
+if mt_193 = relcmpl then
+(
+if d_194 = du1 then
+(
+if d_194 = dX then
+(
+in(c, sel_197: bitstring);
+if sel_197 = pick_C1 then
+(
+event Settled(C1, P1);
+event SettledOn(C1, P1, g_195);
+0
+)
+else
+(
+event Settled(C2, P2);
+event SettledOn(C2, P2, g_195);
+0
+)
+)
+else
+(
+event Settled(C1, P1);
+event SettledOn(C1, P1, g_195);
+0
+)
+)
+else
+(
+if d_194 = dX then
+(
+event Settled(C2, P2);
+event SettledOn(C2, P2, g_195);
+0
+)
+else
+(
+0
+)
+)
+)
+else if mt_193 = setupresp then
+(
+0
+)
+else 0
+)
+else 0
+)
+else
+(
+in(c, (mt_198: bitstring, =eB, =cuid, d_199: bitstring, g_200: bitstring, =n_B_2, t_201: bitstring));
+if t_201 = mac((mt_198, eB, cuid, d_199, g_200, n_B_2), kB) then
+if mt_198 = relcmpl then
+(
+if d_199 = du1 then
+(
+if d_199 = dX then
+(
+in(c, sel_210: bitstring);
+if sel_210 = pick_C1 then
+(
+event Settled(C1, P1);
+event SettledOn(C1, P1, g_200);
+in(c, (mt_202: bitstring, =eA, =cuid, d_203: bitstring, g_204: bitstring, =n_A_1, t_205: bitstring));
+if t_205 = mac((mt_202, eA, cuid, d_203, g_204, n_A_1), kA) then
+if mt_202 = relcmpl then
+(
+if d_203 = dX then
+(
+event Settled(C2, P2);
+event SettledOn(C2, P2, g_204);
+0
+)
+else
+(
+0
+)
+)
+else if mt_202 = setupresp then
+(
+0
+)
+else 0
+)
+else
+(
+event Settled(C2, P2);
+event SettledOn(C2, P2, g_200);
+in(c, (mt_206: bitstring, =eA, =cuid, d_207: bitstring, g_208: bitstring, =n_A_1, t_209: bitstring));
+if t_209 = mac((mt_206, eA, cuid, d_207, g_208, n_A_1), kA) then
+if mt_206 = relcmpl then
+(
+if d_207 = du1 then
+(
+event Settled(C1, P1);
+event SettledOn(C1, P1, g_208);
+0
+)
+else
+(
+0
+)
+)
+else if mt_206 = setupresp then
+(
+0
+)
+else 0
+)
+)
+else
+(
+event Settled(C1, P1);
+event SettledOn(C1, P1, g_200);
+in(c, (mt_211: bitstring, =eA, =cuid, d_212: bitstring, g_213: bitstring, =n_A_1, t_214: bitstring));
+if t_214 = mac((mt_211, eA, cuid, d_212, g_213, n_A_1), kA) then
+if mt_211 = relcmpl then
+(
+if d_212 = dX then
+(
+event Settled(C2, P2);
+event SettledOn(C2, P2, g_213);
+0
+)
+else
+(
+0
+)
+)
+else if mt_211 = setupresp then
+(
+0
+)
+else 0
+)
+)
+else
+(
+if d_199 = dX then
+(
+event Settled(C2, P2);
+event SettledOn(C2, P2, g_200);
+in(c, (mt_215: bitstring, =eA, =cuid, d_216: bitstring, g_217: bitstring, =n_A_1, t_218: bitstring));
+if t_218 = mac((mt_215, eA, cuid, d_216, g_217, n_A_1), kA) then
+if mt_215 = relcmpl then
+(
+if d_216 = du1 then
+(
+event Settled(C1, P1);
+event SettledOn(C1, P1, g_217);
+0
+)
+else
+(
+0
+)
+)
+else if mt_215 = setupresp then
+(
+0
+)
+else 0
+)
+else
+(
+in(c, (mt_219: bitstring, =eA, =cuid, d_220: bitstring, g_221: bitstring, =n_A_1, t_222: bitstring));
+if t_222 = mac((mt_219, eA, cuid, d_220, g_221, n_A_1), kA) then
+if mt_219 = relcmpl then
+(
+if d_220 = du1 then
+(
+if d_220 = dX then
+(
+in(c, sel_223: bitstring);
+if sel_223 = pick_C1 then
+(
+event Settled(C1, P1);
+event SettledOn(C1, P1, g_221);
+0
+)
+else
+(
+event Settled(C2, P2);
+event SettledOn(C2, P2, g_221);
+0
+)
+)
+else
+(
+event Settled(C1, P1);
+event SettledOn(C1, P1, g_221);
+0
+)
+)
+else
+(
+if d_220 = dX then
+(
+event Settled(C2, P2);
+event SettledOn(C2, P2, g_221);
+0
+)
+else
+(
+0
+)
+)
+)
+else if mt_219 = setupresp then
+(
+0
+)
+else 0
+)
+)
+)
+else if mt_198 = setupresp then
+(
+in(c, (mt_224: bitstring, =eA, =cuid, d_225: bitstring, g_226: bitstring, =n_A_1, t_227: bitstring));
+if t_227 = mac((mt_224, eA, cuid, d_225, g_226, n_A_1), kA) then
+if mt_224 = relcmpl then
+(
+if d_225 = du1 then
+(
+if d_225 = dX then
+(
+in(c, sel_228: bitstring);
+if sel_228 = pick_C1 then
+(
+event Settled(C1, P1);
+event SettledOn(C1, P1, g_226);
+0
+)
+else
+(
+event Settled(C2, P2);
+event SettledOn(C2, P2, g_226);
+0
+)
+)
+else
+(
+event Settled(C1, P1);
+event SettledOn(C1, P1, g_226);
+0
+)
+)
+else
+(
+if d_225 = dX then
+(
+event Settled(C2, P2);
+event SettledOn(C2, P2, g_226);
+0
+)
+else
+(
+0
+)
+)
+)
+else if mt_224 = setupresp then
+(
+0
+)
+else 0
+)
+else 0
+)
+)
+else
+if sel_356 = pick_rxA then
+(
+in(c, (mt_230: bitstring, =eA, =cuid, d_231: bitstring, g_232: bitstring, =n_A_1, t_233: bitstring));
+if t_233 = mac((mt_230, eA, cuid, d_231, g_232, n_A_1), kA) then
+if mt_230 = relcmpl then
+(
+if d_231 = du1 then
+(
+if d_231 = dX then
+(
+in(c, sel_252: bitstring);
+if sel_252 = pick_C1 then
+(
+event Settled(C1, P1);
+event SettledOn(C1, P1, g_232);
+in(c, sel_242: bitstring);
+if sel_242 = pick_step then
+(
+event Commanded(C2, P2, eB, cuid, dX);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+in(c, (mt_234: bitstring, =eB, =cuid, d_235: bitstring, g_236: bitstring, =n_B_2, t_237: bitstring));
+if t_237 = mac((mt_234, eB, cuid, d_235, g_236, n_B_2), kB) then
+if mt_234 = relcmpl then
+(
+if d_235 = dX then
+(
+event Settled(C2, P2);
+event SettledOn(C2, P2, g_236);
+0
+)
+else
+(
+0
+)
+)
+else if mt_234 = setupresp then
+(
+0
+)
+else 0
+)
+else
+(
+in(c, (mt_238: bitstring, =eB, =cuid, d_239: bitstring, g_240: bitstring, =n_B_2, t_241: bitstring));
+if t_241 = mac((mt_238, eB, cuid, d_239, g_240, n_B_2), kB) then
+if mt_238 = relcmpl then
+(
+if d_239 = dX then
+(
+event Settled(C2, P2);
+event SettledOn(C2, P2, g_240);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+else
+(
+event Commanded(C2, P2, eB, cuid, dX);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+)
+else if mt_238 = setupresp then
+(
+event Commanded(C2, P2, eB, cuid, dX);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+else 0
+)
+)
+else
+(
+event Settled(C2, P2);
+event SettledOn(C2, P2, g_232);
+in(c, sel_251: bitstring);
+if sel_251 = pick_step then
+(
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+in(c, (mt_243: bitstring, =eB, =cuid, d_244: bitstring, g_245: bitstring, =n_B_2, t_246: bitstring));
+if t_246 = mac((mt_243, eB, cuid, d_244, g_245, n_B_2), kB) then
+if mt_243 = relcmpl then
+(
+if d_244 = du1 then
+(
+event Settled(C1, P1);
+event SettledOn(C1, P1, g_245);
+0
+)
+else
+(
+0
+)
+)
+else if mt_243 = setupresp then
+(
+0
+)
+else 0
+)
+else
+(
+in(c, (mt_247: bitstring, =eB, =cuid, d_248: bitstring, g_249: bitstring, =n_B_2, t_250: bitstring));
+if t_250 = mac((mt_247, eB, cuid, d_248, g_249, n_B_2), kB) then
+if mt_247 = relcmpl then
+(
+if d_248 = du1 then
+(
+event Settled(C1, P1);
+event SettledOn(C1, P1, g_249);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+else
+(
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+)
+else if mt_247 = setupresp then
+(
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+else 0
+)
+)
+)
+else
+(
+event Settled(C1, P1);
+event SettledOn(C1, P1, g_232);
+in(c, sel_261: bitstring);
+if sel_261 = pick_step then
+(
+event Commanded(C2, P2, eB, cuid, dX);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+in(c, (mt_253: bitstring, =eB, =cuid, d_254: bitstring, g_255: bitstring, =n_B_2, t_256: bitstring));
+if t_256 = mac((mt_253, eB, cuid, d_254, g_255, n_B_2), kB) then
+if mt_253 = relcmpl then
+(
+if d_254 = dX then
+(
+event Settled(C2, P2);
+event SettledOn(C2, P2, g_255);
+0
+)
+else
+(
+0
+)
+)
+else if mt_253 = setupresp then
+(
+0
+)
+else 0
+)
+else
+(
+in(c, (mt_257: bitstring, =eB, =cuid, d_258: bitstring, g_259: bitstring, =n_B_2, t_260: bitstring));
+if t_260 = mac((mt_257, eB, cuid, d_258, g_259, n_B_2), kB) then
+if mt_257 = relcmpl then
+(
+if d_258 = dX then
+(
+event Settled(C2, P2);
+event SettledOn(C2, P2, g_259);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+else
+(
+event Commanded(C2, P2, eB, cuid, dX);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+)
+else if mt_257 = setupresp then
+(
+event Commanded(C2, P2, eB, cuid, dX);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+else 0
+)
+)
+)
+else
+(
+if d_231 = dX then
+(
+event Settled(C2, P2);
+event SettledOn(C2, P2, g_232);
+in(c, sel_270: bitstring);
+if sel_270 = pick_step then
+(
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+in(c, (mt_262: bitstring, =eB, =cuid, d_263: bitstring, g_264: bitstring, =n_B_2, t_265: bitstring));
+if t_265 = mac((mt_262, eB, cuid, d_263, g_264, n_B_2), kB) then
+if mt_262 = relcmpl then
+(
+if d_263 = du1 then
+(
+event Settled(C1, P1);
+event SettledOn(C1, P1, g_264);
+0
+)
+else
+(
+0
+)
+)
+else if mt_262 = setupresp then
+(
+0
+)
+else 0
+)
+else
+(
+in(c, (mt_266: bitstring, =eB, =cuid, d_267: bitstring, g_268: bitstring, =n_B_2, t_269: bitstring));
+if t_269 = mac((mt_266, eB, cuid, d_267, g_268, n_B_2), kB) then
+if mt_266 = relcmpl then
+(
+if d_267 = du1 then
+(
+event Settled(C1, P1);
+event SettledOn(C1, P1, g_268);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+else
+(
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+)
+else if mt_266 = setupresp then
+(
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+else 0
+)
+)
+else
+(
+in(c, sel_281: bitstring);
+if sel_281 = pick_step then
+(
+event Commanded(C2, P2, eB, cuid, dX);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+in(c, (mt_271: bitstring, =eB, =cuid, d_272: bitstring, g_273: bitstring, =n_B_2, t_274: bitstring));
+if t_274 = mac((mt_271, eB, cuid, d_272, g_273, n_B_2), kB) then
+if mt_271 = relcmpl then
+(
+if d_272 = du1 then
+(
+if d_272 = dX then
+(
+in(c, sel_275: bitstring);
+if sel_275 = pick_C1 then
+(
+event Settled(C1, P1);
+event SettledOn(C1, P1, g_273);
+0
+)
+else
+(
+event Settled(C2, P2);
+event SettledOn(C2, P2, g_273);
+0
+)
+)
+else
+(
+event Settled(C1, P1);
+event SettledOn(C1, P1, g_273);
+0
+)
+)
+else
+(
+if d_272 = dX then
+(
+event Settled(C2, P2);
+event SettledOn(C2, P2, g_273);
+0
+)
+else
+(
+0
+)
+)
+)
+else if mt_271 = setupresp then
+(
+0
+)
+else 0
+)
+else
+(
+in(c, (mt_276: bitstring, =eB, =cuid, d_277: bitstring, g_278: bitstring, =n_B_2, t_279: bitstring));
+if t_279 = mac((mt_276, eB, cuid, d_277, g_278, n_B_2), kB) then
+if mt_276 = relcmpl then
+(
+if d_277 = du1 then
+(
+if d_277 = dX then
+(
+in(c, sel_280: bitstring);
+if sel_280 = pick_C1 then
+(
+event Settled(C1, P1);
+event SettledOn(C1, P1, g_278);
+event Commanded(C2, P2, eB, cuid, dX);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+else
+(
+event Settled(C2, P2);
+event SettledOn(C2, P2, g_278);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+)
+else
+(
+event Settled(C1, P1);
+event SettledOn(C1, P1, g_278);
+event Commanded(C2, P2, eB, cuid, dX);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+)
+else
+(
+if d_277 = dX then
+(
+event Settled(C2, P2);
+event SettledOn(C2, P2, g_278);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+else
+(
+event Commanded(C2, P2, eB, cuid, dX);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+)
+)
+else if mt_276 = setupresp then
+(
+event Commanded(C2, P2, eB, cuid, dX);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+else 0
+)
+)
+)
+)
+else if mt_230 = setupresp then
+(
+in(c, sel_292: bitstring);
+if sel_292 = pick_step then
+(
+event Commanded(C2, P2, eB, cuid, dX);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+in(c, (mt_282: bitstring, =eB, =cuid, d_283: bitstring, g_284: bitstring, =n_B_2, t_285: bitstring));
+if t_285 = mac((mt_282, eB, cuid, d_283, g_284, n_B_2), kB) then
+if mt_282 = relcmpl then
+(
+if d_283 = du1 then
+(
+if d_283 = dX then
+(
+in(c, sel_286: bitstring);
+if sel_286 = pick_C1 then
+(
+event Settled(C1, P1);
+event SettledOn(C1, P1, g_284);
+0
+)
+else
+(
+event Settled(C2, P2);
+event SettledOn(C2, P2, g_284);
+0
+)
+)
+else
+(
+event Settled(C1, P1);
+event SettledOn(C1, P1, g_284);
+0
+)
+)
+else
+(
+if d_283 = dX then
+(
+event Settled(C2, P2);
+event SettledOn(C2, P2, g_284);
+0
+)
+else
+(
+0
+)
+)
+)
+else if mt_282 = setupresp then
+(
+0
+)
+else 0
+)
+else
+(
+in(c, (mt_287: bitstring, =eB, =cuid, d_288: bitstring, g_289: bitstring, =n_B_2, t_290: bitstring));
+if t_290 = mac((mt_287, eB, cuid, d_288, g_289, n_B_2), kB) then
+if mt_287 = relcmpl then
+(
+if d_288 = du1 then
+(
+if d_288 = dX then
+(
+in(c, sel_291: bitstring);
+if sel_291 = pick_C1 then
+(
+event Settled(C1, P1);
+event SettledOn(C1, P1, g_289);
+event Commanded(C2, P2, eB, cuid, dX);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+else
+(
+event Settled(C2, P2);
+event SettledOn(C2, P2, g_289);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+)
+else
+(
+event Settled(C1, P1);
+event SettledOn(C1, P1, g_289);
+event Commanded(C2, P2, eB, cuid, dX);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+)
+else
+(
+if d_288 = dX then
+(
+event Settled(C2, P2);
+event SettledOn(C2, P2, g_289);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+else
+(
+event Commanded(C2, P2, eB, cuid, dX);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+)
+)
+else if mt_287 = setupresp then
+(
+event Commanded(C2, P2, eB, cuid, dX);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+else 0
+)
+)
+else 0
+)
+else
+(
+in(c, (mt_293: bitstring, =eB, =cuid, d_294: bitstring, g_295: bitstring, =n_B_2, t_296: bitstring));
+if t_296 = mac((mt_293, eB, cuid, d_294, g_295, n_B_2), kB) then
+if mt_293 = relcmpl then
+(
+if d_294 = du1 then
+(
+if d_294 = dX then
+(
+in(c, sel_315: bitstring);
+if sel_315 = pick_C1 then
+(
+event Settled(C1, P1);
+event SettledOn(C1, P1, g_295);
+in(c, sel_305: bitstring);
+if sel_305 = pick_step then
+(
+event Commanded(C2, P2, eB, cuid, dX);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+in(c, (mt_297: bitstring, =eA, =cuid, d_298: bitstring, g_299: bitstring, =n_A_1, t_300: bitstring));
+if t_300 = mac((mt_297, eA, cuid, d_298, g_299, n_A_1), kA) then
+if mt_297 = relcmpl then
+(
+if d_298 = dX then
+(
+event Settled(C2, P2);
+event SettledOn(C2, P2, g_299);
+0
+)
+else
+(
+0
+)
+)
+else if mt_297 = setupresp then
+(
+0
+)
+else 0
+)
+else
+(
+in(c, (mt_301: bitstring, =eA, =cuid, d_302: bitstring, g_303: bitstring, =n_A_1, t_304: bitstring));
+if t_304 = mac((mt_301, eA, cuid, d_302, g_303, n_A_1), kA) then
+if mt_301 = relcmpl then
+(
+if d_302 = dX then
+(
+event Settled(C2, P2);
+event SettledOn(C2, P2, g_303);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+else
+(
+event Commanded(C2, P2, eB, cuid, dX);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+)
+else if mt_301 = setupresp then
+(
+event Commanded(C2, P2, eB, cuid, dX);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+else 0
+)
+)
+else
+(
+event Settled(C2, P2);
+event SettledOn(C2, P2, g_295);
+in(c, sel_314: bitstring);
+if sel_314 = pick_step then
+(
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+in(c, (mt_306: bitstring, =eA, =cuid, d_307: bitstring, g_308: bitstring, =n_A_1, t_309: bitstring));
+if t_309 = mac((mt_306, eA, cuid, d_307, g_308, n_A_1), kA) then
+if mt_306 = relcmpl then
+(
+if d_307 = du1 then
+(
+event Settled(C1, P1);
+event SettledOn(C1, P1, g_308);
+0
+)
+else
+(
+0
+)
+)
+else if mt_306 = setupresp then
+(
+0
+)
+else 0
+)
+else
+(
+in(c, (mt_310: bitstring, =eA, =cuid, d_311: bitstring, g_312: bitstring, =n_A_1, t_313: bitstring));
+if t_313 = mac((mt_310, eA, cuid, d_311, g_312, n_A_1), kA) then
+if mt_310 = relcmpl then
+(
+if d_311 = du1 then
+(
+event Settled(C1, P1);
+event SettledOn(C1, P1, g_312);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+else
+(
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+)
+else if mt_310 = setupresp then
+(
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+else 0
+)
+)
+)
+else
+(
+event Settled(C1, P1);
+event SettledOn(C1, P1, g_295);
+in(c, sel_324: bitstring);
+if sel_324 = pick_step then
+(
+event Commanded(C2, P2, eB, cuid, dX);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+in(c, (mt_316: bitstring, =eA, =cuid, d_317: bitstring, g_318: bitstring, =n_A_1, t_319: bitstring));
+if t_319 = mac((mt_316, eA, cuid, d_317, g_318, n_A_1), kA) then
+if mt_316 = relcmpl then
+(
+if d_317 = dX then
+(
+event Settled(C2, P2);
+event SettledOn(C2, P2, g_318);
+0
+)
+else
+(
+0
+)
+)
+else if mt_316 = setupresp then
+(
+0
+)
+else 0
+)
+else
+(
+in(c, (mt_320: bitstring, =eA, =cuid, d_321: bitstring, g_322: bitstring, =n_A_1, t_323: bitstring));
+if t_323 = mac((mt_320, eA, cuid, d_321, g_322, n_A_1), kA) then
+if mt_320 = relcmpl then
+(
+if d_321 = dX then
+(
+event Settled(C2, P2);
+event SettledOn(C2, P2, g_322);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+else
+(
+event Commanded(C2, P2, eB, cuid, dX);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+)
+else if mt_320 = setupresp then
+(
+event Commanded(C2, P2, eB, cuid, dX);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+else 0
+)
+)
+)
+else
+(
+if d_294 = dX then
+(
+event Settled(C2, P2);
+event SettledOn(C2, P2, g_295);
+in(c, sel_333: bitstring);
+if sel_333 = pick_step then
+(
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+in(c, (mt_325: bitstring, =eA, =cuid, d_326: bitstring, g_327: bitstring, =n_A_1, t_328: bitstring));
+if t_328 = mac((mt_325, eA, cuid, d_326, g_327, n_A_1), kA) then
+if mt_325 = relcmpl then
+(
+if d_326 = du1 then
+(
+event Settled(C1, P1);
+event SettledOn(C1, P1, g_327);
+0
+)
+else
+(
+0
+)
+)
+else if mt_325 = setupresp then
+(
+0
+)
+else 0
+)
+else
+(
+in(c, (mt_329: bitstring, =eA, =cuid, d_330: bitstring, g_331: bitstring, =n_A_1, t_332: bitstring));
+if t_332 = mac((mt_329, eA, cuid, d_330, g_331, n_A_1), kA) then
+if mt_329 = relcmpl then
+(
+if d_330 = du1 then
+(
+event Settled(C1, P1);
+event SettledOn(C1, P1, g_331);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+else
+(
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+)
+else if mt_329 = setupresp then
+(
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+else 0
+)
+)
+else
+(
+in(c, sel_344: bitstring);
+if sel_344 = pick_step then
+(
+event Commanded(C2, P2, eB, cuid, dX);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+in(c, (mt_334: bitstring, =eA, =cuid, d_335: bitstring, g_336: bitstring, =n_A_1, t_337: bitstring));
+if t_337 = mac((mt_334, eA, cuid, d_335, g_336, n_A_1), kA) then
+if mt_334 = relcmpl then
+(
+if d_335 = du1 then
+(
+if d_335 = dX then
+(
+in(c, sel_338: bitstring);
+if sel_338 = pick_C1 then
+(
+event Settled(C1, P1);
+event SettledOn(C1, P1, g_336);
+0
+)
+else
+(
+event Settled(C2, P2);
+event SettledOn(C2, P2, g_336);
+0
+)
+)
+else
+(
+event Settled(C1, P1);
+event SettledOn(C1, P1, g_336);
+0
+)
+)
+else
+(
+if d_335 = dX then
+(
+event Settled(C2, P2);
+event SettledOn(C2, P2, g_336);
+0
+)
+else
+(
+0
+)
+)
+)
+else if mt_334 = setupresp then
+(
+0
+)
+else 0
+)
+else
+(
+in(c, (mt_339: bitstring, =eA, =cuid, d_340: bitstring, g_341: bitstring, =n_A_1, t_342: bitstring));
+if t_342 = mac((mt_339, eA, cuid, d_340, g_341, n_A_1), kA) then
+if mt_339 = relcmpl then
+(
+if d_340 = du1 then
+(
+if d_340 = dX then
+(
+in(c, sel_343: bitstring);
+if sel_343 = pick_C1 then
+(
+event Settled(C1, P1);
+event SettledOn(C1, P1, g_341);
+event Commanded(C2, P2, eB, cuid, dX);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+else
+(
+event Settled(C2, P2);
+event SettledOn(C2, P2, g_341);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+)
+else
+(
+event Settled(C1, P1);
+event SettledOn(C1, P1, g_341);
+event Commanded(C2, P2, eB, cuid, dX);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+)
+else
+(
+if d_340 = dX then
+(
+event Settled(C2, P2);
+event SettledOn(C2, P2, g_341);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+else
+(
+event Commanded(C2, P2, eB, cuid, dX);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+)
+)
+else if mt_339 = setupresp then
+(
+event Commanded(C2, P2, eB, cuid, dX);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+else 0
+)
+)
+)
+)
+else if mt_293 = setupresp then
+(
+in(c, sel_355: bitstring);
+if sel_355 = pick_step then
+(
+event Commanded(C2, P2, eB, cuid, dX);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+in(c, (mt_345: bitstring, =eA, =cuid, d_346: bitstring, g_347: bitstring, =n_A_1, t_348: bitstring));
+if t_348 = mac((mt_345, eA, cuid, d_346, g_347, n_A_1), kA) then
+if mt_345 = relcmpl then
+(
+if d_346 = du1 then
+(
+if d_346 = dX then
+(
+in(c, sel_349: bitstring);
+if sel_349 = pick_C1 then
+(
+event Settled(C1, P1);
+event SettledOn(C1, P1, g_347);
+0
+)
+else
+(
+event Settled(C2, P2);
+event SettledOn(C2, P2, g_347);
+0
+)
+)
+else
+(
+event Settled(C1, P1);
+event SettledOn(C1, P1, g_347);
+0
+)
+)
+else
+(
+if d_346 = dX then
+(
+event Settled(C2, P2);
+event SettledOn(C2, P2, g_347);
+0
+)
+else
+(
+0
+)
+)
+)
+else if mt_345 = setupresp then
+(
+0
+)
+else 0
+)
+else
+(
+in(c, (mt_350: bitstring, =eA, =cuid, d_351: bitstring, g_352: bitstring, =n_A_1, t_353: bitstring));
+if t_353 = mac((mt_350, eA, cuid, d_351, g_352, n_A_1), kA) then
+if mt_350 = relcmpl then
+(
+if d_351 = du1 then
+(
+if d_351 = dX then
+(
+in(c, sel_354: bitstring);
+if sel_354 = pick_C1 then
+(
+event Settled(C1, P1);
+event SettledOn(C1, P1, g_352);
+event Commanded(C2, P2, eB, cuid, dX);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+else
+(
+event Settled(C2, P2);
+event SettledOn(C2, P2, g_352);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+)
+else
+(
+event Settled(C1, P1);
+event SettledOn(C1, P1, g_352);
+event Commanded(C2, P2, eB, cuid, dX);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+)
+else
+(
+if d_351 = dX then
+(
+event Settled(C2, P2);
+event SettledOn(C2, P2, g_352);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+else
+(
+event Commanded(C2, P2, eB, cuid, dX);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+)
+)
+else if mt_350 = setupresp then
+(
+event Commanded(C2, P2, eB, cuid, dX);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+else 0
+)
+)
+else 0
+)
+)
+else
+if sel_457 = pick_rxA then
+(
+in(c, (mt_357: bitstring, =eA, =cuid, d_358: bitstring, g_359: bitstring, =n_A_1, t_360: bitstring));
+if t_360 = mac((mt_357, eA, cuid, d_358, g_359, n_A_1), kA) then
+if mt_357 = relcmpl then
+(
+if d_358 = du1 then
+(
+event Settled(C1, P1);
+event SettledOn(C1, P1, g_359);
+in(c, sel_374: bitstring);
+if sel_374 = pick_step then
+(
+event Dispatched(C2, P2);
+in(c, sel_369: bitstring);
+if sel_369 = pick_step then
+(
+event Commanded(C2, P2, eB, cuid, dX);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+in(c, (mt_361: bitstring, =eB, =cuid, d_362: bitstring, g_363: bitstring, =n_B_2, t_364: bitstring));
+if t_364 = mac((mt_361, eB, cuid, d_362, g_363, n_B_2), kB) then
+if mt_361 = relcmpl then
+(
+if d_362 = dX then
+(
+event Settled(C2, P2);
+event SettledOn(C2, P2, g_363);
+0
+)
+else
+(
+0
+)
+)
+else if mt_361 = setupresp then
+(
+0
+)
+else 0
+)
+else
+(
+in(c, (mt_365: bitstring, =eB, =cuid, d_366: bitstring, g_367: bitstring, =n_B_2, t_368: bitstring));
+if t_368 = mac((mt_365, eB, cuid, d_366, g_367, n_B_2), kB) then
+if mt_365 = relcmpl then
+(
+if d_366 = dX then
+(
+event Settled(C2, P2);
+event SettledOn(C2, P2, g_367);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+else
+(
+event Commanded(C2, P2, eB, cuid, dX);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+)
+else if mt_365 = setupresp then
+(
+event Commanded(C2, P2, eB, cuid, dX);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+else 0
+)
+)
+else
+(
+in(c, (mt_370: bitstring, =eB, =cuid, d_371: bitstring, g_372: bitstring, =n_B_2, t_373: bitstring));
+if t_373 = mac((mt_370, eB, cuid, d_371, g_372, n_B_2), kB) then
+if mt_370 = relcmpl then
+(
+event Dispatched(C2, P2);
+event Commanded(C2, P2, eB, cuid, dX);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+else if mt_370 = setupresp then
+(
+event Dispatched(C2, P2);
+event Commanded(C2, P2, eB, cuid, dX);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+else 0
+)
+)
+else
+(
+in(c, sel_390: bitstring);
+if sel_390 = pick_step then
+(
+event Dispatched(C2, P2);
+in(c, sel_385: bitstring);
+if sel_385 = pick_step then
+(
+event Commanded(C2, P2, eB, cuid, dX);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+in(c, (mt_375: bitstring, =eB, =cuid, d_376: bitstring, g_377: bitstring, =n_B_2, t_378: bitstring));
+if t_378 = mac((mt_375, eB, cuid, d_376, g_377, n_B_2), kB) then
+if mt_375 = relcmpl then
+(
+if d_376 = du1 then
+(
+if d_376 = dX then
+(
+in(c, sel_379: bitstring);
+if sel_379 = pick_C1 then
+(
+event Settled(C1, P1);
+event SettledOn(C1, P1, g_377);
+0
+)
+else
+(
+event Settled(C2, P2);
+event SettledOn(C2, P2, g_377);
+0
+)
+)
+else
+(
+event Settled(C1, P1);
+event SettledOn(C1, P1, g_377);
+0
+)
+)
+else
+(
+if d_376 = dX then
+(
+event Settled(C2, P2);
+event SettledOn(C2, P2, g_377);
+0
+)
+else
+(
+0
+)
+)
+)
+else if mt_375 = setupresp then
+(
+0
+)
+else 0
+)
+else
+(
+in(c, (mt_380: bitstring, =eB, =cuid, d_381: bitstring, g_382: bitstring, =n_B_2, t_383: bitstring));
+if t_383 = mac((mt_380, eB, cuid, d_381, g_382, n_B_2), kB) then
+if mt_380 = relcmpl then
+(
+if d_381 = du1 then
+(
+if d_381 = dX then
+(
+in(c, sel_384: bitstring);
+if sel_384 = pick_C1 then
+(
+event Settled(C1, P1);
+event SettledOn(C1, P1, g_382);
+event Commanded(C2, P2, eB, cuid, dX);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+else
+(
+event Settled(C2, P2);
+event SettledOn(C2, P2, g_382);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+)
+else
+(
+event Settled(C1, P1);
+event SettledOn(C1, P1, g_382);
+event Commanded(C2, P2, eB, cuid, dX);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+)
+else
+(
+if d_381 = dX then
+(
+event Settled(C2, P2);
+event SettledOn(C2, P2, g_382);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+else
+(
+event Commanded(C2, P2, eB, cuid, dX);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+)
+)
+else if mt_380 = setupresp then
+(
+event Commanded(C2, P2, eB, cuid, dX);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+else 0
+)
+)
+else
+(
+in(c, (mt_386: bitstring, =eB, =cuid, d_387: bitstring, g_388: bitstring, =n_B_2, t_389: bitstring));
+if t_389 = mac((mt_386, eB, cuid, d_387, g_388, n_B_2), kB) then
+if mt_386 = relcmpl then
+(
+if d_387 = du1 then
+(
+event Settled(C1, P1);
+event SettledOn(C1, P1, g_388);
+event Dispatched(C2, P2);
+event Commanded(C2, P2, eB, cuid, dX);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+else
+(
+event Dispatched(C2, P2);
+event Commanded(C2, P2, eB, cuid, dX);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+)
+else if mt_386 = setupresp then
+(
+event Dispatched(C2, P2);
+event Commanded(C2, P2, eB, cuid, dX);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+else 0
+)
+)
+)
+else if mt_357 = setupresp then
+(
+in(c, sel_406: bitstring);
+if sel_406 = pick_step then
+(
+event Dispatched(C2, P2);
+in(c, sel_401: bitstring);
+if sel_401 = pick_step then
+(
+event Commanded(C2, P2, eB, cuid, dX);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+in(c, (mt_391: bitstring, =eB, =cuid, d_392: bitstring, g_393: bitstring, =n_B_2, t_394: bitstring));
+if t_394 = mac((mt_391, eB, cuid, d_392, g_393, n_B_2), kB) then
+if mt_391 = relcmpl then
+(
+if d_392 = du1 then
+(
+if d_392 = dX then
+(
+in(c, sel_395: bitstring);
+if sel_395 = pick_C1 then
+(
+event Settled(C1, P1);
+event SettledOn(C1, P1, g_393);
+0
+)
+else
+(
+event Settled(C2, P2);
+event SettledOn(C2, P2, g_393);
+0
+)
+)
+else
+(
+event Settled(C1, P1);
+event SettledOn(C1, P1, g_393);
+0
+)
+)
+else
+(
+if d_392 = dX then
+(
+event Settled(C2, P2);
+event SettledOn(C2, P2, g_393);
+0
+)
+else
+(
+0
+)
+)
+)
+else if mt_391 = setupresp then
+(
+0
+)
+else 0
+)
+else
+(
+in(c, (mt_396: bitstring, =eB, =cuid, d_397: bitstring, g_398: bitstring, =n_B_2, t_399: bitstring));
+if t_399 = mac((mt_396, eB, cuid, d_397, g_398, n_B_2), kB) then
+if mt_396 = relcmpl then
+(
+if d_397 = du1 then
+(
+if d_397 = dX then
+(
+in(c, sel_400: bitstring);
+if sel_400 = pick_C1 then
+(
+event Settled(C1, P1);
+event SettledOn(C1, P1, g_398);
+event Commanded(C2, P2, eB, cuid, dX);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+else
+(
+event Settled(C2, P2);
+event SettledOn(C2, P2, g_398);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+)
+else
+(
+event Settled(C1, P1);
+event SettledOn(C1, P1, g_398);
+event Commanded(C2, P2, eB, cuid, dX);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+)
+else
+(
+if d_397 = dX then
+(
+event Settled(C2, P2);
+event SettledOn(C2, P2, g_398);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+else
+(
+event Commanded(C2, P2, eB, cuid, dX);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+)
+)
+else if mt_396 = setupresp then
+(
+event Commanded(C2, P2, eB, cuid, dX);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+else 0
+)
+)
+else
+(
+in(c, (mt_402: bitstring, =eB, =cuid, d_403: bitstring, g_404: bitstring, =n_B_2, t_405: bitstring));
+if t_405 = mac((mt_402, eB, cuid, d_403, g_404, n_B_2), kB) then
+if mt_402 = relcmpl then
+(
+if d_403 = du1 then
+(
+event Settled(C1, P1);
+event SettledOn(C1, P1, g_404);
+event Dispatched(C2, P2);
+event Commanded(C2, P2, eB, cuid, dX);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+else
+(
+event Dispatched(C2, P2);
+event Commanded(C2, P2, eB, cuid, dX);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+)
+else if mt_402 = setupresp then
+(
+event Dispatched(C2, P2);
+event Commanded(C2, P2, eB, cuid, dX);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+else 0
+)
+)
+else 0
+)
+else
+(
+in(c, (mt_407: bitstring, =eB, =cuid, d_408: bitstring, g_409: bitstring, =n_B_2, t_410: bitstring));
+if t_410 = mac((mt_407, eB, cuid, d_408, g_409, n_B_2), kB) then
+if mt_407 = relcmpl then
+(
+if d_408 = du1 then
+(
+event Settled(C1, P1);
+event SettledOn(C1, P1, g_409);
+in(c, sel_424: bitstring);
+if sel_424 = pick_step then
+(
+event Dispatched(C2, P2);
+in(c, sel_419: bitstring);
+if sel_419 = pick_step then
+(
+event Commanded(C2, P2, eB, cuid, dX);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+in(c, (mt_411: bitstring, =eA, =cuid, d_412: bitstring, g_413: bitstring, =n_A_1, t_414: bitstring));
+if t_414 = mac((mt_411, eA, cuid, d_412, g_413, n_A_1), kA) then
+if mt_411 = relcmpl then
+(
+if d_412 = dX then
+(
+event Settled(C2, P2);
+event SettledOn(C2, P2, g_413);
+0
+)
+else
+(
+0
+)
+)
+else if mt_411 = setupresp then
+(
+0
+)
+else 0
+)
+else
+(
+in(c, (mt_415: bitstring, =eA, =cuid, d_416: bitstring, g_417: bitstring, =n_A_1, t_418: bitstring));
+if t_418 = mac((mt_415, eA, cuid, d_416, g_417, n_A_1), kA) then
+if mt_415 = relcmpl then
+(
+if d_416 = dX then
+(
+event Settled(C2, P2);
+event SettledOn(C2, P2, g_417);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+else
+(
+event Commanded(C2, P2, eB, cuid, dX);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+)
+else if mt_415 = setupresp then
+(
+event Commanded(C2, P2, eB, cuid, dX);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+else 0
+)
+)
+else
+(
+in(c, (mt_420: bitstring, =eA, =cuid, d_421: bitstring, g_422: bitstring, =n_A_1, t_423: bitstring));
+if t_423 = mac((mt_420, eA, cuid, d_421, g_422, n_A_1), kA) then
+if mt_420 = relcmpl then
+(
+event Dispatched(C2, P2);
+event Commanded(C2, P2, eB, cuid, dX);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+else if mt_420 = setupresp then
+(
+event Dispatched(C2, P2);
+event Commanded(C2, P2, eB, cuid, dX);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+else 0
+)
+)
+else
+(
+in(c, sel_440: bitstring);
+if sel_440 = pick_step then
+(
+event Dispatched(C2, P2);
+in(c, sel_435: bitstring);
+if sel_435 = pick_step then
+(
+event Commanded(C2, P2, eB, cuid, dX);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+in(c, (mt_425: bitstring, =eA, =cuid, d_426: bitstring, g_427: bitstring, =n_A_1, t_428: bitstring));
+if t_428 = mac((mt_425, eA, cuid, d_426, g_427, n_A_1), kA) then
+if mt_425 = relcmpl then
+(
+if d_426 = du1 then
+(
+if d_426 = dX then
+(
+in(c, sel_429: bitstring);
+if sel_429 = pick_C1 then
+(
+event Settled(C1, P1);
+event SettledOn(C1, P1, g_427);
+0
+)
+else
+(
+event Settled(C2, P2);
+event SettledOn(C2, P2, g_427);
+0
+)
+)
+else
+(
+event Settled(C1, P1);
+event SettledOn(C1, P1, g_427);
+0
+)
+)
+else
+(
+if d_426 = dX then
+(
+event Settled(C2, P2);
+event SettledOn(C2, P2, g_427);
+0
+)
+else
+(
+0
+)
+)
+)
+else if mt_425 = setupresp then
+(
+0
+)
+else 0
+)
+else
+(
+in(c, (mt_430: bitstring, =eA, =cuid, d_431: bitstring, g_432: bitstring, =n_A_1, t_433: bitstring));
+if t_433 = mac((mt_430, eA, cuid, d_431, g_432, n_A_1), kA) then
+if mt_430 = relcmpl then
+(
+if d_431 = du1 then
+(
+if d_431 = dX then
+(
+in(c, sel_434: bitstring);
+if sel_434 = pick_C1 then
+(
+event Settled(C1, P1);
+event SettledOn(C1, P1, g_432);
+event Commanded(C2, P2, eB, cuid, dX);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+else
+(
+event Settled(C2, P2);
+event SettledOn(C2, P2, g_432);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+)
+else
+(
+event Settled(C1, P1);
+event SettledOn(C1, P1, g_432);
+event Commanded(C2, P2, eB, cuid, dX);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+)
+else
+(
+if d_431 = dX then
+(
+event Settled(C2, P2);
+event SettledOn(C2, P2, g_432);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+else
+(
+event Commanded(C2, P2, eB, cuid, dX);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+)
+)
+else if mt_430 = setupresp then
+(
+event Commanded(C2, P2, eB, cuid, dX);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+else 0
+)
+)
+else
+(
+in(c, (mt_436: bitstring, =eA, =cuid, d_437: bitstring, g_438: bitstring, =n_A_1, t_439: bitstring));
+if t_439 = mac((mt_436, eA, cuid, d_437, g_438, n_A_1), kA) then
+if mt_436 = relcmpl then
+(
+if d_437 = du1 then
+(
+event Settled(C1, P1);
+event SettledOn(C1, P1, g_438);
+event Dispatched(C2, P2);
+event Commanded(C2, P2, eB, cuid, dX);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+else
+(
+event Dispatched(C2, P2);
+event Commanded(C2, P2, eB, cuid, dX);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+)
+else if mt_436 = setupresp then
+(
+event Dispatched(C2, P2);
+event Commanded(C2, P2, eB, cuid, dX);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+else 0
+)
+)
+)
+else if mt_407 = setupresp then
+(
+in(c, sel_456: bitstring);
+if sel_456 = pick_step then
+(
+event Dispatched(C2, P2);
+in(c, sel_451: bitstring);
+if sel_451 = pick_step then
+(
+event Commanded(C2, P2, eB, cuid, dX);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+in(c, (mt_441: bitstring, =eA, =cuid, d_442: bitstring, g_443: bitstring, =n_A_1, t_444: bitstring));
+if t_444 = mac((mt_441, eA, cuid, d_442, g_443, n_A_1), kA) then
+if mt_441 = relcmpl then
+(
+if d_442 = du1 then
+(
+if d_442 = dX then
+(
+in(c, sel_445: bitstring);
+if sel_445 = pick_C1 then
+(
+event Settled(C1, P1);
+event SettledOn(C1, P1, g_443);
+0
+)
+else
+(
+event Settled(C2, P2);
+event SettledOn(C2, P2, g_443);
+0
+)
+)
+else
+(
+event Settled(C1, P1);
+event SettledOn(C1, P1, g_443);
+0
+)
+)
+else
+(
+if d_442 = dX then
+(
+event Settled(C2, P2);
+event SettledOn(C2, P2, g_443);
+0
+)
+else
+(
+0
+)
+)
+)
+else if mt_441 = setupresp then
+(
+0
+)
+else 0
+)
+else
+(
+in(c, (mt_446: bitstring, =eA, =cuid, d_447: bitstring, g_448: bitstring, =n_A_1, t_449: bitstring));
+if t_449 = mac((mt_446, eA, cuid, d_447, g_448, n_A_1), kA) then
+if mt_446 = relcmpl then
+(
+if d_447 = du1 then
+(
+if d_447 = dX then
+(
+in(c, sel_450: bitstring);
+if sel_450 = pick_C1 then
+(
+event Settled(C1, P1);
+event SettledOn(C1, P1, g_448);
+event Commanded(C2, P2, eB, cuid, dX);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+else
+(
+event Settled(C2, P2);
+event SettledOn(C2, P2, g_448);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+)
+else
+(
+event Settled(C1, P1);
+event SettledOn(C1, P1, g_448);
+event Commanded(C2, P2, eB, cuid, dX);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+)
+else
+(
+if d_447 = dX then
+(
+event Settled(C2, P2);
+event SettledOn(C2, P2, g_448);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+else
+(
+event Commanded(C2, P2, eB, cuid, dX);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+)
+)
+else if mt_446 = setupresp then
+(
+event Commanded(C2, P2, eB, cuid, dX);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+else 0
+)
+)
+else
+(
+in(c, (mt_452: bitstring, =eA, =cuid, d_453: bitstring, g_454: bitstring, =n_A_1, t_455: bitstring));
+if t_455 = mac((mt_452, eA, cuid, d_453, g_454, n_A_1), kA) then
+if mt_452 = relcmpl then
+(
+if d_453 = du1 then
+(
+event Settled(C1, P1);
+event SettledOn(C1, P1, g_454);
+event Dispatched(C2, P2);
+event Commanded(C2, P2, eB, cuid, dX);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+else
+(
+event Dispatched(C2, P2);
+event Commanded(C2, P2, eB, cuid, dX);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+)
+else if mt_452 = setupresp then
+(
+event Dispatched(C2, P2);
+event Commanded(C2, P2, eB, cuid, dX);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+else 0
+)
+)
+else 0
+)
+)
+else 0
+)
+)
+else
+(
+in(c, (mt_459: bitstring, =eA, =cuid, d_460: bitstring, g_461: bitstring, =n_A_1, t_462: bitstring));
+if t_462 = mac((mt_459, eA, cuid, d_460, g_461, n_A_1), kA) then
+if mt_459 = relcmpl then
+(
+if d_460 = du1 then
+(
+event Settled(C1, P1);
+event SettledOn(C1, P1, g_461);
+event Retired(C1);
+out(c, (setupreq, eB, cuid, nodu, m_B_1, mac((setupreq, eB, cuid, nodu, m_B_1), kB)));
+in(c, (mt_463: bitstring, =eB, =cuid, d_464: bitstring, g_465: bitstring, =n_B_1, t_466: bitstring));
+if t_466 = mac((mt_463, eB, cuid, d_464, g_465, n_B_1), kB) then
+if mt_463 = relcmpl then
+(
+in(c, (mt_467: bitstring, =eB, =cuid, d_468: bitstring, g_469: bitstring, =n_B_2, t_470: bitstring));
+if t_470 = mac((mt_467, eB, cuid, d_468, g_469, n_B_2), kB) then
+if mt_467 = relcmpl then
+(
+0
+)
+else if mt_467 = setupresp then
+(
+let dX: bitstring = d_468 in
+event Dispatched(C2, P2);
+event Commanded(C2, P2, eB, cuid, dX);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+else 0
+)
+else if mt_463 = setupresp then
+(
+let dX: bitstring = d_464 in
+in(c, sel_484: bitstring);
+if sel_484 = pick_step then
+(
+event Dispatched(C2, P2);
+in(c, sel_479: bitstring);
+if sel_479 = pick_step then
+(
+event Commanded(C2, P2, eB, cuid, dX);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+in(c, (mt_471: bitstring, =eB, =cuid, d_472: bitstring, g_473: bitstring, =n_B_2, t_474: bitstring));
+if t_474 = mac((mt_471, eB, cuid, d_472, g_473, n_B_2), kB) then
+if mt_471 = relcmpl then
+(
+if d_472 = dX then
+(
+event Settled(C2, P2);
+event SettledOn(C2, P2, g_473);
+0
+)
+else
+(
+0
+)
+)
+else if mt_471 = setupresp then
+(
+0
+)
+else 0
+)
+else
+(
+in(c, (mt_475: bitstring, =eB, =cuid, d_476: bitstring, g_477: bitstring, =n_B_2, t_478: bitstring));
+if t_478 = mac((mt_475, eB, cuid, d_476, g_477, n_B_2), kB) then
+if mt_475 = relcmpl then
+(
+if d_476 = dX then
+(
+event Settled(C2, P2);
+event SettledOn(C2, P2, g_477);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+else
+(
+event Commanded(C2, P2, eB, cuid, dX);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+)
+else if mt_475 = setupresp then
+(
+event Commanded(C2, P2, eB, cuid, dX);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+else 0
+)
+)
+else
+(
+in(c, (mt_480: bitstring, =eB, =cuid, d_481: bitstring, g_482: bitstring, =n_B_2, t_483: bitstring));
+if t_483 = mac((mt_480, eB, cuid, d_481, g_482, n_B_2), kB) then
+if mt_480 = relcmpl then
+(
+event Dispatched(C2, P2);
+event Commanded(C2, P2, eB, cuid, dX);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+else if mt_480 = setupresp then
+(
+event Dispatched(C2, P2);
+event Commanded(C2, P2, eB, cuid, dX);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+else 0
+)
+)
+else 0
+)
+else
+(
+event Retired(C1);
+out(c, (setupreq, eB, cuid, nodu, m_B_1, mac((setupreq, eB, cuid, nodu, m_B_1), kB)));
+in(c, (mt_485: bitstring, =eB, =cuid, d_486: bitstring, g_487: bitstring, =n_B_1, t_488: bitstring));
+if t_488 = mac((mt_485, eB, cuid, d_486, g_487, n_B_1), kB) then
+if mt_485 = relcmpl then
+(
+if d_486 = du1 then
+(
+event Settled(C1, P1);
+event SettledOn(C1, P1, g_487);
+in(c, (mt_489: bitstring, =eB, =cuid, d_490: bitstring, g_491: bitstring, =n_B_2, t_492: bitstring));
+if t_492 = mac((mt_489, eB, cuid, d_490, g_491, n_B_2), kB) then
+if mt_489 = relcmpl then
+(
+0
+)
+else if mt_489 = setupresp then
+(
+let dX: bitstring = d_490 in
+event Dispatched(C2, P2);
+event Commanded(C2, P2, eB, cuid, dX);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+else 0
+)
+else
+(
+in(c, (mt_493: bitstring, =eB, =cuid, d_494: bitstring, g_495: bitstring, =n_B_2, t_496: bitstring));
+if t_496 = mac((mt_493, eB, cuid, d_494, g_495, n_B_2), kB) then
+if mt_493 = relcmpl then
+(
+if d_494 = du1 then
+(
+event Settled(C1, P1);
+event SettledOn(C1, P1, g_495);
+0
+)
+else
+(
+0
+)
+)
+else if mt_493 = setupresp then
+(
+let dX: bitstring = d_494 in
+event Dispatched(C2, P2);
+event Commanded(C2, P2, eB, cuid, dX);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+else 0
+)
+)
+else if mt_485 = setupresp then
+(
+let dX: bitstring = d_486 in
+in(c, sel_512: bitstring);
+if sel_512 = pick_step then
+(
+event Dispatched(C2, P2);
+in(c, sel_507: bitstring);
+if sel_507 = pick_step then
+(
+event Commanded(C2, P2, eB, cuid, dX);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+in(c, (mt_497: bitstring, =eB, =cuid, d_498: bitstring, g_499: bitstring, =n_B_2, t_500: bitstring));
+if t_500 = mac((mt_497, eB, cuid, d_498, g_499, n_B_2), kB) then
+if mt_497 = relcmpl then
+(
+if d_498 = du1 then
+(
+if d_498 = dX then
+(
+in(c, sel_501: bitstring);
+if sel_501 = pick_C1 then
+(
+event Settled(C1, P1);
+event SettledOn(C1, P1, g_499);
+0
+)
+else
+(
+event Settled(C2, P2);
+event SettledOn(C2, P2, g_499);
+0
+)
+)
+else
+(
+event Settled(C1, P1);
+event SettledOn(C1, P1, g_499);
+0
+)
+)
+else
+(
+if d_498 = dX then
+(
+event Settled(C2, P2);
+event SettledOn(C2, P2, g_499);
+0
+)
+else
+(
+0
+)
+)
+)
+else if mt_497 = setupresp then
+(
+0
+)
+else 0
+)
+else
+(
+in(c, (mt_502: bitstring, =eB, =cuid, d_503: bitstring, g_504: bitstring, =n_B_2, t_505: bitstring));
+if t_505 = mac((mt_502, eB, cuid, d_503, g_504, n_B_2), kB) then
+if mt_502 = relcmpl then
+(
+if d_503 = du1 then
+(
+if d_503 = dX then
+(
+in(c, sel_506: bitstring);
+if sel_506 = pick_C1 then
+(
+event Settled(C1, P1);
+event SettledOn(C1, P1, g_504);
+event Commanded(C2, P2, eB, cuid, dX);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+else
+(
+event Settled(C2, P2);
+event SettledOn(C2, P2, g_504);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+)
+else
+(
+event Settled(C1, P1);
+event SettledOn(C1, P1, g_504);
+event Commanded(C2, P2, eB, cuid, dX);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+)
+else
+(
+if d_503 = dX then
+(
+event Settled(C2, P2);
+event SettledOn(C2, P2, g_504);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+else
+(
+event Commanded(C2, P2, eB, cuid, dX);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+)
+)
+else if mt_502 = setupresp then
+(
+event Commanded(C2, P2, eB, cuid, dX);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+else 0
+)
+)
+else
+(
+in(c, (mt_508: bitstring, =eB, =cuid, d_509: bitstring, g_510: bitstring, =n_B_2, t_511: bitstring));
+if t_511 = mac((mt_508, eB, cuid, d_509, g_510, n_B_2), kB) then
+if mt_508 = relcmpl then
+(
+if d_509 = du1 then
+(
+event Settled(C1, P1);
+event SettledOn(C1, P1, g_510);
+event Dispatched(C2, P2);
+event Commanded(C2, P2, eB, cuid, dX);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+else
+(
+event Dispatched(C2, P2);
+event Commanded(C2, P2, eB, cuid, dX);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+)
+else if mt_508 = setupresp then
+(
+event Dispatched(C2, P2);
+event Commanded(C2, P2, eB, cuid, dX);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+else 0
+)
+)
+else 0
+)
+)
+else if mt_459 = setupresp then
+(
+event Retired(C1);
+out(c, (setupreq, eB, cuid, nodu, m_B_1, mac((setupreq, eB, cuid, nodu, m_B_1), kB)));
+in(c, (mt_513: bitstring, =eB, =cuid, d_514: bitstring, g_515: bitstring, =n_B_1, t_516: bitstring));
+if t_516 = mac((mt_513, eB, cuid, d_514, g_515, n_B_1), kB) then
+if mt_513 = relcmpl then
+(
+if d_514 = du1 then
+(
+event Settled(C1, P1);
+event SettledOn(C1, P1, g_515);
+in(c, (mt_517: bitstring, =eB, =cuid, d_518: bitstring, g_519: bitstring, =n_B_2, t_520: bitstring));
+if t_520 = mac((mt_517, eB, cuid, d_518, g_519, n_B_2), kB) then
+if mt_517 = relcmpl then
+(
+0
+)
+else if mt_517 = setupresp then
+(
+let dX: bitstring = d_518 in
+event Dispatched(C2, P2);
+event Commanded(C2, P2, eB, cuid, dX);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+else 0
+)
+else
+(
+in(c, (mt_521: bitstring, =eB, =cuid, d_522: bitstring, g_523: bitstring, =n_B_2, t_524: bitstring));
+if t_524 = mac((mt_521, eB, cuid, d_522, g_523, n_B_2), kB) then
+if mt_521 = relcmpl then
+(
+if d_522 = du1 then
+(
+event Settled(C1, P1);
+event SettledOn(C1, P1, g_523);
+0
+)
+else
+(
+0
+)
+)
+else if mt_521 = setupresp then
+(
+let dX: bitstring = d_522 in
+event Dispatched(C2, P2);
+event Commanded(C2, P2, eB, cuid, dX);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+else 0
+)
+)
+else if mt_513 = setupresp then
+(
+let dX: bitstring = d_514 in
+in(c, sel_540: bitstring);
+if sel_540 = pick_step then
+(
+event Dispatched(C2, P2);
+in(c, sel_535: bitstring);
+if sel_535 = pick_step then
+(
+event Commanded(C2, P2, eB, cuid, dX);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+in(c, (mt_525: bitstring, =eB, =cuid, d_526: bitstring, g_527: bitstring, =n_B_2, t_528: bitstring));
+if t_528 = mac((mt_525, eB, cuid, d_526, g_527, n_B_2), kB) then
+if mt_525 = relcmpl then
+(
+if d_526 = du1 then
+(
+if d_526 = dX then
+(
+in(c, sel_529: bitstring);
+if sel_529 = pick_C1 then
+(
+event Settled(C1, P1);
+event SettledOn(C1, P1, g_527);
+0
+)
+else
+(
+event Settled(C2, P2);
+event SettledOn(C2, P2, g_527);
+0
+)
+)
+else
+(
+event Settled(C1, P1);
+event SettledOn(C1, P1, g_527);
+0
+)
+)
+else
+(
+if d_526 = dX then
+(
+event Settled(C2, P2);
+event SettledOn(C2, P2, g_527);
+0
+)
+else
+(
+0
+)
+)
+)
+else if mt_525 = setupresp then
+(
+0
+)
+else 0
+)
+else
+(
+in(c, (mt_530: bitstring, =eB, =cuid, d_531: bitstring, g_532: bitstring, =n_B_2, t_533: bitstring));
+if t_533 = mac((mt_530, eB, cuid, d_531, g_532, n_B_2), kB) then
+if mt_530 = relcmpl then
+(
+if d_531 = du1 then
+(
+if d_531 = dX then
+(
+in(c, sel_534: bitstring);
+if sel_534 = pick_C1 then
+(
+event Settled(C1, P1);
+event SettledOn(C1, P1, g_532);
+event Commanded(C2, P2, eB, cuid, dX);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+else
+(
+event Settled(C2, P2);
+event SettledOn(C2, P2, g_532);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+)
+else
+(
+event Settled(C1, P1);
+event SettledOn(C1, P1, g_532);
+event Commanded(C2, P2, eB, cuid, dX);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+)
+else
+(
+if d_531 = dX then
+(
+event Settled(C2, P2);
+event SettledOn(C2, P2, g_532);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+else
+(
+event Commanded(C2, P2, eB, cuid, dX);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+)
+)
+else if mt_530 = setupresp then
+(
+event Commanded(C2, P2, eB, cuid, dX);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+else 0
+)
+)
+else
+(
+in(c, (mt_536: bitstring, =eB, =cuid, d_537: bitstring, g_538: bitstring, =n_B_2, t_539: bitstring));
+if t_539 = mac((mt_536, eB, cuid, d_537, g_538, n_B_2), kB) then
+if mt_536 = relcmpl then
+(
+if d_537 = du1 then
+(
+event Settled(C1, P1);
+event SettledOn(C1, P1, g_538);
+event Dispatched(C2, P2);
+event Commanded(C2, P2, eB, cuid, dX);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+else
+(
+event Dispatched(C2, P2);
+event Commanded(C2, P2, eB, cuid, dX);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+)
+else if mt_536 = setupresp then
+(
+event Dispatched(C2, P2);
+event Commanded(C2, P2, eB, cuid, dX);
+out(c, (relcmd, eB, cuid, dX, m_B_2, mac((relcmd, eB, cuid, dX, m_B_2), kB)));
+0
+)
+else 0
+)
+)
+else 0
+)
+else 0
+)
+)
+|
+(
+in(c, (umt_542: bitstring, =eA, =cuid, ud_543: bitstring, =m_A_1, ut_544: bitstring));
+if ut_544 = mac((umt_542, eA, cuid, ud_543, m_A_1), kA) then
+if umt_542 = relcmd then
+(
+if ud_543 = du1 then
+(
+event DuReleased(eA, cuid, du1, C1);
+out(c, (relcmpl, eA, cuid, du1, C1, n_A_1, mac((relcmpl, eA, cuid, du1, C1, n_A_1), kA)));
+0
+)
+else
+(
+out(c, (relcmpl, eA, cuid, ud_543, nobody, n_A_1, mac((relcmpl, eA, cuid, ud_543, nobody, n_A_1), kA)));
+0
+)
+)
+else if umt_542 = setupreq then
+(
+event DuAlloc(du2);
+out(c, (setupresp, eA, cuid, du2, C2, n_A_1, mac((setupresp, eA, cuid, du2, C2, n_A_1), kA)));
+0
+)
+else 0
+)
+|
+(
+in(c, (umt_545: bitstring, =eB, =cuid, ud_546: bitstring, =m_B_1, ut_547: bitstring));
+if ut_547 = mac((umt_545, eB, cuid, ud_546, m_B_1), kB) then
+if umt_545 = relcmd then
+(
+out(c, (relcmpl, eB, cuid, ud_546, nobody, n_B_1, mac((relcmpl, eB, cuid, ud_546, nobody, n_B_1), kB)));
+in(c, (umt_548: bitstring, =eB, =cuid, ud_549: bitstring, =m_B_2, ut_550: bitstring));
+if ut_550 = mac((umt_548, eB, cuid, ud_549, m_B_2), kB) then
+if umt_548 = relcmd then
+(
+out(c, (relcmpl, eB, cuid, ud_549, nobody, n_B_2, mac((relcmpl, eB, cuid, ud_549, nobody, n_B_2), kB)));
+0
+)
+else if umt_548 = setupreq then
+(
+in(c, sel_551: bitstring);
+if sel_551 = pick_du1 then
+(
+event DuAlloc(du1);
+out(c, (setupresp, eB, cuid, du1, C2, n_B_2, mac((setupresp, eB, cuid, du1, C2, n_B_2), kB)));
+0
+)
+else
+(
+event DuAlloc(du2);
+out(c, (setupresp, eB, cuid, du2, C2, n_B_2, mac((setupresp, eB, cuid, du2, C2, n_B_2), kB)));
+0
+)
+)
+else 0
+)
+else if umt_545 = setupreq then
+(
+in(c, sel_558: bitstring);
+if sel_558 = pick_du1 then
+(
+event DuAlloc(du1);
+out(c, (setupresp, eB, cuid, du1, C2, n_B_1, mac((setupresp, eB, cuid, du1, C2, n_B_1), kB)));
+in(c, (umt_552: bitstring, =eB, =cuid, ud_553: bitstring, =m_B_2, ut_554: bitstring));
+if ut_554 = mac((umt_552, eB, cuid, ud_553, m_B_2), kB) then
+if umt_552 = relcmd then
+(
+if ud_553 = du1 then
+(
+event DuReleased(eB, cuid, du1, C2);
+out(c, (relcmpl, eB, cuid, du1, C2, n_B_2, mac((relcmpl, eB, cuid, du1, C2, n_B_2), kB)));
+0
+)
+else
+(
+out(c, (relcmpl, eB, cuid, ud_553, nobody, n_B_2, mac((relcmpl, eB, cuid, ud_553, nobody, n_B_2), kB)));
+0
+)
+)
+else if umt_552 = setupreq then
+(
+0
+)
+else 0
+)
+else
+(
+event DuAlloc(du2);
+out(c, (setupresp, eB, cuid, du2, C2, n_B_1, mac((setupresp, eB, cuid, du2, C2, n_B_1), kB)));
+in(c, (umt_555: bitstring, =eB, =cuid, ud_556: bitstring, =m_B_2, ut_557: bitstring));
+if ut_557 = mac((umt_555, eB, cuid, ud_556, m_B_2), kB) then
+if umt_555 = relcmd then
+(
+if ud_556 = du2 then
+(
+event DuReleased(eB, cuid, du2, C2);
+out(c, (relcmpl, eB, cuid, du2, C2, n_B_2, mac((relcmpl, eB, cuid, du2, C2, n_B_2), kB)));
+0
+)
+else
+(
+out(c, (relcmpl, eB, cuid, ud_556, nobody, n_B_2, mac((relcmpl, eB, cuid, ud_556, nobody, n_B_2), kB)));
+0
+)
+)
+else if umt_555 = setupreq then
+(
+0
+)
+else 0
+)
+)
+else 0
+)

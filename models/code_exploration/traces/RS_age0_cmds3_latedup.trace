@@ -1,0 +1,7 @@
+RESULT rs maxage=0 maxcmds=3 dups=1 ordered=1 objcheck=0 complete_search=0 states=15541 transitions=68516 violation=RS1_CERTIFIED_A_LIVE_CONTEXT transitions_where_a_duplicate_or_unsolicited_complete_matched=75 transitions_where_an_answer_completed_another_objects_entry=0 time_s=0.07
+# shortest trace (breadth-first) to RS1_CERTIFIED_A_LIVE_CONTEXT
+t=0 BEGIN(sent)                object=0 du=1 expected_epoch=0 -> send serial=1
+t=0 DU_RELEASE_COMPLETE        du=1 -> matched=1 serial=1 object=0
+t=0 NEW_DU_CONTEXT             du=1
+t=0 BEGIN(sent)                object=0 du=1 expected_epoch=0 -> send serial=2
+t=0 DU_DUPLICATE_COMPLETE      du=1 -> matched=1 serial=2 object=0

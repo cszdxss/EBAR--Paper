@@ -1,0 +1,51 @@
+# RF08_off: trace to a violation of COMPLETE (time-layered search)
+t=0     TICK                    
+      ebar_dl_watchdog -> OK
+t=0     OFFER                    UE0 refresh0 due=4 deadline=10
+      ebar_dl_collect_completed -> OK collected=0
+      ebar_dl_register op1 handle1 -> OK
+      ebar_dl_install -> OK
+t=0     ORD_BOOK                 ordinary UE0 op1 ebar_dl_ordinary_book -> OK
+t=0     ADVANCE                 
+t=1     TICK                    
+      ebar_dl_watchdog -> OK
+t=1     ADVANCE                 
+t=2     TICK                    
+      ebar_dl_watchdog -> OK
+t=2     ADVANCE                 
+t=3     TICK                    
+      ebar_dl_watchdog -> BROKEN
+t=3     ADVANCE                 
+t=4     TICK                    
+      UE0 op1 dedicated ebar_dl_authorize -> BROKEN
+      ebar_dl_watchdog -> BROKEN
+t=4     ADVANCE                 
+t=5     TICK                    
+      UE0 op1 dedicated ebar_dl_authorize -> BROKEN
+      ebar_dl_watchdog -> BROKEN
+t=5     ADVANCE                 
+t=6     TICK                    
+      UE0 op1 dedicated ebar_dl_authorize -> BROKEN
+      ebar_dl_watchdog -> BROKEN
+t=6     ADVANCE                 
+t=7     TICK                    
+      ebar_dl_watchdog -> BROKEN
+t=7     ADVANCE                 
+t=8     TICK                    
+      ebar_dl_watchdog -> BROKEN
+t=8     ADVANCE                 
+t=9     TICK                    
+      ebar_dl_watchdog -> BROKEN
+t=9     ADVANCE                 
+t=10    TICK                    
+      ebar_dl_watchdog -> BROKEN
+t=10    ADVANCE                 
+t=11    TICK                    
+      ebar_dl_watchdog -> BROKEN
+t=11    ADVANCE                 
+t=12    TICK                    
+      ebar_dl_watchdog -> BROKEN
+t=12    ADVANCE                 
+t=13    TICK                    
+      ebar_dl_watchdog -> BROKEN
+trace length: 29 transitions

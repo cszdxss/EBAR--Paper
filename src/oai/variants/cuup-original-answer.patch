@@ -1,0 +1,121 @@
+diff --git a/openair2/LAYER2/nr_pdcp/cucp_cuup_handler.c b/openair2/LAYER2/nr_pdcp/cucp_cuup_handler.c
+index 3de2d0a..ee4345b 100644
+--- a/openair2/LAYER2/nr_pdcp/cucp_cuup_handler.c
++++ b/openair2/LAYER2/nr_pdcp/cucp_cuup_handler.c
+@@ -504,7 +504,7 @@ void e1_bearer_context_modif(const e1ap_bearer_mod_req_t *req)
+           req_pdu_mod->numDRB2Setup,
+           req_pdu_mod->numDRB2Modify);
+     resp_pdu_mod->id = req_pdu_mod->sessionId;
+-    resp_pdu_mod->numDRBModified = 0; /* counted below: only DRBs that were modified are reported as modified */
++    resp_pdu_mod->numDRBModified = req_pdu_mod->numDRB2Modify;
+     resp_pdu_mod->numDRBSetup = req_pdu_mod->numDRB2Setup;
+     modif.numPDUSessionsMod++;
+ 
+@@ -558,35 +558,7 @@ void e1_bearer_context_modif(const e1ap_bearer_mod_req_t *req)
+     /* DRBs to modify */
+     for (int j = 0; j < req_pdu_mod->numDRB2Modify; j++) {
+       const DRB_nGRAN_to_mod_t *to_modif = &req_pdu_mod->DRBnGRanModList[j];
+-      /* A DRB whose requested PDCP re-establishment was not done is reported in the failed-to-modify list (with the
+-       * switch T6: in no list) and never as modified; nothing else of the request is applied to it. */
+-      if (to_modif->pdcp_config && to_modif->pdcp_config->pDCP_Reestablishment) {
+-        const bool e1x_this = to_modif->id == e1x_drb;
+-        const char *e1x_ev = NULL, *e1x_why = "";
+-        if (e1x_this && e1x_m == E1X_T5) {
+-          e1x_ev = "CUUP_DRB_FAILED_TO_MODIFY";
+-          e1x_why = "switch";
+-        } else if (e1x_this && e1x_m == E1X_T6) {
+-          e1x_ev = "CUUP_DRB_OMITTED";
+-          e1x_why = "switch";
+-        } else if (!nr_pdcp_reestablishment(req->gNB_cu_up_ue_id, to_modif->id, false, &security_parameters)) {
+-          e1x_ev = "CUUP_DRB_NOT_UPDATED";
+-          e1x_why = "rb_not_found";
+-        }
+-        if (e1x_ev) {
+-          const bool listed = !(e1x_this && e1x_m == E1X_T6);
+-          if (listed) {
+-            DRB_nGRAN_failed_t *failed = &resp_pdu_mod->DRBnGRanFailedModList[resp_pdu_mod->numDRBFailedToMod++];
+-            failed->id = to_modif->id;
+-            failed->cause.type = E1AP_CAUSE_RADIO_NETWORK;
+-            failed->cause.value = E1AP_RADIO_CAUSE_UNSPECIFIED;
+-          }
+-          LOG_A(E1AP, "EBAR_E1X event=%s t_ns=%" PRIu64 " cu_up_ue=%u drb=%ld applied=0 reason=%s in_failed_list=%d\n", e1x_ev,
+-                ebar_e1x_now_ns(), req->gNB_cu_up_ue_id, (long)to_modif->id, e1x_why, (int)listed);
+-          continue;
+-        }
+-      }
+-      DRB_nGRAN_modified_t *modified = &resp_pdu_mod->DRBnGRanModList[resp_pdu_mod->numDRBModified++];
++      DRB_nGRAN_modified_t *modified = &resp_pdu_mod->DRBnGRanModList[j];
+       modified->id = to_modif->id;
+ 
+       /* Collect new QFIs to add and update SDAP */
+@@ -615,6 +587,13 @@ void e1_bearer_context_modif(const e1ap_bearer_mod_req_t *req)
+         nr_sdap_entity_update_qos_flows(req->gNB_cu_up_ue_id, &sdap);
+       }
+ 
++      if (to_modif->pdcp_config && to_modif->pdcp_config->pDCP_Reestablishment) {
++        nr_pdcp_reestablishment(req->gNB_cu_up_ue_id,
++                                to_modif->id,
++                                false,
++                                &security_parameters);
++      }
++
+       // PDCP Status Information requested
+       if (to_modif->pdcp_sn_status_requested) {
+         modified->pdcp_status = malloc_or_fail(sizeof(*modified->pdcp_status));
+@@ -668,13 +647,6 @@ void e1_bearer_context_modif(const e1ap_bearer_mod_req_t *req)
+     nr_sdap_delete_entity(req->gNB_cu_up_ue_id, req->pduSessionRem[i].sessionId);
+   }
+ 
+-  int e1x_nmod = 0, e1x_nfail = 0;
+-  for (int i = 0; i < req->numPDUSessionsMod; i++) {
+-    e1x_nmod += modif.pduSessionMod[i].numDRBModified;
+-    e1x_nfail += modif.pduSessionMod[i].numDRBFailedToMod;
+-  }
+-  LOG_A(E1AP, "EBAR_E1X event=CUUP_RESP_LISTS t_ns=%" PRIu64 " cu_up_ue=%u drb_modified=%d drb_failed_to_modify=%d\n",
+-        ebar_e1x_now_ns(), req->gNB_cu_up_ue_id, e1x_nmod, e1x_nfail);
+   if (e1x_m == E1X_T4) { /* applied above, response withheld */
+     LOG_A(E1AP, "EBAR_E1X event=CUUP_RESP_DROPPED t_ns=%" PRIu64 " cu_up_ue=%u applied=1\n", ebar_e1x_now_ns(), req->gNB_cu_up_ue_id);
+   } else if (e1x_m == E1X_T2B) { /* applied above, response after the delay */
+diff --git a/openair2/LAYER2/nr_pdcp/nr_pdcp_oai_api.c b/openair2/LAYER2/nr_pdcp/nr_pdcp_oai_api.c
+index c0585f2..96860a5 100644
+--- a/openair2/LAYER2/nr_pdcp/nr_pdcp_oai_api.c
++++ b/openair2/LAYER2/nr_pdcp/nr_pdcp_oai_api.c
+@@ -903,8 +903,7 @@ void nr_pdcp_release_drb(ue_id_t ue_id, int drb_id)
+   nr_pdcp_manager_unlock(nr_pdcp_ue_manager);
+ }
+ 
+-/* Returns true when the radio bearer exists and was re-established, false when it was not found (nothing done). */
+-bool nr_pdcp_reestablishment(ue_id_t ue_id,
++void nr_pdcp_reestablishment(ue_id_t ue_id,
+                              int rb_id,
+                              bool srb_flag,
+                              const nr_pdcp_entity_security_keys_and_algos_t *security_parameters)
+@@ -915,7 +914,6 @@ bool nr_pdcp_reestablishment(ue_id_t ue_id,
+   nr_pdcp_manager_lock(nr_pdcp_ue_manager);
+   ue = nr_pdcp_manager_get_ue(nr_pdcp_ue_manager, ue_id);
+   rb = nr_pdcp_get_rb(ue, rb_id, srb_flag);
+-  const bool found = rb != NULL;
+ 
+   if (rb != NULL) {
+     LOG_D(PDCP, "UE %4.4lx re-establishment of %sRB %d\n", ue_id, srb_flag ? "S" : "D", rb_id);
+@@ -926,7 +924,6 @@ bool nr_pdcp_reestablishment(ue_id_t ue_id,
+   }
+ 
+   nr_pdcp_manager_unlock(nr_pdcp_ue_manager);
+-  return found;
+ }
+ 
+ bool nr_pdcp_data_req_drb(protocol_ctxt_t *ctxt_pP,
+diff --git a/openair2/LAYER2/nr_pdcp/nr_pdcp_oai_api.h b/openair2/LAYER2/nr_pdcp/nr_pdcp_oai_api.h
+index 0a8a6c6..0d9fa24 100644
+--- a/openair2/LAYER2/nr_pdcp/nr_pdcp_oai_api.h
++++ b/openair2/LAYER2/nr_pdcp/nr_pdcp_oai_api.h
+@@ -38,7 +38,7 @@ void nr_pdcp_add_drb(int is_gnb,
+                      const nr_pdcp_entity_security_keys_and_algos_t *security_parameters);
+ 
+ void nr_pdcp_remove_UE(ue_id_t ue_id);
+-bool nr_pdcp_reestablishment(ue_id_t ue_id,
++void nr_pdcp_reestablishment(ue_id_t ue_id,
+                              int rb_id,
+                              bool srb_flag,
+                              const nr_pdcp_entity_security_keys_and_algos_t *security_parameters);

@@ -1,0 +1,20 @@
+# XT14: trace to a violation of PREC (time-layered search)
+t=0     TICK                    
+      ebar_dl_watchdog -> OK
+t=0     OFFER                    UE0 refresh0 due=2 deadline=10
+      ebar_dl_collect_completed -> OK collected=0
+      ebar_dl_register op1 handle1 -> OK
+      ebar_dl_install -> OK
+t=0     XN_RIDE                  UE0 refresh0
+      ebar_dl_can_authorize -> OK
+      ebar_dl_authorize(opportunity) -> OK
+      derivation from the NH toward pair 1
+t=0     ADVANCE                 
+t=1     ADVANCE                  (tick late)
+t=2     ADVANCE                  (tick late)
+t=3     TICK                    
+      UE0 XN_PREPARATION_EXPIRED
+      preparation_expired: ebar_dl_rollback_unarm -> BAD_PLAN
+      ebar_dl_invalidate -> DUPLICATE; XN_REARM_REFUSED reason=unarm_refused
+      ebar_dl_watchdog -> OK
+trace length: 7 transitions

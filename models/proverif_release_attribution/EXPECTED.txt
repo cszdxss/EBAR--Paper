@@ -1,0 +1,245 @@
+# The RESULT lines each model printed in the recorded run, in ProVerif's order, prefixed with the model name.
+# run.sh compares the RESULT lines of a new run with these, model by model.
+# 'no RESULT line': the recorded run ended before the first result (memory limit, time-out, or the run was stopped).
+# table_expiry_resent_two_ctx_one_stream reached the 1200 s time-out after four results.
+two_ctx_entry_only: RESULT not event(Settled(C1[],P1[])) is false.
+two_ctx_entry_only: RESULT not event(Settled(C2[],P2[])) is false.
+two_ctx_entry_only: RESULT inj-event(Settled(cc,p)) ==> inj-event(Commanded(cc,p,e,cu,du)) && inj-event(DuReleased(e,cu,du,cc)) is false.
+two_ctx_entry_only: RESULT (even event(Settled(cc,p)) ==> event(Commanded(cc,p,e,cu,du)) && event(DuReleased(e,cu,du,cc)) is false.)
+two_ctx_entry_only: RESULT event(Settled(cc,p)) ==> event(Commanded(cc,p,e,cu,du)) && event(DuReleased(e,cu,du,cc)) is false.
+two_ctx_entry_only: RESULT event(SettledOn(cc,p,g)) ==> cc = g is false.
+two_ctx_entry_only: RESULT not (event(DuAlloc(du1[])) && event(Settled(C2[],P2[]))) is false.
+two_ctx_fresh_cu_id: RESULT not event(Settled(C1[],P1[])) is false.
+two_ctx_fresh_cu_id: RESULT not event(Settled(C2[],P2[])) is false.
+two_ctx_fresh_cu_id: RESULT inj-event(Settled(cc,p)) ==> inj-event(Commanded(cc,p,e,cu,du)) && inj-event(DuReleased(e,cu,du,cc)) is true.
+two_ctx_fresh_cu_id: RESULT event(Settled(cc,p)) ==> event(Commanded(cc,p,e,cu,du)) && event(DuReleased(e,cu,du,cc)) is true.
+two_ctx_fresh_cu_id: RESULT event(SettledOn(cc,p,g)) ==> cc = g is true.
+two_ctx_fresh_cu_id: RESULT not (event(DuAlloc(du1[])) && event(Settled(C2[],P2[]))) is false.
+two_ctx_fresh_cu_id_two_du: RESULT not event(Settled(C1[],P1[])) is false.
+two_ctx_fresh_cu_id_two_du: RESULT not event(Settled(C2[],P2[])) is false.
+two_ctx_fresh_cu_id_two_du: RESULT inj-event(Settled(cc,p)) ==> inj-event(Commanded(cc,p,e,cu,du)) && inj-event(DuReleased(e,cu,du,cc)) is true.
+two_ctx_fresh_cu_id_two_du: RESULT event(Settled(cc,p)) ==> event(Commanded(cc,p,e,cu,du)) && event(DuReleased(e,cu,du,cc)) is true.
+two_ctx_fresh_cu_id_two_du: RESULT event(SettledOn(cc,p,g)) ==> cc = g is true.
+two_ctx_fresh_cu_id_two_du: RESULT not (event(DuAlloc(du1[])) && event(Settled(C2[],P2[]))) is false.
+two_ctx_wait_on_key: RESULT not event(Settled(C1[],P1[])) is false.
+two_ctx_wait_on_key: RESULT not event(Settled(C2[],P2[])) is false.
+two_ctx_wait_on_key: RESULT inj-event(Settled(cc,p)) ==> inj-event(Commanded(cc,p,e,cu,du)) && inj-event(DuReleased(e,cu,du,cc)) is true.
+two_ctx_wait_on_key: RESULT event(Settled(cc,p)) ==> event(Commanded(cc,p,e,cu,du)) && event(DuReleased(e,cu,du,cc)) is true.
+two_ctx_wait_on_key: RESULT event(SettledOn(cc,p,g)) ==> cc = g is true.
+two_ctx_wait_on_key: RESULT not (event(DuAlloc(du1[])) && event(Settled(C2[],P2[]))) is false.
+two_ctx_cu_id_after_complete: RESULT not event(Settled(C1[],P1[])) is false.
+two_ctx_cu_id_after_complete: RESULT not event(Settled(C2[],P2[])) is false.
+two_ctx_cu_id_after_complete: RESULT inj-event(Settled(cc,p)) ==> inj-event(Commanded(cc,p,e,cu,du)) && inj-event(DuReleased(e,cu,du,cc)) is true.
+two_ctx_cu_id_after_complete: RESULT event(Settled(cc,p)) ==> event(Commanded(cc,p,e,cu,du)) && event(DuReleased(e,cu,du,cc)) is true.
+two_ctx_cu_id_after_complete: RESULT event(SettledOn(cc,p,g)) ==> cc = g is true.
+two_ctx_cu_id_after_complete: RESULT not (event(DuAlloc(du1[])) && event(Settled(C2[],P2[]))) is false.
+unbounded_fresh_cu_id: RESULT not event(Settled(cc,p)) is false.
+unbounded_fresh_cu_id: RESULT event(DuFreed(e_3,d_2,x)) && event(DuAlloc(e_3,d_2,y,cc)) && event(Settled(cc,p)) ==> x = y is false.
+unbounded_fresh_cu_id: RESULT inj-event(Settled(cc,p)) ==> inj-event(Commanded(cc,p,e_3,u_2,d_2)) && inj-event(DuReleased(e_3,u_2,d_2,cc)) is true.
+unbounded_fresh_cu_id: RESULT event(Settled(cc,p)) ==> event(Commanded(cc,p,e_3,u_2,d_2)) && event(DuReleased(e_3,u_2,d_2,cc)) is true.
+unbounded_fresh_cu_id: RESULT event(SettledOn(cc,p,g_2)) ==> cc = g_2 is true.
+unbounded_any_cu_id: RESULT not event(Settled(cc,p)) is false.
+unbounded_any_cu_id: RESULT event(DuFreed(e_3,d_2,x)) && event(DuAlloc(e_3,d_2,y,cc)) && event(Settled(cc,p)) ==> x = y is false.
+unbounded_any_cu_id: RESULT inj-event(Settled(cc,p)) ==> inj-event(Commanded(cc,p,e_3,u_2,d_2)) && inj-event(DuReleased(e_3,u_2,d_2,cc)) is false.
+unbounded_any_cu_id: RESULT (even event(Settled(cc,p)) ==> event(Commanded(cc,p,e_3,u_2,d_2)) && event(DuReleased(e_3,u_2,d_2,cc)) is false.)
+unbounded_any_cu_id: RESULT event(Settled(cc,p)) ==> event(Commanded(cc,p,e_3,u_2,d_2)) && event(DuReleased(e_3,u_2,d_2,cc)) is false.
+unbounded_any_cu_id: RESULT event(SettledOn(cc,p,g_2)) ==> cc = g_2 is false.
+unbounded_cu_id_after_retirement: RESULT not event(Settled(cc,p)) is false.
+unbounded_cu_id_after_retirement: RESULT event(DuFreed(e_3,d_1,x)) && event(DuAlloc(e_3,d_1,y,cc)) && event(Settled(cc,p)) ==> x = y is false.
+unbounded_cu_id_after_retirement: RESULT inj-event(Settled(cc,p)) ==> inj-event(Commanded(cc,p,e_3,u_4,d_1)) && inj-event(DuReleased(e_3,u_4,d_1,cc)) is false.
+unbounded_cu_id_after_retirement: RESULT (even event(Settled(cc,p)) ==> event(Commanded(cc,p,e_3,u_4,d_1)) && event(DuReleased(e_3,u_4,d_1,cc)) is false.)
+unbounded_cu_id_after_retirement: RESULT event(Settled(cc,p)) ==> event(Commanded(cc,p,e_3,u_4,d_1)) && event(DuReleased(e_3,u_4,d_1,cc)) is false.
+unbounded_cu_id_after_retirement: RESULT event(SettledOn(cc,p,g_1)) ==> cc = g_1 is false.
+unbounded_chain_cu_id_after_complete: no RESULT line
+unbounded_chain_cu_id_after_retirement: no RESULT line
+holders3_wait_on_key: RESULT not event(Settled(cc,p)) is false.
+holders3_wait_on_key: RESULT event(DuFreed(e_3,d,x)) && event(DuAlloc(e_3,d,y,cc)) && event(Settled(cc,p)) ==> x = y is false.
+holders3_wait_on_key: RESULT not event(SettledLast(p)) is false.
+holders3_wait_on_key: RESULT inj-event(Settled(cc,p)) ==> inj-event(Commanded(cc,p,e_3,u_2,d)) && inj-event(DuReleased(e_3,u_2,d,cc)) is true.
+holders3_wait_on_key: RESULT event(Settled(cc,p)) ==> event(Commanded(cc,p,e_3,u_2,d)) && event(DuReleased(e_3,u_2,d,cc)) is true.
+holders3_wait_on_key: RESULT event(SettledOn(cc,p,g)) ==> cc = g is true.
+holders3_cu_id_after_retirement: RESULT not event(Settled(cc,p)) is false.
+holders3_cu_id_after_retirement: RESULT event(DuFreed(e_3,d,x)) && event(DuAlloc(e_3,d,y,cc)) && event(Settled(cc,p)) ==> x = y is false.
+holders3_cu_id_after_retirement: RESULT not event(SettledLast(p)) is false.
+holders3_cu_id_after_retirement: RESULT inj-event(Settled(cc,p)) ==> inj-event(Commanded(cc,p,e_3,u_2,d)) && inj-event(DuReleased(e_3,u_2,d,cc)) is false.
+holders3_cu_id_after_retirement: RESULT (even event(Settled(cc,p)) ==> event(Commanded(cc,p,e_3,u_2,d)) && event(DuReleased(e_3,u_2,d,cc)) is false.)
+holders3_cu_id_after_retirement: RESULT event(Settled(cc,p)) ==> event(Commanded(cc,p,e_3,u_2,d)) && event(DuReleased(e_3,u_2,d,cc)) is false.
+holders3_cu_id_after_retirement: RESULT event(SettledOn(cc,p,g)) ==> cc = g is false.
+holders3_cu_id_after_retirement_no_precise_actions: no RESULT line
+holders2_cu_id_after_complete: RESULT not event(Settled(cc,p)) is false.
+holders2_cu_id_after_complete: RESULT event(DuFreed(e_3,d,x)) && event(DuAlloc(e_3,d,y,cc)) && event(Settled(cc,p)) ==> x = y cannot be proved.
+holders2_cu_id_after_complete: RESULT not event(SettledLast(p)) cannot be proved.
+holders2_cu_id_after_complete: RESULT inj-event(Settled(cc,p)) ==> inj-event(Commanded(cc,p,e_3,u_2,d)) && inj-event(DuReleased(e_3,u_2,d,cc)) is true.
+holders2_cu_id_after_complete: RESULT event(Settled(cc,p)) ==> event(Commanded(cc,p,e_3,u_2,d)) && event(DuReleased(e_3,u_2,d,cc)) is true.
+holders2_cu_id_after_complete: RESULT event(SettledOn(cc,p,g)) ==> cc = g is true.
+holders3_cu_id_after_complete: no RESULT line
+holders3_cu_id_after_complete_no_precise_actions: no RESULT line
+table_two_ctx_per_ue_stream: RESULT not event(Settled(C1[],P1[])) is false.
+table_two_ctx_per_ue_stream: RESULT not event(Settled(C2[],P2[])) is false.
+table_two_ctx_per_ue_stream: RESULT inj-event(Settled(cc,p)) ==> inj-event(Commanded(cc,p,e,cu,du)) && inj-event(DuReleased(e,cu,du,cc)) is true.
+table_two_ctx_per_ue_stream: RESULT event(Settled(cc,p)) ==> event(Commanded(cc,p,e,cu,du)) && event(DuReleased(e,cu,du,cc)) is true.
+table_two_ctx_per_ue_stream: RESULT event(SettledOn(cc,p,g)) ==> cc = g is true.
+table_two_ctx_per_ue_stream: RESULT not (event(DuAlloc(du1[])) && event(Settled(C2[],P2[]))) is false.
+table_two_ctx_one_stream: RESULT not event(Settled(C1[],P1[])) is false.
+table_two_ctx_one_stream: RESULT not event(Settled(C2[],P2[])) is false.
+table_two_ctx_one_stream: RESULT inj-event(Settled(cc,p)) ==> inj-event(Commanded(cc,p,e,cu,du)) && inj-event(DuReleased(e,cu,du,cc)) is true.
+table_two_ctx_one_stream: RESULT event(Settled(cc,p)) ==> event(Commanded(cc,p,e,cu,du)) && event(DuReleased(e,cu,du,cc)) is true.
+table_two_ctx_one_stream: RESULT event(SettledOn(cc,p,g)) ==> cc = g is true.
+table_two_ctx_one_stream: RESULT not (event(DuAlloc(du1[])) && event(Settled(C2[],P2[]))) is false.
+table_expiry_replaced_two_ctx_per_ue_stream: RESULT not event(Settled(C1[],P1[])) is false.
+table_expiry_replaced_two_ctx_per_ue_stream: RESULT not event(Settled(C2[],P2[])) is false.
+table_expiry_replaced_two_ctx_per_ue_stream: RESULT inj-event(Settled(cc,p)) ==> inj-event(Commanded(cc,p,e,cu,du)) && inj-event(DuReleased(e,cu,du,cc)) is false.
+table_expiry_replaced_two_ctx_per_ue_stream: RESULT (even event(Settled(cc,p)) ==> event(Commanded(cc,p,e,cu,du)) && event(DuReleased(e,cu,du,cc)) is false.)
+table_expiry_replaced_two_ctx_per_ue_stream: RESULT event(Settled(cc,p)) ==> event(Commanded(cc,p,e,cu,du)) && event(DuReleased(e,cu,du,cc)) is false.
+table_expiry_replaced_two_ctx_per_ue_stream: RESULT event(SettledOn(cc,p,g)) ==> cc = g is false.
+table_expiry_replaced_two_ctx_per_ue_stream: RESULT not (event(DuAlloc(du1[])) && event(Settled(C2[],P2[]))) is false.
+table_expiry_replaced_two_ctx_one_stream: RESULT not event(Settled(C1[],P1[])) is false.
+table_expiry_replaced_two_ctx_one_stream: RESULT not event(Settled(C2[],P2[])) is false.
+table_expiry_replaced_two_ctx_one_stream: RESULT inj-event(Settled(cc,p)) ==> inj-event(Commanded(cc,p,e,cu,du)) && inj-event(DuReleased(e,cu,du,cc)) is true.
+table_expiry_replaced_two_ctx_one_stream: RESULT event(Settled(cc,p)) ==> event(Commanded(cc,p,e,cu,du)) && event(DuReleased(e,cu,du,cc)) is true.
+table_expiry_replaced_two_ctx_one_stream: RESULT event(SettledOn(cc,p,g)) ==> cc = g is true.
+table_expiry_replaced_two_ctx_one_stream: RESULT not (event(DuAlloc(du1[])) && event(Settled(C2[],P2[]))) is false.
+table_expiry_resent_two_ctx_per_ue_stream: no RESULT line
+table_expiry_resent_two_ctx_one_stream: RESULT not event(Settled(C1[],P1[])) is false.
+table_expiry_resent_two_ctx_one_stream: RESULT not event(Settled(C2[],P2[])) is false.
+table_expiry_resent_two_ctx_one_stream: RESULT inj-event(Settled(cc,p)) ==> inj-event(Commanded(cc,p,e,cu,du)) && inj-event(DuReleased(e,cu,du,cc)) is true.
+table_expiry_resent_two_ctx_one_stream: RESULT event(Settled(cc,p)) ==> event(Commanded(cc,p,e,cu,du)) && event(DuReleased(e,cu,du,cc)) is true.
+table_holders3: RESULT not event(Settled(cc,p)) is false.
+table_holders3: RESULT event(DuFreed(e_3,d_1,x)) && event(DuAlloc(e_3,d_1,y,cc)) && event(Settled(cc,p)) ==> x = y is false.
+table_holders3: RESULT not event(SettledLast(p)) is false.
+table_holders3: RESULT inj-event(Settled(cc,p)) ==> inj-event(Commanded(cc,p,e_3,u,d_1)) && inj-event(DuReleased(e_3,u,d_1,cc)) is true.
+table_holders3: RESULT event(Settled(cc,p)) ==> event(Commanded(cc,p,e_3,u,d_1)) && event(DuReleased(e_3,u,d_1,cc)) is true.
+table_holders3: RESULT event(SettledOn(cc,p,g)) ==> cc = g is true.
+table_holders4: RESULT not event(Settled(cc,p)) is false.
+table_holders4: RESULT event(DuFreed(e_3,d_1,x)) && event(DuAlloc(e_3,d_1,y,cc)) && event(Settled(cc,p)) ==> x = y is false.
+table_holders4: RESULT not event(SettledLast(p)) is false.
+table_holders4: RESULT inj-event(Settled(cc,p)) ==> inj-event(Commanded(cc,p,e_3,u,d_1)) && inj-event(DuReleased(e_3,u,d_1,cc)) is true.
+table_holders4: RESULT event(Settled(cc,p)) ==> event(Commanded(cc,p,e_3,u,d_1)) && event(DuReleased(e_3,u,d_1,cc)) is true.
+table_holders4: RESULT event(SettledOn(cc,p,g)) ==> cc = g is true.
+table_expiry_replaced_holders3: RESULT not event(Settled(cc,p)) is false.
+table_expiry_replaced_holders3: RESULT event(DuFreed(e_3,d_1,x)) && event(DuAlloc(e_3,d_1,y,cc)) && event(Settled(cc,p)) ==> x = y is false.
+table_expiry_replaced_holders3: RESULT not event(SettledLast(p)) is false.
+table_expiry_replaced_holders3: RESULT inj-event(Settled(cc,p)) ==> inj-event(Commanded(cc,p,e_3,u,d_1)) && inj-event(DuReleased(e_3,u,d_1,cc)) is false.
+table_expiry_replaced_holders3: RESULT (even event(Settled(cc,p)) ==> event(Commanded(cc,p,e_3,u,d_1)) && event(DuReleased(e_3,u,d_1,cc)) is false.)
+table_expiry_replaced_holders3: RESULT event(Settled(cc,p)) ==> event(Commanded(cc,p,e_3,u,d_1)) && event(DuReleased(e_3,u,d_1,cc)) is false.
+table_expiry_replaced_holders3: RESULT event(SettledOn(cc,p,g)) ==> cc = g is false.
+table_expiry_resent_holders2: RESULT not event(Settled(cc,p)) is false.
+table_expiry_resent_holders2: RESULT event(DuFreed(e_3,d_1,x)) && event(DuAlloc(e_3,d_1,y,cc)) && event(Settled(cc,p)) ==> x = y is false.
+table_expiry_resent_holders2: RESULT not event(SettledLast(p)) is false.
+table_expiry_resent_holders2: RESULT inj-event(Settled(cc,p)) ==> inj-event(Commanded(cc,p,e_3,u,d_1)) && inj-event(DuReleased(e_3,u,d_1,cc)) is false.
+table_expiry_resent_holders2: RESULT (even event(Settled(cc,p)) ==> event(Commanded(cc,p,e_3,u,d_1)) && event(DuReleased(e_3,u,d_1,cc)) is false.)
+table_expiry_resent_holders2: RESULT event(Settled(cc,p)) ==> event(Commanded(cc,p,e_3,u,d_1)) && event(DuReleased(e_3,u,d_1,cc)) is false.
+table_expiry_resent_holders2: RESULT event(SettledOn(cc,p,g)) ==> cc = g is false.
+table_expiry_resent_holders2_ue_order: RESULT not event(Settled(cc,p)) is false.
+table_expiry_resent_holders2_ue_order: RESULT event(DuFreed(e_3,d_1,x)) && event(DuAlloc(e_3,d_1,y,cc)) && event(Settled(cc,p)) ==> x = y is false.
+table_expiry_resent_holders2_ue_order: RESULT not event(SettledLast(p)) is false.
+table_expiry_resent_holders2_ue_order: RESULT inj-event(Settled(cc,p)) ==> inj-event(Commanded(cc,p,e_3,u,d_1)) && inj-event(DuReleased(e_3,u,d_1,cc)) is false.
+table_expiry_resent_holders2_ue_order: RESULT (even event(Settled(cc,p)) ==> event(Commanded(cc,p,e_3,u,d_1)) && event(DuReleased(e_3,u,d_1,cc)) is false.)
+table_expiry_resent_holders2_ue_order: RESULT event(Settled(cc,p)) ==> event(Commanded(cc,p,e_3,u,d_1)) && event(DuReleased(e_3,u,d_1,cc)) is false.
+table_expiry_resent_holders2_ue_order: RESULT event(SettledOn(cc,p,g)) ==> cc = g is false.
+table_expiry_resent_holders3: no RESULT line
+du_drop_two_ctx_one_stream: RESULT not event(Settled(C1[],P1[])) is false.
+du_drop_two_ctx_one_stream: RESULT not event(Settled(C2[],P2[])) is false.
+du_drop_two_ctx_one_stream: RESULT inj-event(Settled(cc,p)) ==> inj-event(Commanded(cc,p,e,cu,du)) && inj-event(DuReleased(e,cu,du,cc)) is false.
+du_drop_two_ctx_one_stream: RESULT (even event(Settled(cc,p)) ==> event(Commanded(cc,p,e,cu,du)) && event(DuReleased(e,cu,du,cc)) is false.)
+du_drop_two_ctx_one_stream: RESULT event(Settled(cc,p)) ==> event(Commanded(cc,p,e,cu,du)) && event(DuReleased(e,cu,du,cc)) is false.
+du_drop_two_ctx_one_stream: RESULT event(SettledOn(cc,p,g)) ==> cc = g is true.
+du_drop_two_ctx_one_stream: RESULT not (event(DuAlloc(du1[])) && event(Settled(C2[],P2[]))) is false.
+du_drop_two_ctx_one_stream: RESULT not (event(DuDropped(e,u,d,cc)) && event(Settled(cc,p))) is false.
+du_drop_two_ctx_one_stream: RESULT not event(DuEcho(e,u,d,g)) is false.
+du_drop_two_ctx_one_stream: RESULT inj-event(Settled(cc,p)) ==> inj-event(Commanded(cc,p,e,cu,du)) && inj-event(DuGone(e,cu,du,cc)) is true.
+du_drop_two_ctx_one_stream: RESULT event(Settled(cc,p)) ==> event(Commanded(cc,p,e,cu,du)) && event(DuGone(e,cu,du,cc)) is true.
+du_drop_two_ctx_one_stream: RESULT event(DuRemoved(gc,g)) ==> gc = g is true.
+du_drop_two_ctx_one_stream: RESULT event(DuEcho(e,u,d,g)) ==> event(DuGone(e,u,d,g)) is true.
+du_drop_two_ctx_per_ue_stream: RESULT not event(Settled(C1[],P1[])) is false.
+du_drop_two_ctx_per_ue_stream: RESULT not event(Settled(C2[],P2[])) is false.
+du_drop_two_ctx_per_ue_stream: RESULT inj-event(Settled(cc,p)) ==> inj-event(Commanded(cc,p,e,cu,du)) && inj-event(DuReleased(e,cu,du,cc)) is false.
+du_drop_two_ctx_per_ue_stream: RESULT (even event(Settled(cc,p)) ==> event(Commanded(cc,p,e,cu,du)) && event(DuReleased(e,cu,du,cc)) is false.)
+du_drop_two_ctx_per_ue_stream: RESULT event(Settled(cc,p)) ==> event(Commanded(cc,p,e,cu,du)) && event(DuReleased(e,cu,du,cc)) is false.
+du_drop_two_ctx_per_ue_stream: RESULT event(SettledOn(cc,p,g)) ==> cc = g is false.
+du_drop_two_ctx_per_ue_stream: RESULT not (event(DuAlloc(du1[])) && event(Settled(C2[],P2[]))) is false.
+du_drop_two_ctx_per_ue_stream: RESULT not (event(DuDropped(e,u,d,cc)) && event(Settled(cc,p))) is false.
+du_drop_two_ctx_per_ue_stream: RESULT not event(DuEcho(e,u,d,g)) is false.
+du_drop_two_ctx_per_ue_stream: RESULT inj-event(Settled(cc,p)) ==> inj-event(Commanded(cc,p,e,cu,du)) && inj-event(DuGone(e,cu,du,cc)) is true.
+du_drop_two_ctx_per_ue_stream: RESULT event(Settled(cc,p)) ==> event(Commanded(cc,p,e,cu,du)) && event(DuGone(e,cu,du,cc)) is true.
+du_drop_two_ctx_per_ue_stream: RESULT event(DuRemoved(gc,g)) ==> gc = g is false.
+du_drop_two_ctx_per_ue_stream: RESULT event(DuEcho(e,u,d,g)) ==> event(DuGone(e,u,d,g)) is true.
+du_drop_two_ctx_fresh_cu_id_per_ue_stream: RESULT not event(Settled(C1[],P1[])) is false.
+du_drop_two_ctx_fresh_cu_id_per_ue_stream: RESULT not event(Settled(C2[],P2[])) is false.
+du_drop_two_ctx_fresh_cu_id_per_ue_stream: RESULT inj-event(Settled(cc,p)) ==> inj-event(Commanded(cc,p,e,cu,du)) && inj-event(DuReleased(e,cu,du,cc)) is false.
+du_drop_two_ctx_fresh_cu_id_per_ue_stream: RESULT (even event(Settled(cc,p)) ==> event(Commanded(cc,p,e,cu,du)) && event(DuReleased(e,cu,du,cc)) is false.)
+du_drop_two_ctx_fresh_cu_id_per_ue_stream: RESULT event(Settled(cc,p)) ==> event(Commanded(cc,p,e,cu,du)) && event(DuReleased(e,cu,du,cc)) is false.
+du_drop_two_ctx_fresh_cu_id_per_ue_stream: RESULT event(SettledOn(cc,p,g)) ==> cc = g is true.
+du_drop_two_ctx_fresh_cu_id_per_ue_stream: RESULT not (event(DuAlloc(du1[])) && event(Settled(C2[],P2[]))) is false.
+du_drop_two_ctx_fresh_cu_id_per_ue_stream: RESULT not (event(DuDropped(e,u,d,cc)) && event(Settled(cc,p))) is false.
+du_drop_two_ctx_fresh_cu_id_per_ue_stream: RESULT not event(DuEcho(e,u,d,g)) is false.
+du_drop_two_ctx_fresh_cu_id_per_ue_stream: RESULT inj-event(Settled(cc,p)) ==> inj-event(Commanded(cc,p,e,cu,du)) && inj-event(DuGone(e,cu,du,cc)) is true.
+du_drop_two_ctx_fresh_cu_id_per_ue_stream: RESULT event(Settled(cc,p)) ==> event(Commanded(cc,p,e,cu,du)) && event(DuGone(e,cu,du,cc)) is true.
+du_drop_two_ctx_fresh_cu_id_per_ue_stream: RESULT event(DuRemoved(gc,g)) ==> gc = g is true.
+du_drop_two_ctx_fresh_cu_id_per_ue_stream: RESULT event(DuEcho(e,u,d,g)) ==> event(DuGone(e,u,d,g)) is true.
+du_drop_two_ctx_cu_id_after_complete_per_ue_stream: RESULT not event(Settled(C1[],P1[])) is false.
+du_drop_two_ctx_cu_id_after_complete_per_ue_stream: RESULT not event(Settled(C2[],P2[])) is false.
+du_drop_two_ctx_cu_id_after_complete_per_ue_stream: RESULT inj-event(Settled(cc,p)) ==> inj-event(Commanded(cc,p,e,cu,du)) && inj-event(DuReleased(e,cu,du,cc)) is false.
+du_drop_two_ctx_cu_id_after_complete_per_ue_stream: RESULT (even event(Settled(cc,p)) ==> event(Commanded(cc,p,e,cu,du)) && event(DuReleased(e,cu,du,cc)) is false.)
+du_drop_two_ctx_cu_id_after_complete_per_ue_stream: RESULT event(Settled(cc,p)) ==> event(Commanded(cc,p,e,cu,du)) && event(DuReleased(e,cu,du,cc)) is false.
+du_drop_two_ctx_cu_id_after_complete_per_ue_stream: RESULT event(SettledOn(cc,p,g)) ==> cc = g is true.
+du_drop_two_ctx_cu_id_after_complete_per_ue_stream: RESULT not (event(DuAlloc(du1[])) && event(Settled(C2[],P2[]))) is false.
+du_drop_two_ctx_cu_id_after_complete_per_ue_stream: RESULT not (event(DuDropped(e,u,d,cc)) && event(Settled(cc,p))) is false.
+du_drop_two_ctx_cu_id_after_complete_per_ue_stream: RESULT not event(DuEcho(e,u,d,g)) is false.
+du_drop_two_ctx_cu_id_after_complete_per_ue_stream: RESULT inj-event(Settled(cc,p)) ==> inj-event(Commanded(cc,p,e,cu,du)) && inj-event(DuGone(e,cu,du,cc)) is true.
+du_drop_two_ctx_cu_id_after_complete_per_ue_stream: RESULT event(Settled(cc,p)) ==> event(Commanded(cc,p,e,cu,du)) && event(DuGone(e,cu,du,cc)) is true.
+du_drop_two_ctx_cu_id_after_complete_per_ue_stream: RESULT event(DuRemoved(gc,g)) ==> gc = g is true.
+du_drop_two_ctx_cu_id_after_complete_per_ue_stream: RESULT event(DuEcho(e,u,d,g)) ==> event(DuGone(e,u,d,g)) is true.
+du_drop_holders3: RESULT not event(Settled(cc,p)) is false.
+du_drop_holders3: RESULT event(DuFreed(e_3,d_1,x)) && event(DuAlloc(e_3,d_1,y,cc)) && event(Settled(cc,p)) ==> x = y is false.
+du_drop_holders3: RESULT not event(SettledLast(p)) is false.
+du_drop_holders3: RESULT not (event(DuDropped(e_3,u,d_1,cc)) && event(Settled(cc,p))) is false.
+du_drop_holders3: RESULT not event(DuEcho(e_3,u,d_1,g)) is false.
+du_drop_holders3: RESULT inj-event(Settled(cc,p)) ==> inj-event(Commanded(cc,p,e_3,u,d_1)) && inj-event(DuReleased(e_3,u,d_1,cc)) is false.
+du_drop_holders3: RESULT (even event(Settled(cc,p)) ==> event(Commanded(cc,p,e_3,u,d_1)) && event(DuReleased(e_3,u,d_1,cc)) is false.)
+du_drop_holders3: RESULT event(Settled(cc,p)) ==> event(Commanded(cc,p,e_3,u,d_1)) && event(DuReleased(e_3,u,d_1,cc)) is false.
+du_drop_holders3: RESULT inj-event(Settled(cc,p)) ==> inj-event(Commanded(cc,p,e_3,u,d_1)) && inj-event(DuGone(e_3,u,d_1,cc)) is true.
+du_drop_holders3: RESULT event(Settled(cc,p)) ==> event(Commanded(cc,p,e_3,u,d_1)) && event(DuGone(e_3,u,d_1,cc)) is true.
+du_drop_holders3: RESULT event(SettledOn(cc,p,g)) ==> cc = g is true.
+du_drop_holders3: RESULT event(DuRemoved(gc,g)) ==> gc = g is true.
+du_drop_holders3: RESULT event(DuEcho(e_3,u,d_1,g)) ==> event(DuGone(e_3,u,d_1,g)) is true.
+ctrl_du_drop_no_cu_id_check_two_ctx_fresh_cu_id_per_ue_stream: RESULT not event(Settled(C1[],P1[])) is false.
+ctrl_du_drop_no_cu_id_check_two_ctx_fresh_cu_id_per_ue_stream: RESULT not event(Settled(C2[],P2[])) is false.
+ctrl_du_drop_no_cu_id_check_two_ctx_fresh_cu_id_per_ue_stream: RESULT inj-event(Settled(cc,p)) ==> inj-event(Commanded(cc,p,e,cu,du)) && inj-event(DuReleased(e,cu,du,cc)) is false.
+ctrl_du_drop_no_cu_id_check_two_ctx_fresh_cu_id_per_ue_stream: RESULT (even event(Settled(cc,p)) ==> event(Commanded(cc,p,e,cu,du)) && event(DuReleased(e,cu,du,cc)) is false.)
+ctrl_du_drop_no_cu_id_check_two_ctx_fresh_cu_id_per_ue_stream: RESULT event(Settled(cc,p)) ==> event(Commanded(cc,p,e,cu,du)) && event(DuReleased(e,cu,du,cc)) is false.
+ctrl_du_drop_no_cu_id_check_two_ctx_fresh_cu_id_per_ue_stream: RESULT event(SettledOn(cc,p,g)) ==> cc = g is false.
+ctrl_du_drop_no_cu_id_check_two_ctx_fresh_cu_id_per_ue_stream: RESULT not (event(DuAlloc(du1[])) && event(Settled(C2[],P2[]))) is false.
+ctrl_du_drop_no_cu_id_check_two_ctx_fresh_cu_id_per_ue_stream: RESULT not (event(DuDropped(e,u,d,cc)) && event(Settled(cc,p))) is false.
+ctrl_du_drop_no_cu_id_check_two_ctx_fresh_cu_id_per_ue_stream: RESULT not event(DuEcho(e,u,d,g)) is false.
+ctrl_du_drop_no_cu_id_check_two_ctx_fresh_cu_id_per_ue_stream: RESULT inj-event(Settled(cc,p)) ==> inj-event(Commanded(cc,p,e,cu,du)) && inj-event(DuGone(e,cu,du,cc)) is true.
+ctrl_du_drop_no_cu_id_check_two_ctx_fresh_cu_id_per_ue_stream: RESULT event(Settled(cc,p)) ==> event(Commanded(cc,p,e,cu,du)) && event(DuGone(e,cu,du,cc)) is true.
+ctrl_du_drop_no_cu_id_check_two_ctx_fresh_cu_id_per_ue_stream: RESULT event(DuRemoved(gc,g)) ==> gc = g is false.
+ctrl_du_drop_no_cu_id_check_two_ctx_fresh_cu_id_per_ue_stream: RESULT event(DuEcho(e,u,d,g)) ==> event(DuGone(e,u,d,g)) is true.
+ctrl_du_drop_no_cu_id_check_holders3: RESULT not event(Settled(cc,p)) is false.
+ctrl_du_drop_no_cu_id_check_holders3: RESULT event(DuFreed(e_3,d_1,x)) && event(DuAlloc(e_3,d_1,y,cc)) && event(Settled(cc,p)) ==> x = y is false.
+ctrl_du_drop_no_cu_id_check_holders3: RESULT not event(SettledLast(p)) is false.
+ctrl_du_drop_no_cu_id_check_holders3: RESULT not (event(DuDropped(e_3,u,d_1,cc)) && event(Settled(cc,p))) is false.
+ctrl_du_drop_no_cu_id_check_holders3: RESULT not event(DuEcho(e_3,u,d_1,g)) is false.
+ctrl_du_drop_no_cu_id_check_holders3: RESULT inj-event(Settled(cc,p)) ==> inj-event(Commanded(cc,p,e_3,u,d_1)) && inj-event(DuReleased(e_3,u,d_1,cc)) is false.
+ctrl_du_drop_no_cu_id_check_holders3: RESULT (even event(Settled(cc,p)) ==> event(Commanded(cc,p,e_3,u,d_1)) && event(DuReleased(e_3,u,d_1,cc)) is false.)
+ctrl_du_drop_no_cu_id_check_holders3: RESULT event(Settled(cc,p)) ==> event(Commanded(cc,p,e_3,u,d_1)) && event(DuReleased(e_3,u,d_1,cc)) is false.
+ctrl_du_drop_no_cu_id_check_holders3: RESULT inj-event(Settled(cc,p)) ==> inj-event(Commanded(cc,p,e_3,u,d_1)) && inj-event(DuGone(e_3,u,d_1,cc)) is true.
+ctrl_du_drop_no_cu_id_check_holders3: RESULT event(Settled(cc,p)) ==> event(Commanded(cc,p,e_3,u,d_1)) && event(DuGone(e_3,u,d_1,cc)) is true.
+ctrl_du_drop_no_cu_id_check_holders3: RESULT event(SettledOn(cc,p,g)) ==> cc = g is false.
+ctrl_du_drop_no_cu_id_check_holders3: RESULT event(DuRemoved(gc,g)) ==> gc = g is false.
+ctrl_du_drop_no_cu_id_check_holders3: RESULT event(DuEcho(e_3,u,d_1,g)) ==> event(DuGone(e_3,u,d_1,g)) is true.
+ctrl_du_drop_no_held_check_holders3: RESULT not event(Settled(cc,p)) is false.
+ctrl_du_drop_no_held_check_holders3: RESULT event(DuFreed(e_3,d_1,x)) && event(DuAlloc(e_3,d_1,y,cc)) && event(Settled(cc,p)) ==> x = y is false.
+ctrl_du_drop_no_held_check_holders3: RESULT not event(SettledLast(p)) is false.
+ctrl_du_drop_no_held_check_holders3: RESULT not (event(DuDropped(e_3,u,d_1,cc)) && event(Settled(cc,p))) is false.
+ctrl_du_drop_no_held_check_holders3: RESULT not event(DuEcho(e_3,u,d_1,g)) is false.
+ctrl_du_drop_no_held_check_holders3: RESULT inj-event(Settled(cc,p)) ==> inj-event(Commanded(cc,p,e_3,u,d_1)) && inj-event(DuReleased(e_3,u,d_1,cc)) is false.
+ctrl_du_drop_no_held_check_holders3: RESULT (even event(Settled(cc,p)) ==> event(Commanded(cc,p,e_3,u,d_1)) && event(DuReleased(e_3,u,d_1,cc)) is false.)
+ctrl_du_drop_no_held_check_holders3: RESULT event(Settled(cc,p)) ==> event(Commanded(cc,p,e_3,u,d_1)) && event(DuReleased(e_3,u,d_1,cc)) is false.
+ctrl_du_drop_no_held_check_holders3: RESULT inj-event(Settled(cc,p)) ==> inj-event(Commanded(cc,p,e_3,u,d_1)) && inj-event(DuGone(e_3,u,d_1,cc)) is false.
+ctrl_du_drop_no_held_check_holders3: RESULT (even event(Settled(cc,p)) ==> event(Commanded(cc,p,e_3,u,d_1)) && event(DuGone(e_3,u,d_1,cc)) is false.)
+ctrl_du_drop_no_held_check_holders3: RESULT event(Settled(cc,p)) ==> event(Commanded(cc,p,e_3,u,d_1)) && event(DuGone(e_3,u,d_1,cc)) is false.
+ctrl_du_drop_no_held_check_holders3: RESULT event(SettledOn(cc,p,g)) ==> cc = g is true.
+ctrl_du_drop_no_held_check_holders3: RESULT event(DuRemoved(gc,g)) ==> gc = g is true.
+ctrl_du_drop_no_held_check_holders3: RESULT event(DuEcho(e_3,u,d_1,g)) ==> event(DuGone(e_3,u,d_1,g)) is false.

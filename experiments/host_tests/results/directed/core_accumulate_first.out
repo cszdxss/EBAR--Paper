@@ -1,0 +1,100 @@
+CORE_BUILD core_accumulate_first EBAR_DL_MAX=32
+CORESCENARIO_BEGIN CORE-S10.K2 | K=2 C=2, isolation on; 32 refreshes fail and keep their holdings, then all late releases
+CORECHECK CORE-S10.K2 PASS ebar_dl_init(slot 450 ms, guard 10 ms, C=2, K, bg=0), as nr_ebar_dl_initialize()
+COREOBS CORE-S10.K2 target_refreshes=32
+COREOBS CORE-S10.K2 refreshes_tried=3
+COREOBS CORE-S10.K2 accumulated_failed_quarantined=2
+COREOBS CORE-S10.K2 stop_index=2
+COREOBS CORE-S10.K2 stop_stage=install
+COREOBS CORE-S10.K2 stop_code=5
+COREOBS CORE-S10.K2 stop_code_name=DL_CAPACITY
+COREOBS CORE-S10.K2 holders_after_accumulation=2
+COREOBS CORE-S10.K2 account_after_accumulation=OPEN
+CORECHECK CORE-S10.K2 PASS account never stopped while the failures accumulated
+CORECHECK CORE-S10.K2 PASS every accumulated failure still holds (quarantined)
+CORECHECK CORE-S10.K2 PASS exactly K failures can accumulate (each quarantined holding is an unbounded claim)
+CORECHECK CORE-S10.K2 PASS the (K+1)-th refresh is refused at installation with DL_CAPACITY
+COREOBS CORE-S10.K2 settled=2
+COREOBS CORE-S10.K2 late_release_answers=2
+COREOBS CORE-S10.K2 records_retained=3
+COREOBS CORE-S10.K2 failed_records=2
+COREOBS CORE-S10.K2 records_by_phase=UNARMED:1,ARMED:0,RUNNING:0,DONE:0,FAILED:2
+COREOBS CORE-S10.K2 inflight_after_releases=0
+COREOBS CORE-S10.K2 account_after_releases=OPEN
+CORECHECK CORE-S10.K2 PASS each late release is booked (answer DL_BAD_TIME = late) and settles its own holding; the task stays FAILED
+CORECHECK CORE-S10.K2 PASS physical occupancy and claims are zero after the releases
+CORECHECK CORE-S10.K2 PASS account OPEN after the releases
+COREOBS CORE-S10.K2 new_registration_code=0
+COREOBS CORE-S10.K2 new_registration_code_name=DL_OK
+CORECHECK CORE-S10.K2 PASS record table has room (3 of 32 used: 2 FAILED + 1 UNARMED): a new activation can still register
+COREOBS CORE-S10.K2 ordinary_book_code=0
+CORECHECK CORE-S10.K2 PASS an unrelated ordinary booking is admitted
+COREOBS CORE-S10.K2 ordinary_release_code=0
+CORECHECK CORE-S10.K2 PASS and it is retired by its own release; account OPEN
+CORESCENARIO_END CORE-S10.K2 checks=11 failures=0
+CORESCENARIO_BEGIN CORE-S10.K31 | K=31 C=2, isolation on; 32 refreshes fail and keep their holdings, then all late releases
+CORECHECK CORE-S10.K31 PASS ebar_dl_init(slot 450 ms, guard 10 ms, C=2, K, bg=0), as nr_ebar_dl_initialize()
+COREOBS CORE-S10.K31 target_refreshes=32
+COREOBS CORE-S10.K31 refreshes_tried=32
+COREOBS CORE-S10.K31 accumulated_failed_quarantined=31
+COREOBS CORE-S10.K31 stop_index=31
+COREOBS CORE-S10.K31 stop_stage=install
+COREOBS CORE-S10.K31 stop_code=5
+COREOBS CORE-S10.K31 stop_code_name=DL_CAPACITY
+COREOBS CORE-S10.K31 holders_after_accumulation=31
+COREOBS CORE-S10.K31 account_after_accumulation=OPEN
+CORECHECK CORE-S10.K31 PASS account never stopped while the failures accumulated
+CORECHECK CORE-S10.K31 PASS every accumulated failure still holds (quarantined)
+CORECHECK CORE-S10.K31 PASS exactly K failures can accumulate (each quarantined holding is an unbounded claim)
+CORECHECK CORE-S10.K31 PASS the (K+1)-th refresh is refused at installation with DL_CAPACITY
+COREOBS CORE-S10.K31 settled=31
+COREOBS CORE-S10.K31 late_release_answers=31
+COREOBS CORE-S10.K31 records_retained=32
+COREOBS CORE-S10.K31 failed_records=31
+COREOBS CORE-S10.K31 records_by_phase=UNARMED:1,ARMED:0,RUNNING:0,DONE:0,FAILED:31
+COREOBS CORE-S10.K31 inflight_after_releases=0
+COREOBS CORE-S10.K31 account_after_releases=OPEN
+CORECHECK CORE-S10.K31 PASS each late release is booked (answer DL_BAD_TIME = late) and settles its own holding; the task stays FAILED
+CORECHECK CORE-S10.K31 PASS physical occupancy and claims are zero after the releases
+CORECHECK CORE-S10.K31 PASS account OPEN after the releases
+COREOBS CORE-S10.K31 new_registration_code=5
+COREOBS CORE-S10.K31 new_registration_code_name=DL_CAPACITY
+CORECHECK CORE-S10.K31 PASS record table full (31 FAILED + 1 UNARMED: the registered refresh whose installation was refused): a new activation is refused at registration with DL_CAPACITY
+COREOBS CORE-S10.K31 ordinary_book_code=0
+CORECHECK CORE-S10.K31 PASS an unrelated ordinary booking is admitted
+COREOBS CORE-S10.K31 ordinary_release_code=0
+CORECHECK CORE-S10.K31 PASS and it is retired by its own release; account OPEN
+CORESCENARIO_END CORE-S10.K31 checks=11 failures=0
+CORESCENARIO_BEGIN CORE-S10.K32 | K=32 C=2, isolation on; 32 refreshes fail and keep their holdings, then all late releases
+CORECHECK CORE-S10.K32 PASS ebar_dl_init(slot 450 ms, guard 10 ms, C=2, K, bg=0), as nr_ebar_dl_initialize()
+COREOBS CORE-S10.K32 target_refreshes=32
+COREOBS CORE-S10.K32 refreshes_tried=32
+COREOBS CORE-S10.K32 accumulated_failed_quarantined=32
+COREOBS CORE-S10.K32 stop_index=-1
+COREOBS CORE-S10.K32 stop_stage=none
+COREOBS CORE-S10.K32 stop_code=0
+COREOBS CORE-S10.K32 stop_code_name=DL_OK
+COREOBS CORE-S10.K32 holders_after_accumulation=32
+COREOBS CORE-S10.K32 account_after_accumulation=OPEN
+CORECHECK CORE-S10.K32 PASS account never stopped while the failures accumulated
+CORECHECK CORE-S10.K32 PASS every accumulated failure still holds (quarantined)
+CORECHECK CORE-S10.K32 PASS K >= refreshes: all refreshes installed, executed and failed while the earlier failures held
+COREOBS CORE-S10.K32 settled=32
+COREOBS CORE-S10.K32 late_release_answers=32
+COREOBS CORE-S10.K32 records_retained=32
+COREOBS CORE-S10.K32 failed_records=32
+COREOBS CORE-S10.K32 records_by_phase=UNARMED:0,ARMED:0,RUNNING:0,DONE:0,FAILED:32
+COREOBS CORE-S10.K32 inflight_after_releases=0
+COREOBS CORE-S10.K32 account_after_releases=OPEN
+CORECHECK CORE-S10.K32 PASS each late release is booked (answer DL_BAD_TIME = late) and settles its own holding; the task stays FAILED
+CORECHECK CORE-S10.K32 PASS physical occupancy and claims are zero after the releases
+CORECHECK CORE-S10.K32 PASS account OPEN after the releases
+COREOBS CORE-S10.K32 new_registration_code=5
+COREOBS CORE-S10.K32 new_registration_code_name=DL_CAPACITY
+CORECHECK CORE-S10.K32 PASS record table full (32 FAILED): a new activation is refused at registration with DL_CAPACITY
+COREOBS CORE-S10.K32 ordinary_book_code=0
+CORECHECK CORE-S10.K32 PASS an unrelated ordinary booking is admitted
+COREOBS CORE-S10.K32 ordinary_release_code=0
+CORECHECK CORE-S10.K32 PASS and it is retired by its own release; account OPEN
+CORESCENARIO_END CORE-S10.K32 checks=10 failures=0
+CORE_SUMMARY scenarios=3 checks=32 failures=0

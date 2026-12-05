@@ -1,0 +1,85 @@
+entry_two_du exit=0 wall=1.4s
+entry_two_du: RESULT not event(Settled(C1[],P1[])) is false.
+entry_two_du: RESULT not event(Settled(C2[],P2[])) is false.
+entry_two_du: RESULT inj-event(Settled(cc,p)) ==> inj-event(Commanded(cc,p,e,cu,du)) && inj-event(DuReleased(e,cu,du,cc)) is true.
+entry_two_du: RESULT event(Settled(cc,p)) ==> event(Commanded(cc,p,e,cu,du)) && event(DuReleased(e,cu,du,cc)) is true.
+entry_two_du: RESULT event(SettledOn(cc,p,g)) ==> cc = g is true.
+entry_two_du: RESULT not (event(DuAlloc(du1[])) && event(Settled(C2[],P2[]))) is false.
+entry_same_du exit=0 wall=1.4s
+entry_same_du: RESULT not event(Settled(C1[],P1[])) is false.
+entry_same_du: RESULT not event(Settled(C2[],P2[])) is false.
+entry_same_du: RESULT inj-event(Settled(cc,p)) ==> inj-event(Commanded(cc,p,e,cu,du)) && inj-event(DuReleased(e,cu,du,cc)) is true.
+entry_same_du: RESULT event(Settled(cc,p)) ==> event(Commanded(cc,p,e,cu,du)) && event(DuReleased(e,cu,du,cc)) is true.
+entry_same_du: RESULT event(SettledOn(cc,p,g)) ==> cc = g is true.
+entry_same_du: RESULT not (event(DuAlloc(du1[])) && event(Settled(C2[],P2[]))) is false.
+entry_same_du_per_ue_stream exit=0 wall=4.2s
+entry_same_du_per_ue_stream: RESULT not event(Settled(C1[],P1[])) is false.
+entry_same_du_per_ue_stream: RESULT not event(Settled(C2[],P2[])) is false.
+entry_same_du_per_ue_stream: RESULT inj-event(Settled(cc,p)) ==> inj-event(Commanded(cc,p,e,cu,du)) && inj-event(DuReleased(e,cu,du,cc)) is false.
+entry_same_du_per_ue_stream: RESULT (even event(Settled(cc,p)) ==> event(Commanded(cc,p,e,cu,du)) && event(DuReleased(e,cu,du,cc)) is false.)
+entry_same_du_per_ue_stream: RESULT event(Settled(cc,p)) ==> event(Commanded(cc,p,e,cu,du)) && event(DuReleased(e,cu,du,cc)) is false.
+entry_same_du_per_ue_stream: RESULT event(SettledOn(cc,p,g)) ==> cc = g is false.
+entry_same_du_per_ue_stream: RESULT not (event(DuAlloc(du1[])) && event(Settled(C2[],P2[]))) is false.
+entry_oldest_first_same_du_per_ue_stream exit=0 wall=4.2s
+entry_oldest_first_same_du_per_ue_stream: RESULT not event(Settled(C1[],P1[])) is false.
+entry_oldest_first_same_du_per_ue_stream: RESULT not event(Settled(C2[],P2[])) is false.
+entry_oldest_first_same_du_per_ue_stream: RESULT inj-event(Settled(cc,p)) ==> inj-event(Commanded(cc,p,e,cu,du)) && inj-event(DuReleased(e,cu,du,cc)) is true.
+entry_oldest_first_same_du_per_ue_stream: RESULT event(Settled(cc,p)) ==> event(Commanded(cc,p,e,cu,du)) && event(DuReleased(e,cu,du,cc)) is true.
+entry_oldest_first_same_du_per_ue_stream: RESULT event(SettledOn(cc,p,g)) ==> cc = g is false.
+entry_oldest_first_same_du_per_ue_stream: RESULT not (event(DuAlloc(du1[])) && event(Settled(C2[],P2[]))) is false.
+ids_only_two_du exit=0 wall=3.8s
+ids_only_two_du: RESULT not event(Settled(C1[],P1[])) is false.
+ids_only_two_du: RESULT not event(Settled(C2[],P2[])) is false.
+ids_only_two_du: RESULT inj-event(Settled(cc,p)) ==> inj-event(Commanded(cc,p,e,cu,du)) && inj-event(DuReleased(e,cu,du,cc)) is false.
+ids_only_two_du: RESULT (even event(Settled(cc,p)) ==> event(Commanded(cc,p,e,cu,du)) && event(DuReleased(e,cu,du,cc)) is false.)
+ids_only_two_du: RESULT event(Settled(cc,p)) ==> event(Commanded(cc,p,e,cu,du)) && event(DuReleased(e,cu,du,cc)) is false.
+ids_only_two_du: RESULT event(SettledOn(cc,p,g)) ==> cc = g is false.
+ids_only_two_du: RESULT not (event(DuAlloc(du1[])) && event(Settled(C2[],P2[]))) is false.
+number_only_two_du exit=0 wall=1.0s
+number_only_two_du: RESULT not event(Settled(C1[],P1[])) is false.
+number_only_two_du: RESULT not event(Settled(C2[],P2[])) is false.
+number_only_two_du: RESULT inj-event(Settled(cc,p)) ==> inj-event(Commanded(cc,p,e,cu,du)) && inj-event(DuReleased(e,cu,du,cc)) is false.
+number_only_two_du: RESULT (even event(Settled(cc,p)) ==> event(Commanded(cc,p,e,cu,du)) && event(DuReleased(e,cu,du,cc)) is false.)
+number_only_two_du: RESULT event(Settled(cc,p)) ==> event(Commanded(cc,p,e,cu,du)) && event(DuReleased(e,cu,du,cc)) is false.
+number_only_two_du: RESULT event(SettledOn(cc,p,g)) ==> cc = g is false.
+number_only_two_du: RESULT not (event(DuAlloc(du1[])) && event(Settled(C2[],P2[]))) is false.
+ids_only_same_du exit=0 wall=1.8s
+ids_only_same_du: RESULT not event(Settled(C1[],P1[])) is false.
+ids_only_same_du: RESULT not event(Settled(C2[],P2[])) is false.
+ids_only_same_du: RESULT inj-event(Settled(cc,p)) ==> inj-event(Commanded(cc,p,e,cu,du)) && inj-event(DuReleased(e,cu,du,cc)) is true.
+ids_only_same_du: RESULT event(Settled(cc,p)) ==> event(Commanded(cc,p,e,cu,du)) && event(DuReleased(e,cu,du,cc)) is true.
+ids_only_same_du: RESULT event(SettledOn(cc,p,g)) ==> cc = g is true.
+ids_only_same_du: RESULT not (event(DuAlloc(du1[])) && event(Settled(C2[],P2[]))) is false.
+entry_same_du_no_replay_protection exit=0 wall=455.4s
+entry_same_du_no_replay_protection: RESULT not event(Settled(C1[],P1[])) is false.
+entry_same_du_no_replay_protection: RESULT not event(Settled(C2[],P2[])) is false.
+entry_same_du_no_replay_protection: RESULT inj-event(Settled(cc,p)) ==> inj-event(Commanded(cc,p,e,cu,du)) && inj-event(DuReleased(e,cu,du,cc)) is false.
+entry_same_du_no_replay_protection: RESULT (even event(Settled(cc,p)) ==> event(Commanded(cc,p,e,cu,du)) && event(DuReleased(e,cu,du,cc)) is false.)
+entry_same_du_no_replay_protection: RESULT event(Settled(cc,p)) ==> event(Commanded(cc,p,e,cu,du)) && event(DuReleased(e,cu,du,cc)) is false.
+entry_same_du_no_replay_protection: RESULT event(SettledOn(cc,p,g)) ==> cc = g is false.
+entry_same_du_no_replay_protection: RESULT not (event(DuAlloc(du1[])) && event(Settled(C2[],P2[]))) is false.
+entry_same_du_release_request exit=0 wall=482.3s
+entry_same_du_release_request: RESULT not event(Settled(C1[],P1[])) is false.
+entry_same_du_release_request: RESULT not event(Settled(C2[],P2[])) is false.
+entry_same_du_release_request: RESULT inj-event(Settled(cc,p)) ==> inj-event(Commanded(cc,p,e,cu,du)) && inj-event(DuReleased(e,cu,du,cc)) is true.
+entry_same_du_release_request: RESULT event(Settled(cc,p)) ==> event(Commanded(cc,p,e,cu,du)) && event(DuReleased(e,cu,du,cc)) is true.
+entry_same_du_release_request: RESULT event(SettledOn(cc,p,g)) ==> cc = g is true.
+entry_same_du_release_request: RESULT not (event(DuAlloc(du1[])) && event(Settled(C2[],P2[]))) is false.
+entry_same_du_release_request: RESULT not event(CuReleaseOnRequest(cc)) is false.
+entry_same_du_release_request: RESULT event(CuReleaseOnRequest(cc)) ==> event(DuRequested(e,cu,du,cc)) is true.
+entry_same_du_release_request_assoc_only exit=0 wall=170.2s
+entry_same_du_release_request_assoc_only: RESULT not event(Settled(C1[],P1[])) is false.
+entry_same_du_release_request_assoc_only: RESULT not event(Settled(C2[],P2[])) is false.
+entry_same_du_release_request_assoc_only: RESULT inj-event(Settled(cc,p)) ==> inj-event(Commanded(cc,p,e,cu,du)) && inj-event(DuReleased(e,cu,du,cc)) is true.
+entry_same_du_release_request_assoc_only: RESULT event(Settled(cc,p)) ==> event(Commanded(cc,p,e,cu,du)) && event(DuReleased(e,cu,du,cc)) is true.
+entry_same_du_release_request_assoc_only: RESULT event(SettledOn(cc,p,g)) ==> cc = g is true.
+entry_same_du_release_request_assoc_only: RESULT not (event(DuAlloc(du1[])) && event(Settled(C2[],P2[]))) is false.
+entry_same_du_release_request_assoc_only: RESULT not event(CuReleaseOnRequest(cc)) is false.
+entry_same_du_release_request_assoc_only: RESULT event(CuReleaseOnRequest(cc)) ==> event(DuRequested(e,cu,du,cc)) is false.
+reset_ack exit=0 wall=0.1s
+reset_ack: RESULT not event(SettledOnReset(C1[],P1[])) is false.
+reset_ack: RESULT inj-event(Settled(cc,p)) ==> inj-event(DuReleased(e,cu,du,cc)) is true.
+settle_at_f1_setup exit=0 wall=0.1s
+settle_at_f1_setup: RESULT not event(SettledOnReset(C1[],P1[])) is false.
+settle_at_f1_setup: RESULT inj-event(Settled(cc,p)) ==> inj-event(DuReleased(e,cu,du,cc)) is false.
+settle_at_f1_setup: RESULT (even event(Settled(cc,p)) ==> event(DuReleased(e,cu,du,cc)) is false.)

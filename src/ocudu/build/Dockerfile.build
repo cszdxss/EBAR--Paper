@@ -1,0 +1,20 @@
+# build/run image for OCUDU (CU, DU) and OAI nrUE with ZMQ radio.
+# Build context: ${EBAR_S2_ROOT}/src
+FROM ubuntu:24.04
+ENV DEBIAN_FRONTEND=noninteractive TZ=Etc/UTC
+RUN apt-get update && apt-get install -y --no-install-recommends \
+      cmake make gcc g++ pkg-config ninja-build build-essential ccache git ca-certificates \
+      libfftw3-dev libmbedtls-dev libsctp-dev libyaml-cpp-dev libgtest-dev libzmq3-dev \
+      python3 python3-dev python3-pip python3-zmq python3-numpy python3-yaml \
+      iproute2 iputils-ping iperf3 tcpdump net-tools procps psmisc xxd sudo lksctp-tools \
+      libpcre2-dev bison flex m4 libzstd-dev wget flatbuffers-compiler libflatbuffers-dev libnanomsg-dev \
+    && rm -rf /var/lib/apt/lists/*
+WORKDIR /oai-ran/cmake_targets/tools
+COPY oai/cmake_targets/tools/build_helper ./
+COPY oai/cmake_targets/tools/uhd-4.5plus-tdd-patch.diff ./
+WORKDIR /oai-ran/cmake_targets
+COPY oai/cmake_targets/build_oai .
+WORKDIR /oai-ran
+COPY oai/oaienv .
+RUN cd cmake_targets && mkdir -p log && ./build_oai -I 2>&1 | tail -40
+WORKDIR /

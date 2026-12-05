@@ -1,0 +1,132 @@
+{
+ "scenario": "S2_EC",
+ "tag": "S2_EC_x01_20261116T062733Z",
+ "status": "OK",
+ "stack": {
+  "ocudu": {
+   "version": "26.10.0",
+   "patch": "22 files changed, 166 insertions(+), 40 deletions(-)"
+  },
+  "ue": {
+   "project": "OpenAirInterface nrUE",
+   "version": "2026.w45-58",
+   "patch": "5 files changed, 63 insertions(+), 31 deletions(-)"
+  },
+  "open5gs": {
+   "version": "v2.7.6"
+  }
+ },
+ "switch": 1,
+ "steps": [
+  {
+   "t": 1794810453.684,
+   "t_after_attach_s": -47.687,
+   "step": "up"
+  },
+  {
+   "t": 1794810501.371,
+   "t_after_attach_s": 0.0,
+   "step": "attached"
+  },
+  {
+   "t": 1794810501.373,
+   "t_after_attach_s": 0.002,
+   "step": "sleep 3"
+  },
+  {
+   "t": 1794810504.377,
+   "t_after_attach_s": 3.006,
+   "step": "gain -12,-30,-12"
+  },
+  {
+   "t": 1794810504.612,
+   "t_after_attach_s": 3.241,
+   "step": "sleep 5"
+  },
+  {
+   "t": 1794810509.616,
+   "t_after_attach_s": 8.245,
+   "step": "controller started due=30s after arming"
+  },
+  {
+   "t": 1794810509.621,
+   "t_after_attach_s": 8.25,
+   "step": "xn-ho from gNB-X pci=3 rnti=0x4601 target=1"
+  },
+  {
+   "t": 1794810509.629,
+   "t_after_attach_s": 8.258,
+   "step": "sleep 10"
+  },
+  {
+   "t": 1794810519.633,
+   "t_after_attach_s": 18.262,
+   "step": "gain -12,-12,-80"
+  },
+  {
+   "t": 1794810519.823,
+   "t_after_attach_s": 18.452,
+   "step": "sleep 5"
+  },
+  {
+   "t": 1794810524.868,
+   "t_after_attach_s": 23.497,
+   "step": "ho serving_pci=1 rnti=0x4602 target=2"
+  },
+  {
+   "t": 1794810524.876,
+   "t_after_attach_s": 23.505,
+   "step": "sleep 12"
+  },
+  {
+   "t": 1794810536.88,
+   "t_after_attach_s": 35.51,
+   "step": "steps done"
+  },
+  {
+   "t": 1794810539.711,
+   "t_after_attach_s": 38.341,
+   "step": "controller finished"
+  },
+  {
+   "t": 1794810539.713,
+   "t_after_attach_s": 38.342,
+   "step": "down"
+  }
+ ],
+ "outcome": {
+  "xn_arrival": true,
+  "path_switch_ack_ncc": 2,
+  "handover": true,
+  "cu_derivation": "vertical",
+  "cu_pci": 2,
+  "cu_ncc_before": 0,
+  "cu_ncc_after": 2,
+  "cu_key_id_before": "9e4ffed4",
+  "cu_key_id_after": "bba42d79",
+  "target_pci": 2,
+  "target_routine": "succeeded",
+  "target_routine_ms": 163,
+  "modification_response_ms": 163,
+  "source_release_complete_ms": 302,
+  "handover_cu_time": "2026-11-16T06:28:44.874913",
+  "ue_derivation": "vertical",
+  "ue_pci": 2,
+  "ue_ncc_before": 0,
+  "ue_ncc_after": 2,
+  "ue_key_id_before": "9e4ffed4",
+  "ue_key_id_after": "bba42d79",
+  "ho_random_accesses": 1,
+  "key_ids_equal": true,
+  "echo_replies": 1867,
+  "echo_gap_ho_ms": 428,
+  "echo_gap_max_ms": 428,
+  "controller_branch": "carried",
+  "controller_armed_at": 1794810509.8382065,
+  "controller_due_in_s": 30,
+  "controller_due_at": 1794810539.8382065,
+  "controller_decision_at": 1794810524.9777358,
+  "controller_decision_after_armed_s": 15.14,
+  "controller_done": true
+ }
+}

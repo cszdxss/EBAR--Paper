@@ -1,0 +1,151 @@
+diff --git a/openair2/RRC/NR/nr_ebar_deadline_oai.c b/openair2/RRC/NR/nr_ebar_deadline_oai.c
+index e61c6d1..ceec1b3 100644
+--- a/openair2/RRC/NR/nr_ebar_deadline_oai.c
++++ b/openair2/RRC/NR/nr_ebar_deadline_oai.c
+@@ -467,9 +467,6 @@ typedef struct {
+   ebar_dl_id relocation_ordinary;
+   uint64_t relocation_cell, relocation_epoch;
+   int32_t relocation_assoc;
+-  /* The UE re-established its RRC connection while this task was ARMED: the task is qualified again for the UE's new
+-   * DU context (reestablish_refresh()) before it may start or be carried.  Set by nr_ebar_dl_reestablished(). */
+-  bool reestablish_pending;
+   /* Carrier of the live opportunistic authorization.  Zero
+    * (EBAR_DL_RIDE_NONE) for every binding that prepare() builds, so an
+    * obligation that never rode cannot be rolled back. */
+@@ -1307,8 +1304,6 @@ void nr_ebar_dl_initialize(void)
+     LOG_I(NR_RRC,"EBAR_V8 DISPOSAL_POLICY enabled=%d scope=network_side_cuup\n",(int)g_v8_disposal); }
+   LOG_I(NR_RRC,"EBAR_DL event=TASK_ISOLATION_POLICY t_ns=%"PRIu64" enabled=%d unknown_release=infinite_claim validation=all_commitments failed_context=fenced recovery=none\n",
+         now_ns(),(int)cell.isolate_task_failure);
+-  /* An ARMED task is qualified again after an RRC re-establishment of its UE (reestablish_refresh()). */
+-  LOG_I(NR_RRC,"EBAR_DL event=REESTABLISH_POLICY t_ns=%"PRIu64" reestablishment=requalify\n",now_ns());
+   /* Switches of the Xn takeover and of the collection of failures before authorization. */
+   { const char *v=getenv("OAI_EBAR_XN_TAKEOVER"); g_b1 = v && !strcmp(v,"1");
+     const char *w=getenv("OAI_EBAR_ARMED_FAILURE_FREE"); g_b2 = w && !strcmp(w,"1");
+@@ -1466,7 +1461,7 @@ static bool room_movable(void *arg,const ebar_dl_cell *c,const ebar_dl_record *r
+   const size_t i=(size_t)(r-c->records);
+   if(c!=&cell || i>=cell.count)return false;
+   const binding *b=&binds[i];
+-  return id_equal(b->id,r->task.id) && b->local && !b->relocation_pending && !b->reestablish_pending;
++  return id_equal(b->id,r->task.id) && b->local && !b->relocation_pending;
+ }
+ /* The check at the commit instant, the same as for every other change of a planned start (the install command and
+  * the relocation advance): the time since the refused call is at most a guard; no re-planned record has its old or
+@@ -1583,7 +1578,6 @@ static void issue_route(gNB_RRC_INST *rrc,binding *b,bool opportunity,ebar_dl_ri
+     event("UE_BUSY",b,DL_BUSY);return;
+   }
+   if(b->relocation_pending) { event("RELOCATION_PENDING",b,DL_BUSY);return; }
+-  if(b->reestablish_pending) { event("REESTABLISH_PENDING",b,DL_BUSY);return; }
+   int32_t q_assoc,q_target;uint32_t q_du;uint64_t q_se,q_te,q_sc,q_tc;
+   const char *q_reason=qualification_check(rrc,b,&q_assoc,&q_du,&q_target,&q_se,&q_te,&q_sc,&q_tc);
+   if(q_reason || (carrier_can_dispatch_f1() && !b->qualified)) {
+@@ -1781,10 +1775,6 @@ static bool ride_possible(const binding *b,gNB_RRC_UE_t *ue)
+     LOG_I(NR_RRC,"EBAR_RIDE_CHECK ue=%u operation=%"PRIu64" stage=ue_ready passed=0\n",b->ue,b->id.operation);
+     return false;
+   }
+-  if(b->reestablish_pending) {
+-    LOG_I(NR_RRC,"EBAR_RIDE_CHECK ue=%u operation=%"PRIu64" stage=reestablish_pending passed=0\n",b->ue,b->id.operation);
+-    return false;
+-  }
+   int32_t assoc,target;uint32_t du;
+   uint64_t se,te,sc,tc;
+   const char *qualification_reason=qualification_check(RC.nrrrc[0],b,&assoc,&du,&target,&se,&te,&sc,&tc);
+@@ -2037,34 +2027,6 @@ static void relocation_refresh(gNB_RRC_INST *rrc,binding *b)
+     event("RELOCATION_ADVANCED",b,DL_OK);break;
+   }
+ }
+-/* An ARMED task whose UE re-established its RRC connection (nr_ebar_dl_reestablished()).  The re-establishment
+- * derives the key horizontally and takes nothing from the accepted NH, so the task keeps its record, NH, reservation,
+- * planned start and deadline; only its qualification is computed again for the UE's new DU context, with the same
+- * check that admission and the requalification after a move use.  A reason that can clear by itself (the UE or the
+- * activation backend still busy) waits; until the task is qualified again it neither starts (REESTABLISH_PENDING) nor
+- * is carried, and the watchdog fails it at its last start.  Any other reason fails it now, before authorization. */
+-static void reestablish_refresh(gNB_RRC_INST *rrc,binding *b)
+-{
+-  if(!b->reestablish_pending)return;
+-  const ebar_dl_record *r=ebar_dl_query(&cell,b->id);
+-  if(!r || r->phase!=DL_ARMED){b->reestablish_pending=false;return;}
+-  if(!ue_ctx_of(b->ue,b->id))return;   /* the UE object is gone: its context clear invalidates the record */
+-  binding proposed=*b;proposed.qualified=false;
+-  int32_t as,ta;uint32_t du;uint64_t se,te,sc,tc;
+-  const char *reason=qualification_check(rrc,&proposed,&as,&du,&ta,&se,&te,&sc,&tc);
+-  if(reason && (!strcmp(reason,"ue_not_ready") || !strcmp(reason,"ordinary_still_held") || !strcmp(reason,"samecell_still_active")
+-                || !strcmp(reason,"activation_backend_busy") || !strcmp(reason,"identity_busy")))return;
+-  if(!reason && carrier_can_dispatch_f1() && !b->identity_reserved)reason="identity_not_reserved";
+-  b->reestablish_pending=false;
+-  if(reason) {
+-    id_event("REESTABLISH_QUALIFICATION_FAILED",b->ue,as,du,&b->id,DL_BAD_PLAN,reason);
+-    ebar_dl_invalidate(&cell,b->id,now_ns());return;
+-  }
+-  b->qualified=true;b->qualified_assoc=as;b->qualified_du=du;b->qualified_target=ta;
+-  b->qualified_source_epoch=se;b->qualified_target_epoch=te;
+-  b->qualified_source_cell=sc;b->qualified_target_cell=tc;
+-  event("REESTABLISH_REQUALIFIED",b,DL_OK);
+-}
+ /* Test switch, off by default: OAI_EBAR_T_NO_RIDE_UE=<CU UE id> makes the next OAI_EBAR_T_NO_RIDE_N (default 1)
+  * handover requests of that UE that could carry its refresh not eligible to carry it (counted from the CU start), so
+  * that a stack run can reach the path of a request that cannot ride.  One line each time it acts. */
+@@ -2694,7 +2656,6 @@ bool nr_ebar_dl_timer(long id)
+   identity_reserve_sweep();
+   for(size_t i=0;i<cell.count;i++) {
+     relocation_refresh(RC.nrrrc[0],&binds[i]);
+-    reestablish_refresh(RC.nrrrc[0],&binds[i]);
+     ebar_dl_phase prior=cell.records[i].phase;
+     if(prior==DL_ARMED) {
+       rrc_gNB_ue_context_t *ctx=rrc_gNB_get_ue_context(RC.nrrrc[0],binds[i].ue);
+@@ -3598,21 +3559,6 @@ static void context_clear_impl(gNB_RRC_UE_t *ue,bool object_ends)
+   b->source_release_state=EBAR_DL_SRCREL_SUPPRESSED;
+   ebar_dl_result rc=ebar_dl_invalidate(&cell,b->id,now_ns());event("CONTEXT_CLEARED",b,rc);
+ }
+-/* Called by the re-establishment handler (rrc_gNB.c) once a re-establishment of `ue` is accepted and its F1 UE data
+- * names the new DU context, before the RRCReestablishment is sent.  An ARMED, qualified task of the UE is marked for
+- * requalification (reestablish_refresh()); nothing else changes. */
+-void nr_ebar_dl_reestablished(const gNB_RRC_UE_t *ue)
+-{
+-  xn_pre_core();   /* an expired preparation is cancelled before the core runs its watchdog */
+-  if(!EBAR_DL_ENABLED() || !ue || !on_owner_thread())return;
+-  binding *b=for_ue(ue);if(!b)return;
+-  const ebar_dl_record *r=ebar_dl_query(&cell,b->id);
+-  if(!r || r->phase!=DL_ARMED || !b->qualified || b->relocation_pending) {
+-    event("REESTABLISHED_NOT_REQUALIFIED",b,r?(int)r->phase:-1);return;
+-  }
+-  b->reestablish_pending=true;
+-  event("REESTABLISH_REQUALIFY_PENDING",b,DL_OK);
+-}
+ /* Fence predicate (read on the RRC thread from the re-establishment
+  * handler). */
+ bool nr_ebar_dl_retiring(const gNB_RRC_UE_t *ue)
+@@ -4062,7 +4008,7 @@ bool nr_ebar_dl_xn_execute(gNB_RRC_INST *rrc,uint32_t rrc_ue_id,const nr_ebar_xn
+   if(task_context_failed(b)){event("FAILED_CONTEXT_XN_REFUSED",b,DL_BUSY);return false;}
+   const bool armed=r->phase==DL_ARMED;
+   const bool generation_ok=b->ps_ids_valid && ue->test_path_switch.generation==b->ps_generation && same_live_material(ue,b);
+-  if(!armed || !b->ride_allowed || !generation_ok || !ue_ride_ready(ue) || b->reestablish_pending || b->relocation_pending){
++  if(!armed || !b->ride_allowed || !generation_ok || !ue_ride_ready(ue) || b->relocation_pending){
+     event("UNRESERVED_HO_REJECTED",b,DL_BUSY);return false;
+   }
+   xn_ride_ticket.active=false;
+diff --git a/openair2/RRC/NR/nr_ebar_deadline_oai.h b/openair2/RRC/NR/nr_ebar_deadline_oai.h
+index 80bced3..597097f 100644
+--- a/openair2/RRC/NR/nr_ebar_deadline_oai.h
++++ b/openair2/RRC/NR/nr_ebar_deadline_oai.h
+@@ -227,8 +227,6 @@ bool nr_ebar_dl_retire_enabled(void);
+ /* N4 fence: true while the UE's AS context is RETIRING after a committed
+  * refresh failed, so the RRC re-establishment handler falls back to RRC setup. */
+ bool nr_ebar_dl_retiring(const gNB_RRC_UE_t *);
+-/* An accepted RRC re-establishment of the UE (rrc_gNB.c): an ARMED task of the UE is qualified again. */
+-void nr_ebar_dl_reestablished(const gNB_RRC_UE_t *);
+ /* C-EPOCH certificate: a completed F1 Setup of gNB-DU `gnb_du_id` on
+  * association `assoc` re-initialises that DU's UE contexts; records the DU
+  * identity on the association and (switch on) settles every quarantined holding
+diff --git a/openair2/RRC/NR/rrc_gNB.c b/openair2/RRC/NR/rrc_gNB.c
+index b77b257..c0712c1 100644
+--- a/openair2/RRC/NR/rrc_gNB.c
++++ b/openair2/RRC/NR/rrc_gNB.c
+@@ -1803,8 +1803,6 @@ static void rrc_handle_RRCReestablishmentRequest(gNB_RRC_INST *rrc,
+   nr_ebar_rs_context_learned(ue_data.du_assoc_id, msg->gNB_DU_ue_id); /* a new DU context of this UE */
+   bool success = cu_update_f1_ue_data(UE->rrc_ue_id, &ue_data);
+   DevAssert(success);
+-  /* EBAR: an ARMED refresh of this UE is qualified again for the new DU context (no key is taken from its NH here) */
+-  nr_ebar_dl_reestablished(UE);
+ 
+   rrc_gNB_generate_RRCReestablishment(ue_context_p, old_rnti, cell);
+   return;

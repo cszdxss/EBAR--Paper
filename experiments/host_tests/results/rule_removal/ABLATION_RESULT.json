@@ -1,0 +1,29 @@
+{
+  "core": "nr_ebar_deadline.c of the tree + A1/A3 ablation hooks",
+  "variants": {
+    "baseline": {
+      "lines": [
+        "A1 holders_at_K1=1 (baseline expect 1; ablated=2 is the violation)",
+        "A3 u1_authorized=0 u0_released_at_confirm=0 (violation=0)",
+        "VARIANT baseline A1_violation=0 A3_violation=0"
+      ],
+      "returncode": 0
+    },
+    "ABLATE_A1": {
+      "lines": [
+        "A1 holders_at_K1=2 (baseline expect 1; ablated=2 is the violation)",
+        "A3 u1_authorized=0 u0_released_at_confirm=0 (violation=0)",
+        "VARIANT ABLATE_A1 A1_violation=1 A3_violation=0"
+      ],
+      "returncode": 0
+    },
+    "ABLATE_A3": {
+      "lines": [
+        "A1 holders_at_K1=1 (baseline expect 1; ablated=2 is the violation)",
+        "A3 u1_authorized=1 u0_released_at_confirm=1 (violation=1)",
+        "VARIANT ABLATE_A3 A1_violation=0 A3_violation=1"
+      ],
+      "returncode": 0
+    }
+  }
+}

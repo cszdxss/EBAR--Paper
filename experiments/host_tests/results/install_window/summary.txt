@@ -1,0 +1,10 @@
+without_check rc= 0
+   CASE STALE_window ue1_phase_after_install=RUNNING ue1_stale_running=1 ue2_armed=1 broken_after_install=0 after_next_tick: broken=1 capacity_stop_only=1 ue1_phase=FAILED ue1_quarantined=1 ue2_phase=ARMED version_delta=2
+   CASE CONTROL_watchdog_first ue1_phase_after_install=not_running ue1_stale_running=0 ue2_armed=0 broken_after_install=0 after_next_tick: broken=0 capacity_stop_only=0 ue1_phase=FAILED ue1_quarantined=1 ue2_phase=UNARMED version_delta=1
+   BUILD without_version_check
+  suite: ADAPTER_DESTINATION checks=252 failures=0 scenarios=49
+with_check rc= 0
+   CASE STALE_window ue1_phase_after_install=not_running ue1_stale_running=0 ue2_armed=0 broken_after_install=0 after_next_tick: broken=0 capacity_stop_only=0 ue1_phase=FAILED ue1_quarantined=1 ue2_phase=UNARMED version_delta=1
+   CASE CONTROL_watchdog_first ue1_phase_after_install=not_running ue1_stale_running=0 ue2_armed=0 broken_after_install=0 after_next_tick: broken=0 capacity_stop_only=0 ue1_phase=FAILED ue1_quarantined=1 ue2_phase=UNARMED version_delta=1
+   BUILD with_version_check
+  suite: ADAPTER_DESTINATION checks=252 failures=0 scenarios=49

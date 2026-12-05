@@ -1,0 +1,60 @@
+# A1cnf: shortest trace to a violation of COMPLETE (breadth-first search)
+t=0     TICK                    
+      ebar_dl_watchdog -> OK
+t=0     OFFER                    UE0 refresh0 due=2 deadline=10
+      ebar_dl_collect_completed -> OK collected=0
+      ebar_dl_register op1 handle1 -> OK
+      ebar_dl_install -> OK
+t=0     OFFER                    UE1 refresh0 due=7 deadline=10
+      ebar_dl_collect_completed -> OK collected=0
+      ebar_dl_register op2 handle2 -> OK
+      ebar_dl_install -> OK
+t=0     ADVANCE                 
+t=1     TICK                    
+      ebar_dl_watchdog -> OK
+t=1     ADVANCE                 
+t=2     F1_RIDE                  UE1 refresh0
+      ebar_dl_can_authorize -> OK
+      ebar_dl_authorize(opportunity) -> OK
+t=2     TICK                    
+      UE0 op1 dedicated ebar_dl_authorize -> BUSY
+      ebar_dl_watchdog -> OK
+t=2     ADVANCE                 
+t=3     TICK                    
+      UE0 op1 dedicated ebar_dl_authorize -> BUSY
+      ebar_dl_watchdog -> OK
+t=3     ADVANCE                 
+t=4     TICK                    
+      UE0 op1 dedicated ebar_dl_authorize -> BAD_PLAN
+      ebar_dl_watchdog -> OK
+      collected op1 (FAILED)
+      UNAUTHORIZED_FAILURE_COLLECTED: ebar_dl_collect_completed -> OK collected=1
+t=4     COMPLETE                 UE1 refresh0
+      ebar_dl_confirm -> OK
+t=4     RELEASE_EVIDENCE         UE1 refresh0 source DU Release Complete
+      ebar_dl_release -> OK
+t=4     ADVANCE                 
+t=5     TICK                    
+      ebar_dl_watchdog -> OK
+t=5     ADVANCE                 
+t=6     TICK                    
+      ebar_dl_watchdog -> OK
+t=6     ADVANCE                 
+t=7     TICK                    
+      ebar_dl_watchdog -> OK
+t=7     ADVANCE                 
+t=8     TICK                    
+      ebar_dl_watchdog -> OK
+t=8     ADVANCE                 
+t=9     TICK                    
+      ebar_dl_watchdog -> OK
+t=9     ADVANCE                 
+t=10    TICK                    
+      ebar_dl_watchdog -> OK
+t=10    ADVANCE                 
+t=11    TICK                    
+      ebar_dl_watchdog -> OK
+t=11    ADVANCE                 
+t=12    TICK                    
+      ebar_dl_watchdog -> OK
+trace length: 30 transitions (18 not counting time advances)

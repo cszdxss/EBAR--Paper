@@ -1,0 +1,68 @@
+(* This control has no refused preparations (no oracle Oprep): the model it names is taken with
+   Np = 0, and one thing is changed. *)
+(* Must-fail control for keysec_as_m1.ocv on the shortest NH chain (m = 1): the algorithm type
+   distinguisher P0 of Annex A.8 is dropped, so K_RRCenc and K_RRCint are derived from K* with the same
+   input when the two algorithms have the same identity. They do in practice: 128-NEA2 and 128-NIA2 both
+   have identifier 0010 (TS 33.501 5.11.1).
+   Identical to keysec_as_m1.ocv except that K_RRCenc uses the RRC integrity distinguisher.
+   The adversary chooses equal identities and K_RRCenc then equals K_RRCint, which the query makes public.
+
+   Identical to ctrl_as_nodist.ocv except for the chain, which is the m = 1 chain of keysec_chain_m1.ocv
+   instead of the m = 2 chain of keysec_chain.ocv:
+     K_gNB0 -> NH_prev = NH_1 -> NH_fresh = NH_2,  all under the same K_AMF,
+   and the adversary receives K_gNB0, NH_prev = NH_1 and K_target = KDF(NH_1, PCI_T, ARFCN_T).
+   This is the refresh after the UE's first Xn handover of an RRC connection when no NH of the
+   current chain has yet been sent to a gNB: the fresh NH has NCC 2.
+   Expected: CryptoVerif cannot prove secrecy of k_rrcenc. *)
+
+param N, Nc.
+
+type key [large, fixed].
+type count [bounded].
+type pci [bounded].
+type arfcn [bounded].
+type algdist [bounded].
+type algid [bounded].
+type macres [fixed].
+
+proba Pprf.
+
+expand PRF(key, bitstring, key, kdf, Pprf).
+
+fun in_kgnb(count): bitstring [data].           (* FC = 0x6E *)
+fun in_nh(key): bitstring [data].               (* FC = 0x6F *)
+fun in_star(pci, arfcn): bitstring [data].      (* FC = 0x70 *)
+fun in_alg(algdist, algid): bitstring [data].   (* FC = 0x69 *)
+
+equation forall c: count, x: key; in_kgnb(c) <> in_nh(x).
+equation forall c: count, p: pci, a: arfcn; in_kgnb(c) <> in_star(p, a).
+equation forall x: key, p: pci, a: arfcn; in_nh(x) <> in_star(p, a).
+equation forall c: count, d: algdist, g: algid; in_kgnb(c) <> in_alg(d, g).
+equation forall x: key, d: algdist, g: algid; in_nh(x) <> in_alg(d, g).
+equation forall p: pci, a: arfcn, d: algdist, g: algid; in_star(p, a) <> in_alg(d, g).
+
+const n_rrc_enc, n_rrc_int, n_up_enc, n_up_int: algdist.
+
+fun nia(bitstring, key): macres.
+
+query secret k_rrcenc public_vars k_rrcint, k_upenc, k_upint.
+
+process
+  foreach i <= N do
+  Ostart(nas_count: count, pci_T: pci, arfcn_T: arfcn) :=
+    k_amf <-R key;
+    k_gnb0: key <- kdf(k_amf, in_kgnb(nas_count));
+    nh_prev: key <- kdf(k_amf, in_nh(k_gnb0));        (* NH_1, NCC 1 *)
+    k_target: key <- kdf(nh_prev, in_star(pci_T, arfcn_T));
+    return(k_gnb0, nh_prev, k_target);
+  Orefresh(pci_C: pci, arfcn_C: arfcn, a_rrcenc: algid, a_rrcint: algid, a_upenc: algid, a_upint: algid) :=
+    nh_fresh: key <- kdf(k_amf, in_nh(nh_prev));      (* NH_2, NCC 2 *)
+    k_star: key <- kdf(nh_fresh, in_star(pci_C, arfcn_C));
+    k_rrcenc: key <- kdf(k_star, in_alg(n_rrc_int, a_rrcenc));   (* control: P0 = N-RRC-int-alg *)
+    k_rrcint: key <- kdf(k_star, in_alg(n_rrc_int, a_rrcint));
+    k_upenc: key <- kdf(k_star, in_alg(n_up_enc, a_upenc));
+    k_upint: key <- kdf(k_star, in_alg(n_up_int, a_upint));
+    return();
+    foreach j <= Nc do
+    Oconfirm(m: bitstring) :=
+      return(nia(m, k_rrcint))

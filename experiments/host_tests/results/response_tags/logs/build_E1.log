@@ -1,0 +1,16 @@
+CMD: gcc -std=gnu11 -O1 -g -fsanitize=address,undefined -fno-omit-frame-pointer -Wall -Wextra -Wno-unused-parameter -Wno-unused-function -Wno-unused-variable -Wno-misleading-indentation -pthread -DMUT_E1 -DR2_VARIANT="E1" -I <scratch>/work -o <scratch>/work/r2_E1 <scratch>/work/r2_host.c <scratch>/work/nr_ebar_deadline.c <scratch>/work/nr_ebar_r_claims.c <scratch>/work/host_glue.c
+
+STDOUT:
+
+
+STDERR:
+In file included from <scratch>/work/test_nr_ebar_deadline_oai.c:178,
+                 from <scratch>/work/r2_host.c:85:
+<scratch>/work/nr_ebar_deadline_oai.c: In function ‘xn_release_source_on_obligation_failure’:
+<scratch>/work/nr_ebar_deadline_oai.c:1076:12: warning: the comparison will always evaluate as ‘true’ for the address of ‘nrrrc’ will never be NULL [-Waddress]
+ 1076 |   if(!b || !RC.nrrrc || !RC.nrrrc[0])return;
+      |            ^
+In file included from <scratch>/work/test_nr_ebar_deadline_oai.c:38:
+<scratch>/work/common/ran_context.h:5:32: note: ‘nrrrc’ declared here
+    5 | typedef struct { gNB_RRC_INST *nrrrc[1]; } stub_ran_context_t;
+      |                                ^~~~~

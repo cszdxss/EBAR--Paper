@@ -1,0 +1,115 @@
+{
+ "scenario": "S2_C",
+ "tag": "S2_C_x04_20261116T064659Z",
+ "status": "OK",
+ "stack": {
+  "ocudu": {
+   "version": "26.10.0",
+   "patch": "22 files changed, 166 insertions(+), 40 deletions(-)"
+  },
+  "ue": {
+   "project": "OpenAirInterface nrUE",
+   "version": "2026.w45-58",
+   "patch": "5 files changed, 63 insertions(+), 31 deletions(-)"
+  },
+  "open5gs": {
+   "version": "v2.7.6"
+  }
+ },
+ "switch": 1,
+ "steps": [
+  {
+   "t": 1794811619.249,
+   "t_after_attach_s": -47.695,
+   "step": "up"
+  },
+  {
+   "t": 1794811666.944,
+   "t_after_attach_s": 0.0,
+   "step": "attached"
+  },
+  {
+   "t": 1794811666.946,
+   "t_after_attach_s": 0.002,
+   "step": "sleep 3"
+  },
+  {
+   "t": 1794811669.949,
+   "t_after_attach_s": 3.006,
+   "step": "gain -12,-30,-12"
+  },
+  {
+   "t": 1794811670.193,
+   "t_after_attach_s": 3.25,
+   "step": "sleep 5"
+  },
+  {
+   "t": 1794811675.2,
+   "t_after_attach_s": 8.257,
+   "step": "xn-ho from gNB-X pci=3 rnti=0x4601 target=1"
+  },
+  {
+   "t": 1794811675.209,
+   "t_after_attach_s": 8.265,
+   "step": "sleep 10"
+  },
+  {
+   "t": 1794811685.212,
+   "t_after_attach_s": 18.269,
+   "step": "gain -12,-12,-80"
+  },
+  {
+   "t": 1794811685.414,
+   "t_after_attach_s": 18.47,
+   "step": "sleep 5"
+  },
+  {
+   "t": 1794811690.457,
+   "t_after_attach_s": 23.513,
+   "step": "ho serving_pci=1 rnti=0x4602 target=2"
+  },
+  {
+   "t": 1794811690.465,
+   "t_after_attach_s": 23.522,
+   "step": "sleep 10"
+  },
+  {
+   "t": 1794811700.469,
+   "t_after_attach_s": 33.526,
+   "step": "steps done"
+  },
+  {
+   "t": 1794811700.471,
+   "t_after_attach_s": 33.528,
+   "step": "down"
+  }
+ ],
+ "outcome": {
+  "xn_arrival": true,
+  "path_switch_ack_ncc": 2,
+  "handover": true,
+  "cu_derivation": "vertical",
+  "cu_pci": 2,
+  "cu_ncc_before": 0,
+  "cu_ncc_after": 2,
+  "cu_key_id_before": "6f4bca18",
+  "cu_key_id_after": "d349a2b2",
+  "target_pci": 2,
+  "target_routine": "succeeded",
+  "target_routine_ms": 151,
+  "modification_response_ms": 151,
+  "source_release_complete_ms": 290,
+  "handover_cu_time": "2026-11-16T06:48:10.463706",
+  "ue_derivation": "vertical",
+  "ue_pci": 2,
+  "ue_ncc_before": 0,
+  "ue_ncc_after": 2,
+  "ue_key_id_before": "6f4bca18",
+  "ue_key_id_after": "d349a2b2",
+  "ho_random_accesses": 1,
+  "key_ids_equal": true,
+  "echo_replies": 1648,
+  "echo_gap_ho_ms": 390,
+  "echo_gap_max_ms": 637
+ }
+}

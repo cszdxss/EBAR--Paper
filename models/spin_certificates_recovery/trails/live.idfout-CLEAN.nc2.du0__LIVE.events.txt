@@ -1,0 +1,19 @@
+# live.idfout-CLEAN.nc2.du0:LIVE
+# defines: -DCLEAN=0 -DCLEANEP=1 -DDUREUSE=0 -DEPO=1 -DEPOCHREC=1 -DIDF=1 -DIDFOUT=1 -DLIVE=1 -DMAXAB=2 -DMAXDUP=1 -DNC=2 -DNEG=1 -DPEND=1 -DTIMEOUT=0
+# pan: ./pan -m200000 -a -f   (shortest trail found by pan -i for safety rows)
+# 'CU' rows are CU-visible events; DU/NET rows are invisible to the CU; {...} is ghost information
+
+  1. CU    | dispatch claim 0: send SETUP(id=0), epoch 0
+  2. CU    | claim 0 completes normally: send REL_CMD(id=0)
+  3.   DU  | SETUP(id=0): create context {owner claim 0}
+  4.   DU  | REL_CMD(id=0): release context {owner claim 0}, send REL_CMPL
+  5. CU    | receive REL_CMPL(id=0)   {ghost tag: claim 0}
+  6. CU    | accept REL_CMPL(id=0): claim 0 settled
+  7. CU    | association abort observed (all in-flight messages lost)
+  8. CU    | re-setup completes: new association, epoch 1 [DU erased all contexts]
+  9. CU    | association abort observed (all in-flight messages lost)
+ 10. CU    | re-setup completes: new association, epoch 2 [DU erased all contexts]
+ 11. CU    | dispatch claim 1: send SETUP(id=0), epoch 2
+ 12.   DU  | SETUP(id=0): create context {owner claim 1}
+ 13. CU    | claim 1 fails: HELD -> QUAR
+ 14. --    | <<< start of cycle (repeats forever) >>>

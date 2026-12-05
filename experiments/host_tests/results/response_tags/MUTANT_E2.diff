@@ -1,0 +1,20 @@
+--- response_extract.inc (ORIGINAL, rrc_gNB.c:5244-5370 @ final)
++++ response_mutant_E2.inc (E2)
+@@ -35,17 +35,6 @@
+           UE->rrc_ue_id,resp->ebar_exchange.exchange);
+     return;
+   }
+-  if(resp->ebar_exchange.ordinary_purpose==2) {
+-    nr_ho_source_cu_t *source=UE->ho_context?UE->ho_context->source:NULL;
+-    const bool owned=source && source->cell && source->ebar_command_token
+-      && resp->ebar_exchange.ho_command_token==source->ebar_command_token
+-      && msg_p->ittiMsgHeader.originInstance==source->cell->assoc_id
+-      && resp->gNB_DU_ue_id==source->du_ue_id;
+-    if(!owned){LOG_W(NR_RRC,"EBAR_MOD_PURPOSE event=OLD_COMMAND_REJECTED ue=%u\n",UE->rrc_ue_id);return;}
+-    source->ebar_command_token=0;
+-    LOG_A(NR_RRC,"EBAR_MOD_PURPOSE event=COMMAND_ACK ue=%u token=%"PRIu64" exchange=%"PRIu64"\n",
+-          UE->rrc_ue_id,resp->ebar_exchange.ho_command_token,resp->ebar_exchange.exchange);
+-  }
+   if(resp->ebar_exchange.operation || UE->ebar_samecell.phase) {
+     const f1_ue_data_t id=cu_get_f1_ue_data(UE->rrc_ue_id);
+     const bool owned=msg_p->ittiMsgHeader.originInstance==UE->ebar_samecell.assoc

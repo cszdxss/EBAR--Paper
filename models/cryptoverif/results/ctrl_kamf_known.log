@@ -1,0 +1,28 @@
+Doing expand get, insert and prove unique annotations... No change.
+Doing simplify (non-expanded game)... No change.
+Doing expand... No change.
+Doing remove assignments of findcond... No change.
+Doing simplify... Run simplify 1 time(s). Fixpoint reached.
+No change.
+Doing move all binders... No change.
+Doing SA rename new without array accesses and remove assignments of findcond... No change.
+Doing merge branches... No change.
+Proof of (one-session) secrecy of k_new failed:
+  k_new is not defined only by restrictions or assignments.
+Trying equivalence prf(kdf_gnb)... Failed.
+Trying equivalence prf(kdf_nh)... Failed.
+===================== Proof starts =======================
+Initial state
+Game 1 is
+     foreach i <= N do
+     Ostart() :=
+     k_amf <-R key;
+     nh_prev <-R key;
+     k_target <-R key;
+     return(nh_prev, k_target, k_amf);
+     Orefresh(pci_C: pci, arfcn_C: arfcn) :=
+     nh_fresh: key <- kdf_nh(k_amf, nh_prev);
+     k_new: key <- kdf_gnb(nh_fresh, pci_C, arfcn_C);
+     return()
+
+RESULT Could not prove secrecy of k_new.

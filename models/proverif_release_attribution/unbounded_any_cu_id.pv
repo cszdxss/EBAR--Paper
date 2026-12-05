@@ -1,0 +1,117 @@
+(* unbounded_any_cu_id: control, unbounded_fresh_cu_id with the fresh_cu_id restriction removed (the CU UE id of each context is chosen by the adversary).
+
+   Parties.  An unbounded number of F1 associations (each with its own epoch e, public, and
+   its own protection key k, secret).  On each association an unbounded number of UE
+   contexts, each with one source DU context and one consuming handover.  The adversary
+   schedules every step and every delivery; it may delay, drop and reorder any message.
+   There is NO ordering across UE contexts (no shared stream).  Within one UE context the
+   messages are causally ordered (the DU sends the Setup Response before it can receive the
+   Release Command, and the Complete only after it).
+
+   CU, one thread per UE context C (C, P are model-only names of the context object and its
+   procedure; the CU never sends or compares them):
+     1. allocates a gNB-CU UE F1AP id u; u is chosen by the adversary (public, arbitrary, the
+        same value may be used on other associations and in other epochs);
+        (removed here) fresh_cu_id: on one association epoch no two UE contexts receive the same u (restriction);
+     2. sends the UE Context Setup Request (e, u) and accepts one authentic Setup Response with
+        (e, u), from which it learns the DU UE id d;
+     3. dispatches the handover, opens the entry (C, P, e, u, d) and sends the Release Command
+        (e, u, d); the context is retired;
+     4. accepts one authentic Release Complete with (e, u, d) for the entry and settles.
+   The thread waiting in step 4 is the entry; every such thread whose key matches can take a
+   Complete, so when keys collide the adversary chooses which entry a Complete settles.
+
+   DU, one thread per DU context I: accepts one authentic Setup Request, chooses the DU UE id
+   d (adversary-chosen: the DU may reuse its ids at any time, even while another context holds
+   the same value), answers, and on the authentic Release Command for (e, u, d) releases the
+   context and sends the Complete with both ids.  The owner g of the DU context (the CU
+   context that set it up) is a ghost field carried under the MAC; nobody branches on it.
+
+   F1-C: integrity (MAC with the association key) and replay protection: every message carries
+   a fresh nonce, and each authentic message is accepted at most once by the CU and at most
+   once by the DU (restrictions on CuAccept / DuAccept).
+
+   Queries Q0 reachability; Q1 injective agreement, Q2 non-injective, Q3 origin, with the same
+   meaning as in ../proverif/handover_settlement. *)
+
+set preciseActions = true.
+
+type key.
+fun mac(bitstring, key): bitstring.
+
+free c: channel.
+const relcmd, relcmpl, setupreq, setupresp: bitstring.
+
+event CuAlloc(bitstring, bitstring, bitstring).        (* epoch, cuId, context *)
+event Retired(bitstring).
+event Dispatched(bitstring, bitstring).
+event Commanded(bitstring, bitstring, bitstring, bitstring, bitstring).  (* ctx, proc, epoch, cuId, duId *)
+event DuAlloc(bitstring, bitstring, bitstring, bitstring).   (* epoch, duId, DU context, owner *)
+event DuFreed(bitstring, bitstring, bitstring).        (* epoch, duId, DU context *)
+event DuReleased(bitstring, bitstring, bitstring, bitstring).   (* epoch, cuId, duId, owner *)
+event Settled(bitstring, bitstring).
+event SettledOn(bitstring, bitstring, bitstring).      (* ctx, proc, owner of the accepted Complete *)
+event CuAccept(bitstring, bitstring).                  (* message nonce, accepting CU context *)
+event DuAccept(bitstring, bitstring).                  (* message nonce, accepting DU context *)
+
+(* replay protection: an authentic message is accepted at most once on each side *)
+restriction n, x, y: bitstring; event(CuAccept(n, x)) && event(CuAccept(n, y)) ==> x = y.
+restriction n, x, y: bitstring; event(DuAccept(n, x)) && event(DuAccept(n, y)) ==> x = y.
+(* fresh_cu_id would restrict: within one association epoch a gNB-CU UE F1AP id names one UE context *)
+(* control: the fresh_cu_id restriction is removed; nothing else changes *)
+
+(* Q0 settlement is reachable *)
+query cc, p: bitstring; event(Settled(cc, p)).
+(* Q0' the DU-id reuse case is reachable: a DU id freed by one DU context, taken by another,
+   and the later context's holding settled *)
+query e, d, x, y, cc, p: bitstring;
+  event(DuFreed(e, d, x)) && event(DuAlloc(e, d, y, cc)) && event(Settled(cc, p)) ==> x = y.
+(* Q1 main: injective agreement *)
+query cc, p, e, u, d: bitstring;
+  inj-event(Settled(cc, p)) ==> (inj-event(Commanded(cc, p, e, u, d)) && inj-event(DuReleased(e, u, d, cc))).
+(* Q2 the same, non-injective *)
+query cc, p, e, u, d: bitstring;
+  event(Settled(cc, p)) ==> (event(Commanded(cc, p, e, u, d)) && event(DuReleased(e, u, d, cc))).
+(* Q3 the Complete that settles c's holding was sent for a DU context of c *)
+query cc, p, g: bitstring; event(SettledOn(cc, p, g)) ==> cc = g.
+
+let CUctx(e: bitstring, k: key) =
+  new C: bitstring; new P: bitstring;
+  in(c, u: bitstring);
+  event CuAlloc(e, u, C);
+  new m1: bitstring;
+  out(c, (setupreq, e, u, C, m1, mac((setupreq, e, u, C, m1), k)));
+  in(c, (=setupresp, =e, =u, d: bitstring, g: bitstring, n1: bitstring, t1: bitstring));
+  if t1 = mac((setupresp, e, u, d, g, n1), k) then
+  event CuAccept(n1, C);
+  event Dispatched(C, P);
+  event Commanded(C, P, e, u, d);
+  new m2: bitstring;
+  out(c, (relcmd, e, u, d, m2, mac((relcmd, e, u, d, m2), k)));
+  event Retired(C);
+  in(c, (=relcmpl, =e, =u, =d, g2: bitstring, n2: bitstring, t2: bitstring));
+  if t2 = mac((relcmpl, e, u, d, g2, n2), k) then
+  event CuAccept(n2, C);
+  event Settled(C, P);
+  event SettledOn(C, P, g2).
+
+let DUctx(e: bitstring, k: key) =
+  in(c, (=setupreq, =e, u: bitstring, g: bitstring, m1: bitstring, t1: bitstring));
+  if t1 = mac((setupreq, e, u, g, m1), k) then
+  new I: bitstring;
+  event DuAccept(m1, I);
+  in(c, d: bitstring);
+  event DuAlloc(e, d, I, g);
+  new n1: bitstring;
+  out(c, (setupresp, e, u, d, g, n1, mac((setupresp, e, u, d, g, n1), k)));
+  in(c, (=relcmd, =e, =u, =d, m2: bitstring, t2: bitstring));
+  if t2 = mac((relcmd, e, u, d, m2), k) then
+  event DuAccept(m2, I);
+  event DuReleased(e, u, d, g);
+  event DuFreed(e, d, I);
+  new n2: bitstring;
+  out(c, (relcmpl, e, u, d, g, n2, mac((relcmpl, e, u, d, g, n2), k))).
+
+process
+  ! ( new e: bitstring; new k: key; out(c, e);
+      ( (! CUctx(e, k)) | (! DUctx(e, k)) ) )

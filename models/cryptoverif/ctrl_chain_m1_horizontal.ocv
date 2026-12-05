@@ -1,0 +1,44 @@
+(* This control has no refused preparations (no oracle Oprep): the model it names is taken with
+   Np = 0, and one thing is changed. *)
+(* Must-fail control for keysec_chain_m1.ocv: the refresh derives K_new horizontally from the
+   target's current K_gNB instead of from the fresh NH. After the UE's first Xn handover, that
+   current key is the one the previous source derived horizontally from K_gNB0:
+     K_cur = KDF(K_gNB0, PCI_T, ARFCN_T),   K_new = KDF(K_cur, PCI_C, ARFCN_C)
+   Identical to keysec_chain_m1.ocv except for these two lines. The adversary knows K_gNB0 and chooses
+   all cell parameters, so it computes K_new itself.
+   Expected: CryptoVerif cannot prove secrecy of k_new. *)
+
+param N.
+
+type key [large, fixed].
+type count [bounded].
+type pci [bounded].
+type arfcn [bounded].
+
+proba Pprf.
+
+expand PRF(key, bitstring, key, kdf, Pprf).
+
+fun in_kgnb(count): bitstring [data].        (* FC = 0x6E *)
+fun in_nh(key): bitstring [data].            (* FC = 0x6F *)
+fun in_star(pci, arfcn): bitstring [data].   (* FC = 0x70 *)
+
+equation forall c: count, x: key; in_kgnb(c) <> in_nh(x).
+equation forall c: count, p: pci, a: arfcn; in_kgnb(c) <> in_star(p, a).
+equation forall x: key, p: pci, a: arfcn; in_nh(x) <> in_star(p, a).
+
+query secret k_new.
+
+process
+  foreach i <= N do
+  Ostart(nas_count: count, pci_T: pci, arfcn_T: arfcn) :=
+    k_amf <-R key;
+    k_gnb0: key <- kdf(k_amf, in_kgnb(nas_count));
+    nh_prev: key <- kdf(k_amf, in_nh(k_gnb0));        (* NH_1, NCC 1 *)
+    k_target: key <- kdf(nh_prev, in_star(pci_T, arfcn_T));
+    return(k_gnb0, nh_prev, k_target);
+  Orefresh(pci_C: pci, arfcn_C: arfcn) :=
+    nh_fresh: key <- kdf(k_amf, in_nh(nh_prev));      (* computed but not used for K_new *)
+    k_cur: key <- kdf(k_gnb0, in_star(pci_T, arfcn_T));   (* control: target key of the first Xn handover *)
+    k_new: key <- kdf(k_cur, in_star(pci_C, arfcn_C));    (* control: horizontal from it *)
+    return()

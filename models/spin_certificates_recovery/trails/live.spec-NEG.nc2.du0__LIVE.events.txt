@@ -1,0 +1,31 @@
+# live.spec-NEG.nc2.du0:LIVE
+# defines: -DCLEAN=1 -DCLEANEP=1 -DDUREUSE=0 -DEPO=1 -DEPOCHREC=1 -DIDF=1 -DLIVE=1 -DMAXAB=2 -DMAXDUP=1 -DNC=2 -DNEG=0 -DPEND=1 -DTIMEOUT=0
+# pan: ./pan -m200000 -a -f   (shortest trail found by pan -i for safety rows)
+# 'CU' rows are CU-visible events; DU/NET rows are invisible to the CU; {...} is ghost information
+
+  1. CU    | association abort observed (all in-flight messages lost)
+  2. CU    | re-setup completes: new association, epoch 1 [DU erased all contexts]
+  3. CU    | association abort observed (all in-flight messages lost)
+  4. CU    | re-setup completes: new association, epoch 2 [DU erased all contexts]
+  5. CU    | dispatch claim 0: send SETUP(id=0), epoch 2
+  6. CU    | claim 0 completes normally: send REL_CMD(id=0)
+  7.   DU  | SETUP(id=0): create context {owner claim 0}
+  8.   DU  | REL_CMD(id=0): release context {owner claim 0}, send REL_CMPL
+  9. CU    | receive REL_CMPL(id=0)   {ghost tag: claim 0}
+ 10. CU    | accept REL_CMPL(id=0): claim 0 settled
+ 11. CU    | dispatch claim 1: send SETUP(id=0), epoch 2
+ 12. CU    | claim 1 completes normally: send REL_CMD(id=0)
+ 13.   DU  | SETUP(id=0) refused (id in use or not yet re-usable)
+ 14.   DU  | REL_CMD(id=0): unknown id, send ERR
+ 15. CU    | receive ERR(id=0)   {ghost tag: claim 1}
+ 16. CU    | ERR(id=0) not accepted
+ 17. CU    | claim 1 fails: HELD -> QUAR
+ 18. CU    | cleanup of QUAR claim 1: send REL_CMD(id=0) (#1)
+ 19. CU    | cleanup of QUAR claim 1: send REL_CMD(id=0) (#2)
+ 20.   DU  | REL_CMD(id=0): unknown id, send ERR
+ 21. CU    | receive ERR(id=0)   {ghost tag: claim 1}
+ 22. CU    | ERR(id=0) not accepted
+ 23.   DU  | REL_CMD(id=0): unknown id, send ERR
+ 24. CU    | receive ERR(id=0)   {ghost tag: claim 1}
+ 25. CU    | ERR(id=0) not accepted
+ 26. --    | <<< start of cycle (repeats forever) >>>

@@ -1,0 +1,610 @@
+diff --git a/openair2/RRC/NR/nr_ebar_deadline_oai.c b/openair2/RRC/NR/nr_ebar_deadline_oai.c
+index e61c6d1..32d1524 100644
+--- a/openair2/RRC/NR/nr_ebar_deadline_oai.c
++++ b/openair2/RRC/NR/nr_ebar_deadline_oai.c
+@@ -251,14 +251,6 @@ static bool g_r_rs_age_floor;   /* OAI_EBAR_R_RS_AGE_FLOOR=1 (requires the relea
+ static bool g_r_rs_ageing;      /* OAI_EBAR_RS_AGEING=1: outstanding release commands expire (rs_max_age), for comparison runs */
+ #define RS_ON() (g_r_release_state && EBAR_DL_ENABLED())   /* never on while the adapter is disabled */
+ static ebar_rs_table r_rs;      /* RRC thread only */
+-static ebar_pt_table r_pt;      /* target DU contexts of handovers (see nr_ebar_release_state.h); RRC thread only */
+-static void pt_claim_settled(ebar_dl_id rec);
+-static void pt_claim_target(int ci,ebar_dl_id id,uint32_t ue);
+-static bool pt_holds_claim(ebar_dl_id rec);
+-static bool pt_dispatch_refused(int32_t assoc,uint32_t cu_ue_id);
+-static bool pt_has_older(uint64_t gnb_du_id,uint64_t epoch);
+-static void pt_epoch_ended(uint64_t gnb_du_id,uint64_t epoch);
+-static void pt_release_deferred(ebar_pt_entry *e);
+ static bool rs_last_valid;      /* the Release Complete being handled answered a recorded command ... */
+ static ebar_rs_entry rs_last;   /* ... this one */
+ static bool rs_settle_pending;  /* a claim instance was certified from a recorded Complete; settle on the next tick */
+@@ -843,7 +835,6 @@ static void r_try_settle(int idx,const char *kind)
+ {
+   if(!ebar_r_claim_all_certified(&r_claims,idx))return;
+   const ebar_r_claim *c=ebar_r_claim_at(&r_claims,idx); if(!c||c->holding_settled)return;
+-  if(pt_holds_claim(c->rec))return;   /* the target context of the handover is not released yet */
+   const uint64_t now=now_ns();
+   const ebar_dl_result rr=ebar_dl_release(&cell,c->rec,now); /* settle the quarantined holding */
+   ebar_r_claim_mark_settled(&r_claims,idx);
+@@ -852,7 +843,6 @@ static void r_try_settle(int idx,const char *kind)
+   const bool ue_gone=(ue_ctx_of(c->ue,c->rec)==NULL);
+   ebar_dl_result cr=DL_OK;
+   if(ue_gone) cr=ebar_dl_context_released(&cell,c->rec,now); /* UE context also gone -> collectible */
+-  pt_claim_settled(c->rec);   /* the certified claim also covers the target context of a handover */
+   LOG_A(NR_RRC,"EBAR_R event=HOLDING_SETTLED t_ns=%"PRIu64" session=%"PRIu64" ue=%u operation=%"PRIu64" certificate=%s release_rc=%d ue_context_released=%d context_released_rc=%d table=%zu\n",
+         now,cell.session,c->ue,c->rec.operation,kind,(int)rr,(int)ue_gone,(int)cr,ebar_r_claims_size(&r_claims));
+   if(ue_gone) collect_completed(now);
+@@ -1358,7 +1348,6 @@ void nr_ebar_dl_initialize(void)
+       g_r_rs_ageing = ag && !strcmp(ag,"1");
+       LOG_I(NR_RRC,"EBAR_R event=RS_AGE_FLOOR_POLICY t_ns=%"PRIu64" enabled=%d floor_ms=2000\n",now_ns(),(int)g_r_rs_age_floor); }
+     ebar_rs_init(&r_rs); rs_last_valid=false; rs_settle_pending=false;
+-    ebar_pt_init(&r_pt);
+     LOG_I(NR_RRC,"EBAR_R event=RELEASE_STATE_POLICY t_ns=%"PRIu64" enabled=%d key=ue_object+association_epoch+du_ue_id evidence=release_complete_of_recorded_command\n",now_ns(),(int)g_r_release_state); }
+   cell.isolate_ordinary_overrun=isolation && !strcmp(isolation,"1");
+   const char *resume=getenv("OAI_EBAR_DL_RESUME_AFTER_RELEASE");
+@@ -1616,9 +1605,6 @@ static void issue_route(gNB_RRC_INST *rrc,binding *b,bool opportunity,ebar_dl_ri
+        || !ebar_f1_association_epoch(dispatch_target->assoc_id)) {
+       event("CANDIDATE_ROUTE_REFUSED",b,DL_BAD_PLAN);return;
+     }
+-    /* A UE Context Setup sent to this target with the same CU UE id is unanswered: the obligation stays ARMED
+-     * for a later attempt, as for a closed reset gate. */
+-    if(pt_dispatch_refused(dispatch_target->assoc_id,b->ue)){event("DISPATCH_DEFERRED",b,DL_BUSY);return;}
+   }
+   /* The executor's derivation target, with the inputs the derivation will use: an F1 handover derives toward
+    * its target cell (rrc_gNB_mobility.c, h1_target_cell); the same-cell and the standalone carrier toward the
+@@ -2642,7 +2628,6 @@ static void dl_terminal_report(size_t i,bool reported_on_break_edge)
+     if(ci>=0 && g_b1 && r->opportunity && b->xn_settle_assoc>0 && b->xn_settle_du)   /* the source DU context of an Xn task */
+       ebar_r_claim_add_instance(&r_claims,ci,b->xn_settle_assoc,ebar_f1_association_epoch(b->xn_settle_assoc),
+                                 ebar_f1_association_du(b->xn_settle_assoc),b->ue,b->xn_settle_du);
+-    pt_claim_target(ci,b->id,b->ue);   /* the target DU context of an F1 handover that did not complete */
+     LOG_A(NR_RRC,"EBAR_R event=RETIRE_REQUESTED t_ns=%"PRIu64" session=%"PRIu64" ue=%u context=%"PRIu64" operation=%"PRIu64" t_ret_ns=%"PRIu64" claim_instances=%zu table=%zu suppress=%d\n",
+           now_ns(),cell.session,b->ue,b->id.context,b->id.operation,g_r_tret_ns,sn,ebar_r_claims_size(&r_claims),(int)g_r_suppress_release);
+     if(ue_ctx_of(b->ue,b->id))nr_ebar_r5_stop_decision(b->ue,"obligation_failure_retire",b->id.operation);
+@@ -2766,7 +2751,6 @@ bool nr_ebar_dl_timer(long id)
+         if(ci>=0 && ob->source_set && ob->assoc>0)
+           ebar_r_claim_add_instance(&r_claims,ci,ob->assoc,ebar_f1_association_epoch(ob->assoc),
+                                     ebar_f1_association_du(ob->assoc),ob->ue,ob->du);
+-        pt_claim_target(ci,o->id,ob->ue);   /* the target DU context of the handover */
+         LOG_A(NR_RRC,"EBAR_R event=ORDINARY_RETIRE_REQUESTED t_ns=%"PRIu64" session=%"PRIu64" ue=%u context=%"PRIu64" operation=%"PRIu64" claim_instances=%zu table=%zu\n",
+               now_ns(),cell.session,ob->ue,o->id.context,o->id.operation,sn,ebar_r_claims_size(&r_claims));
+         if(ue_ctx_of(ob->ue,ob->id))nr_ebar_r5_stop_decision(ob->ue,"ordinary_timeout_retire",o->id.operation);
+@@ -3028,281 +3012,6 @@ static ebar_dl_result release_recorded(ebar_dl_id id,bool ordinary,uint64_t now)
+   return rc;
+ }
+ 
+-/* Target DU contexts of handovers (r_pt).  A procedure that sends a UE Context Setup Request to a target DU (an
+- * ordinary booking, or a record executed by an F1 handover) holds the context the DU creates for it as well as its
+- * source.  The target is recorded as pending when the request is sent (nr_ebar_dl_ho_target_setup_sent) and gets
+- * its DU UE id when the target DU answers (nr_ebar_dl_ho_setup_answer, nr_ebar_dl_ho_target_learned).  It is
+- * forgotten when the handover completes (the target context is then the UE's own), and released when a Release
+- * Complete is matched to a command of the same UE object for its key, when the claim that lists it is certified, or
+- * when the association epoch ends (the full Reset of the DU's next F1 Setup is acknowledged).  The claim of a failed
+- * record or of a timed-out booking lists it, and the permit of a booking is returned only after it is released
+- * (pt_defer, pt_release_deferred).  An answer that arrives after the procedure has given up the handover is not
+- * passed on to the UE object: the adapter commands the release of that context at once.  Nothing times an entry
+- * out; missing evidence keeps the permit and the claim held. */
+-static void pt_line(const char *ev,const ebar_pt_entry *e,const char *note)
+-{
+-  LOG_A(NR_RRC,"EBAR_PT event=%s t_ns=%"PRIu64" ue=%u operation=%"PRIu64" ordinary=%d assoc=%d assoc_epoch=%"PRIu64" du_ue=%u object=%"PRIu64" note=%s\n",
+-        ev,now_ns(),e->cu_ue_id,e->operation,(int)((e->context&EBAR_ORD_CTX_TAG)!=0),e->assoc,e->epoch,e->du_ue_id,e->object,note);
+-}
+-static ebar_pt_entry *pt_of(ebar_dl_id id)
+-{
+-  return ebar_pt_find(&r_pt,id.session,id.context,id.handle,id.operation);
+-}
+-static ebar_dl_id pt_id(const ebar_pt_entry *e)
+-{
+-  return (ebar_dl_id){.session=e->session,.context=e->context,.handle=e->handle,.operation=e->operation};
+-}
+-static void pt_record(const gNB_RRC_UE_t *ue,ebar_dl_id id,int32_t assoc,uint64_t ep,uint32_t du)
+-{
+-  ebar_pt_entry *e=pt_of(id);
+-  if(e && e->assoc==assoc && e->epoch==ep){   /* recorded at the request; the answer may already have named it */
+-    if(!e->du_known){ebar_pt_learn(e,du,now_ns());pt_line("TARGET_CONTEXT_RECORDED",e,"-");}
+-    return;
+-  }
+-  e=ebar_pt_put(&r_pt,id.session,id.context,id.handle,id.operation,ue->rrc_ue_id,ue->ebar_object,
+-                assoc,ep,ebar_f1_association_du(assoc),du,now_ns());
+-  if(e){pt_line("TARGET_CONTEXT_RECORDED",e,"-");return;}
+-  const ebar_pt_entry x={.cu_ue_id=ue->rrc_ue_id,.context=id.context,.operation=id.operation,.assoc=assoc,.epoch=ep,.du_ue_id=du,.object=ue->ebar_object};
+-  pt_line("TARGET_CONTEXT_NOT_RECORDED",&x,"table_full");
+-}
+-/* The procedure (a booking or a record of this UE object) whose live F1 entry is the source of the UE's handover. */
+-static bool pt_procedure_of(const gNB_RRC_UE_t *ue,ebar_dl_id *id)
+-{
+-  if(!ue->ho_context || !ue->ho_context->source || !ue->ho_context->source->cell)return false;
+-  ebar_f1_live p;
+-  if(!ebar_f1_lookup(ue->rrc_ue_id,ue->ho_context->source->cell->assoc_id,ue->ho_context->source->du_ue_id,&p))return false;
+-  if(!ue_object_of(ue,p.id))return false;
+-  if(p.ordinary){if(!ord_bind_for_id(p.id))return false;}
+-  else {binding *b=for_operation(p.id.operation);if(!b || !id_equal(b->id,p.id))return false;}
+-  *id=p.id;
+-  return true;
+-}
+-void nr_ebar_dl_ho_target_learned(const gNB_RRC_UE_t *ue,int32_t assoc,uint32_t du)
+-{
+-  if(!EBAR_DL_ENABLED() || !ue || !on_owner_thread())return;
+-  const uint64_t ep=ebar_f1_association_epoch(assoc);
+-  ebar_dl_id id;
+-  if(ep && pt_procedure_of(ue,&id))pt_record(ue,id,assoc,ep,du);
+-}
+-void nr_ebar_dl_ho_target_setup_sent(const gNB_RRC_UE_t *ue,int32_t assoc,uint32_t cu_ue_id)
+-{
+-  if(!EBAR_DL_ENABLED() || !ue || !on_owner_thread())return;
+-  const uint64_t ep=ebar_f1_association_epoch(assoc);
+-  ebar_dl_id id;
+-  if(!ep || !pt_procedure_of(ue,&id))return;
+-  ebar_pt_entry *e=ebar_pt_put_pending(&r_pt,id.session,id.context,id.handle,id.operation,cu_ue_id,ue->ebar_object,
+-                                       assoc,ep,ebar_f1_association_du(assoc),now_ns());
+-  if(e){pt_line("TARGET_SETUP_PENDING",e,"-");return;}
+-  const ebar_pt_entry x={.cu_ue_id=cu_ue_id,.context=id.context,.operation=id.operation,.assoc=assoc,.epoch=ep,.object=ue->ebar_object};
+-  pt_line("TARGET_SETUP_NOT_RECORDED",&x,"table_full");
+-}
+-/* A handover dispatch of CU UE id cu_ue_id toward assoc is refused while a UE Context Setup sent there with that id
+- * is unanswered.  Its answer carries only the two ids, and OAI gives a freed CU UE id to the next UE object, so the
+- * answer could not be told from the answer to the new request.  The caller tries again later. */
+-static bool pt_dispatch_refused(int32_t assoc,uint32_t cu_ue_id)
+-{
+-  const ebar_pt_entry *e=ebar_pt_find_pending(&r_pt,assoc,ebar_f1_association_epoch(assoc),cu_ue_id);
+-  if(e)pt_line("DISPATCH_REFUSED",e,"target_setup_pending");
+-  return e!=NULL;
+-}
+-/* The UE object that dispatched the handover of e, if it still exists. */
+-static gNB_RRC_UE_t *pt_ue_of(const ebar_pt_entry *e)
+-{
+-  rrc_gNB_ue_context_t *c=rrc_gNB_get_ue_context(RC.nrrrc[0],e->cu_ue_id);
+-  return (c && c->ue_context.ebar_object==e->object)?&c->ue_context:NULL;
+-}
+-static bool pt_target_is(const gNB_RRC_UE_t *ue,int32_t assoc)
+-{
+-  return ue && ue->ho_context && ue->ho_context->target && ue->ho_context->target->cell
+-      && ue->ho_context->target->cell->assoc_id==assoc;
+-}
+-/* True while the procedure of e still pursues its handover: the booking is in flight, or the record is running and
+- * not retiring, and the UE object that dispatched it still has its handover toward e's target. */
+-static bool pt_handover_pursued(const ebar_pt_entry *e)
+-{
+-  const ebar_dl_id id=pt_id(e);
+-  if(e->context&EBAR_ORD_CTX_TAG){
+-    const ebar_dl_ordinary *o=ebar_dl_ordinary_query(&cell,id);
+-    if(!o || o->state!=DL_ORD_BOOKED)return false;
+-  } else {
+-    const binding *b=for_operation(id.operation);
+-    const ebar_dl_record *r=(b && id_equal(b->id,id))?ebar_dl_query(&cell,id):NULL;
+-    if(!r || r->phase!=DL_RUNNING || b->retiring)return false;
+-  }
+-  return pt_target_is(pt_ue_of(e),e->assoc);
+-}
+-static int pt_claim_of(ebar_dl_id id)
+-{
+-  for(int i=0;i<EBAR_R_CLAIM_MAX;i++){
+-    const ebar_r_claim *c=ebar_r_claim_at(&r_claims,i);
+-    if(c && !c->holding_settled && id_equal(c->rec,id))return i;
+-  }
+-  return -1;
+-}
+-static int pt_instance_of(int ci,const ebar_pt_entry *e)
+-{
+-  const ebar_r_claim *c=ebar_r_claim_at(&r_claims,ci);
+-  for(size_t k=0;c && k<c->n_inst;k++)
+-    if(c->inst[k].assoc==e->assoc && c->inst[k].du_ue_id==e->du_ue_id)return (int)k;
+-  return -1;
+-}
+-/* Lists the target context of e in the procedure's claim, if the procedure has one; returns the instance or -1. */
+-static int pt_join_claim(ebar_pt_entry *e,int ci)
+-{
+-  if(ci<0)return -1;
+-  e->in_claim=ebar_r_claim_add_instance(&r_claims,ci,e->assoc,e->epoch,e->gnb_du_id,e->cu_ue_id,e->du_ue_id);
+-  pt_line(e->in_claim?"TARGET_CONTEXT_CLAIM_INSTANCE":"TARGET_CONTEXT_CLAIM_FULL",e,"-");
+-  return e->in_claim?pt_instance_of(ci,e):-1;
+-}
+-/* Commands the release of the target context of e, which its procedure no longer pursues: no RRC container (the DU
+- * removes the context at once), recorded in the release table like the retirement's own command, and listed in the
+- * procedure's claim.  The entry is released by the Complete matched to this command or by the end of the epoch. */
+-static void pt_command_release(ebar_pt_entry *e)
+-{
+-  const ebar_dl_id id=pt_id(e);
+-  const int ci=pt_claim_of(id);
+-  const int k=pt_join_claim(e,ci);
+-  if(!RS_ON()){
+-    if(k>=0)ebar_r_claims_release_sent(&r_claims,e->cu_ue_id,e->assoc,e->du_ue_id);
+-    const bool q=nr_ebar_r_send_du_release(e->cu_ue_id,e->assoc,e->du_ue_id);
+-    pt_line(q?"TARGET_RELEASE_COMMANDED":"TARGET_RELEASE_DROPPED",e,"no_release_table");
+-    return;
+-  }
+-  if(rs_held_by_other_object(e->assoc,e->du_ue_id,id)){pt_line("TARGET_RELEASE_WITHHELD",e,"context_held_by_other_ue_object");return;}
+-  uint64_t ser=0;
+-  const int v=rs_begin(e->object,e->cu_ue_id,e->assoc,e->epoch,e->du_ue_id,4,false,0,&ser);
+-  if(v==EBAR_RS_SEND && !nr_ebar_r_send_du_release(e->cu_ue_id,e->assoc,e->du_ue_id)){
+-    rs_unsent(ser);
+-    pt_line("TARGET_RELEASE_DROPPED",e,"transport_refused");
+-    return;
+-  }
+-  if(v!=EBAR_RS_SEND && v!=EBAR_RS_ALREADY_COMMANDED){pt_line("TARGET_RELEASE_WITHHELD",e,ebar_rs_verdict_name((ebar_rs_verdict)v));return;}
+-  if(k>=0)ebar_r_claim_instance_commanded(&r_claims,ci,(size_t)k,ser);
+-  pt_line("TARGET_RELEASE_COMMANDED",e,v==EBAR_RS_SEND?"release_table":"already_commanded");
+-}
+-static const char *pt_late_reason(const ebar_pt_entry *e)
+-{
+-  if(pt_ue_of(e))return "handover_given_up";
+-  return rrc_gNB_get_ue_context(RC.nrrrc[0],e->cu_ue_id)?"cu_ue_id_reused":"ue_object_gone";
+-}
+-bool nr_ebar_dl_ho_setup_answer(int32_t assoc,uint32_t cu_ue_id,uint32_t du_ue_id,bool new_context)
+-{
+-  xn_pre_core();   /* an expired preparation is cancelled before the core runs its watchdog */
+-  if(!EBAR_DL_ENABLED() || !new_context || !on_owner_thread())return false;
+-  ebar_pt_entry *e=ebar_pt_find_pending(&r_pt,assoc,ebar_f1_association_epoch(assoc),cu_ue_id);
+-  if(!e)return false;
+-  ebar_pt_learn(e,du_ue_id,now_ns());
+-  if(pt_handover_pursued(e)){pt_line("TARGET_CONTEXT_RECORDED",e,"-");return false;}
+-  pt_line("TARGET_SETUP_ANSWER_LATE",e,pt_late_reason(e));
+-  gNB_RRC_UE_t *ue=pt_ue_of(e);
+-  if(pt_target_is(ue,assoc))ue->ho_context->target->du_ue_id=du_ue_id;   /* later commands of this UE object name it */
+-  nr_ebar_rs_context_learned(assoc,du_ue_id);   /* a new DU context with this id */
+-  pt_command_release(e);
+-  return true;
+-}
+-/* A claim is not settled while the target context of its handover is pending or, when it is not one of the claim's
+- * instances, not released. */
+-static bool pt_holds_claim(ebar_dl_id rec)
+-{
+-  const ebar_pt_entry *e=pt_of(rec);
+-  if(!e || e->released || (e->du_known && e->in_claim))return false;
+-  pt_line("CLAIM_SETTLEMENT_HELD",e,e->du_known?"target_context_not_released":"target_setup_pending");
+-  return true;
+-}
+-/* Settles the claim of id if the release of its target context was the last thing it waited for. */
+-static void pt_settle_claim(ebar_dl_id id,const char *kind)
+-{
+-  const int ci=pt_claim_of(id);
+-  if(ci>=0)r_try_settle(ci,kind);
+-}
+-static bool pt_has_older(uint64_t gnb_du_id,uint64_t epoch)
+-{
+-  for(size_t i=0;i<EBAR_PT_MAX;i++){
+-    const ebar_pt_entry *e=&r_pt.e[i];
+-    if(e->used && !e->released && gnb_du_id && e->gnb_du_id==gnb_du_id && e->epoch<epoch)return true;
+-  }
+-  return false;
+-}
+-/* The full Reset that gNB-DU gnb_du_id received on its new association (epoch `epoch`) was acknowledged: every
+- * context of an older epoch of that DU is gone, pending or not. */
+-static void pt_epoch_ended(uint64_t gnb_du_id,uint64_t epoch)
+-{
+-  for(size_t i=0;i<EBAR_PT_MAX;i++){
+-    ebar_pt_entry *e=&r_pt.e[i];
+-    if(!e->used || e->released || !gnb_du_id || e->gnb_du_id!=gnb_du_id || e->epoch>=epoch)continue;
+-    e->released=true;
+-    pt_line("TARGET_CONTEXT_RELEASED",e,"association_epoch_ended");
+-    pt_release_deferred(e);
+-  }
+-}
+-static void pt_completed_ho(ebar_dl_id id)
+-{
+-  ebar_pt_entry *e=pt_of(id);
+-  if(!e)return;
+-  pt_line("TARGET_CONTEXT_KEPT",e,"handover_completed");
+-  ebar_pt_drop(e);
+-}
+-static void pt_claim_target(int ci,ebar_dl_id id,uint32_t ue)
+-{
+-  ebar_pt_entry *e=ci>=0?pt_of(id):NULL;
+-  if(!e)return;
+-  if(e->released){pt_line("TARGET_CONTEXT_ALREADY_RELEASED",e,"no_claim_instance");return;}
+-  if(!e->du_known){pt_line("TARGET_SETUP_PENDING",e,"claim_instance_at_answer");return;}
+-  e->in_claim=ebar_r_claim_add_instance(&r_claims,ci,e->assoc,e->epoch,e->gnb_du_id,ue,e->du_ue_id);
+-  pt_line(e->in_claim?"TARGET_CONTEXT_CLAIM_INSTANCE":"TARGET_CONTEXT_CLAIM_FULL",e,"-");
+-}
+-static void pt_release_deferred(ebar_pt_entry *e)
+-{
+-  if(!e->deferred)return;
+-  e->deferred=false;
+-  const ebar_dl_id id={.session=e->session,.context=e->context,.handle=e->handle,.operation=e->operation};
+-  const ebar_dl_ordinary *o=ebar_dl_ordinary_query(&cell,id);
+-  const uint64_t start=o?o->start:0,end=o?o->end:0;
+-  const ebar_dl_result rc=release_recorded(id,true,now_ns());
+-  const ebar_dl_ordinary *retired=ebar_dl_ordinary_query(&cell,id);
+-  if(retired && retired->state==DL_ORD_RELEASED)
+-    for(size_t i=0;i<cell.count;i++){
+-      binding *m=&binds[i];
+-      if(m->ue==e->cu_ue_id && m->relocation_pending && id_equal(m->relocation_ordinary,id)){m->relocation_released=true;event("RELOCATION_SOURCE_RETIRED",m,rc);}
+-    }
+-  ord_event("ORDINARY_RELEASED",e->cu_ue_id,&id,rc,rc==DL_OK?"release_complete":"release_complete_late",start,end,0);
+-  pt_line("ORDINARY_RELEASE_COMPLETED",e,"source_and_target_released");
+-  identity_reserve_sweep();
+-  ebar_pt_drop(e);
+-}
+-static void pt_on_complete(bool matched,uint64_t object,uint32_t ue,int32_t assoc,uint32_t du)
+-{
+-  const uint64_t ep=ebar_f1_association_epoch(assoc);
+-  if(!ep)return;
+-  for(size_t i=0;i<EBAR_PT_MAX;i++){
+-    ebar_pt_entry *e=&r_pt.e[i];
+-    if(!e->used || !e->du_known || e->released || e->assoc!=assoc || e->epoch!=ep || e->du_ue_id!=du)continue;
+-    if(RS_ON()?!(matched && object==e->object):(ue!=e->cu_ue_id))continue;
+-    e->released=true;
+-    pt_line("TARGET_CONTEXT_RELEASED",e,"release_complete");
+-    const ebar_dl_id id=pt_id(e);
+-    pt_release_deferred(e);
+-    pt_settle_claim(id,"crel_target");
+-  }
+-}
+-static void pt_claim_settled(ebar_dl_id rec)
+-{
+-  ebar_pt_entry *e=pt_of(rec);
+-  if(!e || !e->in_claim || e->released)return;
+-  e->released=true;
+-  pt_line("TARGET_CONTEXT_RELEASED",e,"claim_certified");
+-  pt_release_deferred(e);
+-}
+-static bool pt_defer(ebar_dl_id id)
+-{
+-  ebar_pt_entry *e=pt_of(id);
+-  if(!e)return false;
+-  if(e->released){ebar_pt_drop(e);return false;}
+-  e->deferred=true;
+-  pt_line("ORDINARY_RELEASE_DEFERRED",e,"target_context_not_released");
+-  return true;
+-}
+-
+ void nr_ebar_dl_samecell_retired(const gNB_RRC_UE_t *ue)
+ {
+   xn_pre_core();   /* an expired preparation is cancelled before the core runs its watchdog */
+@@ -3375,8 +3084,6 @@ bool nr_ebar_dl_f1_begin(gNB_RRC_UE_t *ue,int32_t assoc,uint32_t du,const nr_rrc
+        || !target || dispatch_ticket.target_assoc!=target->assoc_id
+         || dispatch_ticket.target_cell!=target->info.cell_id
+         || dispatch_ticket.target_epoch!=ebar_f1_association_epoch(target->assoc_id))) refuse="dispatch_route_changed";
+-  else if(target && pt_dispatch_refused(target->assoc_id,ue->rrc_ue_id)) refuse="target_setup_pending";
+-  else if(!ebar_pt_has_room(&r_pt))                             refuse="target_table_full";
+   else if(f1_identity_find(ue->rrc_ue_id,assoc,du))              refuse="identity_busy";
+   else if(f1_identity_count+reserved_by_others>=EBAR_F1_IDENTITIES_MAX) refuse="identity_capacity";
+   if(refuse) {
+@@ -3449,7 +3156,6 @@ void nr_ebar_dl_release_sent_cookie(const gNB_RRC_UE_t *ue,uint64_t cookie)
+   if(!EBAR_DL_ENABLED() || !ue || !on_owner_thread())return;
+   ebar_f1_live p;
+   if(!ebar_f1_lookup_cookie(cookie,&p) || p.ue!=ue->rrc_ue_id)return;
+-  pt_completed_ho(p.id);   /* the handover completed: the target context is now the UE's own */
+   if(p.ordinary) {
+     ord_binding *ob=ord_bind_for_id(p.id);
+     if(ob){ob->source_set=true;ob->assoc=p.assoc;ob->du=p.du;}
+@@ -3477,7 +3183,6 @@ bool nr_ebar_dl_release_complete_captured(uint32_t ue_id,int32_t assoc,uint32_t
+           rs_last_valid?"REL_COMPLETE_MATCHED":"REL_COMPLETE_UNSOLICITED",now_ns(),ue_id,du,assoc,ebar_f1_association_epoch(assoc),
+           rs_last_valid?rs_last.serial:0,rs_last_valid?(int)rs_last.sender:0,rs_last_valid?rs_last.object:0);
+   }
+-  pt_on_complete(rs_last_valid,rs_last_valid?rs_last.object:0,ue_id,assoc,du);   /* a released target context */
+   /* The Release Complete that answers the source cleanup command (sender S10) of an Xn takeover confirmed
+    * earlier settles its permit. */
+   if(g_b1 && rs_last_valid && EBAR_DL_ENABLED() && on_owner_thread())
+@@ -3520,8 +3225,7 @@ bool nr_ebar_dl_release_complete_captured(uint32_t ue_id,int32_t assoc,uint32_t
+   if(p.ordinary) {
+     const ebar_dl_ordinary *o=ebar_dl_ordinary_query(&cell,p.id);
+     const uint64_t start=o?o->start:0,end=o?o->end:0;
+-    const bool pt_wait=pt_defer(p.id);   /* the target context of the handover has no attributed Complete yet */
+-    const ebar_dl_result rc=pt_wait?DL_OK:release_recorded(p.id,true,now_ns());
++    const ebar_dl_result rc=release_recorded(p.id,true,now_ns());
+     const ebar_dl_ordinary *retired=ebar_dl_ordinary_query(&cell,p.id);
+     if(retired && retired->state==DL_ORD_RELEASED)
+       for(size_t i=0;i<cell.count;i++) {
+@@ -3533,9 +3237,8 @@ bool nr_ebar_dl_release_complete_captured(uint32_t ue_id,int32_t assoc,uint32_t
+     ord_binding *ob=ord_bind_for_id(p.id);
+     if(ob){ob->active=false;ob->source_set=false;ob->timed_out_reported=false;}
+     ord_tomb_record(ue_id,assoc,du,p.id.operation);
+-    if(!pt_wait)   /* otherwise logged by pt_release_deferred() when the target context is released */
+-      ord_event("ORDINARY_RELEASED",ue_id,&p.id,rc,
+-                rc==DL_OK?"release_complete":"release_complete_late",start,end,0);
++    ord_event("ORDINARY_RELEASED",ue_id,&p.id,rc,
++              rc==DL_OK?"release_complete":"release_complete_late",start,end,0);
+     R5_ROUTE("ordinary_release",rc);
+   } else {
+     const ebar_dl_result rc=release_recorded(p.id,false,now_ns());
+@@ -3657,7 +3360,7 @@ void nr_ebar_r_du_resetup(int32_t assoc,uint64_t gnb_du_id)
+           now_ns(),cell.session,assoc,gnb_du_id,new_epoch);
+     return;
+   }
+-  if(!ebar_r_has_older_instance(&r_claims,gnb_du_id,new_epoch) && !pt_has_older(gnb_du_id,new_epoch)){
++  if(!ebar_r_has_older_instance(&r_claims,gnb_du_id,new_epoch)){
+     LOG_A(NR_RRC,"EBAR_R event=DU_RESETUP t_ns=%"PRIu64" session=%"PRIu64" assoc=%d gnb_du_id=%"PRIu64" new_epoch=%"PRIu64" action=none reason=no_older_claim_instance\n",
+           now_ns(),cell.session,assoc,gnb_du_id,new_epoch);
+     return;
+@@ -3690,7 +3393,6 @@ void nr_ebar_r_reset_ack(int32_t assoc,uint64_t transaction)
+   }
+   LOG_A(NR_RRC,"EBAR_R event=RESET_ACK_SETTLED t_ns=%"PRIu64" session=%"PRIu64" assoc=%d gnb_du_id=%"PRIu64" cur_epoch=%"PRIu64" transaction=%"PRIu64" claim_instances_certified=%d gate=open\n",
+         now_ns(),cell.session,assoc,du,cur_epoch,transaction,certified);
+-  pt_epoch_ended(du,cur_epoch);   /* handover targets at that DU from older epochs, answered or not */
+   for(int i=0;i<EBAR_R_CLAIM_MAX;i++) if(ebar_r_claim_all_certified(&r_claims,i)) r_try_settle(i,"reset_ack");
+ }
+ 
+diff --git a/openair2/RRC/NR/nr_ebar_deadline_oai.h b/openair2/RRC/NR/nr_ebar_deadline_oai.h
+index 80bced3..9f0fcfc 100644
+--- a/openair2/RRC/NR/nr_ebar_deadline_oai.h
++++ b/openair2/RRC/NR/nr_ebar_deadline_oai.h
+@@ -281,17 +281,6 @@ int nr_ebar_rs_begin_cmd(uint64_t object, int32_t assoc, const f1ap_ue_context_r
+ void nr_ebar_rs_unsent(uint64_t serial);
+ void nr_ebar_rs_assoc_closed(int32_t assoc);
+ void nr_ebar_rs_context_learned(int32_t assoc, uint32_t du_ue_id);
+-/* The target DU answered the UE Context Setup of an intra-CU F1 handover of `ue` with DU context (assoc, du_ue_id):
+- * the procedure that dispatched the handover holds this context until it is released or the handover completes. */
+-void nr_ebar_dl_ho_target_learned(const gNB_RRC_UE_t *ue, int32_t assoc, uint32_t du_ue_id);
+-/* The CU is sending the UE Context Setup Request of an intra-CU F1 handover of `ue` to the target DU on `assoc`, with
+- * gNB-CU UE F1AP id cu_ue_id: the procedure holds the context the target creates from now on. */
+-void nr_ebar_dl_ho_target_setup_sent(const gNB_RRC_UE_t *ue, int32_t assoc, uint32_t cu_ue_id);
+-/* A UE Context Setup Response arrived on `assoc`; new_context: it carries a C-RNTI, the DU created the context.
+- * Returns true when it answers a handover target setup that its procedure no longer pursues (the UE object is gone,
+- * the CU UE id belongs to another UE object, or the procedure has timed out, failed or been retired): the adapter
+- * has commanded the release of that context, and the caller does not process the answer further. */
+-bool nr_ebar_dl_ho_setup_answer(int32_t assoc, uint32_t cu_ue_id, uint32_t du_ue_id, bool new_context);
+ 
+ /* ===== Takeover of a refresh by an outgoing Xn handover ===== */
+ /* Switch OAI_EBAR_XN_TAKEOVER=1: an outgoing Xn handover takes an ARMED refresh over. */
+diff --git a/openair2/RRC/NR/nr_ebar_r_claims.h b/openair2/RRC/NR/nr_ebar_r_claims.h
+index a8fc8d3..31f2461 100644
+--- a/openair2/RRC/NR/nr_ebar_r_claims.h
++++ b/openair2/RRC/NR/nr_ebar_r_claims.h
+@@ -25,7 +25,7 @@
+ #include "nr_ebar_deadline.h" /* ebar_dl_id, EBAR_DL_MAX */
+ 
+ #define EBAR_R_CLAIM_MAX EBAR_DL_MAX
+-#define EBAR_R_INST_MAX  4  /* dedicated: 1 (serving DU); F1 handover: source, target, and the qualified target */
++#define EBAR_R_INST_MAX  2  /* dedicated: 1 (serving DU); F1 handover: 2 (source+target) */
+ 
+ typedef enum { EBAR_R_CERT_NONE = 0, EBAR_R_CERT_CREL = 1, EBAR_R_CERT_EPOCH = 2 } ebar_r_cert;
+ 
+diff --git a/openair2/RRC/NR/nr_ebar_release_state.h b/openair2/RRC/NR/nr_ebar_release_state.h
+index 30e1d8c..22f7b9b 100644
+--- a/openair2/RRC/NR/nr_ebar_release_state.h
++++ b/openair2/RRC/NR/nr_ebar_release_state.h
+@@ -279,123 +279,4 @@ static inline const char *ebar_rs_verdict_name(ebar_rs_verdict v)
+   }
+   return "unknown";
+ }
+-
+-/* Target contexts of handovers.  A procedure (an ordinary booking, or a record executed by an F1 handover) that sends
+- * a UE Context Setup Request to a target DU holds the context the DU creates for it as well as its source.  The
+- * adapter records the target when the request is sent (pending: association, epoch and gNB-CU UE F1AP id are known,
+- * the gNB-DU UE F1AP id is not), completes the wire key when the target DU answers, forgets it when the handover
+- * completes (the target context is then the UE's own context), and marks it released when a Release Complete is
+- * matched to a command of the same UE object for that key, when the claim that lists it is certified, or when the
+- * association epoch ends.  The procedure's permit or holding is returned only after that.  Pure bookkeeping, RRC
+- * thread only. */
+-#define EBAR_PT_MAX 64
+-
+-typedef struct {
+-  bool used;
+-  bool du_known; /* the target DU has answered the UE Context Setup: du_ue_id is its gNB-DU UE F1AP id */
+-  bool released; /* a Release Complete of this UE object was matched for the key, the claim was certified, or the
+-                  * association epoch ended */
+-  bool deferred; /* the source's Complete has arrived; the booking's release waits for this context */
+-  bool in_claim; /* the key is an instance of the procedure's claim */
+-  uint64_t session, context, handle, operation; /* the procedure's id */
+-  uint32_t cu_ue_id;
+-  uint64_t object; /* UE object identity, as in the release table */
+-  int32_t assoc;
+-  uint64_t epoch;
+-  uint64_t gnb_du_id;
+-  uint32_t du_ue_id;
+-  uint64_t t_ns;
+-} ebar_pt_entry;
+-
+-typedef struct {
+-  ebar_pt_entry e[EBAR_PT_MAX];
+-} ebar_pt_table;
+-
+-static inline void ebar_pt_init(ebar_pt_table *t)
+-{
+-  for (size_t i = 0; i < EBAR_PT_MAX; i++)
+-    t->e[i] = (ebar_pt_entry){0};
+-}
+-
+-static inline ebar_pt_entry *ebar_pt_find(ebar_pt_table *t, uint64_t session, uint64_t context, uint64_t handle,
+-                                          uint64_t operation)
+-{
+-  for (size_t i = 0; i < EBAR_PT_MAX; i++) {
+-    ebar_pt_entry *e = &t->e[i];
+-    if (e->used && e->session == session && e->context == context && e->handle == handle && e->operation == operation)
+-      return e;
+-  }
+-  return NULL;
+-}
+-
+-/* Record (or replace) the target context of a procedure.  A free slot is taken first, then the oldest entry that is
+- * released and not waited for.  NULL when every slot holds an unreleased target (the caller logs it). */
+-static inline ebar_pt_entry *ebar_pt_put(ebar_pt_table *t, uint64_t session, uint64_t context, uint64_t handle,
+-                                         uint64_t operation, uint32_t cu_ue_id, uint64_t object, int32_t assoc,
+-                                         uint64_t epoch, uint64_t gnb_du_id, uint32_t du_ue_id, uint64_t now_ns)
+-{
+-  ebar_pt_entry *e = ebar_pt_find(t, session, context, handle, operation);
+-  for (size_t i = 0; i < EBAR_PT_MAX && !e; i++)
+-    if (!t->e[i].used)
+-      e = &t->e[i];
+-  ebar_pt_entry *oldest = NULL;
+-  for (size_t i = 0; i < EBAR_PT_MAX && !e; i++)
+-    if (t->e[i].released && !t->e[i].deferred && (!oldest || t->e[i].t_ns < oldest->t_ns))
+-      oldest = &t->e[i];
+-  if (!e)
+-    e = oldest;
+-  if (!e)
+-    return NULL;
+-  *e = (ebar_pt_entry){.used = true, .du_known = true, .session = session, .context = context, .handle = handle,
+-                       .operation = operation, .cu_ue_id = cu_ue_id, .object = object, .assoc = assoc, .epoch = epoch,
+-                       .gnb_du_id = gnb_du_id, .du_ue_id = du_ue_id, .t_ns = now_ns};
+-  return e;
+-}
+-
+-/* Record the target of a procedure whose UE Context Setup Request has just been sent: the target DU has not answered
+- * and its gNB-DU UE F1AP id is unknown.  Same slot rule as ebar_pt_put(). */
+-static inline ebar_pt_entry *ebar_pt_put_pending(ebar_pt_table *t, uint64_t session, uint64_t context, uint64_t handle,
+-                                                 uint64_t operation, uint32_t cu_ue_id, uint64_t object, int32_t assoc,
+-                                                 uint64_t epoch, uint64_t gnb_du_id, uint64_t now_ns)
+-{
+-  ebar_pt_entry *e =
+-      ebar_pt_put(t, session, context, handle, operation, cu_ue_id, object, assoc, epoch, gnb_du_id, 0, now_ns);
+-  if (e)
+-    e->du_known = false;
+-  return e;
+-}
+-
+-/* True when ebar_pt_put() or ebar_pt_put_pending() would find a slot for a new procedure. */
+-static inline bool ebar_pt_has_room(const ebar_pt_table *t)
+-{
+-  for (size_t i = 0; i < EBAR_PT_MAX; i++)
+-    if (!t->e[i].used || (t->e[i].released && !t->e[i].deferred))
+-      return true;
+-  return false;
+-}
+-
+-/* The unanswered UE Context Setup sent on (assoc, epoch) with gNB-CU UE F1AP id cu_ue_id, if any. */
+-static inline ebar_pt_entry *ebar_pt_find_pending(ebar_pt_table *t, int32_t assoc, uint64_t epoch, uint32_t cu_ue_id)
+-{
+-  for (size_t i = 0; i < EBAR_PT_MAX; i++) {
+-    ebar_pt_entry *e = &t->e[i];
+-    if (e->used && !e->du_known && !e->released && e->assoc == assoc && e->epoch == epoch && e->cu_ue_id == cu_ue_id)
+-      return e;
+-  }
+-  return NULL;
+-}
+-
+-/* The target DU answered: the entry now names its context. */
+-static inline void ebar_pt_learn(ebar_pt_entry *e, uint32_t du_ue_id, uint64_t now_ns)
+-{
+-  e->du_ue_id = du_ue_id;
+-  e->du_known = true;
+-  e->t_ns = now_ns;
+-}
+-
+-static inline void ebar_pt_drop(ebar_pt_entry *e)
+-{
+-  if (e)
+-    *e = (ebar_pt_entry){0};
+-}
+ #endif
+diff --git a/openair2/RRC/NR/rrc_gNB.c b/openair2/RRC/NR/rrc_gNB.c
+index b77b257..89caefe 100644
+--- a/openair2/RRC/NR/rrc_gNB.c
++++ b/openair2/RRC/NR/rrc_gNB.c
+@@ -4516,10 +4516,6 @@ static void rrc_CU_process_ue_context_setup_response(MessageDef *msg_p, instance
+ {
+   f1ap_ue_context_setup_resp_t *resp = &F1AP_UE_CONTEXT_SETUP_RESP(msg_p);
+   gNB_RRC_INST *rrc = RC.nrrrc[instance];
+-  /* Checked before the lookup by CU UE id, which may meanwhile name another UE object: an answer to a handover
+-   * target setup that its procedure no longer pursues is not processed; the adapter releases that context. */
+-  if (nr_ebar_dl_ho_setup_answer(msg_p->ittiMsgHeader.originInstance, resp->gNB_CU_ue_id, resp->gNB_DU_ue_id, resp->crnti != NULL))
+-    return;
+   rrc_gNB_ue_context_t *ue_context_p = rrc_gNB_get_ue_context(rrc, resp->gNB_CU_ue_id);
+   if (!ue_context_p) {
+     LOG_E(RRC, "could not find UE context for CU UE ID %u, aborting transaction\n", resp->gNB_CU_ue_id);
+@@ -4571,7 +4567,6 @@ static void rrc_CU_process_ue_context_setup_response(MessageDef *msg_p, instance
+     DevAssert(resp->crnti != NULL);
+     UE->ho_context->target->du_ue_id = resp->gNB_DU_ue_id;
+     nr_ebar_rs_context_learned(msg_p->ittiMsgHeader.originInstance, resp->gNB_DU_ue_id); /* target context of the handover */
+-    nr_ebar_dl_ho_target_learned(UE, msg_p->ittiMsgHeader.originInstance, resp->gNB_DU_ue_id); /* held by the procedure until released */
+     UE->ho_context->target->new_rnti = *resp->crnti;
+     g_ebar_ho_e1_rekey_sent = false;
+     UE->ho_context->target->ho_req_ack(rrc, UE);
+@@ -6806,8 +6801,6 @@ void rrc_f1_ue_context_setup_for_target_du(const gNB_RRC_INST *rrc,
+   req.cu_to_du_rrc_info.ho_prep_info = hpi;
+ 
+   RETURN_IF_INVALID_ASSOC_ID(cell->assoc_id);
+-  if (hpi)
+-    nr_ebar_dl_ho_target_setup_sent(ue, cell->assoc_id, req.gNB_CU_ue_id); /* held by the procedure from now on */
+   rrc->mac_rrc.ue_context_setup_request(cell->assoc_id, &req);
+   free_ue_context_setup_req(&req);
+ }

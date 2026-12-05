@@ -1,0 +1,11 @@
+--- response_extract.inc (ORIGINAL, rrc_gNB.c:5244-5370 @ final)
++++ response_mutant_E3c.inc (E3c)
+@@ -76,7 +76,7 @@
+         LOG_E(NR_RRC,"EBAR_SC event=DISPATCH_FAILED ue=%u\n",UE->rrc_ue_id);
+       return;
+     }
+-    if(resp->ebar_exchange.step==3 && !resp->du_to_cu_rrc_info) {
++    if(UE->ebar_samecell.phase==4 && !resp->du_to_cu_rrc_info) {
+       nr_ebar_dl_samecell_retired(UE);
+       LOG_A(NR_RRC,"EBAR_SC event=DU_RETIREMENT_RESPONSE ue=%u cell=%"PRIu64"\n",UE->rrc_ue_id,UE->ebar_samecell.cell);
+       UE->ebar_samecell.phase=0;return;

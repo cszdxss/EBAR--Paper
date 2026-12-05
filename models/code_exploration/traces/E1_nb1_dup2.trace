@@ -1,0 +1,22 @@
+RESULT e1 nb=1 dupscope=2 states=6017 transitions=13599 complete_search=0 violation=P1_CONFIRMED_WITHOUT_FULL_EVIDENCE_A time_s=0.02
+# shortest trace (breadth-first)
+t=0 MOD_REQUEST(no key)
+      log LC_OPENED reason=- nonce=0
+      log PROC_SENT reason=- nonce=0
+t=0 KEY_REQUEST_A      log UP_DEFERRED reason=- nonce=7
+ requested=0x1 -> verdict 1
+t=0 COMPLETE_VERIFIED      log CP_WAITING_UP reason=- nonce=7
+ -> 1
+t=0 CUUP_ANSWER kind=3 modified=0x1 failed=0x0 (answers request tag 0)
+      log PROC_ANSWERED reason=- nonce=7
+      log UP_DEFERRED_DUE reason=- nonce=7
+      action 0x2 cu=2 object=101
+      log PROC_SENT reason=- nonce=7
+      log UP_PENDING reason=- nonce=7
+      deferred key request sent -> verdict 0
+t=0 DUPLICATE_ANSWER of answer 0 kind=3 tag=0
+      log PROC_ANSWERED reason=- nonce=7
+      log UP_EVIDENCED reason=- nonce=7
+      log UP_COMPLETED reason=- nonce=7
+      action 0x1 cu=2 object=101
+# violated: P1_CONFIRMED_WITHOUT_FULL_EVIDENCE_A

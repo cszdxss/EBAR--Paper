@@ -1,0 +1,167 @@
+== A0 timer scheme, K=1, two timers only (no handover, no ordinary procedure): states 723
+  CAP: holds
+  CSTART: holds
+  PROMISE: VIOLATED, shortest run 4 steps: init: due0=1 due1=1 > tick > UE0_timer_starts_refresh(t=1) > tick > tick
+      state: now=3 u0=R/1/1/D u1=M/1/-1/– hq0=0 hq1=0 ord=- orda=-1 hd0=-1 hd1=-1 late=0
+  tr:UE0_handover_takes_over: 0
+  tr:UE1_handover_takes_over: 0
+  tr:UE0_handover_as_ordinary: 0
+  tr:ordinary_refused: 0
+== A1 timer scheme, K=1, no handover (dedicated only): states 3817
+  CAP: holds
+  CSTART: holds
+  PROMISE: VIOLATED, shortest run 4 steps: init: due0=1 due1=1 > ordinary_starts(t=0) > tick > tick > tick
+      state: now=3 u0=M/1/-1/– u1=M/1/-1/– hq0=0 hq1=0 ord=L orda=0 hd0=-1 hd1=-1 late=0
+  tr:UE0_handover_takes_over: 0
+  tr:UE1_handover_takes_over: 0
+  tr:UE0_handover_as_ordinary: 0
+  tr:ordinary_refused: 282
+== A2 timer scheme, K=1, handover of UE0: states 15853
+  CAP: holds
+  CSTART: holds
+  PROMISE: VIOLATED, shortest run 4 steps: init: due0=1 due1=1 > ordinary_starts(t=0) > tick > tick > tick
+      state: now=3 u0=M/1/-1/– u1=M/1/-1/– hq0=0 hq1=0 ord=L orda=0 hd0=-1 hd1=-1 late=0
+  tr:UE0_handover_takes_over: 194
+  tr:UE1_handover_takes_over: 0
+  tr:UE0_handover_as_ordinary: 1537
+  tr:ordinary_refused: 1716
+== A3 timer scheme, K=2, handovers of UE0 and UE1: states 292967
+  CAP: holds
+  CSTART: holds
+  PROMISE: VIOLATED, shortest run 5 steps: init: due0=1 due1=1 > ordinary_starts(t=0) > tick > UE0_handover_takes_over(t=1) > tick > tick
+      state: now=3 u0=R/1/1/H u1=M/1/-1/– hq0=1 hq1=0 ord=L orda=0 hd0=-1 hd1=-1 late=0
+  tr:UE0_handover_takes_over: 1723
+  tr:UE1_handover_takes_over: 1723
+  tr:UE0_handover_as_ordinary: 31869
+  tr:ordinary_refused: 8279
+== A4 dedicated only, reservations, ordinary admitted on instantaneous count: states 2998
+  CAP: holds
+  CSTART: holds
+  PROMISE: VIOLATED, shortest run 4 steps: init: due0=1 due1=1 (UE1 refused at acceptance) > ordinary_starts(t=0) > tick > tick > tick
+      state: now=3 u0=M/1/-1/– u1=X/1/-1/– hq0=0 hq1=0 ord=L orda=0 hd0=-1 hd1=-1 late=0
+  tr:UE0_handover_takes_over: 0
+  tr:UE1_handover_takes_over: 0
+  tr:UE0_handover_as_ordinary: 0
+  tr:ordinary_refused: 174
+== A5 dedicated only, reservations, ordinary admitted on full account: states 2179
+  CAP: holds
+  CSTART: holds
+  PROMISE: holds
+  tr:UE0_handover_takes_over: 0
+  tr:UE1_handover_takes_over: 0
+  tr:UE0_handover_as_ordinary: 0
+  tr:ordinary_refused: 278
+== A6 dedicated only, reservations, K=2, ordinary on instantaneous count: states 6720
+  CAP: holds
+  CSTART: holds
+  PROMISE: VIOLATED, shortest run 4 steps: init: due0=1 due1=1 > ordinary_starts(t=0) > tick > tick > tick
+      state: now=3 u0=M/1/-1/– u1=M/1/-1/– hq0=0 hq1=0 ord=L orda=0 hd0=-1 hd1=-1 late=0
+  tr:UE0_handover_takes_over: 0
+  tr:UE1_handover_takes_over: 0
+  tr:UE0_handover_as_ordinary: 0
+  tr:ordinary_refused: 142
+== A7 reservations, take-over on instantaneous count (reservations, without R1): states 10130
+  CAP: holds
+  CSTART: holds
+  PROMISE: VIOLATED, shortest run 4 steps: init: due0=5 due1=1 > tick > UE0_handover_takes_over(t=1) > tick > tick
+      state: now=3 u0=R/5/1/H u1=M/1/-1/– hq0=1 hq1=0 ord=n orda=-1 hd0=-1 hd1=-1 late=0
+  tr:UE0_handover_takes_over: 260
+  tr:UE1_handover_takes_over: 0
+  tr:UE0_handover_as_ordinary: 763
+  tr:ordinary_refused: 1301
+== A8 reservations, take-over checks own reservation only (ticket): states 10787
+  CAP: VIOLATED, shortest run 3 steps: init: due0=3 due1=1 (UE1 refused at acceptance) > ordinary_starts(t=0) > tick > UE0_handover_takes_over(t=1)
+      state: now=1 u0=R/3/1/H u1=X/1/-1/– hq0=1 hq1=0 ord=L orda=0 hd0=-1 hd1=-1 late=0
+  CSTART: holds
+  PROMISE: VIOLATED, shortest run 4 steps: init: due0=5 due1=1 > tick > UE0_handover_takes_over(t=1) > tick > tick
+      state: now=3 u0=R/5/1/H u1=M/1/-1/– hq0=1 hq1=0 ord=n orda=-1 hd0=-1 hd1=-1 late=0
+  tr:UE0_handover_takes_over: 339
+  tr:UE1_handover_takes_over: 0
+  tr:UE0_handover_as_ordinary: 763
+  tr:ordinary_refused: 1308
+== A9 reservations, take-over only inside own reservation (containment, no account read): states 8800
+  CAP: holds
+  CSTART: holds
+  PROMISE: holds
+  tr:UE0_handover_takes_over: 158
+  tr:UE1_handover_takes_over: 0
+  tr:UE0_handover_as_ordinary: 776
+  tr:ordinary_refused: 1374
+== A10 reservations, take-over on full account minus own reservation (R1): states 10047
+  CAP: holds
+  CSTART: holds
+  PROMISE: holds
+  tr:UE0_handover_takes_over: 256
+  tr:UE1_handover_takes_over: 0
+  tr:UE0_handover_as_ordinary: 763
+  tr:ordinary_refused: 1297
+== A11 = A10, K=2, handovers of both UEs: states 216730
+  CAP: holds
+  CSTART: holds
+  PROMISE: holds
+  tr:UE0_handover_takes_over: 1928
+  tr:UE1_handover_takes_over: 1928
+  tr:UE0_handover_as_ordinary: 23036
+  tr:ordinary_refused: 8126
+== A12 K=2, C=1, take-over checks K but not the start credit: states 178595
+  CAP: holds
+  CSTART: VIOLATED, shortest run 3 steps: init: due0=1 due1=3 > tick > UE0_handover_takes_over(t=1) > UE1_handover_takes_over(t=1)
+      state: now=1 u0=R/1/1/H u1=R/3/1/H hq0=1 hq1=1 ord=n orda=-1 hd0=-1 hd1=-1 late=0
+  PROMISE: VIOLATED, shortest run 4 steps: init: due0=1 due1=3 > tick > tick > UE1_handover_takes_over(t=2) > tick
+      state: now=3 u0=M/1/-1/– u1=R/3/2/H hq0=0 hq1=1 ord=n orda=-1 hd0=-1 hd1=-1 late=0
+  tr:UE0_handover_takes_over: 1655
+  tr:UE1_handover_takes_over: 891
+  tr:UE0_handover_as_ordinary: 16797
+  tr:ordinary_refused: 8739
+== A13 K=2, C=1, take-over checks K and start credit (R1 with C_start): states 164398
+  CAP: holds
+  CSTART: holds
+  PROMISE: holds
+  tr:UE0_handover_takes_over: 1366
+  tr:UE1_handover_takes_over: 717
+  tr:UE0_handover_as_ordinary: 16003
+  tr:ordinary_refused: 8403
+== A14 R1, no window, handover as fast as the refresh (B_H=2): states 10047
+  CAP: holds
+  CSTART: holds
+  PROMISE: holds
+  tr:UE0_handover_takes_over: 256
+  tr:UE1_handover_takes_over: 0
+  tr:UE0_handover_as_ordinary: 763
+  tr:ordinary_refused: 1297
+== A15 R1, no window, handover slower (B_H=3): states 10047
+  CAP: holds
+  CSTART: holds
+  PROMISE: VIOLATED, shortest run 3 steps: init: due0=1 due1=1 (UE1 refused at acceptance) > tick > tick > UE0_handover_takes_over(t=2)
+      state: now=2 u0=R/1/2/H u1=X/1/-1/– hq0=1 hq1=0 ord=n orda=-1 hd0=-1 hd1=-1 late=1
+  tr:UE0_handover_takes_over: 256
+  tr:UE1_handover_takes_over: 0
+  tr:UE0_handover_as_ordinary: 763
+  tr:ordinary_refused: 1297
+== A16 R1 and window, handover slower (B_H=3): states 9300
+  CAP: holds
+  CSTART: holds
+  PROMISE: holds
+  tr:UE0_handover_takes_over: 177
+  tr:UE1_handover_takes_over: 0
+  tr:UE0_handover_as_ordinary: 763
+  tr:ordinary_refused: 1235
+== A17 containment, no window, handover slower (B_H=3): states 8800
+  CAP: holds
+  CSTART: holds
+  PROMISE: VIOLATED, shortest run 3 steps: init: due0=1 due1=1 (UE1 refused at acceptance) > tick > tick > UE0_handover_takes_over(t=2)
+      state: now=2 u0=R/1/2/H u1=X/1/-1/– hq0=1 hq1=0 ord=n orda=-1 hd0=-1 hd1=-1 late=1
+  tr:UE0_handover_takes_over: 158
+  tr:UE1_handover_takes_over: 0
+  tr:UE0_handover_as_ordinary: 776
+  tr:ordinary_refused: 1374
+== A18 dedicated only, reservations, K=2, C=1, ordinary checks K only: states 5060
+  CAP: holds
+  CSTART: VIOLATED, shortest run 3 steps: init: due0=1 due1=1 (UE1 refused at acceptance) > tick > UE0_timer_starts_refresh(t=1) > ordinary_starts(t=1)
+      state: now=1 u0=R/1/1/D u1=X/1/-1/– hq0=0 hq1=0 ord=L orda=1 hd0=-1 hd1=-1 late=0
+  PROMISE: VIOLATED, shortest run 4 steps: init: due0=1 due1=1 (UE1 refused at acceptance) > tick > tick > ordinary_starts(t=2) > tick
+      state: now=3 u0=M/1/-1/– u1=X/1/-1/– hq0=0 hq1=0 ord=L orda=2 hd0=-1 hd1=-1 late=0
+  tr:UE0_handover_takes_over: 0
+  tr:UE1_handover_takes_over: 0
+  tr:UE0_handover_as_ordinary: 0
+  tr:ordinary_refused: 92

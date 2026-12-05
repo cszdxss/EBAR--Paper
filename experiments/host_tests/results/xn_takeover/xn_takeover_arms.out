@@ -1,0 +1,136 @@
+################ step_order
+== step order: the authorization is refused; nothing may have been derived
+  build=with_release_state release_table=ON t7_fix=1 carrier=samecell-fallback K=1 C=2 retire=1
+  ok   boot: Xn takeover on, collection of failures before authorization on
+    | HOST UE_OBJECT_CREATED cu_ue=1 object=1 assoc=5 du_ue=17921
+    | HOST UE_OBJECT_CREATED cu_ue=2 object=2 assoc=7 du_ue=24577
+    | EBAR_DL event=MATERIAL_REGISTERED t_ns=1005000000 session=17033675924541712654 ue=2 context=4098 handle=4097 pairs=0 last_authorize_ns=3605000000 note=first_offer
+    | EBAR_DL event=PREPARED t_ns=1005000000 session=17033675924541712654 ue=2 context=4098 handle=4097 operation=4099 version=0 code=0 phase=0 due_ns=0 exposure_ns=1005000000 endpoint_deadline_ns=4105000000 local=0 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=1 ncc=0
+    | EBAR_DL event=F1_IDENTITY_RESERVE_TAKEN t_ns=1005000000 session=17033675924541712654 ue=2 assoc=7 du=24577 operation=4099 version=0 code=0 reason=qualified_admission identity_used=0 identity_reserved=1 identity_max=40
+    | EBAR_DL event=ARMED t_ns=1005000000 session=17033675924541712654 ue=2 context=4098 handle=4097 operation=4099 version=1 code=0 phase=1 due_ns=1105000000 exposure_ns=1005000000 endpoint_deadline_ns=4105000000 local=1 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=1 ncc=0
+    | EBAR_DL event=MOVE_FIRST_POLICY t_ns=1005000000 session=17033675924541712654 ue=2 context=4098 handle=4097 operation=4099 version=1 code=0 phase=1 due_ns=1105000000 exposure_ns=1005000000 endpoint_deadline_ns=4105000000 local=1 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=1 ncc=0
+    | EBAR_DL event=MATERIAL_REGISTERED t_ns=1005000000 session=17033675924541712654 ue=1 context=4101 handle=4100 pairs=0 last_authorize_ns=3605000000 note=first_offer
+    | EBAR_DL event=PREPARED t_ns=1005000000 session=17033675924541712654 ue=1 context=4101 handle=4100 operation=4102 version=1 code=0 phase=0 due_ns=0 exposure_ns=1005000000 endpoint_deadline_ns=4105000000 local=0 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=1 ncc=0
+    | EBAR_DL event=F1_IDENTITY_RESERVE_TAKEN t_ns=1005000000 session=17033675924541712654 ue=1 assoc=5 du=17921 operation=4102 version=1 code=0 reason=qualified_admission identity_used=0 identity_reserved=2 identity_max=40
+    | EBAR_DL event=ARMED t_ns=1005000000 session=17033675924541712654 ue=1 context=4101 handle=4100 operation=4102 version=2 code=0 phase=1 due_ns=2005000000 exposure_ns=1005000000 endpoint_deadline_ns=4105000000 local=1 ride=1 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=1 ncc=0
+    | EBAR_DL event=MOVE_FIRST_POLICY t_ns=1005000000 session=17033675924541712654 ue=1 context=4101 handle=4100 operation=4102 version=2 code=0 phase=1 due_ns=2005000000 exposure_ns=1005000000 endpoint_deadline_ns=4105000000 local=1 ride=1 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=1 ncc=0
+    | HOST previous Xn source released at the arrival
+    | EBAR_DL event=FALLBACK_AUTHORIZED t_ns=1105000000 session=17033675924541712654 ue=2 context=4098 handle=4097 operation=4099 version=2 code=0 phase=2 due_ns=1105000000 exposure_ns=1005000000 endpoint_deadline_ns=4105000000 local=1 ride=0 held=1 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=1 ncc=0
+    | EBAR_DL event=F1_IDENTITY_RESERVE_RELEASED t_ns=1105000000 session=17033675924541712654 ue=2 assoc=7 du=24577 operation=4099 version=2 code=0 reason=samecell_dispatch identity_used=0 identity_reserved=1 identity_max=40
+    | HOST EBAR_SC QUERY_SENT (UE Context Modification) ue=2 assoc=7 du=24577 (left the CU)
+  ok   B's dedicated refresh holds the in-flight unit
+    | EBAR_DL event=NH_REFUSED_OUTSIDE_ACCOUNT t_ns=1205000000 session=17033675924541712654 ue=1 context=4101 handle=4100 operation=4102 version=2 code=8 phase=1 due_ns=2005000000 exposure_ns=1005000000 endpoint_deadline_ns=4105000000 local=1 ride=1 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=1 ncc=0
+    | HOST XN take refused by the NH predicate
+    | EBAR_DL event=DERIVATION_PAIR_STORED t_ns=1205000000 ue=1 context=4101 handle=4100 pci=9 arfcn_ssb=620000 pairs=1
+    | EBAR_DL event=AUTHORIZE_REJECTED t_ns=1205000000 session=17033675924541712654 ue=1 context=4101 handle=4100 operation=4102 version=2 code=8 phase=1 due_ns=2005000000 exposure_ns=1005000000 endpoint_deadline_ns=4105000000 local=1 ride=1 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=1 ncc=0
+  ok   A's Xn: authorization refused; A still ARMED
+  ok   ARM (derivation before the authorization, order only): the take is refused by nr_ebar_dl_nh_allowed() (ARMED record); nothing derived
+    | HOST XN vertical derivation #1 pci=9 arfcn=620000 record_running=0
+    | EBAR_DL event=AUTHORIZE_REJECTED t_ns=1210000000 session=17033675924541712654 ue=1 context=4101 handle=4100 operation=4102 version=2 code=8 phase=1 due_ns=2005000000 exposure_ns=1005000000 endpoint_deadline_ns=4105000000 local=1 ride=1 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=1 ncc=0
+  ok   ARM (order dropped and the take not gated by the NH predicate): property fails: a key derived from the accepted NH without an authorization
+  records end: count=2 holders=1 broken=0
+    rec[0] ue=2 op=4099 phase=2 authorized_set=1 held=1 released=0 quarantined=0 confirmed=0 ctx_released=0 | binding: qualified=0 q_assoc=7 q_du=24577 q_target=7 identity_reserved=0 retiring=0
+    rec[1] ue=1 op=4102 phase=1 authorized_set=0 held=0 released=0 quarantined=0 confirmed=0 ctx_released=0 | binding: qualified=1 q_assoc=5 q_du=17921 q_target=5 identity_reserved=1 retiring=0
+RESULT scenario=step_order build=with_release_state table=on t7=1 checks=5 failed=0
+exit=0
+################ committed_reestablishment
+== committed, re-establishment at the source after the command
+  build=with_release_state release_table=ON t7_fix=1 carrier=samecell-fallback K=1 C=2 retire=1
+  ok   boot: Xn takeover on, collection of failures before authorization on
+    | HOST UE_OBJECT_CREATED cu_ue=1 object=1 assoc=5 du_ue=17921
+    | EBAR_DL event=MATERIAL_REGISTERED t_ns=1005000000 session=16308228301943602776 ue=1 context=4098 handle=4097 pairs=0 last_authorize_ns=3605000000 note=first_offer
+    | EBAR_DL event=PREPARED t_ns=1005000000 session=16308228301943602776 ue=1 context=4098 handle=4097 operation=4099 version=0 code=0 phase=0 due_ns=0 exposure_ns=1005000000 endpoint_deadline_ns=4105000000 local=0 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=1 ncc=0
+    | EBAR_DL event=F1_IDENTITY_RESERVE_TAKEN t_ns=1005000000 session=16308228301943602776 ue=1 assoc=5 du=17921 operation=4099 version=0 code=0 reason=qualified_admission identity_used=0 identity_reserved=1 identity_max=40
+    | EBAR_DL event=ARMED t_ns=1005000000 session=16308228301943602776 ue=1 context=4098 handle=4097 operation=4099 version=1 code=0 phase=1 due_ns=2005000000 exposure_ns=1005000000 endpoint_deadline_ns=4105000000 local=1 ride=1 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=1 ncc=0
+    | EBAR_DL event=MOVE_FIRST_POLICY t_ns=1005000000 session=16308228301943602776 ue=1 context=4098 handle=4097 operation=4099 version=1 code=0 phase=1 due_ns=2005000000 exposure_ns=1005000000 endpoint_deadline_ns=4105000000 local=1 ride=1 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=1 ncc=0
+    | HOST previous Xn source released at the arrival
+    | EBAR_DL event=OPPORTUNITY_AUTHORIZED t_ns=1200000000 session=16308228301943602776 ue=1 context=4098 handle=4097 operation=4099 version=1 code=0 phase=2 due_ns=2005000000 exposure_ns=1005000000 endpoint_deadline_ns=4105000000 local=1 ride=1 held=1 confirmed=0 ticket=1 cap_c=2 cap_k=1 bg=0 carrier=3 generation=1 ncc=0
+    | EBAR_DL event=XN_HO_RIDE t_ns=1200000000 session=16308228301943602776 ue=1 context=4098 handle=4097 operation=4099 version=1 code=0 phase=2 due_ns=2005000000 exposure_ns=1005000000 endpoint_deadline_ns=4105000000 local=1 ride=1 held=1 confirmed=0 ticket=1 cap_c=2 cap_k=1 bg=0 carrier=3 generation=1 ncc=0
+    | HOST XN vertical derivation #1 pci=9 arfcn=620000 record_running=1
+    | EBAR_DL event=DERIVATION_PAIR_STORED t_ns=1200000000 ue=1 context=4098 handle=4097 pci=9 arfcn_ssb=620000 pairs=1
+    | HOST XN HANDOVER_REQUEST -> TASK_XNAP
+    | EBAR_DL event=XN_HO_DISPATCHED t_ns=1200000000 session=16308228301943602776 ue=1 context=4098 handle=4097 operation=4099 version=1 code=0 phase=2 due_ns=2005000000 exposure_ns=1005000000 endpoint_deadline_ns=4105000000 local=1 ride=1 held=1 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=1 ncc=0
+  ok   Xn takeover sent at T+200
+    | HOST XN <- HANDOVER_REQUEST_ACK, command dispatched cu_ue=1
+    | EBAR_DL event=XN_COMMAND_DISPATCHED t_ns=1250000000 session=16308228301943602776 ue=1 context=4098 handle=4097 operation=4099 version=1 code=0 phase=2 due_ns=2005000000 exposure_ns=1005000000 endpoint_deadline_ns=4105000000 local=1 ride=1 held=1 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=1 ncc=0
+  ok   commit point: command dispatched; the restorable copy of the NH wiped
+    | HOST FRESH_NH_RESTORED cu_ue=1
+    | EBAR_DL event=XN_REARMED t_ns=1300000000 ue=1 operation=4099 why=rearm_after_commit_arm start=kept due_ns=2005000000
+    | EBAR_DL event=XN_HO_ROLLBACK t_ns=1300000000 session=16308228301943602776 ue=1 context=4098 handle=4097 operation=4099 version=2 code=0 phase=1 due_ns=2005000000 exposure_ns=1005000000 endpoint_deadline_ns=4105000000 local=1 ride=1 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=1 ncc=0
+  ok   ARM (re-arm after the commit point): the record is ARMED again
+  ok   ARM: the property fails: the key named by the dispatched command may be in use at the UE while the task can start a second key change from the same NH
+  records end: count=1 holders=0 broken=0
+    rec[0] ue=1 op=4099 phase=1 authorized_set=0 held=0 released=0 quarantined=0 confirmed=0 ctx_released=0 | binding: qualified=1 q_assoc=5 q_du=17921 q_target=5 identity_reserved=1 retiring=0
+RESULT scenario=committed_reestablishment build=with_release_state table=on t7=1 checks=5 failed=0
+exit=0
+################ pair_check_xn
+== pair check, executor=xn
+  build=with_release_state release_table=ON t7_fix=1 carrier=samecell-fallback K=1 C=2 retire=1
+  ok   boot: Xn takeover on, collection of failures before authorization on
+    | HOST UE_OBJECT_CREATED cu_ue=1 object=1 assoc=5 du_ue=17921
+    | EBAR_DL event=MATERIAL_REGISTERED t_ns=1005000000 session=531280916792841805 ue=1 context=4098 handle=4097 pairs=0 last_authorize_ns=3605000000 note=first_offer
+    | EBAR_DL event=PREPARED t_ns=1005000000 session=531280916792841805 ue=1 context=4098 handle=4097 operation=4099 version=0 code=0 phase=0 due_ns=0 exposure_ns=1005000000 endpoint_deadline_ns=4105000000 local=0 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=1 ncc=0
+    | EBAR_DL event=F1_IDENTITY_RESERVE_TAKEN t_ns=1005000000 session=531280916792841805 ue=1 assoc=5 du=17921 operation=4099 version=0 code=0 reason=qualified_admission identity_used=0 identity_reserved=1 identity_max=40
+    | EBAR_DL event=ARMED t_ns=1005000000 session=531280916792841805 ue=1 context=4098 handle=4097 operation=4099 version=1 code=0 phase=1 due_ns=2005000000 exposure_ns=1005000000 endpoint_deadline_ns=4105000000 local=1 ride=1 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=1 ncc=0
+    | EBAR_DL event=MOVE_FIRST_POLICY t_ns=1005000000 session=531280916792841805 ue=1 context=4098 handle=4097 operation=4099 version=1 code=0 phase=1 due_ns=2005000000 exposure_ns=1005000000 endpoint_deadline_ns=4105000000 local=1 ride=1 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=1 ncc=0
+    | HOST previous Xn source released at the arrival
+    | EBAR_DL event=OPPORTUNITY_AUTHORIZED t_ns=1200000000 session=531280916792841805 ue=1 context=4098 handle=4097 operation=4099 version=1 code=0 phase=2 due_ns=2005000000 exposure_ns=1005000000 endpoint_deadline_ns=4105000000 local=1 ride=1 held=1 confirmed=0 ticket=1 cap_c=2 cap_k=1 bg=0 carrier=3 generation=1 ncc=0
+    | EBAR_DL event=XN_HO_RIDE t_ns=1200000000 session=531280916792841805 ue=1 context=4098 handle=4097 operation=4099 version=1 code=0 phase=2 due_ns=2005000000 exposure_ns=1005000000 endpoint_deadline_ns=4105000000 local=1 ride=1 held=1 confirmed=0 ticket=1 cap_c=2 cap_k=1 bg=0 carrier=3 generation=1 ncc=0
+    | HOST XN vertical derivation #1 pci=9 arfcn=620000 record_running=1
+    | EBAR_DL event=DERIVATION_PAIR_STORED t_ns=1200000000 ue=1 context=4098 handle=4097 pci=9 arfcn_ssb=620000 pairs=1
+    | HOST XN HANDOVER_REQUEST -> TASK_XNAP
+    | EBAR_DL event=XN_HO_DISPATCHED t_ns=1200000000 session=531280916792841805 ue=1 context=4098 handle=4097 operation=4099 version=1 code=0 phase=2 due_ns=2005000000 exposure_ns=1005000000 endpoint_deadline_ns=4105000000 local=1 ride=1 held=1 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=1 ncc=0
+  ok   Xn preparation toward (pci 9, ssb 620000)
+    | HOST XN <- HANDOVER_PREPARATION_FAILURE cu_ue=1
+    | HOST FRESH_NH_RESTORED cu_ue=1
+    | EBAR_DL event=XN_REARMED t_ns=1300000000 ue=1 operation=4099 why=preparation_failure start=kept due_ns=2005000000
+    | EBAR_DL event=XN_HO_ROLLBACK t_ns=1300000000 session=531280916792841805 ue=1 context=4098 handle=4097 operation=4099 version=2 code=0 phase=1 due_ns=2005000000 exposure_ns=1005000000 endpoint_deadline_ns=4105000000 local=1 ride=1 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=1 ncc=0
+  ok   refused, re-armed with the planned start; the pair stays stored with the material
+    | EBAR_DL event=OPPORTUNITY_AUTHORIZED t_ns=1350000000 session=531280916792841805 ue=1 context=4098 handle=4097 operation=4099 version=2 code=0 phase=2 due_ns=2005000000 exposure_ns=1005000000 endpoint_deadline_ns=4105000000 local=1 ride=1 held=1 confirmed=0 ticket=2 cap_c=2 cap_k=1 bg=0 carrier=3 generation=1 ncc=0
+    | EBAR_DL event=XN_HO_RIDE t_ns=1350000000 session=531280916792841805 ue=1 context=4098 handle=4097 operation=4099 version=2 code=0 phase=2 due_ns=2005000000 exposure_ns=1005000000 endpoint_deadline_ns=4105000000 local=1 ride=1 held=1 confirmed=0 ticket=2 cap_c=2 cap_k=1 bg=0 carrier=3 generation=1 ncc=0
+    | HOST XN vertical derivation #2 pci=9 arfcn=620000 record_running=1
+    | HOST XN HANDOVER_REQUEST -> TASK_XNAP
+    | EBAR_DL event=XN_HO_DISPATCHED t_ns=1350000000 session=531280916792841805 ue=1 context=4098 handle=4097 operation=4099 version=2 code=0 phase=2 due_ns=2005000000 exposure_ns=1005000000 endpoint_deadline_ns=4105000000 local=1 ride=1 held=1 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=1 ncc=0
+  ok   ARM (no pair check): property fails: a second key is derived toward the cell parameters of the refused preparation
+  records end: count=1 holders=1 broken=0
+    rec[0] ue=1 op=4099 phase=2 authorized_set=1 held=1 released=0 quarantined=0 confirmed=0 ctx_released=0 | binding: qualified=1 q_assoc=5 q_du=17921 q_target=5 identity_reserved=1 retiring=0
+RESULT scenario=pair_check_xn build=with_release_state table=on t7=1 checks=4 failed=0
+exit=0
+################ ack_not_dispatched
+== acknowledge, command not dispatched
+  build=with_release_state release_table=ON t7_fix=1 carrier=samecell-fallback K=1 C=2 retire=1
+  ok   boot: Xn takeover on, collection of failures before authorization on
+    | HOST UE_OBJECT_CREATED cu_ue=1 object=1 assoc=5 du_ue=17921
+    | EBAR_DL event=MATERIAL_REGISTERED t_ns=1005000000 session=11890928865219846259 ue=1 context=4098 handle=4097 pairs=0 last_authorize_ns=3605000000 note=first_offer
+    | EBAR_DL event=PREPARED t_ns=1005000000 session=11890928865219846259 ue=1 context=4098 handle=4097 operation=4099 version=0 code=0 phase=0 due_ns=0 exposure_ns=1005000000 endpoint_deadline_ns=4105000000 local=0 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=1 ncc=0
+    | EBAR_DL event=F1_IDENTITY_RESERVE_TAKEN t_ns=1005000000 session=11890928865219846259 ue=1 assoc=5 du=17921 operation=4099 version=0 code=0 reason=qualified_admission identity_used=0 identity_reserved=1 identity_max=40
+    | EBAR_DL event=ARMED t_ns=1005000000 session=11890928865219846259 ue=1 context=4098 handle=4097 operation=4099 version=1 code=0 phase=1 due_ns=2005000000 exposure_ns=1005000000 endpoint_deadline_ns=4105000000 local=1 ride=1 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=1 ncc=0
+    | EBAR_DL event=MOVE_FIRST_POLICY t_ns=1005000000 session=11890928865219846259 ue=1 context=4098 handle=4097 operation=4099 version=1 code=0 phase=1 due_ns=2005000000 exposure_ns=1005000000 endpoint_deadline_ns=4105000000 local=1 ride=1 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=1 ncc=0
+    | HOST previous Xn source released at the arrival
+    | EBAR_DL event=OPPORTUNITY_AUTHORIZED t_ns=1200000000 session=11890928865219846259 ue=1 context=4098 handle=4097 operation=4099 version=1 code=0 phase=2 due_ns=2005000000 exposure_ns=1005000000 endpoint_deadline_ns=4105000000 local=1 ride=1 held=1 confirmed=0 ticket=1 cap_c=2 cap_k=1 bg=0 carrier=3 generation=1 ncc=0
+    | EBAR_DL event=XN_HO_RIDE t_ns=1200000000 session=11890928865219846259 ue=1 context=4098 handle=4097 operation=4099 version=1 code=0 phase=2 due_ns=2005000000 exposure_ns=1005000000 endpoint_deadline_ns=4105000000 local=1 ride=1 held=1 confirmed=0 ticket=1 cap_c=2 cap_k=1 bg=0 carrier=3 generation=1 ncc=0
+    | HOST XN vertical derivation #1 pci=9 arfcn=620000 record_running=1
+    | EBAR_DL event=DERIVATION_PAIR_STORED t_ns=1200000000 ue=1 context=4098 handle=4097 pci=9 arfcn_ssb=620000 pairs=1
+    | HOST XN HANDOVER_REQUEST -> TASK_XNAP
+    | EBAR_DL event=XN_HO_DISPATCHED t_ns=1200000000 session=11890928865219846259 ue=1 context=4098 handle=4097 operation=4099 version=1 code=0 phase=2 due_ns=2005000000 exposure_ns=1005000000 endpoint_deadline_ns=4105000000 local=1 ride=1 held=1 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=1 ncc=0
+  ok   Xn takeover sent at T+200
+    | HOST XN <- HANDOVER_REQUEST_ACK, command not dispatched cu_ue=1
+    | HOST XN HANDOVER_CANCEL -> target cu_ue=1 finalize=0
+    | EBAR_DL event=XN_HO_ROLLBACK_REFUSED_CARRIER t_ns=1230000000 session=11890928865219846259 ue=1 context=4098 handle=4097 operation=4099 version=1 code=6 phase=2 due_ns=2005000000 exposure_ns=1005000000 endpoint_deadline_ns=4105000000 local=1 ride=1 held=1 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=1 ncc=0
+    | EBAR_DL event=XN_HO_NOT_DISPATCHED t_ns=1230000000 session=11890928865219846259 ue=1 context=4098 handle=4097 operation=4099 version=2 code=6 phase=4 due_ns=2005000000 exposure_ns=1005000000 endpoint_deadline_ns=4105000000 local=1 ride=1 held=1 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=1 ncc=0
+    | EBAR_DL event=F1_IDENTITY_RESERVE_RELEASED t_ns=1235000000 session=11890928865219846259 ue=1 assoc=-1 du=0 operation=4099 version=2 code=0 reason=obligation_failed identity_used=0 identity_reserved=0 identity_max=40
+    | EBAR_DL event=OBLIGATION_FAILED t_ns=1235000000 session=11890928865219846259 ue=1 context=4098 handle=4097 operation=4099 version=2 code=6 phase=4 due_ns=2005000000 exposure_ns=1005000000 endpoint_deadline_ns=4105000000 local=1 ride=1 obligation_held=1 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=1 ncc=0 reported_on_break_edge=0 condition_at_report=invalidated source_release=already_checked ledger_broken=0 failure_scope=task holding_unknown=1
+    | EBAR_R event=RETIRE_REQUESTED t_ns=1235000000 session=11890928865219846259 ue=1 context=4098 operation=4099 t_ret_ns=2000000000 claim_instances=0 table=1 suppress=0
+    | HOST STOP_DECISION ue=1 cause=obligation_failure_retire operation=4099
+    | EBAR_R event=RETIRE_CLAIM_INSTANCE t_ns=1235000000 ue=1 assoc=5 epoch=4 gnb_du_id=1234 du_ue=17921
+    | EBAR_R5_CU event=REL_CMD_RECORDED t_ns=1235000000 cu_ue=1 du_ue=17921 assoc=5 assoc_epoch=4 sender=S4 reason=send serial=1 object=1 note=-
+    | HOST F1_REL_CMD_QUEUED #1 sender=S4(timer:retirement) assoc=5 cu_ue=1 du_ue=17921 cookie=0 container=0
+    | EBAR_R event=RELEASE_COMMAND_QUEUED t_ns=1235000000 session=11890928865219846259 ue=1 assoc=5 assoc_epoch=4 du_ue=17921 gnb_du_id=1234 claim_release_sent_flag=1 cookie=0 serial=1 verdict=send
+    | HOST AMF <- NGAP UE CONTEXT RELEASE REQUEST cu_ue=1 object=1
+    | EBAR_R5_CU event=CORE_RELEASE_REQUESTED t_ns=1235000000 ue=1 ngap=ue_context_release_request
+  ok   ARM (treated as a failure after commit): the task fails with its authorization
+  ok   ARM: no safety property fails (no key reached the UE, nothing is derived again); the refresh is lost and the UE context retired although the key was never used
+  records end: count=1 holders=1 broken=0
+    rec[0] ue=1 op=4099 phase=4 authorized_set=1 held=1 released=0 quarantined=1 confirmed=0 ctx_released=0 | binding: qualified=0 q_assoc=5 q_du=17921 q_target=5 identity_reserved=0 retiring=1
+RESULT scenario=ack_not_dispatched build=with_release_state table=on t7=1 checks=4 failed=0
+exit=0

@@ -1,0 +1,11 @@
+--- response_extract.inc (ORIGINAL, rrc_gNB.c:5244-5370 @ final)
++++ response_mutant_E4.inc (E4)
+@@ -115,7 +115,7 @@
+   // association, so we can receive the new UE from the target DU (in N2/Xn,
+   // nothing is to be done, we wait for confirmation to release the UE in the
+   // CU/DU)
+-  if (resp->ebar_exchange.ordinary_purpose==2 && UE->ho_context && UE->ho_context->target && UE->ho_context->source) {
++  if (UE->ho_context && UE->ho_context->target && UE->ho_context->source) {
+     nr_ho_source_cu_t *source_ctx = UE->ho_context->source;
+     DevAssert(source_ctx->old_rnti == UE->rnti);
+     nr_rrc_apply_target_context(UE);

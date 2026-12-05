@@ -1,0 +1,13 @@
+# COA8: shortest trace to a violation of REPORT (breadth-first search)
+t=0     OFFER                    UE0 refresh0 due=2 deadline=10
+      ebar_dl_collect_completed -> OK collected=0
+      ebar_dl_register op1 handle1 -> OK
+      ebar_dl_install -> OK
+t=0     CONTEXT_CLEARED          UE0 refresh0
+      ebar_dl_invalidate -> OK
+t=0     RELEASE_EVIDENCE         UE0 refresh0 retirement Release Complete
+      ebar_dl_release -> BAD_PLAN
+      ebar_dl_context_released -> OK
+      collected op1 (FAILED)
+      r_try_settle: ebar_dl_collect_completed -> OK collected=1
+trace length: 3 transitions (3 not counting time advances)

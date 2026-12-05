@@ -1,0 +1,54 @@
+(* This control has no refused preparations (no oracle Oprep): the model it names is taken with
+   Np = 0, and one thing is changed. *)
+(* Must-fail control for keysec_chain_m1_multi_distinct.ocv: the oracle Oother also answers for the
+   NAS COUNT of the chain under attack. Identical to keysec_chain_m1_multi_distinct.ocv except that
+   the condition c <> nas_count is removed. With c = nas_count, Oother returns
+   NH'_2 = KDF(K_AMF, 0x6F || NH_1) = NH_fresh, from which the adversary computes
+   k_new = KDF(NH_fresh, PCI_C, ARFCN_C).
+   This shows that the proof of keysec_chain_m1_multi_distinct.ocv depends on the other chains
+   starting from other NAS COUNTs.
+   Expected: CryptoVerif cannot prove secrecy of k_new. *)
+
+param N, Nk.
+
+type key [large, fixed].
+type count [bounded].
+type pci [bounded].
+type arfcn [bounded].
+
+proba Pprf.
+
+expand PRF(key, bitstring, key, kdf, Pprf).
+
+fun in_kgnb(count): bitstring [data].        (* FC = 0x6E *)
+fun in_nh(key): bitstring [data].            (* FC = 0x6F *)
+fun in_star(pci, arfcn): bitstring [data].   (* FC = 0x70 *)
+
+equation forall c: count, x: key; in_kgnb(c) <> in_nh(x).
+equation forall c: count, p: pci, a: arfcn; in_kgnb(c) <> in_star(p, a).
+equation forall x: key, p: pci, a: arfcn; in_nh(x) <> in_star(p, a).
+
+query secret k_new.
+
+process
+  foreach i <= N do
+  Ostart(nas_count: count, pci_T: pci, arfcn_T: arfcn) :=
+    k_amf <-R key;
+    k_gnb0: key <- kdf(k_amf, in_kgnb(nas_count));
+    nh_prev: key <- kdf(k_amf, in_nh(k_gnb0));        (* NH_1, NCC 1 *)
+    k_target: key <- kdf(nh_prev, in_star(pci_T, arfcn_T));
+    return(k_gnb0, nh_prev, k_target);
+  ((foreach j <= Nk do
+    Oother(c: count) :=                               (* control: no condition c <> nas_count *)
+      find u <= Nk suchthat defined(c_done[u]) && c_done[u] = c then yield else
+      c_done: count <- c;
+      o_kgnb0: key <- kdf(k_amf, in_kgnb(c));
+      o_nh1: key <- kdf(k_amf, in_nh(o_kgnb0));
+      o_nh2: key <- kdf(k_amf, in_nh(o_nh1));
+      o_nh3: key <- kdf(k_amf, in_nh(o_nh2));
+      return(o_kgnb0, o_nh1, o_nh2, o_nh3))
+   |
+   Orefresh(pci_C: pci, arfcn_C: arfcn) :=
+     nh_fresh: key <- kdf(k_amf, in_nh(nh_prev));     (* NH_2, NCC 2 *)
+     k_new: key <- kdf(nh_fresh, in_star(pci_C, arfcn_C));
+     return())

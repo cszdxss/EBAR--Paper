@@ -1,0 +1,67 @@
+-- B1  a cancelled dispatch does not disturb another live booking
+-- B2  one UE, one live ordinary booking -- across prepare()
+-- M3  EBAR_DL_ORD_MAX bounds CONCURRENT bookings, not the CU's lifetime
+-- M3  a live booking is never reclaimed
+-- M4  case 3 with a RUNNING obligation books nothing, at K=2 as at K=1
+-- M4  at the delivered default C=K=1 the ledger still refuses first (R7-14)
+-- Q2 plain same-UE movement cannot consume the ARMED source qualification
+-- R7-10#1  a UE with NO obligation is checked against everybody else
+-- R7-10#1  and admitted when it really fits
+-- R7-12#2  a later install sees the booking
+-- R7-12#2  at K=2 two overlapping bookings are admitted, the third is not
+-- R7-12#2  C is a start credit, K is an in-flight cap: C=1, K=2
+-- R7-3#4  no release evidence by the envelope = anomaly, not a release
+-- R7-3#3  a ride is one physical process and one occupancy
+-- Q3 concrete qualification survives plain-mobility requests; ride remains possible
+-- Q4 admission readiness, generation, route, and mutation checks
+-- V6 reuse after real completion; stale outbound and inbound cookies
+-- V6 production adapter: 10000 obligations and repeated same wire identity
+SUSTAINED_ADAPTER obligations=10000 same_wire_reuses=9999 peak_records=1 retained=0
+-- V6 collection preserves another UE's binding and same-slot credit
+-- V6 S-A: active capacity reserves room for an accepted obligation
+-- V6 connection generations: no timer or restart reclaims a physical hold
+-- V6 delayed preparation uses fresh operation ID independently of material age
+-- V7 production prepare/context-clear/reprepare without lifetime tombstones
+-- V7 expired preparation collector preserves later UE binding
+-- D1 same fallback target and D2 distinct absolute target use one real common-entry dispatch
+-- D3 missing target and D4 unavailable target association leave the promise intact
+-- D5 already-serving request consumes neither an ARMED promise nor a second HO after eager completion
+-- D6 an otherwise valid target cannot consume another obligation's reserved interval
+-- D7 the final identity gate checks the actual destination, not the saved fallback label
+-- D8 preserve an ordinary request to a distinct cell on the same DU
+-- SC dedicated-only install and late real retirement
+-- SC followed by protected ordinary destination request
+-- HYBRID same-cell fallback and actual-target ride share one admission
+-- HYBRID no opportunity dispatches same-cell and later ordinary movement
+-- HYBRID anonymous opportunity and failed candidate preserve fallback
+-- HYBRID dedicated policy locks source until real fallback
+-- HYBRID source change invalidates before either carrier dispatch
+-- HYBRID failed same-cell initiation retains unresolved holding
+-- HYBRID admission requires live source and reserves bounded capacity
+-- r5 Task B / config (i) default: ordinary timeout hard-stops the account; retire policy unavailable
+-- r5 Task B / config (ii) isolate+retire, FIX OFF: cleanup evidence does NOT return the permit
+-- r5 Task B / config (ii) isolate+retire, FIX ON: permit returns on real evidence
+-- r5 Task B / config (iii) isolate+retire+resume, FIX ON: permit returns, admission restored
+-- r5 Task B / DIFFERENT-UE obligation admission (install/authorize): blocked while the permit is held, allowed after it returns (fix on)
+-- r5 Task B / input=DUPLICATE (fix on): a second copy returns no second permit
+-- r5 Task B / input=MISMATCH (fix on): wrong UE / DU / assoc returns no permit, settles nothing
+-- r5 Task B / input=LATE after association changed (fix on): stale epoch returns no permit
+ADAPTER_DESTINATION checks=252 failures=0 scenarios=49
+-- LSID / K=1: the old UE's unsettled booking still holds the only permit; the new UE with the same number is refused DL_CAPACITY
+     [K=1 refusal code=5]
+-- LSID / K=2: the new UE is not refused ordinary_still_held on account of the old UE's booking; the old booking stays counted
+     [K=2 refusal code=6 reason=ordinary_still_held]
+  FAIL new UE's obligation is armed
+  FAIL no ordinary_still_held attributed to the new UE
+-- LSID / same UE object: its own in-flight booking still refuses its refresh, also after the early (N2-commit) hook call
+-- LSID / late Release Complete of the OLD process after the number was reused: retires only the old booking, leaves the new UE untouched
+  FAIL new UE's obligation is armed (K=2)
+  FAIL new UE's obligation record unchanged (still ARMED, same due)
+-- LSID / K=1: only the old booking's own release evidence returns the permit; then the new UE is admitted
+-- LSID / identity scope: two UE objects never share an ordinary identity, also when they carry the same number
+  FAIL an object with the same number does not get the booking UE's identity
+-- LSID / two bookings under one number (old unsettled + the new UE's own): the new booking's timeout retires its OWN DU instance; each permit returns only on its own evidence
+  FAIL new UE can book its own ordinary handover (K=2)
+-- LSID / number reused BEFORE the old booking times out: the old timeout does not release or absorb the new UE
+  FAIL new UE books its own handover while the old booking is inside its envelope
+LSID checks=28 failures=7 (stock rc=0)

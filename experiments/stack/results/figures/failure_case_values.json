@@ -1,0 +1,703 @@
+{
+ "unit": "ms from UE2's o (durations in ms)",
+ "source": "summary/lifecycle.jsonl",
+ "deadline_d_ms": 3100.0,
+ "state_read_at_ms": 3000.0,
+ "conditions": {
+  "HELD": {
+   "name": "Source release not transmitted",
+   "drawn": true,
+   "runs": 10,
+   "times": {
+    "booked": {
+     "median": -1292.9,
+     "min": -1326.3,
+     "max": -1245.9,
+     "n": 10,
+     "field": "ue1_booking.booked.ms"
+    },
+    "timeout": {
+     "median": -489.2,
+     "min": -523.6,
+     "max": -442.2,
+     "n": 10,
+     "field": "ue1_booking.timeout.ms"
+    },
+    "timeout_after_booking": {
+     "median": 802.5,
+     "min": 801.1,
+     "max": 804.2,
+     "n": 10,
+     "field": "ue1_booking.timeout_after_booking_ms"
+    },
+    "release_command_recorded": {
+     "median": -489.2,
+     "min": -523.6,
+     "max": -442.2,
+     "n": 10,
+     "field": "ue1_booking.source_context.commands.0.recorded.ms"
+    },
+    "release_command_not_transmitted": {
+     "median": -489.2,
+     "min": -523.6,
+     "max": -442.2,
+     "n": 10,
+     "field": "ue1_booking.source_context.commands.0.f1_dropped.ms"
+    },
+    "release_command_dropped_for_booking": {
+     "median": -489.2,
+     "min": -523.6,
+     "max": -442.2,
+     "n": 10,
+     "field": "ue1_booking.source_context.commands.0.booking_command_dropped.ms"
+    },
+    "release_command_transmitted": null,
+    "release_command_tied_to_booking": null,
+    "du_received_release_command": null,
+    "du_context_removed": null,
+    "cu_transmit_to_du_removal": null,
+    "release_complete_accepted": null,
+    "target_release_command_transmitted": {
+     "median": -489.1,
+     "min": -523.4,
+     "max": -442.1,
+     "n": 10,
+     "field": "ue1_booking.target_context.commands.0.transmitted.ms"
+    },
+    "target_du_context_removed": {
+     "median": -487.1,
+     "min": -521.1,
+     "max": -440.6,
+     "n": 10,
+     "field": "ue1_booking.target_context.du_cleanup_complete.ms"
+    },
+    "target_cu_transmit_to_du_removal": {
+     "median": 1.8,
+     "min": 0.9,
+     "max": 3.3,
+     "n": 10,
+     "field": "ue1_booking.target_context.cu_transmit_to_du_removal_ms"
+    },
+    "permit_returned": null,
+    "permit_return_after_timeout": null,
+    "ue2_reservation": {
+     "median": 7.7,
+     "min": 6.4,
+     "max": 9.4,
+     "n": 10,
+     "field": "refresh.reservation_ms"
+    },
+    "ue2_key_update_at_ue": null,
+    "ue2_key_confirmed_at_cu": null,
+    "ue2_echo_pairs_after_3000_in_window": {
+     "median": 5.5,
+     "min": 5,
+     "max": 6,
+     "n": 10,
+     "field": "refresh.pairs_3000.in_window"
+    },
+    "ue2_echo_pairs_after_3000_on_earlier_context": {
+     "median": 5.5,
+     "min": 5,
+     "max": 6,
+     "n": 10,
+     "field": "refresh.pairs_3000.pre_refresh_at_reply"
+    }
+   },
+   "counts": {
+    "ue1_completed": {
+     "of": 10,
+     "n": 0,
+     "field": "ue1_booking.verified_completed_released"
+    },
+    "ue1_booked_not_completed_timed_out": {
+     "of": 10,
+     "n": 10,
+     "field": "ue1_booking.verified_booked_not_completed_timed_out"
+    },
+    "release_command_transmitted": {
+     "of": 10,
+     "n": 0,
+     "field": "ue1_booking.source_context.commands.0.transmitted"
+    },
+    "release_command_tied_to_booking": {
+     "of": 10,
+     "n": 0,
+     "field": "ue1_booking.source_context.commands.0.tied_to_booking"
+    },
+    "release_command_unsent_transport_refused": {
+     "of": 10,
+     "n": 10,
+     "field": "ue1_booking.source_context.commands.0.unsent_reason"
+    },
+    "du_context_present_at_o": {
+     "of": 10,
+     "n": 10,
+     "field": "ue1_booking.source_context.present_at_o"
+    },
+    "du_context_present_at_reservation": {
+     "of": 10,
+     "n": 10,
+     "field": "ue1_booking.source_context.present_at_reservation"
+    },
+    "du_context_removed_by_window_end": {
+     "of": 10,
+     "n": 0,
+     "field": "ue1_booking.source_context.removed_by_window_end"
+    },
+    "target_release_command_transmitted": {
+     "of": 10,
+     "n": 10,
+     "field": "ue1_booking.target_context.commands.0.transmitted"
+    },
+    "target_du_context_removed": {
+     "of": 10,
+     "n": 10,
+     "field": "ue1_booking.target_context.du_cleanup_complete"
+    },
+    "release_complete_accepted": {
+     "of": 10,
+     "n": 0,
+     "field": "ue1_booking.source_context.commands.0.complete_matched"
+    },
+    "permit_returned": {
+     "of": 10,
+     "n": 0,
+     "field": "ue1_booking.permit_returned"
+    },
+    "ue2_reservation_admitted": {
+     "of": 10,
+     "n": 0,
+     "field": "refresh.reservation"
+    },
+    "ue2_reservation_refused_capacity": {
+     "of": 10,
+     "n": 10,
+     "field": "refresh.reservation"
+    },
+    "ue2_key_update_at_ue": {
+     "of": 10,
+     "n": 0,
+     "field": "refresh.ue_key_update"
+    },
+    "ue2_key_confirmed_at_cu": {
+     "of": 10,
+     "n": 0,
+     "field": "refresh.key_confirmed"
+    },
+    "ue2_refreshed_at_3000": {
+     "of": 10,
+     "n": 0,
+     "field": "refresh.state_3000"
+    },
+    "ue2_served_old_at_3000": {
+     "of": 10,
+     "n": 10,
+     "field": "refresh.state_3000"
+    }
+   }
+  },
+  "NONCOMPLETE": {
+   "name": "Evaluated build",
+   "drawn": true,
+   "runs": 10,
+   "times": {
+    "booked": {
+     "median": -1298.9,
+     "min": -1364.1,
+     "max": -1259.2,
+     "n": 10,
+     "field": "ue1_booking.booked.ms"
+    },
+    "timeout": {
+     "median": -496.2,
+     "min": -559.2,
+     "max": -455.7,
+     "n": 10,
+     "field": "ue1_booking.timeout.ms"
+    },
+    "timeout_after_booking": {
+     "median": 803.0,
+     "min": 801.5,
+     "max": 804.9,
+     "n": 10,
+     "field": "ue1_booking.timeout_after_booking_ms"
+    },
+    "release_command_recorded": {
+     "median": -496.1,
+     "min": -559.2,
+     "max": -455.6,
+     "n": 10,
+     "field": "ue1_booking.source_context.commands.0.recorded.ms"
+    },
+    "release_command_not_transmitted": null,
+    "release_command_dropped_for_booking": null,
+    "release_command_transmitted": {
+     "median": -496.0,
+     "min": -559.1,
+     "max": -455.5,
+     "n": 10,
+     "field": "ue1_booking.source_context.commands.0.transmitted.ms"
+    },
+    "release_command_tied_to_booking": {
+     "median": -496.1,
+     "min": -559.1,
+     "max": -455.6,
+     "n": 10,
+     "field": "ue1_booking.source_context.commands.0.tied_to_booking.ms"
+    },
+    "du_received_release_command": {
+     "median": -494.9,
+     "min": -558.6,
+     "max": -454.8,
+     "n": 10,
+     "field": "ue1_booking.source_context.du_received.ms"
+    },
+    "du_context_removed": {
+     "median": -493.4,
+     "min": -556.5,
+     "max": -453.9,
+     "n": 10,
+     "field": "ue1_booking.source_context.du_cleanup_complete.ms"
+    },
+    "cu_transmit_to_du_removal": {
+     "median": 2.2,
+     "min": 1.2,
+     "max": 3.8,
+     "n": 10,
+     "field": "ue1_booking.source_context.cu_transmit_to_du_removal_ms"
+    },
+    "release_complete_accepted": {
+     "median": -493.1,
+     "min": -555.0,
+     "max": -453.1,
+     "n": 10,
+     "field": "ue1_booking.source_context.commands.0.complete_matched.ms"
+    },
+    "target_release_command_transmitted": {
+     "median": -496.0,
+     "min": -559.0,
+     "max": -455.3,
+     "n": 10,
+     "field": "ue1_booking.target_context.commands.0.transmitted.ms"
+    },
+    "target_du_context_removed": {
+     "median": -493.7,
+     "min": -556.3,
+     "max": -454.1,
+     "n": 10,
+     "field": "ue1_booking.target_context.du_cleanup_complete.ms"
+    },
+    "target_cu_transmit_to_du_removal": {
+     "median": 2.5,
+     "min": 1.2,
+     "max": 3.9,
+     "n": 10,
+     "field": "ue1_booking.target_context.cu_transmit_to_du_removal_ms"
+    },
+    "permit_returned": {
+     "median": -493.1,
+     "min": -555.0,
+     "max": -453.1,
+     "n": 10,
+     "field": "ue1_booking.released.ms"
+    },
+    "permit_return_after_timeout": {
+     "median": 3.5,
+     "min": 2.1,
+     "max": 4.5,
+     "n": 10,
+     "field": "ue1_booking.permit_return_after_timeout_ms"
+    },
+    "ue2_reservation": {
+     "median": 6.1,
+     "min": 4.7,
+     "max": 9.6,
+     "n": 10,
+     "field": "refresh.reservation_ms"
+    },
+    "ue2_key_update_at_ue": {
+     "median": 862.4,
+     "min": 859.5,
+     "max": 867.2,
+     "n": 10,
+     "field": "refresh.ue_key_update.ms"
+    },
+    "ue2_key_confirmed_at_cu": {
+     "median": 1118.0,
+     "min": 1057.7,
+     "max": 1162.7,
+     "n": 10,
+     "field": "refresh.key_confirmed.ms"
+    },
+    "ue2_echo_pairs_after_3000_in_window": null,
+    "ue2_echo_pairs_after_3000_on_earlier_context": null
+   },
+   "counts": {
+    "ue1_completed": {
+     "of": 10,
+     "n": 0,
+     "field": "ue1_booking.verified_completed_released"
+    },
+    "ue1_booked_not_completed_timed_out": {
+     "of": 10,
+     "n": 10,
+     "field": "ue1_booking.verified_booked_not_completed_timed_out"
+    },
+    "release_command_transmitted": {
+     "of": 10,
+     "n": 10,
+     "field": "ue1_booking.source_context.commands.0.transmitted"
+    },
+    "release_command_tied_to_booking": {
+     "of": 10,
+     "n": 10,
+     "field": "ue1_booking.source_context.commands.0.tied_to_booking"
+    },
+    "release_command_unsent_transport_refused": {
+     "of": 10,
+     "n": 0,
+     "field": "ue1_booking.source_context.commands.0.unsent_reason"
+    },
+    "du_context_present_at_o": {
+     "of": 10,
+     "n": 0,
+     "field": "ue1_booking.source_context.present_at_o"
+    },
+    "du_context_present_at_reservation": {
+     "of": 10,
+     "n": 0,
+     "field": "ue1_booking.source_context.present_at_reservation"
+    },
+    "du_context_removed_by_window_end": {
+     "of": 10,
+     "n": 10,
+     "field": "ue1_booking.source_context.removed_by_window_end"
+    },
+    "target_release_command_transmitted": {
+     "of": 10,
+     "n": 10,
+     "field": "ue1_booking.target_context.commands.0.transmitted"
+    },
+    "target_du_context_removed": {
+     "of": 10,
+     "n": 10,
+     "field": "ue1_booking.target_context.du_cleanup_complete"
+    },
+    "release_complete_accepted": {
+     "of": 10,
+     "n": 10,
+     "field": "ue1_booking.source_context.commands.0.complete_matched"
+    },
+    "permit_returned": {
+     "of": 10,
+     "n": 10,
+     "field": "ue1_booking.permit_returned"
+    },
+    "ue2_reservation_admitted": {
+     "of": 10,
+     "n": 10,
+     "field": "refresh.reservation"
+    },
+    "ue2_reservation_refused_capacity": {
+     "of": 10,
+     "n": 0,
+     "field": "refresh.reservation"
+    },
+    "ue2_key_update_at_ue": {
+     "of": 10,
+     "n": 10,
+     "field": "refresh.ue_key_update"
+    },
+    "ue2_key_confirmed_at_cu": {
+     "of": 10,
+     "n": 10,
+     "field": "refresh.key_confirmed"
+    },
+    "ue2_refreshed_at_3000": {
+     "of": 10,
+     "n": 10,
+     "field": "refresh.state_3000"
+    },
+    "ue2_served_old_at_3000": {
+     "of": 10,
+     "n": 0,
+     "field": "refresh.state_3000"
+    }
+   }
+  },
+  "COMPLETING": {
+   "name": "Completing",
+   "drawn": false,
+   "runs": 10,
+   "times": {
+    "booked": {
+     "median": -759.5,
+     "min": -912.1,
+     "max": -726.7,
+     "n": 10,
+     "field": "ue1_booking.booked.ms"
+    },
+    "timeout": null,
+    "timeout_after_booking": null,
+    "release_command_recorded": {
+     "median": -486.0,
+     "min": -540.8,
+     "max": -437.6,
+     "n": 10,
+     "field": "ue1_booking.source_context.commands.0.recorded.ms"
+    },
+    "release_command_not_transmitted": null,
+    "release_command_dropped_for_booking": null,
+    "release_command_transmitted": {
+     "median": -485.7,
+     "min": -540.7,
+     "max": -437.5,
+     "n": 10,
+     "field": "ue1_booking.source_context.commands.0.transmitted.ms"
+    },
+    "release_command_tied_to_booking": null,
+    "du_received_release_command": {
+     "median": -485.3,
+     "min": -540.4,
+     "max": -437.3,
+     "n": 10,
+     "field": "ue1_booking.source_context.du_received.ms"
+    },
+    "du_context_removed": {
+     "median": -484.4,
+     "min": -538.9,
+     "max": -436.5,
+     "n": 10,
+     "field": "ue1_booking.source_context.du_cleanup_complete.ms"
+    },
+    "cu_transmit_to_du_removal": {
+     "median": 1.2,
+     "min": 0.8,
+     "max": 1.9,
+     "n": 10,
+     "field": "ue1_booking.source_context.cu_transmit_to_du_removal_ms"
+    },
+    "release_complete_accepted": {
+     "median": -484.1,
+     "min": -538.7,
+     "max": -436.3,
+     "n": 10,
+     "field": "ue1_booking.source_context.commands.0.complete_matched.ms"
+    },
+    "target_release_command_transmitted": null,
+    "target_du_context_removed": null,
+    "target_cu_transmit_to_du_removal": null,
+    "permit_returned": {
+     "median": -484.1,
+     "min": -538.7,
+     "max": -436.3,
+     "n": 10,
+     "field": "ue1_booking.released.ms"
+    },
+    "permit_return_after_timeout": null,
+    "ue2_reservation": {
+     "median": 6.9,
+     "min": 5.0,
+     "max": 12.1,
+     "n": 10,
+     "field": "refresh.reservation_ms"
+    },
+    "ue2_key_update_at_ue": {
+     "median": 862.9,
+     "min": 860.6,
+     "max": 866.4,
+     "n": 10,
+     "field": "refresh.ue_key_update.ms"
+    },
+    "ue2_key_confirmed_at_cu": {
+     "median": 1133.8,
+     "min": 1098.5,
+     "max": 1156.2,
+     "n": 10,
+     "field": "refresh.key_confirmed.ms"
+    },
+    "ue2_echo_pairs_after_3000_in_window": null,
+    "ue2_echo_pairs_after_3000_on_earlier_context": null
+   },
+   "counts": {
+    "ue1_completed": {
+     "of": 10,
+     "n": 10,
+     "field": "ue1_booking.verified_completed_released"
+    },
+    "ue1_booked_not_completed_timed_out": {
+     "of": 10,
+     "n": 0,
+     "field": "ue1_booking.verified_booked_not_completed_timed_out"
+    },
+    "release_command_transmitted": {
+     "of": 10,
+     "n": 10,
+     "field": "ue1_booking.source_context.commands.0.transmitted"
+    },
+    "release_command_tied_to_booking": {
+     "of": 10,
+     "n": 0,
+     "field": "ue1_booking.source_context.commands.0.tied_to_booking"
+    },
+    "release_command_unsent_transport_refused": {
+     "of": 10,
+     "n": 0,
+     "field": "ue1_booking.source_context.commands.0.unsent_reason"
+    },
+    "du_context_present_at_o": {
+     "of": 10,
+     "n": 0,
+     "field": "ue1_booking.source_context.present_at_o"
+    },
+    "du_context_present_at_reservation": {
+     "of": 10,
+     "n": 0,
+     "field": "ue1_booking.source_context.present_at_reservation"
+    },
+    "du_context_removed_by_window_end": {
+     "of": 10,
+     "n": 10,
+     "field": "ue1_booking.source_context.removed_by_window_end"
+    },
+    "target_release_command_transmitted": {
+     "of": 10,
+     "n": 0,
+     "field": "ue1_booking.target_context.commands.0.transmitted"
+    },
+    "target_du_context_removed": {
+     "of": 10,
+     "n": 0,
+     "field": "ue1_booking.target_context.du_cleanup_complete"
+    },
+    "release_complete_accepted": {
+     "of": 10,
+     "n": 10,
+     "field": "ue1_booking.source_context.commands.0.complete_matched"
+    },
+    "permit_returned": {
+     "of": 10,
+     "n": 10,
+     "field": "ue1_booking.permit_returned"
+    },
+    "ue2_reservation_admitted": {
+     "of": 10,
+     "n": 10,
+     "field": "refresh.reservation"
+    },
+    "ue2_reservation_refused_capacity": {
+     "of": 10,
+     "n": 0,
+     "field": "refresh.reservation"
+    },
+    "ue2_key_update_at_ue": {
+     "of": 10,
+     "n": 10,
+     "field": "refresh.ue_key_update"
+    },
+    "ue2_key_confirmed_at_cu": {
+     "of": 10,
+     "n": 10,
+     "field": "refresh.key_confirmed"
+    },
+    "ue2_refreshed_at_3000": {
+     "of": 10,
+     "n": 10,
+     "field": "refresh.state_3000"
+    },
+    "ue2_served_old_at_3000": {
+     "of": 10,
+     "n": 0,
+     "field": "refresh.state_3000"
+    }
+   }
+  }
+ },
+ "condition_table_cells": {
+  "UE1's handover": {
+   "COMPLETING": {
+    "text": "completes, 10/10",
+    "field": "ue1_booking.verified_completed_released"
+   },
+   "HELD": {
+    "text": "does not complete, 10/10",
+    "field": "ue1_booking.verified_booked_not_completed_timed_out"
+   },
+   "NONCOMPLETE": {
+    "text": "does not complete, 10/10",
+    "field": "ue1_booking.verified_booked_not_completed_timed_out"
+   }
+  },
+  "Release Command for the booking's context": {
+   "COMPLETING": {
+    "text": "the handover's own source release, transmitted 10/10",
+    "field": "ue1_booking.source_context.commands.0.transmitted"
+   },
+   "HELD": {
+    "text": "not transmitted, 10/10",
+    "field": "ue1_booking.source_context.commands.0.unsent_reason"
+   },
+   "NONCOMPLETE": {
+    "text": "transmitted and tied to the booking, 10/10",
+    "field": "ue1_booking.source_context.commands.0.tied_to_booking"
+   }
+  },
+  "UE1's permit": {
+   "COMPLETING": {
+    "text": "returned on the Release Complete, 10/10",
+    "field": "ue1_booking.permit_returned"
+   },
+   "HELD": {
+    "text": "not returned, 10/10",
+    "field": "ue1_booking.permit_returned"
+   },
+   "NONCOMPLETE": {
+    "text": "returned 2.1–4.5 ms after the timeout",
+    "field": "ue1_booking.permit_return_after_timeout_ms"
+   }
+  },
+  "UE2's reservation": {
+   "COMPLETING": {
+    "text": "admitted, 10/10",
+    "field": "refresh.reservation"
+   },
+   "HELD": {
+    "text": "refused (capacity), 10/10",
+    "field": "refresh.reservation"
+   },
+   "NONCOMPLETE": {
+    "text": "admitted, 10/10",
+    "field": "refresh.reservation"
+   }
+  },
+  "Confirmation at the CU after o": {
+   "COMPLETING": {
+    "text": "1.10–1.16 s",
+    "field": "refresh.key_confirmed.ms"
+   },
+   "HELD": {
+    "text": "none, 10/10",
+    "field": "refresh.key_confirmed"
+   },
+   "NONCOMPLETE": {
+    "text": "1.06–1.16 s",
+    "field": "refresh.key_confirmed.ms"
+   }
+  },
+  "UE2 at o + 3.0 s": {
+   "COMPLETING": {
+    "text": "refreshed, 10/10",
+    "field": "refresh.state_3000"
+   },
+   "HELD": {
+    "text": "served without an observed key confirmation or bearer security update, 10/10",
+    "field": "refresh.state_3000"
+   },
+   "NONCOMPLETE": {
+    "text": "refreshed, 10/10",
+    "field": "refresh.state_3000"
+   }
+  }
+ }
+}

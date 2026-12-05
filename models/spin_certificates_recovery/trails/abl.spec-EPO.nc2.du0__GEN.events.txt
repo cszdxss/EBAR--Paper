@@ -1,0 +1,19 @@
+# abl.spec-EPO.nc2.du0:GEN
+# defines: -DCHK3=1 -DCLEAN=1 -DCLEANEP=1 -DDUREUSE=0 -DEPO=0 -DEPOCHREC=1 -DIDF=1 -DMAXAB=2 -DMAXDUP=1 -DNC=2 -DNEG=1 -DPEND=1 -DTIMEOUT=0
+# pan: ./pan -m200000 -i   (shortest trail found by pan -i for safety rows)
+# 'CU' rows are CU-visible events; DU/NET rows are invisible to the CU; {...} is ghost information
+
+  1. CU    | dispatch claim 0: send SETUP(id=1), epoch 0
+  2.   DU  | SETUP(id=1): create context {owner claim 0}
+  3. CU    | claim 0 fails: HELD -> QUAR
+  4. CU    | cleanup of QUAR claim 0: send REL_CMD(id=1) (#1)
+  5. CU    | cleanup of QUAR claim 0: send REL_CMD(id=1) (#2)
+  6.   DU  | REL_CMD(id=1): release context {owner claim 0}, send REL_CMPL
+  7. CU    | receive REL_CMPL(id=1)   {ghost tag: claim 0}
+  8. CU    | accept REL_CMPL(id=1): claim 0 settled
+  9.   DU  | REL_CMD(id=1): unknown id, send ERR
+ 10. CU    | dispatch claim 1: send SETUP(id=1), epoch 0
+ 11. CU    | claim 1 completes normally: send REL_CMD(id=1)
+ 12. CU    | receive ERR(id=1)   {ghost tag: claim 0}
+ 13. CU    | accept ERR(id=1): claim 1 settled
+ 14. !!    | VIOLATION: assert(!(v_gen))

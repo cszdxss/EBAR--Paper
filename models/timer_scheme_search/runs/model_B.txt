@@ -1,0 +1,54 @@
+== B1 timer scheme: async cancel, no callback check, atomic take-over, per-UE mutex: states 220
+  ONCE: VIOLATED, shortest run 7 steps: init: obligation ARMED, timer armed for t=2 > tick > handover_request > owner_takes_over: check+derive+cancel > tick > timer_fires: callback queued > tick > callback_derives_and_starts_refresh
+      state: now=3 ob=H use=2 hl=0 ha=1 dl=1 da=3 mtx=– cmsg=1 tc=0 tf=2 hs=3
+  PERUE: holds
+  tr:owner_takes_over: check+derive+cancel: 8
+  tr:callback_drops (obligation taken): 0
+  tr:callback_derives_and_starts_refresh: 42
+== B2 timer scheme with synchronous cancel, no callback check: states 134
+  ONCE: VIOLATED, shortest run 8 steps: init: obligation ARMED, timer armed for t=2 > tick > handover_request > tick > timer_fires: callback queued > owner_takes_over: check+derive+cancel > tick > tick > callback_derives_and_starts_refresh
+      state: now=4 ob=H use=2 hl=0 ha=2 dl=1 da=4 mtx=– cmsg=0 tc=1 tf=2 hs=3
+  PERUE: holds
+  tr:owner_takes_over: check+derive+cancel: 8
+  tr:callback_drops (obligation taken): 0
+  tr:callback_derives_and_starts_refresh: 22
+== B3 timer scheme without per-UE mutex: states 304
+  ONCE: VIOLATED, shortest run 6 steps: init: obligation ARMED, timer armed for t=2 > tick > handover_request > owner_takes_over: check+derive+cancel > tick > timer_fires: callback queued > callback_derives_and_starts_refresh
+      state: now=2 ob=H use=2 hl=1 ha=1 dl=1 da=2 mtx=– cmsg=1 tc=0 tf=2 hs=3
+  PERUE: VIOLATED, shortest run 6 steps: init: obligation ARMED, timer armed for t=2 > tick > handover_request > owner_takes_over: check+derive+cancel > tick > timer_fires: callback queued > callback_derives_and_starts_refresh
+      state: now=2 ob=H use=2 hl=1 ha=1 dl=1 da=2 mtx=– cmsg=1 tc=0 tf=2 hs=3
+  tr:owner_takes_over: check+derive+cancel: 8
+  tr:callback_drops (obligation taken): 0
+  tr:callback_derives_and_starts_refresh: 66
+== B4 callback check, but take-over check and commit split: states 273
+  ONCE: VIOLATED, shortest run 9 steps: init: obligation ARMED, timer armed for t=2 > tick > handover_request > owner_checks_obligation > tick > timer_fires: callback queued > callback_derives_and_starts_refresh > tick > tick > owner_commits: derive+cancel
+      state: now=4 ob=H use=2 hl=1 ha=4 dl=0 da=2 mtx=– cmsg=1 tc=0 tf=2 hs=3
+  PERUE: holds
+  tr:owner_takes_over: check+derive+cancel: 0
+  tr:callback_drops (obligation taken): 0
+  tr:callback_derives_and_starts_refresh: 18
+== B5 callback check, take-over split, synchronous cancel: states 184
+  ONCE: VIOLATED, shortest run 9 steps: init: obligation ARMED, timer armed for t=2 > tick > handover_request > owner_checks_obligation > tick > timer_fires: callback queued > callback_derives_and_starts_refresh > tick > tick > owner_commits: derive+cancel
+      state: now=4 ob=H use=2 hl=1 ha=4 dl=0 da=2 mtx=– cmsg=0 tc=1 tf=2 hs=3
+  PERUE: holds
+  tr:owner_takes_over: check+derive+cancel: 0
+  tr:callback_drops (obligation taken): 0
+  tr:callback_derives_and_starts_refresh: 18
+== B6 callback check + atomic take-over (EBAR serialized commit): states 204
+  ONCE: holds
+  PERUE: holds
+  tr:owner_takes_over: check+derive+cancel: 8
+  tr:callback_drops (obligation taken): 0
+  tr:callback_derives_and_starts_refresh: 12
+== B7 = B6 without per-UE mutex: states 204
+  ONCE: holds
+  PERUE: holds
+  tr:owner_takes_over: check+derive+cancel: 8
+  tr:callback_drops (obligation taken): 0
+  tr:callback_derives_and_starts_refresh: 12
+== B8 = B6 with synchronous cancel: states 135
+  ONCE: holds
+  PERUE: holds
+  tr:owner_takes_over: check+derive+cancel: 8
+  tr:callback_drops (obligation taken): 0
+  tr:callback_derives_and_starts_refresh: 12

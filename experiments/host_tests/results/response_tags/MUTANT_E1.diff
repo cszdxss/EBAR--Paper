@@ -1,0 +1,16 @@
+--- response_extract.inc (ORIGINAL, rrc_gNB.c:5244-5370 @ final)
++++ response_mutant_E1.inc (E1)
+@@ -28,13 +28,6 @@
+   if(resp->ebar_exchange.exchange && resp->ebar_exchange.epoch!=ebar_f1_association_epoch(msg_p->ittiMsgHeader.originInstance)) {
+     LOG_E(NR_RRC,"EBAR_SC event=REPLY_REJECTED ue=%u reason=association_epoch\n",UE->rrc_ue_id);return;
+   }
+-  /* Ordinary completion notification closes only its original exchange. It
+-   * cannot advance a subsequently prepared handover, even on the same tuple. */
+-  if(resp->ebar_exchange.ordinary_purpose==1 && !resp->ebar_exchange.operation) {
+-    LOG_A(NR_RRC,"EBAR_MOD_PURPOSE event=NOTIFICATION_ACK ue=%u exchange=%"PRIu64" configuration_changed=0\n",
+-          UE->rrc_ue_id,resp->ebar_exchange.exchange);
+-    return;
+-  }
+   if(resp->ebar_exchange.ordinary_purpose==2) {
+     nr_ho_source_cu_t *source=UE->ho_context?UE->ho_context->source:NULL;
+     const bool owned=source && source->cell && source->ebar_command_token

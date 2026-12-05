@@ -1,0 +1,20 @@
+# T2b_norep_none_W3  spin: m.pml:270, Error: assertion violated  DFS trail shortened with pan -i, 18 protocol steps
+# config: {"CHK": 7, "DUDELAY": 0, "DUL": 0, "HOREL": 0, "ICAP": 3, "MAXF": 2, "MAXG": 4, "NCAN": 1, "NCLOSE": 1, "NHO": 3, "NREP": 0, "NU": 1, "NUNT": 1, "QCAP": 3, "TR": 3, "UNK": 1}
+ 1 rrc attach ue=0 du=1 inst=1
+ 2 f1 send SetupReq ue=0 du=1 inst=1 alive=1
+ 3 du1 setup inst=1 duid=1
+ 4 rrc SetupResp inst=1 duid=1
+ 5 close association du1 (in-flight lost, DU contexts released)
+ 6 reopen association du1 epoch=3
+ 7 rrc attach ue=0 du=1 inst=2
+ 8 f1 send SetupReq ue=0 du=1 inst=2 alive=1
+ 9 du1 setup inst=2 duid=1
+10 rrc SetupResp inst=2 duid=1
+11 rrc dispatch ue=0 src_inst=2 du=1 duid=1 begin_cookie=1 used_cookie=1 tgt_inst=3
+12 f1 send SetupReq ue=0 du=0 inst=3 alive=1
+13 du0 setup inst=3 duid=1
+14 rrc SetupResp inst=3 duid=1
+15 rrc ho_complete ue=0 release src_inst=2 cookie=1 queue_verdict=1
+16 f1 send RelCmd ue=0 du=1 duid=1 cookie=1 (meant inst=2) verdict=1 alive=1
+17 du1 release inst=2 duid=1 -> RelCompl(ue=0,duid=1) answers cookie=1
+18 f1 recv RelCompl(ue=0,duid=1) from du1 [ghost: released inst=2, answers cookie=1] tracked=1 accepted=1 entry_cookie=1 entry_inst=2

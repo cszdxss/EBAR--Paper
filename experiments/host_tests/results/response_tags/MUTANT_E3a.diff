@@ -1,0 +1,12 @@
+--- response_extract.inc (ORIGINAL, rrc_gNB.c:5244-5370 @ final)
++++ response_mutant_E3a.inc (E3a)
+@@ -53,8 +53,7 @@
+       && id.secondary_ue==UE->ebar_samecell.du && UE->test_path_switch.nonce==UE->ebar_samecell.nonce
+       && UE->test_path_switch.generation==UE->ebar_samecell.generation
+       && resp->ebar_exchange.epoch==UE->ebar_samecell.epoch
+-      && ebar_sc_accept(resp->ebar_exchange,UE->ebar_samecell.operation,UE->ebar_samecell.epoch,
+-                        UE->ebar_samecell.phase,&UE->ebar_samecell.responses_seen);
++      ; /* MUT_E3a: ebar_sc_accept() term dropped; the other owner terms stay */
+     if(!owned){LOG_E(NR_RRC,"EBAR_SC event=REPLY_REJECTED ue=%u reason=owner\n",UE->rrc_ue_id);return;}
+     LOG_A(NR_RRC,"EBAR_SC event=RESPONSE_CONSUMED ue=%u operation=%"PRIu64" exchange=%"PRIu64" step=%u phase=%u\n",
+           UE->rrc_ue_id,resp->ebar_exchange.operation,resp->ebar_exchange.exchange,resp->ebar_exchange.step,UE->ebar_samecell.phase);

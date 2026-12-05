@@ -1,0 +1,49 @@
+################ tokened_answer_vs_open_f1
+scenario tokened_answer_vs_open_f1: open context F1 (source+target) xnap_source=0 token=0; answer token=7
+  ok   Acknowledge: dropped as an answer for another preparation (got dropped)
+  ok   keys of the NH sent toward the UE: 1 (exactly one allowed)
+  ok   Preparation Failure: dropped, the open handover is not ended (got dropped)
+RESULT scenario=tokened_answer_vs_open_f1 build=tree checks=3 failed=0
+exit=0
+################ tokened_answer_vs_open_n2
+scenario tokened_answer_vs_open_n2: open context source only xnap_source=0 token=0; answer token=7
+  ok   Acknowledge: dropped as an answer for another preparation (got dropped)
+  ok   keys of the NH sent toward the UE: 1 (exactly one allowed)
+  ok   Preparation Failure: dropped, the open handover is not ended (got dropped)
+RESULT scenario=tokened_answer_vs_open_n2 build=tree checks=3 failed=0
+exit=0
+################ untokened_answer_vs_open_takeover
+scenario untokened_answer_vs_open_takeover: open context source only xnap_source=1 token=8; answer token=0
+  ok   Acknowledge: dropped as an answer for another preparation (got dropped)
+  ok   keys of the NH sent toward the UE: 1 (exactly one allowed)
+  ok   Preparation Failure: dropped, the open handover is not ended (got dropped)
+RESULT scenario=untokened_answer_vs_open_takeover build=tree checks=3 failed=0
+exit=0
+################ other_token_vs_open_takeover
+scenario other_token_vs_open_takeover: open context source only xnap_source=1 token=8; answer token=7
+  ok   Acknowledge: dropped as an answer for another preparation (got dropped)
+  ok   keys of the NH sent toward the UE: 1 (exactly one allowed)
+  ok   Preparation Failure: dropped, the open handover is not ended (got dropped)
+RESULT scenario=other_token_vs_open_takeover build=tree checks=3 failed=0
+exit=0
+################ own_token_vs_open_takeover
+scenario own_token_vs_open_takeover: open context source only xnap_source=1 token=8; answer token=8
+  ok   Acknowledge: accepted, acts on the open context (got acts)
+  ok   keys of the NH sent toward the UE: 1 (exactly one allowed)
+  ok   Preparation Failure: accepted, ends the open preparation (got acts)
+RESULT scenario=own_token_vs_open_takeover build=tree checks=3 failed=0
+exit=0
+################ untokened_answer_vs_open_plain_xn
+scenario untokened_answer_vs_open_plain_xn: open context source only xnap_source=1 token=0; answer token=0
+  ok   Acknowledge: accepted, acts on the open context (got acts)
+  ok   keys of the NH sent toward the UE: 1 (exactly one allowed)
+  ok   Preparation Failure: accepted, ends the open preparation (got acts)
+RESULT scenario=untokened_answer_vs_open_plain_xn build=tree checks=3 failed=0
+exit=0
+################ tokened_answer_vs_open_plain_xn
+scenario tokened_answer_vs_open_plain_xn: open context source only xnap_source=1 token=0; answer token=7
+  ok   Acknowledge: dropped as an answer for another preparation (got dropped)
+  ok   keys of the NH sent toward the UE: 1 (exactly one allowed)
+  ok   Preparation Failure: dropped, the open handover is not ended (got dropped)
+RESULT scenario=tokened_answer_vs_open_plain_xn build=tree checks=3 failed=0
+exit=0

@@ -1,0 +1,2778 @@
+{
+  "what": "Part 1: per-key outcome breakdown of the existing MR-flex study runs (no new runs)",
+  "d_ms": 3100,
+  "categories": [
+    "timely",
+    "refused_at_installation",
+    "refused_at_authorization_or_other",
+    "accepted_then_failed"
+  ],
+  "sub_categories_are": "reconstructed from saved key/process records (see outcomes.py)",
+  "tuned_dues": {
+    "T1": {
+      "bounded/WD": 900,
+      "bounded/MR": 1500,
+      "bounded/MRF": 900,
+      "bounded/WC": 1500,
+      "tail/WD": 100,
+      "tail/MR": 100,
+      "tail/MRF": 100,
+      "tail/WC": 40
+    },
+    "T2": {
+      "bounded/WD": 1500,
+      "bounded/MR": 1500,
+      "bounded/MRF": 1500,
+      "bounded/WC": 1500,
+      "tail/WD": 40,
+      "tail/MR": 40,
+      "tail/MRF": 40,
+      "tail/WC": 40
+    }
+  },
+  "inputs": [
+    "mr_flex/study/details/original_holdout_bounded_ED_40.json.gz",
+    "mr_flex/study/details/original_holdout_bounded_MRF_1500.json.gz",
+    "mr_flex/study/details/original_holdout_bounded_MRF_900.json.gz",
+    "mr_flex/study/details/original_holdout_bounded_MR_1500.json.gz",
+    "mr_flex/study/details/original_holdout_bounded_MR_900.json.gz",
+    "mr_flex/study/details/original_holdout_bounded_WC_1500.json.gz",
+    "mr_flex/study/details/original_holdout_bounded_WC_900.json.gz",
+    "mr_flex/study/details/original_holdout_bounded_WD_1500.json.gz",
+    "mr_flex/study/details/original_holdout_bounded_WD_900.json.gz",
+    "mr_flex/study/details/original_holdout_tail_ED_40.json.gz",
+    "mr_flex/study/details/original_holdout_tail_MRF_100.json.gz",
+    "mr_flex/study/details/original_holdout_tail_MRF_40.json.gz",
+    "mr_flex/study/details/original_holdout_tail_MRF_900.json.gz",
+    "mr_flex/study/details/original_holdout_tail_MR_100.json.gz",
+    "mr_flex/study/details/original_holdout_tail_MR_40.json.gz",
+    "mr_flex/study/details/original_holdout_tail_MR_900.json.gz",
+    "mr_flex/study/details/original_holdout_tail_WC_40.json.gz",
+    "mr_flex/study/details/original_holdout_tail_WC_900.json.gz",
+    "mr_flex/study/details/original_holdout_tail_WD_100.json.gz",
+    "mr_flex/study/details/original_holdout_tail_WD_40.json.gz",
+    "mr_flex/study/details/original_holdout_tail_WD_900.json.gz",
+    "mr_flex/study/details/test_bounded_ED_40.json.gz",
+    "mr_flex/study/details/test_bounded_MRF_1500.json.gz",
+    "mr_flex/study/details/test_bounded_MRF_900.json.gz",
+    "mr_flex/study/details/test_bounded_MR_1500.json.gz",
+    "mr_flex/study/details/test_bounded_MR_900.json.gz",
+    "mr_flex/study/details/test_bounded_WC_1500.json.gz",
+    "mr_flex/study/details/test_bounded_WC_900.json.gz",
+    "mr_flex/study/details/test_bounded_WD_1500.json.gz",
+    "mr_flex/study/details/test_bounded_WD_900.json.gz",
+    "mr_flex/study/details/test_tail_ED_40.json.gz",
+    "mr_flex/study/details/test_tail_MRF_100.json.gz",
+    "mr_flex/study/details/test_tail_MRF_40.json.gz",
+    "mr_flex/study/details/test_tail_MRF_900.json.gz",
+    "mr_flex/study/details/test_tail_MR_100.json.gz",
+    "mr_flex/study/details/test_tail_MR_40.json.gz",
+    "mr_flex/study/details/test_tail_MR_900.json.gz",
+    "mr_flex/study/details/test_tail_WC_40.json.gz",
+    "mr_flex/study/details/test_tail_WC_900.json.gz",
+    "mr_flex/study/details/test_tail_WD_100.json.gz",
+    "mr_flex/study/details/test_tail_WD_40.json.gz",
+    "mr_flex/study/details/test_tail_WD_900.json.gz",
+    "mr_flex/study/TUNING_MRFLEX.json",
+    "mr_flex/study/STUDY_DATA.json"
+  ],
+  "cells": {
+    "test/bounded/due900/ED": {
+      "set": "test",
+      "law": "bounded",
+      "scheme": "due900",
+      "mode": "ED",
+      "due_ms": 40,
+      "n_traces": 40,
+      "counts": {
+        "timely": 2217,
+        "refused_at_installation": 183,
+        "refused_at_authorization_or_other": 0,
+        "accepted_then_failed": 0,
+        "offered": 2400,
+        "deadline_misses_after_acceptance": 0,
+        "sub": {
+          "refused_at_installation/core_rc5": 122,
+          "refused_at_installation/executor_busy": 61,
+          "timely/timely": 2217
+        },
+        "exact": false
+      },
+      "per_2400_offered": {
+        "timely": 2217.0,
+        "refused_at_installation": 183.0,
+        "refused_at_authorization_or_other": 0.0,
+        "accepted_then_failed": 0.0,
+        "deadline_misses_after_acceptance": 0.0
+      },
+      "accepted": 2217,
+      "deadline_miss_rate_of_accepted": 0.0,
+      "deadline_miss_rate_of_offered": 0.0,
+      "broken_traces": 0,
+      "tasks_failed": 0,
+      "core_rc8_diagnostic": {
+        "core_rc8_total": 0,
+        "core_rc8_with_earlier_failed_task_on_ue_reconstructed": 0
+      }
+    },
+    "test/bounded/due900/WD": {
+      "set": "test",
+      "law": "bounded",
+      "scheme": "due900",
+      "mode": "WD",
+      "due_ms": 900,
+      "n_traces": 40,
+      "counts": {
+        "timely": 2338,
+        "refused_at_installation": 62,
+        "refused_at_authorization_or_other": 0,
+        "accepted_then_failed": 0,
+        "offered": 2400,
+        "deadline_misses_after_acceptance": 0,
+        "sub": {
+          "refused_at_installation/executor_busy": 62,
+          "timely/timely": 2338
+        },
+        "exact": false
+      },
+      "per_2400_offered": {
+        "timely": 2338.0,
+        "refused_at_installation": 62.0,
+        "refused_at_authorization_or_other": 0.0,
+        "accepted_then_failed": 0.0,
+        "deadline_misses_after_acceptance": 0.0
+      },
+      "accepted": 2338,
+      "deadline_miss_rate_of_accepted": 0.0,
+      "deadline_miss_rate_of_offered": 0.0,
+      "broken_traces": 0,
+      "tasks_failed": 0,
+      "core_rc8_diagnostic": {
+        "core_rc8_total": 0,
+        "core_rc8_with_earlier_failed_task_on_ue_reconstructed": 0
+      }
+    },
+    "test/bounded/due900/MR": {
+      "set": "test",
+      "law": "bounded",
+      "scheme": "due900",
+      "mode": "MR",
+      "due_ms": 900,
+      "n_traces": 40,
+      "counts": {
+        "timely": 2342,
+        "refused_at_installation": 58,
+        "refused_at_authorization_or_other": 0,
+        "accepted_then_failed": 0,
+        "offered": 2400,
+        "deadline_misses_after_acceptance": 0,
+        "sub": {
+          "refused_at_installation/executor_busy": 58,
+          "timely/timely": 2342
+        },
+        "exact": false
+      },
+      "per_2400_offered": {
+        "timely": 2342.0,
+        "refused_at_installation": 58.0,
+        "refused_at_authorization_or_other": 0.0,
+        "accepted_then_failed": 0.0,
+        "deadline_misses_after_acceptance": 0.0
+      },
+      "accepted": 2342,
+      "deadline_miss_rate_of_accepted": 0.0,
+      "deadline_miss_rate_of_offered": 0.0,
+      "broken_traces": 0,
+      "tasks_failed": 0,
+      "core_rc8_diagnostic": {
+        "core_rc8_total": 0,
+        "core_rc8_with_earlier_failed_task_on_ue_reconstructed": 0
+      }
+    },
+    "test/bounded/due900/MRF": {
+      "set": "test",
+      "law": "bounded",
+      "scheme": "due900",
+      "mode": "MRF",
+      "due_ms": 900,
+      "n_traces": 40,
+      "counts": {
+        "timely": 2323,
+        "refused_at_installation": 77,
+        "refused_at_authorization_or_other": 0,
+        "accepted_then_failed": 0,
+        "offered": 2400,
+        "deadline_misses_after_acceptance": 0,
+        "sub": {
+          "refused_at_installation/core_rc5": 10,
+          "refused_at_installation/executor_busy": 67,
+          "timely/timely": 2323
+        },
+        "exact": false
+      },
+      "per_2400_offered": {
+        "timely": 2323.0,
+        "refused_at_installation": 77.0,
+        "refused_at_authorization_or_other": 0.0,
+        "accepted_then_failed": 0.0,
+        "deadline_misses_after_acceptance": 0.0
+      },
+      "accepted": 2323,
+      "deadline_miss_rate_of_accepted": 0.0,
+      "deadline_miss_rate_of_offered": 0.0,
+      "broken_traces": 0,
+      "tasks_failed": 0,
+      "core_rc8_diagnostic": {
+        "core_rc8_total": 0,
+        "core_rc8_with_earlier_failed_task_on_ue_reconstructed": 0
+      }
+    },
+    "test/bounded/due900/WC": {
+      "set": "test",
+      "law": "bounded",
+      "scheme": "due900",
+      "mode": "WC",
+      "due_ms": 900,
+      "n_traces": 40,
+      "counts": {
+        "timely": 2245,
+        "refused_at_installation": 155,
+        "refused_at_authorization_or_other": 0,
+        "accepted_then_failed": 0,
+        "offered": 2400,
+        "deadline_misses_after_acceptance": 0,
+        "sub": {
+          "refused_at_installation/core_rc5": 102,
+          "refused_at_installation/executor_busy": 53,
+          "timely/timely": 2245
+        },
+        "exact": false
+      },
+      "per_2400_offered": {
+        "timely": 2245.0,
+        "refused_at_installation": 155.0,
+        "refused_at_authorization_or_other": 0.0,
+        "accepted_then_failed": 0.0,
+        "deadline_misses_after_acceptance": 0.0
+      },
+      "accepted": 2245,
+      "deadline_miss_rate_of_accepted": 0.0,
+      "deadline_miss_rate_of_offered": 0.0,
+      "broken_traces": 0,
+      "tasks_failed": 0,
+      "core_rc8_diagnostic": {
+        "core_rc8_total": 0,
+        "core_rc8_with_earlier_failed_task_on_ue_reconstructed": 0
+      }
+    },
+    "test/bounded/T1/ED": {
+      "set": "test",
+      "law": "bounded",
+      "scheme": "T1",
+      "mode": "ED",
+      "due_ms": 40,
+      "n_traces": 40,
+      "counts": {
+        "timely": 2217,
+        "refused_at_installation": 183,
+        "refused_at_authorization_or_other": 0,
+        "accepted_then_failed": 0,
+        "offered": 2400,
+        "deadline_misses_after_acceptance": 0,
+        "sub": {
+          "refused_at_installation/core_rc5": 122,
+          "refused_at_installation/executor_busy": 61,
+          "timely/timely": 2217
+        },
+        "exact": false
+      },
+      "per_2400_offered": {
+        "timely": 2217.0,
+        "refused_at_installation": 183.0,
+        "refused_at_authorization_or_other": 0.0,
+        "accepted_then_failed": 0.0,
+        "deadline_misses_after_acceptance": 0.0
+      },
+      "accepted": 2217,
+      "deadline_miss_rate_of_accepted": 0.0,
+      "deadline_miss_rate_of_offered": 0.0,
+      "broken_traces": 0,
+      "tasks_failed": 0,
+      "core_rc8_diagnostic": {
+        "core_rc8_total": 0,
+        "core_rc8_with_earlier_failed_task_on_ue_reconstructed": 0
+      }
+    },
+    "test/bounded/T1/WD": {
+      "set": "test",
+      "law": "bounded",
+      "scheme": "T1",
+      "mode": "WD",
+      "due_ms": 900,
+      "n_traces": 40,
+      "counts": {
+        "timely": 2338,
+        "refused_at_installation": 62,
+        "refused_at_authorization_or_other": 0,
+        "accepted_then_failed": 0,
+        "offered": 2400,
+        "deadline_misses_after_acceptance": 0,
+        "sub": {
+          "refused_at_installation/executor_busy": 62,
+          "timely/timely": 2338
+        },
+        "exact": false
+      },
+      "per_2400_offered": {
+        "timely": 2338.0,
+        "refused_at_installation": 62.0,
+        "refused_at_authorization_or_other": 0.0,
+        "accepted_then_failed": 0.0,
+        "deadline_misses_after_acceptance": 0.0
+      },
+      "accepted": 2338,
+      "deadline_miss_rate_of_accepted": 0.0,
+      "deadline_miss_rate_of_offered": 0.0,
+      "broken_traces": 0,
+      "tasks_failed": 0,
+      "core_rc8_diagnostic": {
+        "core_rc8_total": 0,
+        "core_rc8_with_earlier_failed_task_on_ue_reconstructed": 0
+      }
+    },
+    "test/bounded/T1/MR": {
+      "set": "test",
+      "law": "bounded",
+      "scheme": "T1",
+      "mode": "MR",
+      "due_ms": 1500,
+      "n_traces": 40,
+      "counts": {
+        "timely": 2329,
+        "refused_at_installation": 71,
+        "refused_at_authorization_or_other": 0,
+        "accepted_then_failed": 0,
+        "offered": 2400,
+        "deadline_misses_after_acceptance": 0,
+        "sub": {
+          "refused_at_installation/executor_busy": 71,
+          "timely/timely": 2329
+        },
+        "exact": false
+      },
+      "per_2400_offered": {
+        "timely": 2329.0,
+        "refused_at_installation": 71.0,
+        "refused_at_authorization_or_other": 0.0,
+        "accepted_then_failed": 0.0,
+        "deadline_misses_after_acceptance": 0.0
+      },
+      "accepted": 2329,
+      "deadline_miss_rate_of_accepted": 0.0,
+      "deadline_miss_rate_of_offered": 0.0,
+      "broken_traces": 0,
+      "tasks_failed": 0,
+      "core_rc8_diagnostic": {
+        "core_rc8_total": 0,
+        "core_rc8_with_earlier_failed_task_on_ue_reconstructed": 0
+      }
+    },
+    "test/bounded/T1/MRF": {
+      "set": "test",
+      "law": "bounded",
+      "scheme": "T1",
+      "mode": "MRF",
+      "due_ms": 900,
+      "n_traces": 40,
+      "counts": {
+        "timely": 2323,
+        "refused_at_installation": 77,
+        "refused_at_authorization_or_other": 0,
+        "accepted_then_failed": 0,
+        "offered": 2400,
+        "deadline_misses_after_acceptance": 0,
+        "sub": {
+          "refused_at_installation/core_rc5": 10,
+          "refused_at_installation/executor_busy": 67,
+          "timely/timely": 2323
+        },
+        "exact": false
+      },
+      "per_2400_offered": {
+        "timely": 2323.0,
+        "refused_at_installation": 77.0,
+        "refused_at_authorization_or_other": 0.0,
+        "accepted_then_failed": 0.0,
+        "deadline_misses_after_acceptance": 0.0
+      },
+      "accepted": 2323,
+      "deadline_miss_rate_of_accepted": 0.0,
+      "deadline_miss_rate_of_offered": 0.0,
+      "broken_traces": 0,
+      "tasks_failed": 0,
+      "core_rc8_diagnostic": {
+        "core_rc8_total": 0,
+        "core_rc8_with_earlier_failed_task_on_ue_reconstructed": 0
+      }
+    },
+    "test/bounded/T1/WC": {
+      "set": "test",
+      "law": "bounded",
+      "scheme": "T1",
+      "mode": "WC",
+      "due_ms": 1500,
+      "n_traces": 40,
+      "counts": {
+        "timely": 2344,
+        "refused_at_installation": 56,
+        "refused_at_authorization_or_other": 0,
+        "accepted_then_failed": 0,
+        "offered": 2400,
+        "deadline_misses_after_acceptance": 0,
+        "sub": {
+          "refused_at_installation/executor_busy": 56,
+          "timely/timely": 2344
+        },
+        "exact": false
+      },
+      "per_2400_offered": {
+        "timely": 2344.0,
+        "refused_at_installation": 56.0,
+        "refused_at_authorization_or_other": 0.0,
+        "accepted_then_failed": 0.0,
+        "deadline_misses_after_acceptance": 0.0
+      },
+      "accepted": 2344,
+      "deadline_miss_rate_of_accepted": 0.0,
+      "deadline_miss_rate_of_offered": 0.0,
+      "broken_traces": 0,
+      "tasks_failed": 0,
+      "core_rc8_diagnostic": {
+        "core_rc8_total": 0,
+        "core_rc8_with_earlier_failed_task_on_ue_reconstructed": 0
+      }
+    },
+    "test/bounded/T2/ED": {
+      "set": "test",
+      "law": "bounded",
+      "scheme": "T2",
+      "mode": "ED",
+      "due_ms": 40,
+      "n_traces": 40,
+      "counts": {
+        "timely": 2217,
+        "refused_at_installation": 183,
+        "refused_at_authorization_or_other": 0,
+        "accepted_then_failed": 0,
+        "offered": 2400,
+        "deadline_misses_after_acceptance": 0,
+        "sub": {
+          "refused_at_installation/core_rc5": 122,
+          "refused_at_installation/executor_busy": 61,
+          "timely/timely": 2217
+        },
+        "exact": false
+      },
+      "per_2400_offered": {
+        "timely": 2217.0,
+        "refused_at_installation": 183.0,
+        "refused_at_authorization_or_other": 0.0,
+        "accepted_then_failed": 0.0,
+        "deadline_misses_after_acceptance": 0.0
+      },
+      "accepted": 2217,
+      "deadline_miss_rate_of_accepted": 0.0,
+      "deadline_miss_rate_of_offered": 0.0,
+      "broken_traces": 0,
+      "tasks_failed": 0,
+      "core_rc8_diagnostic": {
+        "core_rc8_total": 0,
+        "core_rc8_with_earlier_failed_task_on_ue_reconstructed": 0
+      }
+    },
+    "test/bounded/T2/WD": {
+      "set": "test",
+      "law": "bounded",
+      "scheme": "T2",
+      "mode": "WD",
+      "due_ms": 1500,
+      "n_traces": 40,
+      "counts": {
+        "timely": 2325,
+        "refused_at_installation": 75,
+        "refused_at_authorization_or_other": 0,
+        "accepted_then_failed": 0,
+        "offered": 2400,
+        "deadline_misses_after_acceptance": 0,
+        "sub": {
+          "refused_at_installation/executor_busy": 75,
+          "timely/timely": 2325
+        },
+        "exact": false
+      },
+      "per_2400_offered": {
+        "timely": 2325.0,
+        "refused_at_installation": 75.0,
+        "refused_at_authorization_or_other": 0.0,
+        "accepted_then_failed": 0.0,
+        "deadline_misses_after_acceptance": 0.0
+      },
+      "accepted": 2325,
+      "deadline_miss_rate_of_accepted": 0.0,
+      "deadline_miss_rate_of_offered": 0.0,
+      "broken_traces": 0,
+      "tasks_failed": 0,
+      "core_rc8_diagnostic": {
+        "core_rc8_total": 0,
+        "core_rc8_with_earlier_failed_task_on_ue_reconstructed": 0
+      }
+    },
+    "test/bounded/T2/MR": {
+      "set": "test",
+      "law": "bounded",
+      "scheme": "T2",
+      "mode": "MR",
+      "due_ms": 1500,
+      "n_traces": 40,
+      "counts": {
+        "timely": 2329,
+        "refused_at_installation": 71,
+        "refused_at_authorization_or_other": 0,
+        "accepted_then_failed": 0,
+        "offered": 2400,
+        "deadline_misses_after_acceptance": 0,
+        "sub": {
+          "refused_at_installation/executor_busy": 71,
+          "timely/timely": 2329
+        },
+        "exact": false
+      },
+      "per_2400_offered": {
+        "timely": 2329.0,
+        "refused_at_installation": 71.0,
+        "refused_at_authorization_or_other": 0.0,
+        "accepted_then_failed": 0.0,
+        "deadline_misses_after_acceptance": 0.0
+      },
+      "accepted": 2329,
+      "deadline_miss_rate_of_accepted": 0.0,
+      "deadline_miss_rate_of_offered": 0.0,
+      "broken_traces": 0,
+      "tasks_failed": 0,
+      "core_rc8_diagnostic": {
+        "core_rc8_total": 0,
+        "core_rc8_with_earlier_failed_task_on_ue_reconstructed": 0
+      }
+    },
+    "test/bounded/T2/MRF": {
+      "set": "test",
+      "law": "bounded",
+      "scheme": "T2",
+      "mode": "MRF",
+      "due_ms": 1500,
+      "n_traces": 40,
+      "counts": {
+        "timely": 2263,
+        "refused_at_installation": 137,
+        "refused_at_authorization_or_other": 0,
+        "accepted_then_failed": 0,
+        "offered": 2400,
+        "deadline_misses_after_acceptance": 0,
+        "sub": {
+          "refused_at_installation/core_rc5": 67,
+          "refused_at_installation/executor_busy": 70,
+          "timely/timely": 2263
+        },
+        "exact": false
+      },
+      "per_2400_offered": {
+        "timely": 2263.0,
+        "refused_at_installation": 137.0,
+        "refused_at_authorization_or_other": 0.0,
+        "accepted_then_failed": 0.0,
+        "deadline_misses_after_acceptance": 0.0
+      },
+      "accepted": 2263,
+      "deadline_miss_rate_of_accepted": 0.0,
+      "deadline_miss_rate_of_offered": 0.0,
+      "broken_traces": 0,
+      "tasks_failed": 0,
+      "core_rc8_diagnostic": {
+        "core_rc8_total": 0,
+        "core_rc8_with_earlier_failed_task_on_ue_reconstructed": 0
+      }
+    },
+    "test/bounded/T2/WC": {
+      "set": "test",
+      "law": "bounded",
+      "scheme": "T2",
+      "mode": "WC",
+      "due_ms": 1500,
+      "n_traces": 40,
+      "counts": {
+        "timely": 2344,
+        "refused_at_installation": 56,
+        "refused_at_authorization_or_other": 0,
+        "accepted_then_failed": 0,
+        "offered": 2400,
+        "deadline_misses_after_acceptance": 0,
+        "sub": {
+          "refused_at_installation/executor_busy": 56,
+          "timely/timely": 2344
+        },
+        "exact": false
+      },
+      "per_2400_offered": {
+        "timely": 2344.0,
+        "refused_at_installation": 56.0,
+        "refused_at_authorization_or_other": 0.0,
+        "accepted_then_failed": 0.0,
+        "deadline_misses_after_acceptance": 0.0
+      },
+      "accepted": 2344,
+      "deadline_miss_rate_of_accepted": 0.0,
+      "deadline_miss_rate_of_offered": 0.0,
+      "broken_traces": 0,
+      "tasks_failed": 0,
+      "core_rc8_diagnostic": {
+        "core_rc8_total": 0,
+        "core_rc8_with_earlier_failed_task_on_ue_reconstructed": 0
+      }
+    },
+    "test/tail/due900/ED": {
+      "set": "test",
+      "law": "tail",
+      "scheme": "due900",
+      "mode": "ED",
+      "due_ms": 40,
+      "n_traces": 40,
+      "counts": {
+        "timely": 1870,
+        "refused_at_installation": 480,
+        "refused_at_authorization_or_other": 0,
+        "accepted_then_failed": 50,
+        "offered": 2400,
+        "deadline_misses_after_acceptance": 50,
+        "sub": {
+          "accepted_then_failed/failed_before_confirmation_confirm_rc6": 50,
+          "refused_at_installation/core_rc5": 161,
+          "refused_at_installation/core_rc8": 237,
+          "refused_at_installation/executor_busy": 82,
+          "timely/timely": 1870
+        },
+        "exact": false
+      },
+      "per_2400_offered": {
+        "timely": 1870.0,
+        "refused_at_installation": 480.0,
+        "refused_at_authorization_or_other": 0.0,
+        "accepted_then_failed": 50.0,
+        "deadline_misses_after_acceptance": 50.0
+      },
+      "accepted": 1920,
+      "deadline_miss_rate_of_accepted": 0.026041666666666668,
+      "deadline_miss_rate_of_offered": 0.020833333333333332,
+      "broken_traces": 0,
+      "tasks_failed": 50,
+      "core_rc8_diagnostic": {
+        "core_rc8_total": 237,
+        "core_rc8_with_earlier_failed_task_on_ue_reconstructed": 237
+      }
+    },
+    "test/tail/due900/WD": {
+      "set": "test",
+      "law": "tail",
+      "scheme": "due900",
+      "mode": "WD",
+      "due_ms": 900,
+      "n_traces": 40,
+      "counts": {
+        "timely": 869,
+        "refused_at_installation": 1455,
+        "refused_at_authorization_or_other": 50,
+        "accepted_then_failed": 26,
+        "offered": 2400,
+        "deadline_misses_after_acceptance": 76,
+        "sub": {
+          "accepted_then_failed/failed_before_confirmation_confirm_rc10": 21,
+          "accepted_then_failed/failed_before_confirmation_confirm_rc6": 5,
+          "refused_at_authorization_or_other/account_stopped_before_fallback": 50,
+          "refused_at_installation/core_rc10": 1097,
+          "refused_at_installation/core_rc5": 4,
+          "refused_at_installation/core_rc8": 19,
+          "refused_at_installation/executor_busy": 31,
+          "refused_at_installation/executor_pending": 304,
+          "timely/timely": 869
+        },
+        "exact": false
+      },
+      "per_2400_offered": {
+        "timely": 869.0,
+        "refused_at_installation": 1455.0,
+        "refused_at_authorization_or_other": 50.0,
+        "accepted_then_failed": 26.0,
+        "deadline_misses_after_acceptance": 76.0
+      },
+      "accepted": 945,
+      "deadline_miss_rate_of_accepted": 0.08042328042328042,
+      "deadline_miss_rate_of_offered": 0.03166666666666667,
+      "broken_traces": 37,
+      "tasks_failed": 76,
+      "core_rc8_diagnostic": {
+        "core_rc8_total": 19,
+        "core_rc8_with_earlier_failed_task_on_ue_reconstructed": 19
+      }
+    },
+    "test/tail/due900/MR": {
+      "set": "test",
+      "law": "tail",
+      "scheme": "due900",
+      "mode": "MR",
+      "due_ms": 900,
+      "n_traces": 40,
+      "counts": {
+        "timely": 890,
+        "refused_at_installation": 1435,
+        "refused_at_authorization_or_other": 50,
+        "accepted_then_failed": 25,
+        "offered": 2400,
+        "deadline_misses_after_acceptance": 75,
+        "sub": {
+          "accepted_then_failed/failed_before_confirmation_confirm_rc10": 19,
+          "accepted_then_failed/failed_before_confirmation_confirm_rc6": 6,
+          "refused_at_authorization_or_other/account_stopped_before_fallback": 48,
+          "refused_at_authorization_or_other/fallback_blocked_by_pending_relocation": 2,
+          "refused_at_installation/core_rc10": 1064,
+          "refused_at_installation/core_rc5": 5,
+          "refused_at_installation/core_rc8": 27,
+          "refused_at_installation/executor_busy": 30,
+          "refused_at_installation/executor_pending": 309,
+          "timely/timely": 890
+        },
+        "exact": false
+      },
+      "per_2400_offered": {
+        "timely": 890.0,
+        "refused_at_installation": 1435.0,
+        "refused_at_authorization_or_other": 50.0,
+        "accepted_then_failed": 25.0,
+        "deadline_misses_after_acceptance": 75.0
+      },
+      "accepted": 965,
+      "deadline_miss_rate_of_accepted": 0.07772020725388601,
+      "deadline_miss_rate_of_offered": 0.03125,
+      "broken_traces": 36,
+      "tasks_failed": 75,
+      "core_rc8_diagnostic": {
+        "core_rc8_total": 27,
+        "core_rc8_with_earlier_failed_task_on_ue_reconstructed": 27
+      }
+    },
+    "test/tail/due900/MRF": {
+      "set": "test",
+      "law": "tail",
+      "scheme": "due900",
+      "mode": "MRF",
+      "due_ms": 900,
+      "n_traces": 40,
+      "counts": {
+        "timely": 893,
+        "refused_at_installation": 1431,
+        "refused_at_authorization_or_other": 52,
+        "accepted_then_failed": 24,
+        "offered": 2400,
+        "deadline_misses_after_acceptance": 76,
+        "sub": {
+          "accepted_then_failed/failed_before_confirmation_confirm_rc10": 15,
+          "accepted_then_failed/failed_before_confirmation_confirm_rc6": 9,
+          "refused_at_authorization_or_other/account_stopped_before_fallback": 42,
+          "refused_at_authorization_or_other/fallback_blocked_by_pending_relocation": 10,
+          "refused_at_installation/core_rc10": 996,
+          "refused_at_installation/core_rc5": 21,
+          "refused_at_installation/core_rc8": 47,
+          "refused_at_installation/executor_busy": 36,
+          "refused_at_installation/executor_pending": 331,
+          "timely/timely": 893
+        },
+        "exact": false
+      },
+      "per_2400_offered": {
+        "timely": 893.0,
+        "refused_at_installation": 1431.0,
+        "refused_at_authorization_or_other": 52.0,
+        "accepted_then_failed": 24.0,
+        "deadline_misses_after_acceptance": 76.0
+      },
+      "accepted": 969,
+      "deadline_miss_rate_of_accepted": 0.0784313725490196,
+      "deadline_miss_rate_of_offered": 0.03166666666666667,
+      "broken_traces": 35,
+      "tasks_failed": 76,
+      "core_rc8_diagnostic": {
+        "core_rc8_total": 47,
+        "core_rc8_with_earlier_failed_task_on_ue_reconstructed": 47
+      }
+    },
+    "test/tail/due900/WC": {
+      "set": "test",
+      "law": "tail",
+      "scheme": "due900",
+      "mode": "WC",
+      "due_ms": 900,
+      "n_traces": 40,
+      "counts": {
+        "timely": 1081,
+        "refused_at_installation": 1240,
+        "refused_at_authorization_or_other": 47,
+        "accepted_then_failed": 32,
+        "offered": 2400,
+        "deadline_misses_after_acceptance": 79,
+        "sub": {
+          "accepted_then_failed/failed_before_confirmation_confirm_rc10": 18,
+          "accepted_then_failed/failed_before_confirmation_confirm_rc6": 14,
+          "refused_at_authorization_or_other/account_stopped_before_fallback": 47,
+          "refused_at_installation/core_rc10": 821,
+          "refused_at_installation/core_rc5": 51,
+          "refused_at_installation/core_rc8": 58,
+          "refused_at_installation/executor_busy": 46,
+          "refused_at_installation/executor_pending": 264,
+          "timely/timely": 1081
+        },
+        "exact": false
+      },
+      "per_2400_offered": {
+        "timely": 1081.0,
+        "refused_at_installation": 1240.0,
+        "refused_at_authorization_or_other": 47.0,
+        "accepted_then_failed": 32.0,
+        "deadline_misses_after_acceptance": 79.0
+      },
+      "accepted": 1160,
+      "deadline_miss_rate_of_accepted": 0.06810344827586207,
+      "deadline_miss_rate_of_offered": 0.032916666666666664,
+      "broken_traces": 32,
+      "tasks_failed": 79,
+      "core_rc8_diagnostic": {
+        "core_rc8_total": 58,
+        "core_rc8_with_earlier_failed_task_on_ue_reconstructed": 58
+      }
+    },
+    "test/tail/T1/ED": {
+      "set": "test",
+      "law": "tail",
+      "scheme": "T1",
+      "mode": "ED",
+      "due_ms": 40,
+      "n_traces": 40,
+      "counts": {
+        "timely": 1870,
+        "refused_at_installation": 480,
+        "refused_at_authorization_or_other": 0,
+        "accepted_then_failed": 50,
+        "offered": 2400,
+        "deadline_misses_after_acceptance": 50,
+        "sub": {
+          "accepted_then_failed/failed_before_confirmation_confirm_rc6": 50,
+          "refused_at_installation/core_rc5": 161,
+          "refused_at_installation/core_rc8": 237,
+          "refused_at_installation/executor_busy": 82,
+          "timely/timely": 1870
+        },
+        "exact": false
+      },
+      "per_2400_offered": {
+        "timely": 1870.0,
+        "refused_at_installation": 480.0,
+        "refused_at_authorization_or_other": 0.0,
+        "accepted_then_failed": 50.0,
+        "deadline_misses_after_acceptance": 50.0
+      },
+      "accepted": 1920,
+      "deadline_miss_rate_of_accepted": 0.026041666666666668,
+      "deadline_miss_rate_of_offered": 0.020833333333333332,
+      "broken_traces": 0,
+      "tasks_failed": 50,
+      "core_rc8_diagnostic": {
+        "core_rc8_total": 237,
+        "core_rc8_with_earlier_failed_task_on_ue_reconstructed": 237
+      }
+    },
+    "test/tail/T1/WD": {
+      "set": "test",
+      "law": "tail",
+      "scheme": "T1",
+      "mode": "WD",
+      "due_ms": 100,
+      "n_traces": 40,
+      "counts": {
+        "timely": 1866,
+        "refused_at_installation": 484,
+        "refused_at_authorization_or_other": 0,
+        "accepted_then_failed": 50,
+        "offered": 2400,
+        "deadline_misses_after_acceptance": 50,
+        "sub": {
+          "accepted_then_failed/failed_before_confirmation_confirm_rc6": 50,
+          "refused_at_installation/core_rc5": 164,
+          "refused_at_installation/core_rc8": 237,
+          "refused_at_installation/executor_busy": 83,
+          "timely/timely": 1866
+        },
+        "exact": false
+      },
+      "per_2400_offered": {
+        "timely": 1866.0,
+        "refused_at_installation": 484.0,
+        "refused_at_authorization_or_other": 0.0,
+        "accepted_then_failed": 50.0,
+        "deadline_misses_after_acceptance": 50.0
+      },
+      "accepted": 1916,
+      "deadline_miss_rate_of_accepted": 0.026096033402922755,
+      "deadline_miss_rate_of_offered": 0.020833333333333332,
+      "broken_traces": 0,
+      "tasks_failed": 50,
+      "core_rc8_diagnostic": {
+        "core_rc8_total": 237,
+        "core_rc8_with_earlier_failed_task_on_ue_reconstructed": 237
+      }
+    },
+    "test/tail/T1/MR": {
+      "set": "test",
+      "law": "tail",
+      "scheme": "T1",
+      "mode": "MR",
+      "due_ms": 100,
+      "n_traces": 40,
+      "counts": {
+        "timely": 1866,
+        "refused_at_installation": 484,
+        "refused_at_authorization_or_other": 0,
+        "accepted_then_failed": 50,
+        "offered": 2400,
+        "deadline_misses_after_acceptance": 50,
+        "sub": {
+          "accepted_then_failed/failed_before_confirmation_confirm_rc6": 50,
+          "refused_at_installation/core_rc5": 164,
+          "refused_at_installation/core_rc8": 237,
+          "refused_at_installation/executor_busy": 83,
+          "timely/timely": 1866
+        },
+        "exact": false
+      },
+      "per_2400_offered": {
+        "timely": 1866.0,
+        "refused_at_installation": 484.0,
+        "refused_at_authorization_or_other": 0.0,
+        "accepted_then_failed": 50.0,
+        "deadline_misses_after_acceptance": 50.0
+      },
+      "accepted": 1916,
+      "deadline_miss_rate_of_accepted": 0.026096033402922755,
+      "deadline_miss_rate_of_offered": 0.020833333333333332,
+      "broken_traces": 0,
+      "tasks_failed": 50,
+      "core_rc8_diagnostic": {
+        "core_rc8_total": 237,
+        "core_rc8_with_earlier_failed_task_on_ue_reconstructed": 237
+      }
+    },
+    "test/tail/T1/MRF": {
+      "set": "test",
+      "law": "tail",
+      "scheme": "T1",
+      "mode": "MRF",
+      "due_ms": 100,
+      "n_traces": 40,
+      "counts": {
+        "timely": 1849,
+        "refused_at_installation": 502,
+        "refused_at_authorization_or_other": 1,
+        "accepted_then_failed": 48,
+        "offered": 2400,
+        "deadline_misses_after_acceptance": 49,
+        "sub": {
+          "accepted_then_failed/failed_before_confirmation_confirm_rc6": 48,
+          "refused_at_authorization_or_other/fallback_blocked_by_pending_relocation": 1,
+          "refused_at_installation/core_rc10": 33,
+          "refused_at_installation/core_rc5": 160,
+          "refused_at_installation/core_rc8": 221,
+          "refused_at_installation/executor_busy": 82,
+          "refused_at_installation/executor_pending": 6,
+          "timely/timely": 1849
+        },
+        "exact": false
+      },
+      "per_2400_offered": {
+        "timely": 1849.0,
+        "refused_at_installation": 502.0,
+        "refused_at_authorization_or_other": 1.0,
+        "accepted_then_failed": 48.0,
+        "deadline_misses_after_acceptance": 49.0
+      },
+      "accepted": 1898,
+      "deadline_miss_rate_of_accepted": 0.025816649104320338,
+      "deadline_miss_rate_of_offered": 0.020416666666666666,
+      "broken_traces": 1,
+      "tasks_failed": 49,
+      "core_rc8_diagnostic": {
+        "core_rc8_total": 221,
+        "core_rc8_with_earlier_failed_task_on_ue_reconstructed": 221
+      }
+    },
+    "test/tail/T1/WC": {
+      "set": "test",
+      "law": "tail",
+      "scheme": "T1",
+      "mode": "WC",
+      "due_ms": 40,
+      "n_traces": 40,
+      "counts": {
+        "timely": 1870,
+        "refused_at_installation": 480,
+        "refused_at_authorization_or_other": 0,
+        "accepted_then_failed": 50,
+        "offered": 2400,
+        "deadline_misses_after_acceptance": 50,
+        "sub": {
+          "accepted_then_failed/failed_before_confirmation_confirm_rc6": 50,
+          "refused_at_installation/core_rc5": 161,
+          "refused_at_installation/core_rc8": 237,
+          "refused_at_installation/executor_busy": 82,
+          "timely/timely": 1870
+        },
+        "exact": false
+      },
+      "per_2400_offered": {
+        "timely": 1870.0,
+        "refused_at_installation": 480.0,
+        "refused_at_authorization_or_other": 0.0,
+        "accepted_then_failed": 50.0,
+        "deadline_misses_after_acceptance": 50.0
+      },
+      "accepted": 1920,
+      "deadline_miss_rate_of_accepted": 0.026041666666666668,
+      "deadline_miss_rate_of_offered": 0.020833333333333332,
+      "broken_traces": 0,
+      "tasks_failed": 50,
+      "core_rc8_diagnostic": {
+        "core_rc8_total": 237,
+        "core_rc8_with_earlier_failed_task_on_ue_reconstructed": 237
+      }
+    },
+    "test/tail/T2/ED": {
+      "set": "test",
+      "law": "tail",
+      "scheme": "T2",
+      "mode": "ED",
+      "due_ms": 40,
+      "n_traces": 40,
+      "counts": {
+        "timely": 1870,
+        "refused_at_installation": 480,
+        "refused_at_authorization_or_other": 0,
+        "accepted_then_failed": 50,
+        "offered": 2400,
+        "deadline_misses_after_acceptance": 50,
+        "sub": {
+          "accepted_then_failed/failed_before_confirmation_confirm_rc6": 50,
+          "refused_at_installation/core_rc5": 161,
+          "refused_at_installation/core_rc8": 237,
+          "refused_at_installation/executor_busy": 82,
+          "timely/timely": 1870
+        },
+        "exact": false
+      },
+      "per_2400_offered": {
+        "timely": 1870.0,
+        "refused_at_installation": 480.0,
+        "refused_at_authorization_or_other": 0.0,
+        "accepted_then_failed": 50.0,
+        "deadline_misses_after_acceptance": 50.0
+      },
+      "accepted": 1920,
+      "deadline_miss_rate_of_accepted": 0.026041666666666668,
+      "deadline_miss_rate_of_offered": 0.020833333333333332,
+      "broken_traces": 0,
+      "tasks_failed": 50,
+      "core_rc8_diagnostic": {
+        "core_rc8_total": 237,
+        "core_rc8_with_earlier_failed_task_on_ue_reconstructed": 237
+      }
+    },
+    "test/tail/T2/WD": {
+      "set": "test",
+      "law": "tail",
+      "scheme": "T2",
+      "mode": "WD",
+      "due_ms": 40,
+      "n_traces": 40,
+      "counts": {
+        "timely": 1870,
+        "refused_at_installation": 480,
+        "refused_at_authorization_or_other": 0,
+        "accepted_then_failed": 50,
+        "offered": 2400,
+        "deadline_misses_after_acceptance": 50,
+        "sub": {
+          "accepted_then_failed/failed_before_confirmation_confirm_rc6": 50,
+          "refused_at_installation/core_rc5": 161,
+          "refused_at_installation/core_rc8": 237,
+          "refused_at_installation/executor_busy": 82,
+          "timely/timely": 1870
+        },
+        "exact": false
+      },
+      "per_2400_offered": {
+        "timely": 1870.0,
+        "refused_at_installation": 480.0,
+        "refused_at_authorization_or_other": 0.0,
+        "accepted_then_failed": 50.0,
+        "deadline_misses_after_acceptance": 50.0
+      },
+      "accepted": 1920,
+      "deadline_miss_rate_of_accepted": 0.026041666666666668,
+      "deadline_miss_rate_of_offered": 0.020833333333333332,
+      "broken_traces": 0,
+      "tasks_failed": 50,
+      "core_rc8_diagnostic": {
+        "core_rc8_total": 237,
+        "core_rc8_with_earlier_failed_task_on_ue_reconstructed": 237
+      }
+    },
+    "test/tail/T2/MR": {
+      "set": "test",
+      "law": "tail",
+      "scheme": "T2",
+      "mode": "MR",
+      "due_ms": 40,
+      "n_traces": 40,
+      "counts": {
+        "timely": 1870,
+        "refused_at_installation": 480,
+        "refused_at_authorization_or_other": 0,
+        "accepted_then_failed": 50,
+        "offered": 2400,
+        "deadline_misses_after_acceptance": 50,
+        "sub": {
+          "accepted_then_failed/failed_before_confirmation_confirm_rc6": 50,
+          "refused_at_installation/core_rc5": 161,
+          "refused_at_installation/core_rc8": 237,
+          "refused_at_installation/executor_busy": 82,
+          "timely/timely": 1870
+        },
+        "exact": false
+      },
+      "per_2400_offered": {
+        "timely": 1870.0,
+        "refused_at_installation": 480.0,
+        "refused_at_authorization_or_other": 0.0,
+        "accepted_then_failed": 50.0,
+        "deadline_misses_after_acceptance": 50.0
+      },
+      "accepted": 1920,
+      "deadline_miss_rate_of_accepted": 0.026041666666666668,
+      "deadline_miss_rate_of_offered": 0.020833333333333332,
+      "broken_traces": 0,
+      "tasks_failed": 50,
+      "core_rc8_diagnostic": {
+        "core_rc8_total": 237,
+        "core_rc8_with_earlier_failed_task_on_ue_reconstructed": 237
+      }
+    },
+    "test/tail/T2/MRF": {
+      "set": "test",
+      "law": "tail",
+      "scheme": "T2",
+      "mode": "MRF",
+      "due_ms": 40,
+      "n_traces": 40,
+      "counts": {
+        "timely": 1870,
+        "refused_at_installation": 480,
+        "refused_at_authorization_or_other": 0,
+        "accepted_then_failed": 50,
+        "offered": 2400,
+        "deadline_misses_after_acceptance": 50,
+        "sub": {
+          "accepted_then_failed/failed_before_confirmation_confirm_rc6": 50,
+          "refused_at_installation/core_rc5": 161,
+          "refused_at_installation/core_rc8": 237,
+          "refused_at_installation/executor_busy": 82,
+          "timely/timely": 1870
+        },
+        "exact": false
+      },
+      "per_2400_offered": {
+        "timely": 1870.0,
+        "refused_at_installation": 480.0,
+        "refused_at_authorization_or_other": 0.0,
+        "accepted_then_failed": 50.0,
+        "deadline_misses_after_acceptance": 50.0
+      },
+      "accepted": 1920,
+      "deadline_miss_rate_of_accepted": 0.026041666666666668,
+      "deadline_miss_rate_of_offered": 0.020833333333333332,
+      "broken_traces": 0,
+      "tasks_failed": 50,
+      "core_rc8_diagnostic": {
+        "core_rc8_total": 237,
+        "core_rc8_with_earlier_failed_task_on_ue_reconstructed": 237
+      }
+    },
+    "test/tail/T2/WC": {
+      "set": "test",
+      "law": "tail",
+      "scheme": "T2",
+      "mode": "WC",
+      "due_ms": 40,
+      "n_traces": 40,
+      "counts": {
+        "timely": 1870,
+        "refused_at_installation": 480,
+        "refused_at_authorization_or_other": 0,
+        "accepted_then_failed": 50,
+        "offered": 2400,
+        "deadline_misses_after_acceptance": 50,
+        "sub": {
+          "accepted_then_failed/failed_before_confirmation_confirm_rc6": 50,
+          "refused_at_installation/core_rc5": 161,
+          "refused_at_installation/core_rc8": 237,
+          "refused_at_installation/executor_busy": 82,
+          "timely/timely": 1870
+        },
+        "exact": false
+      },
+      "per_2400_offered": {
+        "timely": 1870.0,
+        "refused_at_installation": 480.0,
+        "refused_at_authorization_or_other": 0.0,
+        "accepted_then_failed": 50.0,
+        "deadline_misses_after_acceptance": 50.0
+      },
+      "accepted": 1920,
+      "deadline_miss_rate_of_accepted": 0.026041666666666668,
+      "deadline_miss_rate_of_offered": 0.020833333333333332,
+      "broken_traces": 0,
+      "tasks_failed": 50,
+      "core_rc8_diagnostic": {
+        "core_rc8_total": 237,
+        "core_rc8_with_earlier_failed_task_on_ue_reconstructed": 237
+      }
+    },
+    "original_holdout/bounded/due900/ED": {
+      "set": "original_holdout",
+      "law": "bounded",
+      "scheme": "due900",
+      "mode": "ED",
+      "due_ms": 40,
+      "n_traces": 20,
+      "counts": {
+        "timely": 1120,
+        "refused_at_installation": 80,
+        "refused_at_authorization_or_other": 0,
+        "accepted_then_failed": 0,
+        "offered": 1200,
+        "deadline_misses_after_acceptance": 0,
+        "sub": {
+          "refused_at_installation/core_rc5": 58,
+          "refused_at_installation/executor_busy": 22,
+          "timely/timely": 1120
+        },
+        "exact": false
+      },
+      "per_2400_offered": {
+        "timely": 2240.0,
+        "refused_at_installation": 160.0,
+        "refused_at_authorization_or_other": 0.0,
+        "accepted_then_failed": 0.0,
+        "deadline_misses_after_acceptance": 0.0
+      },
+      "accepted": 1120,
+      "deadline_miss_rate_of_accepted": 0.0,
+      "deadline_miss_rate_of_offered": 0.0,
+      "broken_traces": 0,
+      "tasks_failed": 0,
+      "core_rc8_diagnostic": {
+        "core_rc8_total": 0,
+        "core_rc8_with_earlier_failed_task_on_ue_reconstructed": 0
+      }
+    },
+    "original_holdout/bounded/due900/WD": {
+      "set": "original_holdout",
+      "law": "bounded",
+      "scheme": "due900",
+      "mode": "WD",
+      "due_ms": 900,
+      "n_traces": 20,
+      "counts": {
+        "timely": 1176,
+        "refused_at_installation": 24,
+        "refused_at_authorization_or_other": 0,
+        "accepted_then_failed": 0,
+        "offered": 1200,
+        "deadline_misses_after_acceptance": 0,
+        "sub": {
+          "refused_at_installation/executor_busy": 24,
+          "timely/timely": 1176
+        },
+        "exact": false
+      },
+      "per_2400_offered": {
+        "timely": 2352.0,
+        "refused_at_installation": 48.0,
+        "refused_at_authorization_or_other": 0.0,
+        "accepted_then_failed": 0.0,
+        "deadline_misses_after_acceptance": 0.0
+      },
+      "accepted": 1176,
+      "deadline_miss_rate_of_accepted": 0.0,
+      "deadline_miss_rate_of_offered": 0.0,
+      "broken_traces": 0,
+      "tasks_failed": 0,
+      "core_rc8_diagnostic": {
+        "core_rc8_total": 0,
+        "core_rc8_with_earlier_failed_task_on_ue_reconstructed": 0
+      }
+    },
+    "original_holdout/bounded/due900/MR": {
+      "set": "original_holdout",
+      "law": "bounded",
+      "scheme": "due900",
+      "mode": "MR",
+      "due_ms": 900,
+      "n_traces": 20,
+      "counts": {
+        "timely": 1176,
+        "refused_at_installation": 24,
+        "refused_at_authorization_or_other": 0,
+        "accepted_then_failed": 0,
+        "offered": 1200,
+        "deadline_misses_after_acceptance": 0,
+        "sub": {
+          "refused_at_installation/executor_busy": 24,
+          "timely/timely": 1176
+        },
+        "exact": false
+      },
+      "per_2400_offered": {
+        "timely": 2352.0,
+        "refused_at_installation": 48.0,
+        "refused_at_authorization_or_other": 0.0,
+        "accepted_then_failed": 0.0,
+        "deadline_misses_after_acceptance": 0.0
+      },
+      "accepted": 1176,
+      "deadline_miss_rate_of_accepted": 0.0,
+      "deadline_miss_rate_of_offered": 0.0,
+      "broken_traces": 0,
+      "tasks_failed": 0,
+      "core_rc8_diagnostic": {
+        "core_rc8_total": 0,
+        "core_rc8_with_earlier_failed_task_on_ue_reconstructed": 0
+      }
+    },
+    "original_holdout/bounded/due900/MRF": {
+      "set": "original_holdout",
+      "law": "bounded",
+      "scheme": "due900",
+      "mode": "MRF",
+      "due_ms": 900,
+      "n_traces": 20,
+      "counts": {
+        "timely": 1164,
+        "refused_at_installation": 36,
+        "refused_at_authorization_or_other": 0,
+        "accepted_then_failed": 0,
+        "offered": 1200,
+        "deadline_misses_after_acceptance": 0,
+        "sub": {
+          "refused_at_installation/core_rc5": 11,
+          "refused_at_installation/executor_busy": 25,
+          "timely/timely": 1164
+        },
+        "exact": false
+      },
+      "per_2400_offered": {
+        "timely": 2328.0,
+        "refused_at_installation": 72.0,
+        "refused_at_authorization_or_other": 0.0,
+        "accepted_then_failed": 0.0,
+        "deadline_misses_after_acceptance": 0.0
+      },
+      "accepted": 1164,
+      "deadline_miss_rate_of_accepted": 0.0,
+      "deadline_miss_rate_of_offered": 0.0,
+      "broken_traces": 0,
+      "tasks_failed": 0,
+      "core_rc8_diagnostic": {
+        "core_rc8_total": 0,
+        "core_rc8_with_earlier_failed_task_on_ue_reconstructed": 0
+      }
+    },
+    "original_holdout/bounded/due900/WC": {
+      "set": "original_holdout",
+      "law": "bounded",
+      "scheme": "due900",
+      "mode": "WC",
+      "due_ms": 900,
+      "n_traces": 20,
+      "counts": {
+        "timely": 1132,
+        "refused_at_installation": 68,
+        "refused_at_authorization_or_other": 0,
+        "accepted_then_failed": 0,
+        "offered": 1200,
+        "deadline_misses_after_acceptance": 0,
+        "sub": {
+          "refused_at_installation/core_rc5": 47,
+          "refused_at_installation/executor_busy": 21,
+          "timely/timely": 1132
+        },
+        "exact": false
+      },
+      "per_2400_offered": {
+        "timely": 2264.0,
+        "refused_at_installation": 136.0,
+        "refused_at_authorization_or_other": 0.0,
+        "accepted_then_failed": 0.0,
+        "deadline_misses_after_acceptance": 0.0
+      },
+      "accepted": 1132,
+      "deadline_miss_rate_of_accepted": 0.0,
+      "deadline_miss_rate_of_offered": 0.0,
+      "broken_traces": 0,
+      "tasks_failed": 0,
+      "core_rc8_diagnostic": {
+        "core_rc8_total": 0,
+        "core_rc8_with_earlier_failed_task_on_ue_reconstructed": 0
+      }
+    },
+    "original_holdout/bounded/T1/ED": {
+      "set": "original_holdout",
+      "law": "bounded",
+      "scheme": "T1",
+      "mode": "ED",
+      "due_ms": 40,
+      "n_traces": 20,
+      "counts": {
+        "timely": 1120,
+        "refused_at_installation": 80,
+        "refused_at_authorization_or_other": 0,
+        "accepted_then_failed": 0,
+        "offered": 1200,
+        "deadline_misses_after_acceptance": 0,
+        "sub": {
+          "refused_at_installation/core_rc5": 58,
+          "refused_at_installation/executor_busy": 22,
+          "timely/timely": 1120
+        },
+        "exact": false
+      },
+      "per_2400_offered": {
+        "timely": 2240.0,
+        "refused_at_installation": 160.0,
+        "refused_at_authorization_or_other": 0.0,
+        "accepted_then_failed": 0.0,
+        "deadline_misses_after_acceptance": 0.0
+      },
+      "accepted": 1120,
+      "deadline_miss_rate_of_accepted": 0.0,
+      "deadline_miss_rate_of_offered": 0.0,
+      "broken_traces": 0,
+      "tasks_failed": 0,
+      "core_rc8_diagnostic": {
+        "core_rc8_total": 0,
+        "core_rc8_with_earlier_failed_task_on_ue_reconstructed": 0
+      }
+    },
+    "original_holdout/bounded/T1/WD": {
+      "set": "original_holdout",
+      "law": "bounded",
+      "scheme": "T1",
+      "mode": "WD",
+      "due_ms": 900,
+      "n_traces": 20,
+      "counts": {
+        "timely": 1176,
+        "refused_at_installation": 24,
+        "refused_at_authorization_or_other": 0,
+        "accepted_then_failed": 0,
+        "offered": 1200,
+        "deadline_misses_after_acceptance": 0,
+        "sub": {
+          "refused_at_installation/executor_busy": 24,
+          "timely/timely": 1176
+        },
+        "exact": false
+      },
+      "per_2400_offered": {
+        "timely": 2352.0,
+        "refused_at_installation": 48.0,
+        "refused_at_authorization_or_other": 0.0,
+        "accepted_then_failed": 0.0,
+        "deadline_misses_after_acceptance": 0.0
+      },
+      "accepted": 1176,
+      "deadline_miss_rate_of_accepted": 0.0,
+      "deadline_miss_rate_of_offered": 0.0,
+      "broken_traces": 0,
+      "tasks_failed": 0,
+      "core_rc8_diagnostic": {
+        "core_rc8_total": 0,
+        "core_rc8_with_earlier_failed_task_on_ue_reconstructed": 0
+      }
+    },
+    "original_holdout/bounded/T1/MR": {
+      "set": "original_holdout",
+      "law": "bounded",
+      "scheme": "T1",
+      "mode": "MR",
+      "due_ms": 1500,
+      "n_traces": 20,
+      "counts": {
+        "timely": 1175,
+        "refused_at_installation": 25,
+        "refused_at_authorization_or_other": 0,
+        "accepted_then_failed": 0,
+        "offered": 1200,
+        "deadline_misses_after_acceptance": 0,
+        "sub": {
+          "refused_at_installation/executor_busy": 25,
+          "timely/timely": 1175
+        },
+        "exact": false
+      },
+      "per_2400_offered": {
+        "timely": 2350.0,
+        "refused_at_installation": 50.0,
+        "refused_at_authorization_or_other": 0.0,
+        "accepted_then_failed": 0.0,
+        "deadline_misses_after_acceptance": 0.0
+      },
+      "accepted": 1175,
+      "deadline_miss_rate_of_accepted": 0.0,
+      "deadline_miss_rate_of_offered": 0.0,
+      "broken_traces": 0,
+      "tasks_failed": 0,
+      "core_rc8_diagnostic": {
+        "core_rc8_total": 0,
+        "core_rc8_with_earlier_failed_task_on_ue_reconstructed": 0
+      }
+    },
+    "original_holdout/bounded/T1/MRF": {
+      "set": "original_holdout",
+      "law": "bounded",
+      "scheme": "T1",
+      "mode": "MRF",
+      "due_ms": 900,
+      "n_traces": 20,
+      "counts": {
+        "timely": 1164,
+        "refused_at_installation": 36,
+        "refused_at_authorization_or_other": 0,
+        "accepted_then_failed": 0,
+        "offered": 1200,
+        "deadline_misses_after_acceptance": 0,
+        "sub": {
+          "refused_at_installation/core_rc5": 11,
+          "refused_at_installation/executor_busy": 25,
+          "timely/timely": 1164
+        },
+        "exact": false
+      },
+      "per_2400_offered": {
+        "timely": 2328.0,
+        "refused_at_installation": 72.0,
+        "refused_at_authorization_or_other": 0.0,
+        "accepted_then_failed": 0.0,
+        "deadline_misses_after_acceptance": 0.0
+      },
+      "accepted": 1164,
+      "deadline_miss_rate_of_accepted": 0.0,
+      "deadline_miss_rate_of_offered": 0.0,
+      "broken_traces": 0,
+      "tasks_failed": 0,
+      "core_rc8_diagnostic": {
+        "core_rc8_total": 0,
+        "core_rc8_with_earlier_failed_task_on_ue_reconstructed": 0
+      }
+    },
+    "original_holdout/bounded/T1/WC": {
+      "set": "original_holdout",
+      "law": "bounded",
+      "scheme": "T1",
+      "mode": "WC",
+      "due_ms": 1500,
+      "n_traces": 20,
+      "counts": {
+        "timely": 1181,
+        "refused_at_installation": 19,
+        "refused_at_authorization_or_other": 0,
+        "accepted_then_failed": 0,
+        "offered": 1200,
+        "deadline_misses_after_acceptance": 0,
+        "sub": {
+          "refused_at_installation/executor_busy": 19,
+          "timely/timely": 1181
+        },
+        "exact": false
+      },
+      "per_2400_offered": {
+        "timely": 2362.0,
+        "refused_at_installation": 38.0,
+        "refused_at_authorization_or_other": 0.0,
+        "accepted_then_failed": 0.0,
+        "deadline_misses_after_acceptance": 0.0
+      },
+      "accepted": 1181,
+      "deadline_miss_rate_of_accepted": 0.0,
+      "deadline_miss_rate_of_offered": 0.0,
+      "broken_traces": 0,
+      "tasks_failed": 0,
+      "core_rc8_diagnostic": {
+        "core_rc8_total": 0,
+        "core_rc8_with_earlier_failed_task_on_ue_reconstructed": 0
+      }
+    },
+    "original_holdout/bounded/T2/ED": {
+      "set": "original_holdout",
+      "law": "bounded",
+      "scheme": "T2",
+      "mode": "ED",
+      "due_ms": 40,
+      "n_traces": 20,
+      "counts": {
+        "timely": 1120,
+        "refused_at_installation": 80,
+        "refused_at_authorization_or_other": 0,
+        "accepted_then_failed": 0,
+        "offered": 1200,
+        "deadline_misses_after_acceptance": 0,
+        "sub": {
+          "refused_at_installation/core_rc5": 58,
+          "refused_at_installation/executor_busy": 22,
+          "timely/timely": 1120
+        },
+        "exact": false
+      },
+      "per_2400_offered": {
+        "timely": 2240.0,
+        "refused_at_installation": 160.0,
+        "refused_at_authorization_or_other": 0.0,
+        "accepted_then_failed": 0.0,
+        "deadline_misses_after_acceptance": 0.0
+      },
+      "accepted": 1120,
+      "deadline_miss_rate_of_accepted": 0.0,
+      "deadline_miss_rate_of_offered": 0.0,
+      "broken_traces": 0,
+      "tasks_failed": 0,
+      "core_rc8_diagnostic": {
+        "core_rc8_total": 0,
+        "core_rc8_with_earlier_failed_task_on_ue_reconstructed": 0
+      }
+    },
+    "original_holdout/bounded/T2/WD": {
+      "set": "original_holdout",
+      "law": "bounded",
+      "scheme": "T2",
+      "mode": "WD",
+      "due_ms": 1500,
+      "n_traces": 20,
+      "counts": {
+        "timely": 1180,
+        "refused_at_installation": 20,
+        "refused_at_authorization_or_other": 0,
+        "accepted_then_failed": 0,
+        "offered": 1200,
+        "deadline_misses_after_acceptance": 0,
+        "sub": {
+          "refused_at_installation/executor_busy": 20,
+          "timely/timely": 1180
+        },
+        "exact": false
+      },
+      "per_2400_offered": {
+        "timely": 2360.0,
+        "refused_at_installation": 40.0,
+        "refused_at_authorization_or_other": 0.0,
+        "accepted_then_failed": 0.0,
+        "deadline_misses_after_acceptance": 0.0
+      },
+      "accepted": 1180,
+      "deadline_miss_rate_of_accepted": 0.0,
+      "deadline_miss_rate_of_offered": 0.0,
+      "broken_traces": 0,
+      "tasks_failed": 0,
+      "core_rc8_diagnostic": {
+        "core_rc8_total": 0,
+        "core_rc8_with_earlier_failed_task_on_ue_reconstructed": 0
+      }
+    },
+    "original_holdout/bounded/T2/MR": {
+      "set": "original_holdout",
+      "law": "bounded",
+      "scheme": "T2",
+      "mode": "MR",
+      "due_ms": 1500,
+      "n_traces": 20,
+      "counts": {
+        "timely": 1175,
+        "refused_at_installation": 25,
+        "refused_at_authorization_or_other": 0,
+        "accepted_then_failed": 0,
+        "offered": 1200,
+        "deadline_misses_after_acceptance": 0,
+        "sub": {
+          "refused_at_installation/executor_busy": 25,
+          "timely/timely": 1175
+        },
+        "exact": false
+      },
+      "per_2400_offered": {
+        "timely": 2350.0,
+        "refused_at_installation": 50.0,
+        "refused_at_authorization_or_other": 0.0,
+        "accepted_then_failed": 0.0,
+        "deadline_misses_after_acceptance": 0.0
+      },
+      "accepted": 1175,
+      "deadline_miss_rate_of_accepted": 0.0,
+      "deadline_miss_rate_of_offered": 0.0,
+      "broken_traces": 0,
+      "tasks_failed": 0,
+      "core_rc8_diagnostic": {
+        "core_rc8_total": 0,
+        "core_rc8_with_earlier_failed_task_on_ue_reconstructed": 0
+      }
+    },
+    "original_holdout/bounded/T2/MRF": {
+      "set": "original_holdout",
+      "law": "bounded",
+      "scheme": "T2",
+      "mode": "MRF",
+      "due_ms": 1500,
+      "n_traces": 20,
+      "counts": {
+        "timely": 1144,
+        "refused_at_installation": 56,
+        "refused_at_authorization_or_other": 0,
+        "accepted_then_failed": 0,
+        "offered": 1200,
+        "deadline_misses_after_acceptance": 0,
+        "sub": {
+          "refused_at_installation/core_rc5": 29,
+          "refused_at_installation/executor_busy": 27,
+          "timely/timely": 1144
+        },
+        "exact": false
+      },
+      "per_2400_offered": {
+        "timely": 2288.0,
+        "refused_at_installation": 112.0,
+        "refused_at_authorization_or_other": 0.0,
+        "accepted_then_failed": 0.0,
+        "deadline_misses_after_acceptance": 0.0
+      },
+      "accepted": 1144,
+      "deadline_miss_rate_of_accepted": 0.0,
+      "deadline_miss_rate_of_offered": 0.0,
+      "broken_traces": 0,
+      "tasks_failed": 0,
+      "core_rc8_diagnostic": {
+        "core_rc8_total": 0,
+        "core_rc8_with_earlier_failed_task_on_ue_reconstructed": 0
+      }
+    },
+    "original_holdout/bounded/T2/WC": {
+      "set": "original_holdout",
+      "law": "bounded",
+      "scheme": "T2",
+      "mode": "WC",
+      "due_ms": 1500,
+      "n_traces": 20,
+      "counts": {
+        "timely": 1181,
+        "refused_at_installation": 19,
+        "refused_at_authorization_or_other": 0,
+        "accepted_then_failed": 0,
+        "offered": 1200,
+        "deadline_misses_after_acceptance": 0,
+        "sub": {
+          "refused_at_installation/executor_busy": 19,
+          "timely/timely": 1181
+        },
+        "exact": false
+      },
+      "per_2400_offered": {
+        "timely": 2362.0,
+        "refused_at_installation": 38.0,
+        "refused_at_authorization_or_other": 0.0,
+        "accepted_then_failed": 0.0,
+        "deadline_misses_after_acceptance": 0.0
+      },
+      "accepted": 1181,
+      "deadline_miss_rate_of_accepted": 0.0,
+      "deadline_miss_rate_of_offered": 0.0,
+      "broken_traces": 0,
+      "tasks_failed": 0,
+      "core_rc8_diagnostic": {
+        "core_rc8_total": 0,
+        "core_rc8_with_earlier_failed_task_on_ue_reconstructed": 0
+      }
+    },
+    "original_holdout/tail/due900/ED": {
+      "set": "original_holdout",
+      "law": "tail",
+      "scheme": "due900",
+      "mode": "ED",
+      "due_ms": 40,
+      "n_traces": 20,
+      "counts": {
+        "timely": 921,
+        "refused_at_installation": 255,
+        "refused_at_authorization_or_other": 1,
+        "accepted_then_failed": 23,
+        "offered": 1200,
+        "deadline_misses_after_acceptance": 24,
+        "sub": {
+          "accepted_then_failed/failed_before_confirmation_confirm_rc6": 23,
+          "refused_at_authorization_or_other/account_stopped_before_fallback": 1,
+          "refused_at_installation/core_rc10": 47,
+          "refused_at_installation/core_rc5": 77,
+          "refused_at_installation/core_rc8": 101,
+          "refused_at_installation/executor_busy": 21,
+          "refused_at_installation/executor_pending": 9,
+          "timely/timely": 921
+        },
+        "exact": false
+      },
+      "per_2400_offered": {
+        "timely": 1842.0,
+        "refused_at_installation": 510.0,
+        "refused_at_authorization_or_other": 2.0,
+        "accepted_then_failed": 46.0,
+        "deadline_misses_after_acceptance": 48.0
+      },
+      "accepted": 945,
+      "deadline_miss_rate_of_accepted": 0.025396825396825397,
+      "deadline_miss_rate_of_offered": 0.02,
+      "broken_traces": 1,
+      "tasks_failed": 24,
+      "core_rc8_diagnostic": {
+        "core_rc8_total": 101,
+        "core_rc8_with_earlier_failed_task_on_ue_reconstructed": 101
+      }
+    },
+    "original_holdout/tail/due900/WD": {
+      "set": "original_holdout",
+      "law": "tail",
+      "scheme": "due900",
+      "mode": "WD",
+      "due_ms": 900,
+      "n_traces": 20,
+      "counts": {
+        "timely": 598,
+        "refused_at_installation": 566,
+        "refused_at_authorization_or_other": 19,
+        "accepted_then_failed": 17,
+        "offered": 1200,
+        "deadline_misses_after_acceptance": 36,
+        "sub": {
+          "accepted_then_failed/failed_before_confirmation_confirm_rc10": 13,
+          "accepted_then_failed/failed_before_confirmation_confirm_rc6": 4,
+          "refused_at_authorization_or_other/account_stopped_before_fallback": 19,
+          "refused_at_installation/core_rc10": 426,
+          "refused_at_installation/core_rc5": 3,
+          "refused_at_installation/core_rc8": 22,
+          "refused_at_installation/executor_busy": 15,
+          "refused_at_installation/executor_pending": 100,
+          "timely/timely": 598
+        },
+        "exact": false
+      },
+      "per_2400_offered": {
+        "timely": 1196.0,
+        "refused_at_installation": 1132.0,
+        "refused_at_authorization_or_other": 38.0,
+        "accepted_then_failed": 34.0,
+        "deadline_misses_after_acceptance": 72.0
+      },
+      "accepted": 634,
+      "deadline_miss_rate_of_accepted": 0.056782334384858045,
+      "deadline_miss_rate_of_offered": 0.03,
+      "broken_traces": 16,
+      "tasks_failed": 36,
+      "core_rc8_diagnostic": {
+        "core_rc8_total": 22,
+        "core_rc8_with_earlier_failed_task_on_ue_reconstructed": 22
+      }
+    },
+    "original_holdout/tail/due900/MR": {
+      "set": "original_holdout",
+      "law": "tail",
+      "scheme": "due900",
+      "mode": "MR",
+      "due_ms": 900,
+      "n_traces": 20,
+      "counts": {
+        "timely": 575,
+        "refused_at_installation": 588,
+        "refused_at_authorization_or_other": 20,
+        "accepted_then_failed": 17,
+        "offered": 1200,
+        "deadline_misses_after_acceptance": 37,
+        "sub": {
+          "accepted_then_failed/failed_before_confirmation_confirm_rc10": 14,
+          "accepted_then_failed/failed_before_confirmation_confirm_rc6": 3,
+          "refused_at_authorization_or_other/account_stopped_before_fallback": 20,
+          "refused_at_installation/core_rc10": 448,
+          "refused_at_installation/core_rc5": 2,
+          "refused_at_installation/core_rc8": 19,
+          "refused_at_installation/executor_busy": 15,
+          "refused_at_installation/executor_pending": 104,
+          "timely/timely": 575
+        },
+        "exact": false
+      },
+      "per_2400_offered": {
+        "timely": 1150.0,
+        "refused_at_installation": 1176.0,
+        "refused_at_authorization_or_other": 40.0,
+        "accepted_then_failed": 34.0,
+        "deadline_misses_after_acceptance": 74.0
+      },
+      "accepted": 612,
+      "deadline_miss_rate_of_accepted": 0.06045751633986928,
+      "deadline_miss_rate_of_offered": 0.030833333333333334,
+      "broken_traces": 17,
+      "tasks_failed": 37,
+      "core_rc8_diagnostic": {
+        "core_rc8_total": 19,
+        "core_rc8_with_earlier_failed_task_on_ue_reconstructed": 19
+      }
+    },
+    "original_holdout/tail/due900/MRF": {
+      "set": "original_holdout",
+      "law": "tail",
+      "scheme": "due900",
+      "mode": "MRF",
+      "due_ms": 900,
+      "n_traces": 20,
+      "counts": {
+        "timely": 525,
+        "refused_at_installation": 635,
+        "refused_at_authorization_or_other": 25,
+        "accepted_then_failed": 15,
+        "offered": 1200,
+        "deadline_misses_after_acceptance": 40,
+        "sub": {
+          "accepted_then_failed/failed_before_confirmation_confirm_rc10": 12,
+          "accepted_then_failed/failed_before_confirmation_confirm_rc6": 3,
+          "refused_at_authorization_or_other/account_stopped_before_fallback": 24,
+          "refused_at_authorization_or_other/fallback_blocked_by_pending_relocation": 1,
+          "refused_at_installation/core_rc10": 453,
+          "refused_at_installation/core_rc5": 8,
+          "refused_at_installation/core_rc8": 19,
+          "refused_at_installation/executor_busy": 13,
+          "refused_at_installation/executor_pending": 142,
+          "timely/timely": 525
+        },
+        "exact": false
+      },
+      "per_2400_offered": {
+        "timely": 1050.0,
+        "refused_at_installation": 1270.0,
+        "refused_at_authorization_or_other": 50.0,
+        "accepted_then_failed": 30.0,
+        "deadline_misses_after_acceptance": 80.0
+      },
+      "accepted": 565,
+      "deadline_miss_rate_of_accepted": 0.07079646017699115,
+      "deadline_miss_rate_of_offered": 0.03333333333333333,
+      "broken_traces": 17,
+      "tasks_failed": 40,
+      "core_rc8_diagnostic": {
+        "core_rc8_total": 19,
+        "core_rc8_with_earlier_failed_task_on_ue_reconstructed": 19
+      }
+    },
+    "original_holdout/tail/due900/WC": {
+      "set": "original_holdout",
+      "law": "tail",
+      "scheme": "due900",
+      "mode": "WC",
+      "due_ms": 900,
+      "n_traces": 20,
+      "counts": {
+        "timely": 687,
+        "refused_at_installation": 476,
+        "refused_at_authorization_or_other": 22,
+        "accepted_then_failed": 15,
+        "offered": 1200,
+        "deadline_misses_after_acceptance": 37,
+        "sub": {
+          "accepted_then_failed/failed_before_confirmation_confirm_rc10": 10,
+          "accepted_then_failed/failed_before_confirmation_confirm_rc6": 5,
+          "refused_at_authorization_or_other/account_stopped_before_fallback": 22,
+          "refused_at_installation/core_rc10": 302,
+          "refused_at_installation/core_rc5": 36,
+          "refused_at_installation/core_rc8": 18,
+          "refused_at_installation/executor_busy": 13,
+          "refused_at_installation/executor_pending": 107,
+          "timely/timely": 687
+        },
+        "exact": false
+      },
+      "per_2400_offered": {
+        "timely": 1374.0,
+        "refused_at_installation": 952.0,
+        "refused_at_authorization_or_other": 44.0,
+        "accepted_then_failed": 30.0,
+        "deadline_misses_after_acceptance": 74.0
+      },
+      "accepted": 724,
+      "deadline_miss_rate_of_accepted": 0.05110497237569061,
+      "deadline_miss_rate_of_offered": 0.030833333333333334,
+      "broken_traces": 13,
+      "tasks_failed": 37,
+      "core_rc8_diagnostic": {
+        "core_rc8_total": 18,
+        "core_rc8_with_earlier_failed_task_on_ue_reconstructed": 18
+      }
+    },
+    "original_holdout/tail/T1/ED": {
+      "set": "original_holdout",
+      "law": "tail",
+      "scheme": "T1",
+      "mode": "ED",
+      "due_ms": 40,
+      "n_traces": 20,
+      "counts": {
+        "timely": 921,
+        "refused_at_installation": 255,
+        "refused_at_authorization_or_other": 1,
+        "accepted_then_failed": 23,
+        "offered": 1200,
+        "deadline_misses_after_acceptance": 24,
+        "sub": {
+          "accepted_then_failed/failed_before_confirmation_confirm_rc6": 23,
+          "refused_at_authorization_or_other/account_stopped_before_fallback": 1,
+          "refused_at_installation/core_rc10": 47,
+          "refused_at_installation/core_rc5": 77,
+          "refused_at_installation/core_rc8": 101,
+          "refused_at_installation/executor_busy": 21,
+          "refused_at_installation/executor_pending": 9,
+          "timely/timely": 921
+        },
+        "exact": false
+      },
+      "per_2400_offered": {
+        "timely": 1842.0,
+        "refused_at_installation": 510.0,
+        "refused_at_authorization_or_other": 2.0,
+        "accepted_then_failed": 46.0,
+        "deadline_misses_after_acceptance": 48.0
+      },
+      "accepted": 945,
+      "deadline_miss_rate_of_accepted": 0.025396825396825397,
+      "deadline_miss_rate_of_offered": 0.02,
+      "broken_traces": 1,
+      "tasks_failed": 24,
+      "core_rc8_diagnostic": {
+        "core_rc8_total": 101,
+        "core_rc8_with_earlier_failed_task_on_ue_reconstructed": 101
+      }
+    },
+    "original_holdout/tail/T1/WD": {
+      "set": "original_holdout",
+      "law": "tail",
+      "scheme": "T1",
+      "mode": "WD",
+      "due_ms": 100,
+      "n_traces": 20,
+      "counts": {
+        "timely": 919,
+        "refused_at_installation": 257,
+        "refused_at_authorization_or_other": 1,
+        "accepted_then_failed": 23,
+        "offered": 1200,
+        "deadline_misses_after_acceptance": 24,
+        "sub": {
+          "accepted_then_failed/failed_before_confirmation_confirm_rc6": 23,
+          "refused_at_authorization_or_other/account_stopped_before_fallback": 1,
+          "refused_at_installation/core_rc10": 47,
+          "refused_at_installation/core_rc5": 77,
+          "refused_at_installation/core_rc8": 101,
+          "refused_at_installation/executor_busy": 23,
+          "refused_at_installation/executor_pending": 9,
+          "timely/timely": 919
+        },
+        "exact": false
+      },
+      "per_2400_offered": {
+        "timely": 1838.0,
+        "refused_at_installation": 514.0,
+        "refused_at_authorization_or_other": 2.0,
+        "accepted_then_failed": 46.0,
+        "deadline_misses_after_acceptance": 48.0
+      },
+      "accepted": 943,
+      "deadline_miss_rate_of_accepted": 0.02545068928950159,
+      "deadline_miss_rate_of_offered": 0.02,
+      "broken_traces": 1,
+      "tasks_failed": 24,
+      "core_rc8_diagnostic": {
+        "core_rc8_total": 101,
+        "core_rc8_with_earlier_failed_task_on_ue_reconstructed": 101
+      }
+    },
+    "original_holdout/tail/T1/MR": {
+      "set": "original_holdout",
+      "law": "tail",
+      "scheme": "T1",
+      "mode": "MR",
+      "due_ms": 100,
+      "n_traces": 20,
+      "counts": {
+        "timely": 919,
+        "refused_at_installation": 257,
+        "refused_at_authorization_or_other": 1,
+        "accepted_then_failed": 23,
+        "offered": 1200,
+        "deadline_misses_after_acceptance": 24,
+        "sub": {
+          "accepted_then_failed/failed_before_confirmation_confirm_rc6": 23,
+          "refused_at_authorization_or_other/account_stopped_before_fallback": 1,
+          "refused_at_installation/core_rc10": 47,
+          "refused_at_installation/core_rc5": 77,
+          "refused_at_installation/core_rc8": 101,
+          "refused_at_installation/executor_busy": 23,
+          "refused_at_installation/executor_pending": 9,
+          "timely/timely": 919
+        },
+        "exact": false
+      },
+      "per_2400_offered": {
+        "timely": 1838.0,
+        "refused_at_installation": 514.0,
+        "refused_at_authorization_or_other": 2.0,
+        "accepted_then_failed": 46.0,
+        "deadline_misses_after_acceptance": 48.0
+      },
+      "accepted": 943,
+      "deadline_miss_rate_of_accepted": 0.02545068928950159,
+      "deadline_miss_rate_of_offered": 0.02,
+      "broken_traces": 1,
+      "tasks_failed": 24,
+      "core_rc8_diagnostic": {
+        "core_rc8_total": 101,
+        "core_rc8_with_earlier_failed_task_on_ue_reconstructed": 101
+      }
+    },
+    "original_holdout/tail/T1/MRF": {
+      "set": "original_holdout",
+      "law": "tail",
+      "scheme": "T1",
+      "mode": "MRF",
+      "due_ms": 100,
+      "n_traces": 20,
+      "counts": {
+        "timely": 918,
+        "refused_at_installation": 258,
+        "refused_at_authorization_or_other": 1,
+        "accepted_then_failed": 23,
+        "offered": 1200,
+        "deadline_misses_after_acceptance": 24,
+        "sub": {
+          "accepted_then_failed/failed_before_confirmation_confirm_rc6": 23,
+          "refused_at_authorization_or_other/account_stopped_before_fallback": 1,
+          "refused_at_installation/core_rc10": 47,
+          "refused_at_installation/core_rc5": 77,
+          "refused_at_installation/core_rc8": 101,
+          "refused_at_installation/executor_busy": 24,
+          "refused_at_installation/executor_pending": 9,
+          "timely/timely": 918
+        },
+        "exact": false
+      },
+      "per_2400_offered": {
+        "timely": 1836.0,
+        "refused_at_installation": 516.0,
+        "refused_at_authorization_or_other": 2.0,
+        "accepted_then_failed": 46.0,
+        "deadline_misses_after_acceptance": 48.0
+      },
+      "accepted": 942,
+      "deadline_miss_rate_of_accepted": 0.025477707006369428,
+      "deadline_miss_rate_of_offered": 0.02,
+      "broken_traces": 1,
+      "tasks_failed": 24,
+      "core_rc8_diagnostic": {
+        "core_rc8_total": 101,
+        "core_rc8_with_earlier_failed_task_on_ue_reconstructed": 101
+      }
+    },
+    "original_holdout/tail/T1/WC": {
+      "set": "original_holdout",
+      "law": "tail",
+      "scheme": "T1",
+      "mode": "WC",
+      "due_ms": 40,
+      "n_traces": 20,
+      "counts": {
+        "timely": 923,
+        "refused_at_installation": 253,
+        "refused_at_authorization_or_other": 1,
+        "accepted_then_failed": 23,
+        "offered": 1200,
+        "deadline_misses_after_acceptance": 24,
+        "sub": {
+          "accepted_then_failed/failed_before_confirmation_confirm_rc6": 23,
+          "refused_at_authorization_or_other/account_stopped_before_fallback": 1,
+          "refused_at_installation/core_rc10": 47,
+          "refused_at_installation/core_rc5": 75,
+          "refused_at_installation/core_rc8": 101,
+          "refused_at_installation/executor_busy": 21,
+          "refused_at_installation/executor_pending": 9,
+          "timely/timely": 923
+        },
+        "exact": false
+      },
+      "per_2400_offered": {
+        "timely": 1846.0,
+        "refused_at_installation": 506.0,
+        "refused_at_authorization_or_other": 2.0,
+        "accepted_then_failed": 46.0,
+        "deadline_misses_after_acceptance": 48.0
+      },
+      "accepted": 947,
+      "deadline_miss_rate_of_accepted": 0.025343189017951427,
+      "deadline_miss_rate_of_offered": 0.02,
+      "broken_traces": 1,
+      "tasks_failed": 24,
+      "core_rc8_diagnostic": {
+        "core_rc8_total": 101,
+        "core_rc8_with_earlier_failed_task_on_ue_reconstructed": 101
+      }
+    },
+    "original_holdout/tail/T2/ED": {
+      "set": "original_holdout",
+      "law": "tail",
+      "scheme": "T2",
+      "mode": "ED",
+      "due_ms": 40,
+      "n_traces": 20,
+      "counts": {
+        "timely": 921,
+        "refused_at_installation": 255,
+        "refused_at_authorization_or_other": 1,
+        "accepted_then_failed": 23,
+        "offered": 1200,
+        "deadline_misses_after_acceptance": 24,
+        "sub": {
+          "accepted_then_failed/failed_before_confirmation_confirm_rc6": 23,
+          "refused_at_authorization_or_other/account_stopped_before_fallback": 1,
+          "refused_at_installation/core_rc10": 47,
+          "refused_at_installation/core_rc5": 77,
+          "refused_at_installation/core_rc8": 101,
+          "refused_at_installation/executor_busy": 21,
+          "refused_at_installation/executor_pending": 9,
+          "timely/timely": 921
+        },
+        "exact": false
+      },
+      "per_2400_offered": {
+        "timely": 1842.0,
+        "refused_at_installation": 510.0,
+        "refused_at_authorization_or_other": 2.0,
+        "accepted_then_failed": 46.0,
+        "deadline_misses_after_acceptance": 48.0
+      },
+      "accepted": 945,
+      "deadline_miss_rate_of_accepted": 0.025396825396825397,
+      "deadline_miss_rate_of_offered": 0.02,
+      "broken_traces": 1,
+      "tasks_failed": 24,
+      "core_rc8_diagnostic": {
+        "core_rc8_total": 101,
+        "core_rc8_with_earlier_failed_task_on_ue_reconstructed": 101
+      }
+    },
+    "original_holdout/tail/T2/WD": {
+      "set": "original_holdout",
+      "law": "tail",
+      "scheme": "T2",
+      "mode": "WD",
+      "due_ms": 40,
+      "n_traces": 20,
+      "counts": {
+        "timely": 921,
+        "refused_at_installation": 255,
+        "refused_at_authorization_or_other": 1,
+        "accepted_then_failed": 23,
+        "offered": 1200,
+        "deadline_misses_after_acceptance": 24,
+        "sub": {
+          "accepted_then_failed/failed_before_confirmation_confirm_rc6": 23,
+          "refused_at_authorization_or_other/account_stopped_before_fallback": 1,
+          "refused_at_installation/core_rc10": 47,
+          "refused_at_installation/core_rc5": 77,
+          "refused_at_installation/core_rc8": 101,
+          "refused_at_installation/executor_busy": 21,
+          "refused_at_installation/executor_pending": 9,
+          "timely/timely": 921
+        },
+        "exact": false
+      },
+      "per_2400_offered": {
+        "timely": 1842.0,
+        "refused_at_installation": 510.0,
+        "refused_at_authorization_or_other": 2.0,
+        "accepted_then_failed": 46.0,
+        "deadline_misses_after_acceptance": 48.0
+      },
+      "accepted": 945,
+      "deadline_miss_rate_of_accepted": 0.025396825396825397,
+      "deadline_miss_rate_of_offered": 0.02,
+      "broken_traces": 1,
+      "tasks_failed": 24,
+      "core_rc8_diagnostic": {
+        "core_rc8_total": 101,
+        "core_rc8_with_earlier_failed_task_on_ue_reconstructed": 101
+      }
+    },
+    "original_holdout/tail/T2/MR": {
+      "set": "original_holdout",
+      "law": "tail",
+      "scheme": "T2",
+      "mode": "MR",
+      "due_ms": 40,
+      "n_traces": 20,
+      "counts": {
+        "timely": 921,
+        "refused_at_installation": 255,
+        "refused_at_authorization_or_other": 1,
+        "accepted_then_failed": 23,
+        "offered": 1200,
+        "deadline_misses_after_acceptance": 24,
+        "sub": {
+          "accepted_then_failed/failed_before_confirmation_confirm_rc6": 23,
+          "refused_at_authorization_or_other/account_stopped_before_fallback": 1,
+          "refused_at_installation/core_rc10": 47,
+          "refused_at_installation/core_rc5": 77,
+          "refused_at_installation/core_rc8": 101,
+          "refused_at_installation/executor_busy": 21,
+          "refused_at_installation/executor_pending": 9,
+          "timely/timely": 921
+        },
+        "exact": false
+      },
+      "per_2400_offered": {
+        "timely": 1842.0,
+        "refused_at_installation": 510.0,
+        "refused_at_authorization_or_other": 2.0,
+        "accepted_then_failed": 46.0,
+        "deadline_misses_after_acceptance": 48.0
+      },
+      "accepted": 945,
+      "deadline_miss_rate_of_accepted": 0.025396825396825397,
+      "deadline_miss_rate_of_offered": 0.02,
+      "broken_traces": 1,
+      "tasks_failed": 24,
+      "core_rc8_diagnostic": {
+        "core_rc8_total": 101,
+        "core_rc8_with_earlier_failed_task_on_ue_reconstructed": 101
+      }
+    },
+    "original_holdout/tail/T2/MRF": {
+      "set": "original_holdout",
+      "law": "tail",
+      "scheme": "T2",
+      "mode": "MRF",
+      "due_ms": 40,
+      "n_traces": 20,
+      "counts": {
+        "timely": 920,
+        "refused_at_installation": 256,
+        "refused_at_authorization_or_other": 1,
+        "accepted_then_failed": 23,
+        "offered": 1200,
+        "deadline_misses_after_acceptance": 24,
+        "sub": {
+          "accepted_then_failed/failed_before_confirmation_confirm_rc6": 23,
+          "refused_at_authorization_or_other/account_stopped_before_fallback": 1,
+          "refused_at_installation/core_rc10": 47,
+          "refused_at_installation/core_rc5": 77,
+          "refused_at_installation/core_rc8": 101,
+          "refused_at_installation/executor_busy": 22,
+          "refused_at_installation/executor_pending": 9,
+          "timely/timely": 920
+        },
+        "exact": false
+      },
+      "per_2400_offered": {
+        "timely": 1840.0,
+        "refused_at_installation": 512.0,
+        "refused_at_authorization_or_other": 2.0,
+        "accepted_then_failed": 46.0,
+        "deadline_misses_after_acceptance": 48.0
+      },
+      "accepted": 944,
+      "deadline_miss_rate_of_accepted": 0.025423728813559324,
+      "deadline_miss_rate_of_offered": 0.02,
+      "broken_traces": 1,
+      "tasks_failed": 24,
+      "core_rc8_diagnostic": {
+        "core_rc8_total": 101,
+        "core_rc8_with_earlier_failed_task_on_ue_reconstructed": 101
+      }
+    },
+    "original_holdout/tail/T2/WC": {
+      "set": "original_holdout",
+      "law": "tail",
+      "scheme": "T2",
+      "mode": "WC",
+      "due_ms": 40,
+      "n_traces": 20,
+      "counts": {
+        "timely": 923,
+        "refused_at_installation": 253,
+        "refused_at_authorization_or_other": 1,
+        "accepted_then_failed": 23,
+        "offered": 1200,
+        "deadline_misses_after_acceptance": 24,
+        "sub": {
+          "accepted_then_failed/failed_before_confirmation_confirm_rc6": 23,
+          "refused_at_authorization_or_other/account_stopped_before_fallback": 1,
+          "refused_at_installation/core_rc10": 47,
+          "refused_at_installation/core_rc5": 75,
+          "refused_at_installation/core_rc8": 101,
+          "refused_at_installation/executor_busy": 21,
+          "refused_at_installation/executor_pending": 9,
+          "timely/timely": 923
+        },
+        "exact": false
+      },
+      "per_2400_offered": {
+        "timely": 1846.0,
+        "refused_at_installation": 506.0,
+        "refused_at_authorization_or_other": 2.0,
+        "accepted_then_failed": 46.0,
+        "deadline_misses_after_acceptance": 48.0
+      },
+      "accepted": 947,
+      "deadline_miss_rate_of_accepted": 0.025343189017951427,
+      "deadline_miss_rate_of_offered": 0.02,
+      "broken_traces": 1,
+      "tasks_failed": 24,
+      "core_rc8_diagnostic": {
+        "core_rc8_total": 101,
+        "core_rc8_with_earlier_failed_task_on_ue_reconstructed": 101
+      }
+    }
+  },
+  "checks": [
+    {
+      "cell": "test/bounded/due900/ED",
+      "due": 40,
+      "equals_stored_population": true
+    },
+    {
+      "cell": "test/bounded/due900/WD",
+      "due": 900,
+      "equals_stored_population": true
+    },
+    {
+      "cell": "test/bounded/due900/MR",
+      "due": 900,
+      "equals_stored_population": true
+    },
+    {
+      "cell": "test/bounded/due900/MRF",
+      "due": 900,
+      "equals_stored_population": true
+    },
+    {
+      "cell": "test/bounded/due900/WC",
+      "due": 900,
+      "equals_stored_population": true
+    },
+    {
+      "cell": "test/bounded/T1/ED",
+      "due": 40,
+      "equals_stored_population": true
+    },
+    {
+      "cell": "test/bounded/T1/WD",
+      "due": 900,
+      "equals_stored_population": true
+    },
+    {
+      "cell": "test/bounded/T1/MR",
+      "due": 1500,
+      "equals_stored_population": true
+    },
+    {
+      "cell": "test/bounded/T1/MRF",
+      "due": 900,
+      "equals_stored_population": true
+    },
+    {
+      "cell": "test/bounded/T1/WC",
+      "due": 1500,
+      "equals_stored_population": true
+    },
+    {
+      "cell": "test/bounded/T2/ED",
+      "due": 40,
+      "equals_stored_population": true
+    },
+    {
+      "cell": "test/bounded/T2/WD",
+      "due": 1500,
+      "equals_stored_population": true
+    },
+    {
+      "cell": "test/bounded/T2/MR",
+      "due": 1500,
+      "equals_stored_population": true
+    },
+    {
+      "cell": "test/bounded/T2/MRF",
+      "due": 1500,
+      "equals_stored_population": true
+    },
+    {
+      "cell": "test/bounded/T2/WC",
+      "due": 1500,
+      "equals_stored_population": true
+    },
+    {
+      "cell": "test/tail/due900/ED",
+      "due": 40,
+      "equals_stored_population": true
+    },
+    {
+      "cell": "test/tail/due900/WD",
+      "due": 900,
+      "equals_stored_population": true
+    },
+    {
+      "cell": "test/tail/due900/MR",
+      "due": 900,
+      "equals_stored_population": true
+    },
+    {
+      "cell": "test/tail/due900/MRF",
+      "due": 900,
+      "equals_stored_population": true
+    },
+    {
+      "cell": "test/tail/due900/WC",
+      "due": 900,
+      "equals_stored_population": true
+    },
+    {
+      "cell": "test/tail/T1/ED",
+      "due": 40,
+      "equals_stored_population": true
+    },
+    {
+      "cell": "test/tail/T1/WD",
+      "due": 100,
+      "equals_stored_population": true
+    },
+    {
+      "cell": "test/tail/T1/MR",
+      "due": 100,
+      "equals_stored_population": true
+    },
+    {
+      "cell": "test/tail/T1/MRF",
+      "due": 100,
+      "equals_stored_population": true
+    },
+    {
+      "cell": "test/tail/T1/WC",
+      "due": 40,
+      "equals_stored_population": true
+    },
+    {
+      "cell": "test/tail/T2/ED",
+      "due": 40,
+      "equals_stored_population": true
+    },
+    {
+      "cell": "test/tail/T2/WD",
+      "due": 40,
+      "equals_stored_population": true
+    },
+    {
+      "cell": "test/tail/T2/MR",
+      "due": 40,
+      "equals_stored_population": true
+    },
+    {
+      "cell": "test/tail/T2/MRF",
+      "due": 40,
+      "equals_stored_population": true
+    },
+    {
+      "cell": "test/tail/T2/WC",
+      "due": 40,
+      "equals_stored_population": true
+    },
+    {
+      "cell": "original_holdout/bounded/due900/ED",
+      "due": 40,
+      "equals_stored_population": true
+    },
+    {
+      "cell": "original_holdout/bounded/due900/WD",
+      "due": 900,
+      "equals_stored_population": true
+    },
+    {
+      "cell": "original_holdout/bounded/due900/MR",
+      "due": 900,
+      "equals_stored_population": true
+    },
+    {
+      "cell": "original_holdout/bounded/due900/MRF",
+      "due": 900,
+      "equals_stored_population": true
+    },
+    {
+      "cell": "original_holdout/bounded/due900/WC",
+      "due": 900,
+      "equals_stored_population": true
+    },
+    {
+      "cell": "original_holdout/bounded/T1/ED",
+      "due": 40,
+      "equals_stored_population": true
+    },
+    {
+      "cell": "original_holdout/bounded/T1/WD",
+      "due": 900,
+      "equals_stored_population": true
+    },
+    {
+      "cell": "original_holdout/bounded/T1/MR",
+      "due": 1500,
+      "equals_stored_population": true
+    },
+    {
+      "cell": "original_holdout/bounded/T1/MRF",
+      "due": 900,
+      "equals_stored_population": true
+    },
+    {
+      "cell": "original_holdout/bounded/T1/WC",
+      "due": 1500,
+      "equals_stored_population": true
+    },
+    {
+      "cell": "original_holdout/bounded/T2/ED",
+      "due": 40,
+      "equals_stored_population": true
+    },
+    {
+      "cell": "original_holdout/bounded/T2/WD",
+      "due": 1500,
+      "equals_stored_population": true
+    },
+    {
+      "cell": "original_holdout/bounded/T2/MR",
+      "due": 1500,
+      "equals_stored_population": true
+    },
+    {
+      "cell": "original_holdout/bounded/T2/MRF",
+      "due": 1500,
+      "equals_stored_population": true
+    },
+    {
+      "cell": "original_holdout/bounded/T2/WC",
+      "due": 1500,
+      "equals_stored_population": true
+    },
+    {
+      "cell": "original_holdout/tail/due900/ED",
+      "due": 40,
+      "equals_stored_population": true
+    },
+    {
+      "cell": "original_holdout/tail/due900/WD",
+      "due": 900,
+      "equals_stored_population": true
+    },
+    {
+      "cell": "original_holdout/tail/due900/MR",
+      "due": 900,
+      "equals_stored_population": true
+    },
+    {
+      "cell": "original_holdout/tail/due900/MRF",
+      "due": 900,
+      "equals_stored_population": true
+    },
+    {
+      "cell": "original_holdout/tail/due900/WC",
+      "due": 900,
+      "equals_stored_population": true
+    },
+    {
+      "cell": "original_holdout/tail/T1/ED",
+      "due": 40,
+      "equals_stored_population": true
+    },
+    {
+      "cell": "original_holdout/tail/T1/WD",
+      "due": 100,
+      "equals_stored_population": true
+    },
+    {
+      "cell": "original_holdout/tail/T1/MR",
+      "due": 100,
+      "equals_stored_population": true
+    },
+    {
+      "cell": "original_holdout/tail/T1/MRF",
+      "due": 100,
+      "equals_stored_population": true
+    },
+    {
+      "cell": "original_holdout/tail/T1/WC",
+      "due": 40,
+      "equals_stored_population": true
+    },
+    {
+      "cell": "original_holdout/tail/T2/ED",
+      "due": 40,
+      "equals_stored_population": true
+    },
+    {
+      "cell": "original_holdout/tail/T2/WD",
+      "due": 40,
+      "equals_stored_population": true
+    },
+    {
+      "cell": "original_holdout/tail/T2/MR",
+      "due": 40,
+      "equals_stored_population": true
+    },
+    {
+      "cell": "original_holdout/tail/T2/MRF",
+      "due": 40,
+      "equals_stored_population": true
+    },
+    {
+      "cell": "original_holdout/tail/T2/WC",
+      "due": 40,
+      "equals_stored_population": true
+    }
+  ]
+}

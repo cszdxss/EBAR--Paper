@@ -1,0 +1,122 @@
+(* unbounded_cu_id_after_retirement: control of unbounded_fresh_cu_id.  The fresh_cu_id rule is removed: a gNB-CU UE F1AP id is
+   handed to a second UE context after the first has been retired.
+
+   Everything else is as in unbounded_fresh_cu_id (unbounded associations, unbounded UE contexts,
+   no ordering across UE contexts, integrity and replay protection, the same queries).
+   - CU: identifiers are allocated in slots.  A slot takes a fresh CU UE id u and gives it to
+     context C1; after C1's Release Command has been sent and C1 retired, the same slot gives
+     u to a second context C2.  So at most one live UE context holds u, and u is reused only
+     after its previous holder was retired.
+   - DU: a DU slot sets up a DU context for the first holder of some u, and only after it has
+     released that context (and so sent its Complete) does it set up a DU context for the
+     second holder of the same u, with a DU UE id the adversary chooses (it may be the one just
+     freed).  The ghost field pos (first/second) in the Setup Request only routes requests to
+     the right DU-slot position; nobody branches on it otherwise. *)
+
+set preciseActions = true.
+
+type key.
+fun mac(bitstring, key): bitstring.
+
+free c: channel.
+const relcmd, relcmpl, setupreq, setupresp: bitstring.
+const first, second: bitstring.
+
+event CuAlloc(bitstring, bitstring, bitstring).
+event Retired(bitstring).
+event Dispatched(bitstring, bitstring).
+event Commanded(bitstring, bitstring, bitstring, bitstring, bitstring).
+event DuAlloc(bitstring, bitstring, bitstring, bitstring).
+event DuFreed(bitstring, bitstring, bitstring).
+event DuReleased(bitstring, bitstring, bitstring, bitstring).
+event Settled(bitstring, bitstring).
+event SettledOn(bitstring, bitstring, bitstring).
+event CuAccept(bitstring, bitstring).
+event DuAccept(bitstring, bitstring).
+
+restriction n, x, y: bitstring; event(CuAccept(n, x)) && event(CuAccept(n, y)) ==> x = y.
+restriction n, x, y: bitstring; event(DuAccept(n, x)) && event(DuAccept(n, y)) ==> x = y.
+
+query cc, p: bitstring; event(Settled(cc, p)).
+query e, d, x, y, cc, p: bitstring;
+  event(DuFreed(e, d, x)) && event(DuAlloc(e, d, y, cc)) && event(Settled(cc, p)) ==> x = y.
+query cc, p, e, u, d: bitstring;
+  inj-event(Settled(cc, p)) ==> (inj-event(Commanded(cc, p, e, u, d)) && inj-event(DuReleased(e, u, d, cc))).
+query cc, p, e, u, d: bitstring;
+  event(Settled(cc, p)) ==> (event(Commanded(cc, p, e, u, d)) && event(DuReleased(e, u, d, cc))).
+query cc, p, g: bitstring; event(SettledOn(cc, p, g)) ==> cc = g.
+
+(* the entry of (C, P): waits for one authentic Complete with its association and both ids *)
+let Entry(C: bitstring, P: bitstring, e: bitstring, u: bitstring, d: bitstring, k: key) =
+  in(c, (=relcmpl, =e, =u, =d, g2: bitstring, n2: bitstring, t2: bitstring));
+  if t2 = mac((relcmpl, e, u, d, g2, n2), k) then
+  event CuAccept(n2, C);
+  event Settled(C, P);
+  event SettledOn(C, P, g2).
+
+let CUslot(e: bitstring, k: key) =
+  new u: bitstring; out(c, u);
+  (* first holder *)
+  new C1: bitstring; new P1: bitstring;
+  event CuAlloc(e, u, C1);
+  new m1: bitstring;
+  out(c, (setupreq, e, u, C1, first, m1, mac((setupreq, e, u, C1, first, m1), k)));
+  in(c, (=setupresp, =e, =u, d1: bitstring, g1: bitstring, n1: bitstring, t1: bitstring));
+  if t1 = mac((setupresp, e, u, d1, g1, n1), k) then
+  event CuAccept(n1, C1);
+  event Dispatched(C1, P1);
+  event Commanded(C1, P1, e, u, d1);
+  new m2: bitstring;
+  out(c, (relcmd, e, u, d1, m2, mac((relcmd, e, u, d1, m2), k)));
+  event Retired(C1);
+  ( Entry(C1, P1, e, u, d1, k)
+  | (* second holder of the same id *)
+    ( new C2: bitstring; new P2: bitstring;
+      event CuAlloc(e, u, C2);
+      new m3: bitstring;
+      out(c, (setupreq, e, u, C2, second, m3, mac((setupreq, e, u, C2, second, m3), k)));
+      in(c, (=setupresp, =e, =u, d2: bitstring, g3: bitstring, n3: bitstring, t3: bitstring));
+      if t3 = mac((setupresp, e, u, d2, g3, n3), k) then
+      event CuAccept(n3, C2);
+      event Dispatched(C2, P2);
+      event Commanded(C2, P2, e, u, d2);
+      new m4: bitstring;
+      out(c, (relcmd, e, u, d2, m4, mac((relcmd, e, u, d2, m4), k)));
+      event Retired(C2);
+      Entry(C2, P2, e, u, d2, k) ) ).
+
+let DUslot(e: bitstring, k: key) =
+  in(c, (=setupreq, =e, u: bitstring, g: bitstring, =first, m1: bitstring, t1: bitstring));
+  if t1 = mac((setupreq, e, u, g, first, m1), k) then
+  new I1: bitstring;
+  event DuAccept(m1, I1);
+  in(c, d: bitstring);
+  event DuAlloc(e, d, I1, g);
+  new n1: bitstring;
+  out(c, (setupresp, e, u, d, g, n1, mac((setupresp, e, u, d, g, n1), k)));
+  in(c, (=relcmd, =e, =u, =d, m2: bitstring, t2: bitstring));
+  if t2 = mac((relcmd, e, u, d, m2), k) then
+  event DuAccept(m2, I1);
+  event DuReleased(e, u, d, g);
+  event DuFreed(e, d, I1);
+  new n2: bitstring;
+  ( out(c, (relcmpl, e, u, d, g, n2, mac((relcmpl, e, u, d, g, n2), k)))
+  | ( in(c, (=setupreq, =e, =u, h: bitstring, =second, m3: bitstring, t3: bitstring));
+      if t3 = mac((setupreq, e, u, h, second, m3), k) then
+      new I2: bitstring;
+      event DuAccept(m3, I2);
+      in(c, d2: bitstring);
+      event DuAlloc(e, d2, I2, h);
+      new n3: bitstring;
+      out(c, (setupresp, e, u, d2, h, n3, mac((setupresp, e, u, d2, h, n3), k)));
+      in(c, (=relcmd, =e, =u, =d2, m4: bitstring, t4: bitstring));
+      if t4 = mac((relcmd, e, u, d2, m4), k) then
+      event DuAccept(m4, I2);
+      event DuReleased(e, u, d2, h);
+      event DuFreed(e, d2, I2);
+      new n4: bitstring;
+      out(c, (relcmpl, e, u, d2, h, n4, mac((relcmpl, e, u, d2, h, n4), k))) ) ).
+
+process
+  ! ( new e: bitstring; new k: key; out(c, e);
+      ( (! CUslot(e, k)) | (! DUslot(e, k)) ) )

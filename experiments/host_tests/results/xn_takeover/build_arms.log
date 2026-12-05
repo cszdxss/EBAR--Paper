@@ -1,0 +1,37 @@
+In file included from host_xn.c:157:
+nr_ebar_deadline_oai.c: In function ‘xn_release_source_on_obligation_failure’:
+nr_ebar_deadline_oai.c:1076:12: warning: the comparison will always evaluate as ‘true’ for the address of ‘nrrrc’ will never be NULL [-Waddress]
+ 1076 |   if(!b || !RC.nrrrc || !RC.nrrrc[0])return;
+      |            ^
+In file included from host_xn.c:38:
+common/ran_context.h:5:32: note: ‘nrrrc’ declared here
+    5 | typedef struct { gNB_RRC_INST *nrrrc[1]; } stub_ran_context_t;
+      |                                ^~~~~
+In file included from host_xn.c:477:
+scen_xn_takeover.c: In function ‘expiry_tick_late_by_jitter’:
+scen_xn_takeover.c:666:10: warning: format ‘%lu’ expects argument of type ‘long unsigned int’, but argument 3 has type ‘long long unsigned int’ [-Wformat=]
+  666 |   printf("  expiry T+%" PRIu64 " ms (hold %" PRIu64 " ms), tick at T+%" PRIu64 ", reserved_end T+%" PRIu64 "\n",
+      |          ^~~~~~~~~~~~~~
+In file included from host_xn.c:34:
+/usr/include/inttypes.h:105:41: note: format string is defined here
+  105 | # define PRIu64         __PRI64_PREFIX "u"
+scen_xn_takeover.c: In function ‘rearm_after_ending’:
+scen_xn_takeover.c:145:51: warning: ‘%lu’ directive output may be truncated writing between 3 and 20 bytes into a region of size 16 [-Wformat-truncation=]
+  145 |   if (expiry) { char h[16]; snprintf(h, sizeof h, "%" PRIu64, end_off - ride_off); setenv("OAI_EBAR_XN_PREP_HOLD_MS", h, 1); }
+      |                                                   ^~~
+scen_xn_takeover.c:145:52: note: format string is defined here
+  145 |   if (expiry) { char h[16]; snprintf(h, sizeof h, "%" PRIu64, end_off - ride_off); setenv("OAI_EBAR_XN_PREP_HOLD_MS", h, 1); }
+scen_xn_takeover.c:145:51: note: directive argument in the range [100, 18446744073709550366]
+  145 |   if (expiry) { char h[16]; snprintf(h, sizeof h, "%" PRIu64, end_off - ride_off); setenv("OAI_EBAR_XN_PREP_HOLD_MS", h, 1); }
+      |                                                   ^~~
+In file included from /usr/include/stdio.h:980,
+                 from host_xn.c:30:
+In function ‘snprintf’,
+    inlined from ‘rearm_after_ending’ at scen_xn_takeover.c:145:29:
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:54:10: note: ‘__builtin___snprintf_chk’ output between 4 and 21 bytes into a destination of size 16
+   54 |   return __builtin___snprintf_chk (__s, __n, __USE_FORTIFY_LEVEL - 1,
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   55 |                                    __glibc_objsize (__s), __fmt,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   56 |                                    __va_arg_pack ());
+      |                                    ~~~~~~~~~~~~~~~~~

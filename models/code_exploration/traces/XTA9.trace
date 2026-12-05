@@ -1,0 +1,20 @@
+# XTA9: shortest trace to a violation of LOST (breadth-first search)
+t=0     TICK                    
+      ebar_dl_watchdog -> OK
+t=0     OFFER                    UE0 refresh0 due=2 deadline=10
+      ebar_dl_collect_completed -> OK collected=0
+      ebar_dl_register op1 handle1 -> OK
+      ebar_dl_install -> OK
+t=0     ADVANCE                 
+t=1     XN_RIDE                  UE0 refresh0
+      ebar_dl_can_authorize -> OK
+      ebar_dl_authorize(opportunity) -> OK
+      take_refused: ebar_dl_rollback_unarm -> OK
+      XN_REARM_DEFERRED
+t=1     PLAIN_HO_REQUEST         UE0 XN_HO_PLAIN: the UE is handed over without its task
+t=1     TICK                    
+      UE0 xn_reinstall: qualification refused: ebar_dl_invalidate -> OK
+      ebar_dl_watchdog -> OK
+      collected op1 (FAILED)
+      UNAUTHORIZED_FAILURE_COLLECTED: ebar_dl_collect_completed -> OK collected=1
+trace length: 6 transitions (5 not counting time advances)

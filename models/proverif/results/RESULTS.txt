@@ -1,0 +1,18 @@
+keysep: RESULT not attacker(m_dedicated[]) is true.
+keysep: RESULT not attacker(m_consuming[]) is true.
+keysep: RESULT not attacker(m_retained[]) is false.
+keysep: RESULT not attacker(m_horizontal[]) is false.
+keysep: RESULT not attacker(m_stale[]) is false.
+attribution_R2_protected: RESULT not event(CUsettles(x)) is false.
+attribution_R2_protected: RESULT inj-event(CUsettles(x)) ==> inj-event(DUreleased(x)) is true.
+attribution_R2_noreplay: RESULT inj-event(CUsettles(x)) ==> inj-event(DUreleased(x)) is false.
+attribution_R2_noreplay: RESULT (even event(CUsettles(x)) ==> event(DUreleased(x)) is false.)
+attribution_R2_unprotected: RESULT inj-event(CUsettles(x)) ==> inj-event(DUreleased(x)) is false.
+attribution_R2_unprotected: RESULT (even event(CUsettles(x)) ==> event(DUreleased(x)) is false.)
+attribution_noR2_protected: RESULT inj-event(CUsettles(x)) ==> inj-event(DUreleased(x)) is false.
+attribution_noR2_protected: RESULT (even event(CUsettles(x)) ==> event(DUreleased(x)) is false.)
+confirm_fresh: RESULT inj-event(CUconfirms(k_2)) ==> inj-event(UEapplied(k_2)) is true.
+confirm_known: RESULT inj-event(CUconfirms(k_2)) ==> inj-event(UEapplied(k_2)) is false.
+confirm_known: RESULT (even event(CUconfirms(k_2)) ==> event(UEapplied(k_2)) is false.)
+confirm_reused: RESULT inj-event(CUconfirms(k_3)) ==> inj-event(UEapplied(k_3)) is false.
+confirm_reused: RESULT (but event(CUconfirms(k_3)) ==> event(UEapplied(k_3)) is true.)

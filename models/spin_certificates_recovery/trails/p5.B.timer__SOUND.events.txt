@@ -1,0 +1,12 @@
+# p5.B.timer:SOUND
+# defines: -DCHK1=1 -DCLEAN=1 -DCLEANEP=1 -DDUREUSE=0 -DEPO=1 -DEPOCHREC=1 -DIDF=1 -DMAXAB=2 -DMAXDUP=1 -DNC=1 -DNEG=1 -DNORESETUP=1 -DPEND=1 -DSCRIPT=1 -DTIMEOUT=1
+# pan: ./pan -m200000 -i   (shortest trail found by pan -i for safety rows)
+# 'CU' rows are CU-visible events; DU/NET rows are invisible to the CU; {...} is ghost information
+
+  1. CU    | dispatch claim 0: send SETUP(id=0), epoch 0
+  2. CU    | claim 0 completes normally: send REL_CMD(id=0)
+  3.   DU  | SETUP(id=0): create context {owner claim 0}
+  4. CU    | association abort observed (all in-flight messages lost)
+  5. CU    | claim 0 fails: HELD -> QUAR
+  6. CU    | timer expires: claim 0 settled without evidence
+  7. !!    | VIOLATION: assert(!(v_sound))

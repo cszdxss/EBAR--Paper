@@ -1,0 +1,37 @@
+################ committed_not_collected
+== a committed failure that still holds its resource
+  build=with_release_state release_table=ON t7_fix=1 carrier=samecell-fallback K=1 C=2 retire=1
+  ok   boot: Xn takeover off, collection of failures before authorization on
+    | HOST UE_OBJECT_CREATED cu_ue=1 object=1 assoc=5 du_ue=17921
+    | HOST UE_OBJECT_CREATED cu_ue=2 object=2 assoc=7 du_ue=24577
+    | EBAR_DL event=MATERIAL_REGISTERED t_ns=1005000000 session=17281932072265903078 ue=1 context=4098 handle=4097 pairs=0 last_authorize_ns=3605000000 note=first_offer
+    | EBAR_DL event=PREPARED t_ns=1005000000 session=17281932072265903078 ue=1 context=4098 handle=4097 operation=4099 version=0 code=0 phase=0 due_ns=0 exposure_ns=1005000000 endpoint_deadline_ns=4105000000 local=0 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=1 ncc=0
+    | EBAR_DL event=F1_IDENTITY_RESERVE_TAKEN t_ns=1005000000 session=17281932072265903078 ue=1 assoc=5 du=17921 operation=4099 version=0 code=0 reason=qualified_admission identity_used=0 identity_reserved=1 identity_max=40
+    | EBAR_DL event=ARMED t_ns=1005000000 session=17281932072265903078 ue=1 context=4098 handle=4097 operation=4099 version=1 code=0 phase=1 due_ns=1105000000 exposure_ns=1005000000 endpoint_deadline_ns=4105000000 local=1 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=1 ncc=0
+    | EBAR_DL event=MOVE_FIRST_POLICY t_ns=1005000000 session=17281932072265903078 ue=1 context=4098 handle=4097 operation=4099 version=1 code=0 phase=1 due_ns=1105000000 exposure_ns=1005000000 endpoint_deadline_ns=4105000000 local=1 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=1 ncc=0
+    | EBAR_DL event=FALLBACK_AUTHORIZED t_ns=1105000000 session=17281932072265903078 ue=1 context=4098 handle=4097 operation=4099 version=1 code=0 phase=2 due_ns=1105000000 exposure_ns=1005000000 endpoint_deadline_ns=4105000000 local=1 ride=0 held=1 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=1 ncc=0
+    | EBAR_DL event=F1_IDENTITY_RESERVE_RELEASED t_ns=1105000000 session=17281932072265903078 ue=1 assoc=5 du=17921 operation=4099 version=1 code=0 reason=samecell_dispatch identity_used=0 identity_reserved=0 identity_max=40
+    | HOST EBAR_SC QUERY_SENT (UE Context Modification) ue=1 assoc=5 du=17921 (left the CU)
+    | EBAR_DL event=OBLIGATION_FAILED t_ns=1905000000 session=17281932072265903078 ue=1 context=4098 handle=4097 operation=4099 version=2 code=6 phase=4 due_ns=1105000000 exposure_ns=1005000000 endpoint_deadline_ns=4105000000 local=1 ride=0 obligation_held=1 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=1 ncc=0 reported_on_break_edge=0 condition_at_report=occupancy_overrun source_release=checked_now ledger_broken=0 failure_scope=task holding_unknown=1
+    | EBAR_DL event=SOURCE_RELEASE_SKIPPED_OWNER_MISMATCH t_ns=1905000000 session=17281932072265903078 ue=1 context=4098 handle=4097 operation=4099 version=2 code=2 phase=4 due_ns=1105000000 exposure_ns=1005000000 endpoint_deadline_ns=4105000000 local=1 ride=0 held=1 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=1 ncc=0
+    | EBAR_R event=RETIRE_REQUESTED t_ns=1905000000 session=17281932072265903078 ue=1 context=4098 operation=4099 t_ret_ns=2000000000 claim_instances=0 table=1 suppress=0
+    | HOST STOP_DECISION ue=1 cause=obligation_failure_retire operation=4099
+    | EBAR_R event=RETIRE_CLAIM_INSTANCE t_ns=1905000000 ue=1 assoc=5 epoch=4 gnb_du_id=1234 du_ue=17921
+    | EBAR_R5_CU event=REL_CMD_RECORDED t_ns=1905000000 cu_ue=1 du_ue=17921 assoc=5 assoc_epoch=4 sender=S4 reason=send serial=1 object=1 note=-
+    | HOST F1_REL_CMD_QUEUED #1 sender=S4(timer:retirement) assoc=5 cu_ue=1 du_ue=17921 cookie=0 container=0
+    | EBAR_R event=RELEASE_COMMAND_QUEUED t_ns=1905000000 session=17281932072265903078 ue=1 assoc=5 assoc_epoch=4 du_ue=17921 gnb_du_id=1234 claim_release_sent_flag=1 cookie=0 serial=1 verdict=send
+    | HOST AMF <- NGAP UE CONTEXT RELEASE REQUEST cu_ue=1 object=1
+    | EBAR_R5_CU event=CORE_RELEASE_REQUESTED t_ns=1905000000 ue=1 ngap=ue_context_release_request
+  ok   A authorized, overran: FAILED, holding quarantined
+    | EBAR_DL event=COMPLETED_COLLECTED n=1 retained=0 total=1
+    | EBAR_R event=RECORD_COLLECTED t_ns=1925000000 session=17281932072265903078 n=1 records_remaining=0 collected_total=1
+    | EBAR_DL event=MATERIAL_REGISTERED t_ns=1925000000 session=17281932072265903078 ue=2 context=4102 handle=4101 pairs=0 last_authorize_ns=4525000000 note=first_offer
+    | EBAR_DL event=PREPARED t_ns=1925000000 session=17281932072265903078 ue=2 context=4102 handle=4101 operation=4103 version=2 code=0 phase=0 due_ns=0 exposure_ns=1925000000 endpoint_deadline_ns=5025000000 local=0 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=1 ncc=0
+    | EBAR_DL event=F1_IDENTITY_RESERVE_TAKEN t_ns=1925000000 session=17281932072265903078 ue=2 assoc=7 du=24577 operation=4103 version=2 code=0 reason=qualified_admission identity_used=0 identity_reserved=1 identity_max=40
+    | EBAR_DL event=ARMED t_ns=1925000000 session=17281932072265903078 ue=2 context=4102 handle=4101 operation=4103 version=3 code=0 phase=1 due_ns=2525000000 exposure_ns=1925000000 endpoint_deadline_ns=5025000000 local=1 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=1 ncc=0
+    | EBAR_DL event=MOVE_FIRST_POLICY t_ns=1925000000 session=17281932072265903078 ue=2 context=4102 handle=4101 operation=4103 version=3 code=0 phase=1 due_ns=2525000000 exposure_ns=1925000000 endpoint_deadline_ns=5025000000 local=1 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=1 ncc=0
+  ok   ARM: property fails: the quarantined holding leaves the account without release evidence
+  records end: count=1 holders=0 broken=0
+    rec[0] ue=2 op=4103 phase=1 authorized_set=0 held=0 released=0 quarantined=0 confirmed=0 ctx_released=0 | binding: qualified=1 q_assoc=7 q_du=24577 q_target=7 identity_reserved=1 retiring=0
+RESULT scenario=committed_not_collected build=with_release_state table=on t7=1 checks=3 failed=0
+exit=0

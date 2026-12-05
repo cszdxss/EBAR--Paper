@@ -1,0 +1,82 @@
+{
+  "plan": {
+    "seeds": [
+      925001,
+      925002,
+      925003,
+      925004,
+      925005,
+      925006,
+      925007,
+      925008,
+      925009,
+      925010,
+      925011,
+      925012,
+      925013,
+      925014,
+      925015,
+      925016,
+      925017,
+      925018,
+      925019,
+      925020
+    ],
+    "profiles": [
+      "uniform",
+      "near_boundary_tail"
+    ],
+    "policies": [
+      {
+        "mode": "ED",
+        "due": 40
+      },
+      {
+        "mode": "WD",
+        "due": 900
+      },
+      {
+        "mode": "WC",
+        "due": 900
+      }
+    ],
+    "task_isolation": [
+      0,
+      1
+    ],
+    "jobs_per_trace": 60,
+    "runs": 240,
+    "primary": "paired trace-level ON-OFF WC900 timely keys; also all services, starts, delays and stops",
+    "rules": "Use unchanged archived generator and event executor. Input files are fixed before execution. No distribution/due tuning; held-out means seeds not used for policy choice, not real-traffic validation."
+  },
+  "profile_configs": {
+    "uniform": {
+      "name": "uniform",
+      "prob": 0.7,
+      "lo": 0,
+      "hi": 3000,
+      "K": 2,
+      "C": 2,
+      "due": 1700,
+      "tail": false
+    },
+    "near_boundary_tail": {
+      "name": "near_boundary_tail",
+      "prob": 0.7,
+      "lo": 0,
+      "hi": 3000,
+      "K": 2,
+      "C": 2,
+      "due": 2580,
+      "tail": true
+    }
+  },
+  "generator_checked_against": [
+    "uniform_71801",
+    "uniform_71802",
+    "uniform_71803",
+    "near_boundary_tail_71801",
+    "near_boundary_tail_71802",
+    "near_boundary_tail_71803"
+  ]
+}

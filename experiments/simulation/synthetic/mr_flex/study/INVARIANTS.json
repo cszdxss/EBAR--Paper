@@ -1,0 +1,87 @@
+{
+  "purpose": "Step 5 (diagnostic; reads the study outputs of a rerun in OUT/study/, changes none of them):\nstructural invariants of every saved MR-flex run.\n\nFor every MRF run with saved details (test / original seeds at the primary and tuned dues,\nand every sweep cell) and every relocated task:\n  I1  relocation_start + 800 + 2*guard <= due' <= o + 2580            (admission window)\n  I2  at most one relocation per task\n  I3  the movement's release (z) precedes due' + J, unless it overran its 800 ms envelope\n  I4  a due advanced after arrival lies strictly below due' and at least 2*guard after the\n      release that triggered requalification\n  I5  the fallback, if authorized, starts at its (final) due + jitter, i.e. never while the\n      movement was pending\nFor every run of the study (ALL_RUNS): the per-UE processes never overlap (one physical\nprocess per UE at a time) is checked on the details; the peak ledger occupancy is tabulated\nper law and mode (it can exceed K only after an account stop).",
+  "runs_checked": 780,
+  "relocated_tasks": 3630,
+  "violations": {},
+  "examples": [],
+  "peak_occupancy_by_law_mode_broken": {
+    "bounded/ED/broken=False": {
+      "2": 320
+    },
+    "bounded/MR/broken=False": {
+      "2": 1360
+    },
+    "bounded/MRF/broken=False": {
+      "2": 1360
+    },
+    "bounded/WC/broken=False": {
+      "2": 1360
+    },
+    "bounded/WD/broken=False": {
+      "2": 1360
+    },
+    "tail/ED/broken=False": {
+      "2": 319
+    },
+    "tail/ED/broken=True": {
+      "3": 1
+    },
+    "tail/MR/broken=False": {
+      "2": 368
+    },
+    "tail/MR/broken=True": {
+      "1": 21,
+      "2": 820,
+      "3": 151
+    },
+    "tail/MRF/broken=False": {
+      "2": 377
+    },
+    "tail/MRF/broken=True": {
+      "1": 14,
+      "2": 822,
+      "3": 147
+    },
+    "tail/WC/broken=False": {
+      "2": 428
+    },
+    "tail/WC/broken=True": {
+      "1": 18,
+      "2": 777,
+      "3": 137
+    },
+    "tail/WD/broken=False": {
+      "2": 351
+    },
+    "tail/WD/broken=True": {
+      "1": 14,
+      "2": 863,
+      "3": 132
+    }
+  },
+  "peak_above_K_in_unbroken_runs": 0,
+  "files": [
+    "original_holdout_bounded_MRF_1500.json.gz",
+    "original_holdout_bounded_MRF_900.json.gz",
+    "original_holdout_tail_MRF_100.json.gz",
+    "original_holdout_tail_MRF_40.json.gz",
+    "original_holdout_tail_MRF_900.json.gz",
+    "sweep_all_p010_bounded_MRF_900.json.gz",
+    "sweep_all_p010_tail_MRF_900.json.gz",
+    "sweep_all_p025_bounded_MRF_900.json.gz",
+    "sweep_all_p025_tail_MRF_900.json.gz",
+    "sweep_all_p050_bounded_MRF_900.json.gz",
+    "sweep_all_p050_tail_MRF_900.json.gz",
+    "sweep_assoc_p010_bounded_MRF_900.json.gz",
+    "sweep_assoc_p010_tail_MRF_900.json.gz",
+    "sweep_assoc_p025_bounded_MRF_900.json.gz",
+    "sweep_assoc_p025_tail_MRF_900.json.gz",
+    "sweep_assoc_p050_bounded_MRF_900.json.gz",
+    "sweep_assoc_p050_tail_MRF_900.json.gz",
+    "test_bounded_MRF_1500.json.gz",
+    "test_bounded_MRF_900.json.gz",
+    "test_tail_MRF_100.json.gz",
+    "test_tail_MRF_40.json.gz",
+    "test_tail_MRF_900.json.gz"
+  ]
+}

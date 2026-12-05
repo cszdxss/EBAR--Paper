@@ -1,0 +1,37 @@
+# REA1_08: shortest trace to a violation of QUAL (breadth-first search)
+t=0     TICK                    
+      ebar_dl_watchdog -> OK
+t=0     OFFER                    UE0 refresh0 due=2 deadline=10
+      ebar_dl_collect_completed -> OK collected=0
+      ebar_dl_register op1 handle1 -> OK
+      ebar_dl_install -> OK
+t=0     OFFER                    UE1 refresh0 due=7 deadline=10
+      ebar_dl_collect_completed -> OK collected=0
+      ebar_dl_register op2 handle2 -> OK
+      ebar_dl_install -> OK
+t=0     F1_RIDE                  UE1 refresh0
+      ebar_dl_can_authorize -> CAPACITY
+      ebar_room_admit(takeover, commit=0) -> OK outcome=admitted others=1 set=1 tries=4
+      ebar_dl_authorize(opportunity) -> CAPACITY
+      ebar_room_admit(takeover, commit=1) -> OK outcome=admitted others=1 set=1 tries=4
+        re-planned op1 of UE0: planned start 2 -> 3
+t=0     ADVANCE                 
+t=1     TICK                    
+      ebar_dl_watchdog -> OK
+t=1     ADVANCE                 
+t=2     TICK                    
+      ebar_dl_watchdog -> OK
+t=2     ADVANCE                 
+t=3     CONTEXT_CLEARED          UE1 refresh0
+      ebar_dl_invalidate -> OK
+t=3     REESTABLISHMENT_ACCEPTED UE0 new DU context; REESTABLISH_REQUALIFY_PENDING
+t=3     REESTABLISH_QUAL_FAILED  UE0 ebar_dl_invalidate -> BROKEN (result ignored)
+t=3     RELEASE_EVIDENCE         UE1 refresh0 retirement Release Complete
+      ebar_dl_release -> BAD_TIME
+      ebar_dl_context_released -> OK
+      collected op2 (FAILED)
+      r_try_settle: ebar_dl_collect_completed -> OK collected=1
+t=3     TICK                    
+      UE0 op1 dedicated ebar_dl_authorize -> OK
+      ebar_dl_watchdog -> OK
+trace length: 14 transitions (11 not counting time advances)

@@ -1,0 +1,10 @@
+# dup.nodup+TIMEOUT.nc2.du0:COUNT
+# defines: -DCHK2=1 -DCLEAN=1 -DCLEANEP=1 -DDUPREORD=1 -DDUREUSE=0 -DEPO=1 -DEPOCHREC=1 -DIDF=1 -DMAXAB=2 -DMAXDD=1 -DMAXDUP=0 -DNC=2 -DNEG=1 -DPEND=1 -DTIMEOUT=1
+# pan: ./pan -m200000 -i   (shortest trail found by pan -i for safety rows)
+# 'CU' rows are CU-visible events; DU/NET rows are invisible to the CU; {...} is ghost information
+
+  1. CU    | dispatch claim 0: send SETUP(id=1), epoch 0
+  2.   DU  | SETUP(id=1): create context {owner claim 0}
+  3. CU    | claim 0 fails: HELD -> QUAR
+  4. CU    | timer expires: claim 0 settled without evidence
+  5. !!    | VIOLATION: assert(((( ((ctx[0]==1)) -> (1) : (0) )+( ((ctx[1]==1)) -> (1) : (0) ))<=((( ((((cst[0]==1)||(cst[0]==2))||(cst[0]==4))) -> (1) : (0) )+( ((((cst[1]==1)||(cst[1]==2))||(cst[1]==4))) -> (1) : (0) ))+( ((((cst[2]==1)||(cst[2]==2))||(cst[2]==4))) -> (1) : (0) ))))

@@ -1,0 +1,74 @@
+(* Refused preparations. In parallel with the refresh oracle, the oracle Oprep is called up to Np
+   times per UE context, Np being any number of Xn preparations that end before the handover command
+   is dispatched. Each call derives K_ref = KDF(NH_fresh, 0x70 || PCI_P || ARFCN_P) from the fresh NH
+   of the refresh, toward cell parameters chosen by the adversary, and gives K_ref to the adversary.
+   Oprep is refused once the key of the refresh has been derived. The refresh oracle is refused when
+   its pair (PCI, ARFCN) equals the pair of an earlier Oprep call, as the CU refuses a derivation
+   toward a pair that it keeps with the NH. With Np = 0 the model is the one described below. *)
+(* Companion of ctrl_as_kstar_m1.ocv on the shortest NH chain (m = 1): the same model and the same two
+   queries, with the Oconfirm oracle removed, so no MAC-I under K_RRCint is ever shown to the adversary.
+   K* = KgNB* and K_RRCint are then indistinguishable from random. Together with ctrl_as_kstar_m1.ocv this
+   shows that the failure there comes from the MAC-I values alone, not from a limit of the tool.
+
+   Identical to keysec_as_unused.ocv except for the chain, which is the m = 1 chain of keysec_chain_m1.ocv
+   instead of the m = 2 chain of keysec_chain.ocv:
+     K_gNB0 -> NH_prev = NH_1 -> NH_fresh = NH_2,  all under the same K_AMF,
+   and the adversary receives K_gNB0, NH_prev = NH_1 and K_target = KDF(NH_1, PCI_T, ARFCN_T).
+   This is the refresh after the UE's first Xn handover of an RRC connection when no NH of the
+   current chain has yet been sent to a gNB: the fresh NH has NCC 2.
+   Expected: proved. *)
+
+param N, Np.
+
+type key [large, fixed].
+type count [bounded].
+type pci [bounded].
+type arfcn [bounded].
+type algdist [bounded].
+type algid [bounded].
+
+proba Pprf.
+
+expand PRF(key, bitstring, key, kdf, Pprf).
+
+fun in_kgnb(count): bitstring [data].           (* FC = 0x6E *)
+fun in_nh(key): bitstring [data].               (* FC = 0x6F *)
+fun in_star(pci, arfcn): bitstring [data].      (* FC = 0x70 *)
+fun in_alg(algdist, algid): bitstring [data].   (* FC = 0x69 *)
+
+equation forall c: count, x: key; in_kgnb(c) <> in_nh(x).
+equation forall c: count, p: pci, a: arfcn; in_kgnb(c) <> in_star(p, a).
+equation forall x: key, p: pci, a: arfcn; in_nh(x) <> in_star(p, a).
+equation forall c: count, d: algdist, g: algid; in_kgnb(c) <> in_alg(d, g).
+equation forall x: key, d: algdist, g: algid; in_nh(x) <> in_alg(d, g).
+equation forall p: pci, a: arfcn, d: algdist, g: algid; in_star(p, a) <> in_alg(d, g).
+
+const n_rrc_enc, n_rrc_int, n_up_enc, n_up_int: algdist.
+
+query secret k_star.
+query secret k_rrcint.
+
+process
+  foreach i <= N do
+  Ostart(nas_count: count, pci_T: pci, arfcn_T: arfcn) :=
+    k_amf <-R key;
+    k_gnb0: key <- kdf(k_amf, in_kgnb(nas_count));
+    nh_prev: key <- kdf(k_amf, in_nh(k_gnb0));        (* NH_1, NCC 1 *)
+    k_target: key <- kdf(nh_prev, in_star(pci_T, arfcn_T));
+    return(k_gnb0, nh_prev, k_target);
+  ((foreach kp <= Np do
+    Oprep(pci_P: pci, arfcn_P: arfcn) :=
+      find suchthat defined(k_star) then yield else      (* no derivation after the final one *)
+      nh_fresh_p: key <- kdf(k_amf, in_nh(nh_prev));
+      k_ref: key <- kdf(nh_fresh_p, in_star(pci_P, arfcn_P));   (* key of a refused preparation *)
+      return(k_ref))                                 (* given to the adversary *)
+   |
+   Orefresh(pci_C: pci, arfcn_C: arfcn, a_rrcenc: algid, a_rrcint: algid, a_upenc: algid, a_upint: algid) :=
+     find up <= Np suchthat defined(pci_P[up], arfcn_P[up]) && pci_P[up] = pci_C && arfcn_P[up] = arfcn_C then yield else   (* refused: an earlier preparation used this pair *)
+    nh_fresh: key <- kdf(k_amf, in_nh(nh_prev));      (* NH_2, NCC 2 *)
+    k_star: key <- kdf(nh_fresh, in_star(pci_C, arfcn_C));
+    k_rrcenc: key <- kdf(k_star, in_alg(n_rrc_enc, a_rrcenc));
+    k_rrcint: key <- kdf(k_star, in_alg(n_rrc_int, a_rrcint));
+    k_upenc: key <- kdf(k_star, in_alg(n_up_enc, a_upenc));
+    k_upint: key <- kdf(k_star, in_alg(n_up_int, a_upint));
+    return())

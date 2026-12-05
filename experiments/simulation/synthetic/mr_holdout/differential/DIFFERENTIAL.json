@@ -1,0 +1,98 @@
+{
+  "purpose": "Differential test of the synthetic MR emulation against the real adapter relocation path on directed cases",
+  "reference": {
+    "package": "",
+    "identities_file": ".json",
+    "compile": "gcc -std=gnu11 -O1 -g -fsanitize=address,undefined -fno-omit-frame-pointer -pthread -I stub <file>.c stub/nr_ebar_deadline.c",
+    "temporary_directory": "/tmp/ebar-mr-diff-jh0bnstn (removed after the run)",
+    "builds": {
+      "relocation": {
+        "returncode": 0,
+        "stderr_tail": ""
+      },
+      "diff_harness": {
+        "returncode": 0,
+        "stderr_tail": ""
+      }
+    },
+    "unmodified_relocation_host": [
+      "RELOCATION_HOST checks=37 failures=0"
+    ]
+  },
+  "emulation": {
+    "guard_ms": 10,
+    "tick": "event driven; key jitter 0"
+  },
+  "compared_fields": [
+    "accepted",
+    "q",
+    "target",
+    "moves",
+    "scs",
+    "refusals",
+    "phase",
+    "reloc_at",
+    "requal_at",
+    "due_final",
+    "MR only: due_initial, due_after_requal",
+    "broken"
+  ],
+  "cases": 3458,
+  "fixture_invalid": 8,
+  "compared": 3450,
+  "agree": 3450,
+  "disagree": 0,
+  "by_family": {
+    "A_phase_grid_ED": {
+      "cases": 117,
+      "fixture_invalid": 0,
+      "agree": 117
+    },
+    "A_phase_grid_MR": {
+      "cases": 351,
+      "fixture_invalid": 0,
+      "agree": 351,
+      "mr_relocated": 153,
+      "mr_due_advanced": 153
+    },
+    "A_phase_grid_WC": {
+      "cases": 351,
+      "fixture_invalid": 0,
+      "agree": 351
+    },
+    "A_phase_grid_WD": {
+      "cases": 351,
+      "fixture_invalid": 0,
+      "agree": 351
+    },
+    "B_mr_service_variants": {
+      "cases": 2016,
+      "fixture_invalid": 0,
+      "agree": 2016,
+      "mr_relocated": 1440,
+      "mr_due_advanced": 1200
+    },
+    "C_mr_vs_ordinary_movement": {
+      "cases": 144,
+      "fixture_invalid": 0,
+      "agree": 144,
+      "mr_relocated": 123,
+      "mr_due_advanced": 123
+    },
+    "D1_mr_vs_future_reservation": {
+      "cases": 64,
+      "fixture_invalid": 8,
+      "agree": 56,
+      "mr_relocated": 56,
+      "mr_due_advanced": 56
+    },
+    "D2_mr_after_other_fallback": {
+      "cases": 64,
+      "fixture_invalid": 0,
+      "agree": 64,
+      "mr_relocated": 11,
+      "mr_due_advanced": 11
+    }
+  },
+  "disagreeing_fields": {}
+}

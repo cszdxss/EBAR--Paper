@@ -1,0 +1,16 @@
+baseline | safety | -DRETIRE=0 | errors: 1 | 24 states, stored | assertion violated 0 (at depth 10); trail 33 steps; violated line: L123
+retire | safety | -DRETIRE=1 -DLISTEN=0 | errors: 0 | 94 states, stored | 
+listen_retire | safety | -DRETIRE=1 -DLISTEN=1 | errors: 0 | 106 states, stored | 
+baseline_retry | safety | -DRETIRE=0 -DRETRY=1 | errors: 4 | 16 states, stored | assertion violated 0 (at depth 6); trail 27 steps; violated line: L123
+retire_reestH | safety | -DRETIRE=1 -DLISTEN=0 -DREESTH=1 | errors: 1 | 73 states, stored | assertion violated 0 (at depth 9); trail 33 steps; violated line: L123
+retire_reestV | safety | -DRETIRE=1 -DLISTEN=0 -DREESTV=1 | errors: 2 | 72 states, stored | assertion violated 0 (at depth 8); trail 35 steps; violated line: L123
+listen_reestH | safety | -DRETIRE=1 -DLISTEN=1 -DREESTH=1 | errors: 1 | 85 states, stored | assertion violated 0 (at depth 10); trail 35 steps; violated line: L123
+baseline_reestV | safety | -DRETIRE=0 -DREESTV=1 | errors: 2 | 22 states, stored | assertion violated 0 (at depth 9); trail 35 steps; violated line: L123
+baseline | k3 | -DRETIRE=0 | errors: 1 | 5 states, stored | acceptance cycle; trail 15 steps; violated line: 
+retire | k3 | -DRETIRE=1 -DLISTEN=0 | errors: 0 | 111 states, stored | 
+listen_retire | k3 | -DRETIRE=1 -DLISTEN=1 | errors: 0 | 133 states, stored | 
+baseline_retry | k3 | -DRETIRE=0 -DRETRY=1 | errors: 1 | 5 states, stored | assertion violated 0 (at depth 11); trail 24 steps; violated line: L121
+retire_reestH | k3 | -DRETIRE=1 -DLISTEN=0 -DREESTH=1 | errors: 1 | 64 states, stored | assertion violated 0 (at depth 15); trail 33 steps; violated line: L123
+retire_reestV | k3 | -DRETIRE=1 -DLISTEN=0 -DREESTV=1 | errors: 1 | 76 states, stored | assertion violated 0 (at depth 14); trail 35 steps; violated line: L121
+listen_reestH | k3 | -DRETIRE=1 -DLISTEN=1 -DREESTH=1 | errors: 1 | 77 states, stored | assertion violated 0 (at depth 17); trail 35 steps; violated line: L123
+baseline_reestV | k3 | -DRETIRE=0 -DREESTV=1 | errors: 1 | 5 states, stored | acceptance cycle; trail 15 steps; violated line: 

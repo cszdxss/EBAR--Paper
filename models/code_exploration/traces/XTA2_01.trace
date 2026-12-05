@@ -1,0 +1,17 @@
+# XTA2_01: shortest trace to a violation of PAIR (breadth-first search)
+t=0     OFFER                    UE0 refresh0 due=2 deadline=10
+      ebar_dl_collect_completed -> OK collected=0
+      ebar_dl_register op1 handle1 -> OK
+      ebar_dl_install -> OK
+t=0     XN_RIDE                  UE0 refresh0
+      ebar_dl_can_authorize -> OK
+      ebar_dl_authorize(opportunity) -> OK
+      derivation from the NH toward pair 1
+t=0     XN_ANSWER                UE0 refresh0: HANDOVER_PREPARATION_FAILURE of preparation 1
+      preparation_failure: ebar_dl_rollback_opportunity -> OK
+      XN_REARMED start=kept
+t=0     XN_RIDE                  UE0 refresh0
+      ebar_dl_can_authorize -> OK
+      ebar_dl_authorize(opportunity) -> OK
+      derivation from the NH toward pair 1
+trace length: 4 transitions (4 not counting time advances)

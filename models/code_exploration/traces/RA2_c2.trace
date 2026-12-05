@@ -1,0 +1,10 @@
+# RA2_c2: shortest trace to a violation of RPWHO (breadth-first search)
+t=0     OFFER                    UE0 refresh0 due=2 deadline=10
+      ebar_dl_collect_completed -> OK collected=0
+      ebar_dl_register op1 handle1 -> OK
+      ebar_dl_install -> OK
+t=0     ORD_BOOK                 ordinary UE0 ebar_dl_ordinary_check -> CAPACITY;
+      ebar_room_admit(booking, commit=0) -> OK outcome=admitted others=1 set=1 tries=3
+ op1 ebar_dl_ordinary_book -> CAPACITY
+      ebar_room_admit(booking, commit=1) -> OK outcome=admitted others=1 set=1 tries=3
+trace length: 2 transitions (2 not counting time advances)

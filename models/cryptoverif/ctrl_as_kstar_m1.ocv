@@ -1,0 +1,71 @@
+(* This control has no refused preparations (no oracle Oprep): the model it names is taken with
+   Np = 0, and one thing is changed. *)
+(* Must-fail control for keysec_as_m1.ocv: secrecy of the keys that the confirmation MAC exposes,
+   on the shortest NH chain (m = 1).
+   Identical to keysec_as_m1.ocv except for the queries, which ask for real-or-random secrecy of
+   K* = KgNB*, and of K_RRCint, while the adversary sees MAC-I values under K_RRCint (Oconfirm).
+   Given a test value T for K*, the adversary recomputes KDF(T, 0x69 || N-RRC-int-alg || alg) and checks a
+   MAC-I it has seen; given a test value for K_RRCint, it checks the MAC-I directly. Both keys are therefore
+   distinguishable from random once the confirmation has been seen, although keysec_chain_m1.ocv proves
+   K* secret while it is unused.
+
+   Identical to ctrl_as_kstar.ocv except for the chain, which is the m = 1 chain of keysec_chain_m1.ocv
+   instead of the m = 2 chain of keysec_chain.ocv:
+     K_gNB0 -> NH_prev = NH_1 -> NH_fresh = NH_2,  all under the same K_AMF,
+   and the adversary receives K_gNB0, NH_prev = NH_1 and K_target = KDF(NH_1, PCI_T, ARFCN_T).
+   This is the refresh after the UE's first Xn handover of an RRC connection when no NH of the
+   current chain has yet been sent to a gNB: the fresh NH has NCC 2.
+   Expected: CryptoVerif cannot prove secrecy of k_star or of k_rrcint. *)
+
+param N, Nc.
+
+type key [large, fixed].
+type count [bounded].
+type pci [bounded].
+type arfcn [bounded].
+type algdist [bounded].
+type algid [bounded].
+type macres [fixed].
+
+proba Pprf.
+
+expand PRF(key, bitstring, key, kdf, Pprf).
+
+fun in_kgnb(count): bitstring [data].           (* FC = 0x6E *)
+fun in_nh(key): bitstring [data].               (* FC = 0x6F *)
+fun in_star(pci, arfcn): bitstring [data].      (* FC = 0x70 *)
+fun in_alg(algdist, algid): bitstring [data].   (* FC = 0x69 *)
+
+equation forall c: count, x: key; in_kgnb(c) <> in_nh(x).
+equation forall c: count, p: pci, a: arfcn; in_kgnb(c) <> in_star(p, a).
+equation forall x: key, p: pci, a: arfcn; in_nh(x) <> in_star(p, a).
+equation forall c: count, d: algdist, g: algid; in_kgnb(c) <> in_alg(d, g).
+equation forall x: key, d: algdist, g: algid; in_nh(x) <> in_alg(d, g).
+equation forall p: pci, a: arfcn, d: algdist, g: algid; in_star(p, a) <> in_alg(d, g).
+
+const n_rrc_enc, n_rrc_int, n_up_enc, n_up_int: algdist.
+
+fun nia(bitstring, key): macres.
+
+query secret k_star.     (* control: K* after its use *)
+query secret k_rrcint.   (* control: the MAC key itself *)
+
+process
+  foreach i <= N do
+  Ostart(nas_count: count, pci_T: pci, arfcn_T: arfcn) :=
+    k_amf <-R key;
+    k_gnb0: key <- kdf(k_amf, in_kgnb(nas_count));
+    nh_prev: key <- kdf(k_amf, in_nh(k_gnb0));        (* NH_1, NCC 1 *)
+    k_target: key <- kdf(nh_prev, in_star(pci_T, arfcn_T));
+    return(k_gnb0, nh_prev, k_target);
+  Orefresh(pci_C: pci, arfcn_C: arfcn, a_rrcenc: algid, a_rrcint: algid, a_upenc: algid, a_upint: algid) :=
+    nh_fresh: key <- kdf(k_amf, in_nh(nh_prev));      (* NH_2, NCC 2 *)
+    k_star: key <- kdf(nh_fresh, in_star(pci_C, arfcn_C));
+    k_rrcenc: key <- kdf(k_star, in_alg(n_rrc_enc, a_rrcenc));
+    k_rrcint: key <- kdf(k_star, in_alg(n_rrc_int, a_rrcint));
+    k_upenc: key <- kdf(k_star, in_alg(n_up_enc, a_upenc));
+    k_upint: key <- kdf(k_star, in_alg(n_up_int, a_upint));
+    return();
+    foreach j <= Nc do
+    Oconfirm(m: bitstring) :=
+      return(nia(m, k_rrcint))

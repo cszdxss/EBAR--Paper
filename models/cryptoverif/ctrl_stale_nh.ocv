@@ -1,0 +1,32 @@
+(* This control has no refused preparations (no oracle Oprep): the model it names is taken with
+   Np = 0, and one thing is changed. *)
+(* Must-fail control for keysec_prf.ocv: the consuming handover is keyed from an NH the
+   previous source already held:
+     K_new = KDF(NH_prev, PCI_C, ARFCN_C)
+   The adversary computes K_new itself.  Expected: CryptoVerif cannot prove secrecy of k_new. *)
+
+param N.
+
+type key [large, fixed].
+type pci [bounded].
+type arfcn [bounded].
+
+proba Pprf_nh.
+proba Pprf_gnb.
+
+expand PRF(key, key, key, kdf_nh, Pprf_nh).
+expand PRF_2(key, pci, arfcn, key, kdf_gnb, Pprf_gnb).
+
+query secret k_new.
+
+process
+  foreach i <= N do
+  Ostart() :=
+    k_amf <-R key;
+    nh_prev <-R key;
+    k_target <-R key;
+    return(nh_prev, k_target);
+  Orefresh(pci_C: pci, arfcn_C: arfcn) :=
+    nh_fresh: key <- kdf_nh(k_amf, nh_prev);          (* computed but not used for K_new *)
+    k_new: key <- kdf_gnb(nh_prev, pci_C, arfcn_C);   (* control: stale NH *)
+    return()

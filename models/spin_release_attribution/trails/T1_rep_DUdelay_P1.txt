@@ -1,0 +1,30 @@
+# T1_rep_DUdelay_P1  spin: m.pml:255, Error: assertion violated  DFS trail shortened with pan -i, 28 protocol steps
+# config: {"CHK": 1, "DUDELAY": 1, "DUL": 0, "HOREL": 0, "ICAP": 3, "MAXF": 2, "MAXG": 4, "NCAN": 1, "NCLOSE": 1, "NHO": 3, "NREP": 1, "NU": 1, "NUNT": 1, "QCAP": 3, "TR": 1, "UNK": 1}
+ 1 rrc attach ue=0 du=1 inst=1
+ 2 f1 send SetupReq ue=0 du=1 inst=1 alive=1
+ 3 du1 setup inst=1 duid=1
+ 4 rrc SetupResp inst=1 duid=1
+ 5 rrc untracked_release ue=0 inst=1 duid=1 verdict=2
+ 6 rrc attach ue=0 du=1 inst=2
+ 7 rrc repeat_release ue=0 inst=1 cookie=0 verdict=2
+ 8 f1 send RelCmd ue=0 du=1 duid=1 cookie=0 (meant inst=1) verdict=2 alive=1
+ 9 f1 send SetupReq ue=0 du=1 inst=2 alive=1
+10 f1 send RelCmd ue=0 du=1 duid=1 cookie=0 (meant inst=1) verdict=2 alive=1
+11 du1 defer_release inst=1 duid=1 (cmd cookie=0)
+12 du1 deferred release inst=1 duid=1 -> RelCompl answers cookie=0
+13 du1 setup inst=2 duid=1
+14 du1 defer_release inst=2 duid=1 (cmd cookie=0)
+15 du1 deferred release inst=2 duid=1 -> RelCompl answers cookie=0
+16 f1 recv RelCompl(ue=0,duid=1) from du1 [ghost: released inst=1, answers cookie=0] tracked=0 accepted=0 entry_cookie=0 entry_inst=0
+17 f1 recv RelCompl(ue=0,duid=1) from du1 [ghost: released inst=2, answers cookie=0] tracked=0 accepted=0 entry_cookie=0 entry_inst=0
+18 rrc untracked RelCompl(ue=0,duid=1) processed normally
+19 rrc SetupResp inst=2 duid=1
+20 rrc dispatch ue=0 src_inst=2 du=1 duid=1 begin_cookie=1 used_cookie=1 tgt_inst=3
+21 f1 send SetupReq ue=0 du=0 inst=3 alive=1
+22 du0 setup inst=3 duid=1
+23 rrc untracked RelCompl(ue=0,duid=1) processed normally
+24 rrc SetupResp inst=3 duid=1
+25 rrc ho_complete ue=0 release src_inst=2 cookie=1 queue_verdict=1
+26 f1 send RelCmd ue=0 du=1 duid=1 cookie=1 (meant inst=2) verdict=1 alive=1
+27 du1 unknown ids (ue=0,duid=1) -> RelCompl echo, releases nothing, answers cookie=1
+28 f1 recv RelCompl(ue=0,duid=1) from du1 [ghost: released inst=0, answers cookie=1] tracked=1 accepted=1 entry_cookie=1 entry_inst=2

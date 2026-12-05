@@ -1,0 +1,30 @@
+# OAI nrUE over ZMQ, derived from ocudu_docs tutorials/oaiue/assets/oaiue_zmq.conf
+uicc0 = {
+  imsi = "${UE_IMSI}";
+  key = "${UE_K}";
+  opc= "${UE_OPC}";
+  pdu_sessions = ({ dnn = "internet";
+                    nssai_sst = 1;
+                    });
+}
+
+thread-pool = "-1,-1,-1,-1,-1,-1,-1,-1";
+
+r               = 51;
+numerology      = 1;
+band            = 78;
+C               = 3489420000L;
+ue-scan-carrier = 1;
+E               = 1;
+uecap_file      = "/src/oai/targets/PROJECTS/GENERIC-NR-5GC/CONF/uecap_ports1.xml";
+
+device = {
+  name = "oai_zmqdevif";
+};
+
+zmq = (
+  {
+    tx_channels = ( "tcp://*:4557" );
+    rx_channels = ( "tcp://10.77.0.5:4556" );
+  }
+);

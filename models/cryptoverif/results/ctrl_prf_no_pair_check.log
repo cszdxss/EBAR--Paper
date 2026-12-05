@@ -1,0 +1,1106 @@
+Doing expand get, insert and prove unique annotations... No change.
+Doing simplify (non-expanded game)... No change.
+Doing expand... No change.
+Doing remove assignments of findcond... No change.
+Doing simplify... Run simplify 1 time(s). Fixpoint reached.
+No change.
+Doing move all binders... No change.
+Doing SA rename new without array accesses and remove assignments of findcond... No change.
+Doing merge branches... No change.
+Proof of (one-session) secrecy of k_new failed:
+  k_new is not defined only by restrictions or assignments.
+Trying equivalence prf(kdf_gnb)... Failed.
+Trying equivalence prf(kdf_nh)... Transf. OK Proba. computed Transf. done Succeeded.
+Doing simplify (non-expanded game)... Done.
+Doing expand... Done.
+Doing remove assignments of findcond... Done.
+Doing simplify... Run simplify 2 time(s). Fixpoint reached.
+Done.
+Doing move all binders... No change.
+Doing SA rename new without array accesses and remove assignments of findcond... No change.
+Doing merge branches... No change.
+Proof of (one-session) secrecy of k_new failed:
+  k_new is not defined only by restrictions or assignments.
+Trying equivalence prf(kdf_gnb)... Transf. OK Proba. computed Transf. done Succeeded.
+Doing simplify (non-expanded game)... Done.
+Doing expand... Done.
+Doing remove assignments of findcond... Done.
+Doing simplify... Run simplify 1 time(s). Fixpoint reached.
+No change.
+Doing move all binders... No change.
+Doing SA rename new without array accesses and remove assignments of findcond... No change.
+Doing merge branches... No change.
+Proof of (one-session) secrecy of k_new failed:
+  k_new is not defined only by restrictions or assignments.
+Trying equivalence prf(kdf_gnb)... Transf. OK Proba. computed Transf. done Succeeded.
+Doing simplify (non-expanded game)... Done.
+Doing expand... Done.
+Doing remove assignments of findcond... Done.
+Doing simplify... Run simplify 2 time(s). Maximum reached.
+Done.
+Doing SA rename u... Done.
+Doing SA rename new without array accesses and remove assignments of findcond... Done.
+Doing simplify... Run simplify 2 time(s). Maximum reached.
+Done.
+Doing SA rename u_1... Done.
+Doing SA rename new without array accesses and remove assignments of findcond... No change.
+Doing simplify... Run simplify 2 time(s). Fixpoint reached.
+Done.
+Doing SA rename u... No change.
+Doing simplify... Run simplify 1 time(s). Fixpoint reached.
+No change.
+Doing move all binders... No change.
+Doing SA rename new without array accesses and remove assignments of findcond... Done.
+Doing merge branches... Done.
+Proof of (one-session) secrecy of k_new failed:
+  k_new is defined from r_3; at 40, bad usage(s) of r_3.
+Trying equivalence prf(kdf_gnb)... Failed.
+Trying equivalence prf(kdf_nh)... Failed.
+Doing SA rename k_new... No change.
+Doing SA rename k_new... No change.
+===================== Proof starts =======================
+Initial state
+Game 1 is
+     foreach i <= N do
+     Ostart() :=
+     k_amf <-R key;
+     nh_prev <-R key;
+     k_target <-R key;
+     return(nh_prev, k_target);
+     ((
+       foreach kp <= Np do
+       Oprep(pci_P: pci, arfcn_P: arfcn) :=
+       if defined(k_new) then
+         yield
+       else
+         nh_fresh_p: key <- kdf_nh(k_amf, nh_prev);
+         k_ref: key <- kdf_gnb(nh_fresh_p, pci_P, arfcn_P);
+         return(k_ref)
+     ) | (
+       Orefresh(pci_C: pci, arfcn_C: arfcn) :=
+       nh_fresh: key <- kdf_nh(k_amf, nh_prev);
+       k_new: key <- kdf_gnb(nh_fresh, pci_C, arfcn_C);
+       return()
+     ))
+
+
+Applying equivalence prf(kdf_nh) [probability N * Pprf_nh(time_1, 1)]
+  - Equivalence prf(kdf_nh) with variables: k_amf -> k
+yields
+
+Game 2 is
+     foreach i <= N do
+     Ostart() :=
+     nh_prev <-R key;
+     k_target <-R key;
+     return(nh_prev, k_target);
+     ((
+       foreach kp <= Np do
+       Oprep(pci_P: pci, arfcn_P: arfcn) :=
+       if defined(k_new) then
+         yield
+       else
+         nh_fresh_p: key <- (x_O: key <- nh_prev; find [unique] u_1 = ri_4 <= Np suchthat defined(x_O[ri_4], r[ri_4]) && {26}(x_O = x_O[ri_4]) then r[u_1] orfind  suchthat defined(x_O_1, r_1) && {40}(x_O = x_O_1) then r_1 else r <-R key; r);
+         k_ref: key <- kdf_gnb(nh_fresh_p, pci_P, arfcn_P);
+         return(k_ref)
+     ) | (
+       Orefresh(pci_C: pci, arfcn_C: arfcn) :=
+       nh_fresh: key <- (x_O_1: key <- nh_prev; find [unique] u = ri_1 <= Np suchthat defined(x_O[ri_1], r[ri_1]) && {80}(x_O_1 = x_O[ri_1]) then r[u] else r_1 <-R key; r_1);
+       k_new: key <- kdf_gnb(nh_fresh, pci_C, arfcn_C);
+       return()
+     ))
+
+
+Applying simplify (non-expanded game)
+  - Simplification pass
+    - Replaced (x_O = x_O_1) with true at 40
+    - Replaced (x_O = x_O[ri_4]) with true at 26
+    - Replaced (x_O_1 = x_O[ri_1]) with true at 80
+yields
+
+Game 3 is
+     foreach i <= N do
+     Ostart() :=
+     nh_prev <-R key;
+     k_target <-R key;
+     return(nh_prev, k_target);
+     ((
+       foreach kp <= Np do
+       Oprep(pci_P: pci, arfcn_P: arfcn) :=
+       if defined(k_new) then
+         yield
+       else
+         nh_fresh_p: key <- (x_O: key <- nh_prev; {21}find [unique] u_1 = ri_4 <= Np suchthat defined(x_O[ri_4], r[ri_4]) then r[u_1] orfind  suchthat defined(x_O_1, r_1) then r_1 else r <-R key; r);
+         k_ref: key <- kdf_gnb(nh_fresh_p, pci_P, arfcn_P);
+         return(k_ref)
+     ) | (
+       Orefresh(pci_C: pci, arfcn_C: arfcn) :=
+       nh_fresh: key <- (x_O_1: key <- nh_prev; {64}find [unique] u = ri_1 <= Np suchthat defined(x_O[ri_1], r[ri_1]) then r[u] else r_1 <-R key; r_1);
+       k_new: key <- kdf_gnb(nh_fresh, pci_C, arfcn_C);
+       return()
+     ))
+
+
+Applying expand
+  - Expand if/find/let
+    - Replaced defined condition x_O[ri_1], r[ri_1] with r[ri_1] in find at 64
+    - Replaced defined condition x_O_1, r_1 with r_1 in find at 21
+    - Replaced defined condition x_O[ri_4], r[ri_4] with r[ri_4] in find at 21
+yields
+
+Game 4 is
+     foreach i <= N do
+     Ostart() :=
+     nh_prev <-R key;
+     k_target <-R key;
+     return(nh_prev, k_target);
+     ((
+       foreach kp <= Np do
+       Oprep(pci_P: pci, arfcn_P: arfcn) :=
+       if defined(k_new) then
+         yield
+       else
+         x_O: key <- nh_prev;
+         find [unique] u_1 = ri_4 <= Np suchthat defined(r[ri_4]) then
+           nh_fresh_p: key <- r[u_1];
+           k_ref: key <- kdf_gnb(nh_fresh_p, pci_P, arfcn_P);
+           return(k_ref)
+         orfind  suchthat defined(r_1) then
+           nh_fresh_p: key <- r_1;
+           k_ref: key <- kdf_gnb(nh_fresh_p, pci_P, arfcn_P);
+           return(k_ref)
+         else
+           r <-R key;
+           nh_fresh_p: key <- r;
+           k_ref: key <- kdf_gnb(nh_fresh_p, pci_P, arfcn_P);
+           return(k_ref)
+     ) | (
+       Orefresh(pci_C: pci, arfcn_C: arfcn) :=
+       x_O_1: key <- nh_prev;
+       find [unique] u = ri_1 <= Np suchthat defined(r[ri_1]) then
+         nh_fresh: key <- r[u];
+         k_new: key <- kdf_gnb(nh_fresh, pci_C, arfcn_C);
+         return()
+       else
+         r_1 <-R key;
+         nh_fresh: key <- r_1;
+         k_new: key <- kdf_gnb(nh_fresh, pci_C, arfcn_C);
+         return()
+     ))
+
+
+Applying remove assignments of findcond
+  - Remove assignments on x_O_1 (definition removed, all usages removed)
+  - Remove assignments on nh_fresh (definition removed, all usages removed)
+  - Remove assignments on nh_fresh (definition removed, all usages removed)
+  - Remove assignments on x_O (definition removed, all usages removed)
+  - Remove assignments on nh_fresh_p (definition removed, all usages removed)
+  - Remove assignments on nh_fresh_p (definition removed, all usages removed)
+  - Remove assignments on nh_fresh_p (definition removed, all usages removed)
+yields
+
+Game 5 is
+     foreach i <= N do
+     Ostart() :=
+     nh_prev <-R key;
+     k_target <-R key;
+     return(nh_prev, k_target);
+     ((
+       foreach kp <= Np do
+       Oprep(pci_P: pci, arfcn_P: arfcn) :=
+       if defined(k_new) then
+         yield
+       else
+ {17}    find [unique] u_1 = ri_4 <= Np suchthat defined(r[ri_4]) then
+           k_ref: key <- kdf_gnb(r[u_1], pci_P, arfcn_P);
+           return(k_ref)
+         orfind  suchthat defined(r_1) then
+           k_ref: key <- kdf_gnb(r_1, pci_P, arfcn_P);
+           return(k_ref)
+         else
+           r <-R key;
+           k_ref: key <- kdf_gnb(r, pci_P, arfcn_P);
+           return(k_ref)
+     ) | (
+       Orefresh(pci_C: pci, arfcn_C: arfcn) :=
+       find [unique] u = ri_1 <= Np suchthat defined(r[ri_1]) then
+         k_new: key <- kdf_gnb(r[u], pci_C, arfcn_C);
+         return()
+       else
+         r_1 <-R key;
+         k_new: key <- kdf_gnb(r_1, pci_C, arfcn_C);
+         return()
+     ))
+
+
+Applying simplify
+  - Simplification pass
+    - Remove branch 2 in find at 17
+yields
+
+Game 6 is
+     foreach i <= N do
+     Ostart() :=
+     nh_prev <-R key;
+     k_target <-R key;
+     return(nh_prev, k_target);
+     ((
+       foreach kp <= Np do
+       Oprep(pci_P: pci, arfcn_P: arfcn) :=
+       if defined(k_new) then
+         yield
+       else
+         find [unique] u_1 = ri_4 <= Np suchthat defined(r[ri_4]) then
+           k_ref: key <- kdf_gnb(r[u_1], pci_P, arfcn_P);
+           return(k_ref)
+         else
+           r <-R key;
+           k_ref: key <- kdf_gnb(r, pci_P, arfcn_P);
+           return(k_ref)
+     ) | (
+       Orefresh(pci_C: pci, arfcn_C: arfcn) :=
+       find [unique] u = ri_1 <= Np suchthat defined(r[ri_1]) then
+         k_new: key <- kdf_gnb(r[u], pci_C, arfcn_C);
+         return()
+       else
+         r_1 <-R key;
+         k_new: key <- kdf_gnb(r_1, pci_C, arfcn_C);
+         return()
+     ))
+
+
+Applying equivalence prf(kdf_gnb) [probability N * Pprf_gnb(time_2, 1)]
+  - Equivalence prf(kdf_gnb) with variables: r_1 -> k
+yields
+
+Game 7 is
+     foreach i <= N do
+     Ostart() :=
+     nh_prev <-R key;
+     k_target <-R key;
+     return(nh_prev, k_target);
+     ((
+       foreach kp <= Np do
+       Oprep(pci_P: pci, arfcn_P: arfcn) :=
+       if defined(k_new) then
+         yield
+       else
+         find [unique] u_1 = ri_4 <= Np suchthat defined(r[ri_4]) then
+           k_ref: key <- kdf_gnb(r[u_1], pci_P, arfcn_P);
+           return(k_ref)
+         else
+           r <-R key;
+           k_ref: key <- kdf_gnb(r, pci_P, arfcn_P);
+           return(k_ref)
+     ) | (
+       Orefresh(pci_C: pci, arfcn_C: arfcn) :=
+       find [unique] u = ri_1 <= Np suchthat defined(r[ri_1]) then
+         k_new: key <- kdf_gnb(r[u], pci_C, arfcn_C);
+         return()
+       else
+         k_new: key <- (x_O_3: pci <- pci_C; x_O_2: arfcn <- arfcn_C; {83}find [unique]  else r_2 <-R key; r_2);
+         return()
+     ))
+
+
+Applying simplify (non-expanded game)
+  - Simplification pass
+    - Find at 83 removed (else branch kept if any)
+yields
+
+Game 8 is
+     foreach i <= N do
+     Ostart() :=
+     nh_prev <-R key;
+     k_target <-R key;
+     return(nh_prev, k_target);
+     ((
+       foreach kp <= Np do
+       Oprep(pci_P: pci, arfcn_P: arfcn) :=
+       if defined(k_new) then
+         yield
+       else
+         find [unique] u_1 = ri_4 <= Np suchthat defined(r[ri_4]) then
+           k_ref: key <- kdf_gnb(r[u_1], pci_P, arfcn_P);
+           return(k_ref)
+         else
+           r <-R key;
+           k_ref: key <- kdf_gnb(r, pci_P, arfcn_P);
+           return(k_ref)
+     ) | (
+       Orefresh(pci_C: pci, arfcn_C: arfcn) :=
+       find [unique] u = ri_1 <= Np suchthat defined(r[ri_1]) then
+         k_new: key <- kdf_gnb(r[u], pci_C, arfcn_C);
+         return()
+       else
+         k_new: key <- (x_O_3: pci <- pci_C; x_O_2: arfcn <- arfcn_C; r_2 <-R key; r_2);
+         return()
+     ))
+
+
+Applying expand
+  - Expand if/find/let
+yields
+
+Game 9 is
+     foreach i <= N do
+     Ostart() :=
+     nh_prev <-R key;
+     k_target <-R key;
+     return(nh_prev, k_target);
+     ((
+       foreach kp <= Np do
+       Oprep(pci_P: pci, arfcn_P: arfcn) :=
+       if defined(k_new) then
+         yield
+       else
+         find [unique] u_1 = ri_4 <= Np suchthat defined(r[ri_4]) then
+           k_ref: key <- kdf_gnb(r[u_1], pci_P, arfcn_P);
+           return(k_ref)
+         else
+           r <-R key;
+           k_ref: key <- kdf_gnb(r, pci_P, arfcn_P);
+           return(k_ref)
+     ) | (
+       Orefresh(pci_C: pci, arfcn_C: arfcn) :=
+       find [unique] u = ri_1 <= Np suchthat defined(r[ri_1]) then
+         k_new: key <- kdf_gnb(r[u], pci_C, arfcn_C);
+         return()
+       else
+         x_O_3: pci <- pci_C;
+         x_O_2: arfcn <- arfcn_C;
+         r_2 <-R key;
+         k_new: key <- r_2;
+         return()
+     ))
+
+
+Applying remove assignments of findcond
+  - Remove assignments on x_O_3 (definition removed, all usages removed)
+  - Remove assignments on x_O_2 (definition removed, all usages removed)
+yields
+
+Game 10 is
+     foreach i <= N do
+     Ostart() :=
+     nh_prev <-R key;
+     k_target <-R key;
+     return(nh_prev, k_target);
+     ((
+       foreach kp <= Np do
+       Oprep(pci_P: pci, arfcn_P: arfcn) :=
+       if defined(k_new) then
+         yield
+       else
+         find [unique] u_1 = ri_4 <= Np suchthat defined(r[ri_4]) then
+           k_ref: key <- kdf_gnb(r[u_1], pci_P, arfcn_P);
+           return(k_ref)
+         else
+           r <-R key;
+           k_ref: key <- kdf_gnb(r, pci_P, arfcn_P);
+           return(k_ref)
+     ) | (
+       Orefresh(pci_C: pci, arfcn_C: arfcn) :=
+       find [unique] u = ri_1 <= Np suchthat defined(r[ri_1]) then
+         k_new: key <- kdf_gnb(r[u], pci_C, arfcn_C);
+         return()
+       else
+         r_2 <-R key;
+         k_new: key <- r_2;
+         return()
+     ))
+
+
+Applying equivalence prf(kdf_gnb) [probability #Oprep * Pprf_gnb(time_3, 2 + Np)]
+  - Equivalence prf(kdf_gnb) with variables: r -> k
+yields
+
+Game 11 is
+     foreach i <= N do
+     Ostart() :=
+     nh_prev <-R key;
+     k_target <-R key;
+     return(nh_prev, k_target);
+     ((
+       foreach kp <= Np do
+       Oprep(pci_P: pci, arfcn_P: arfcn) :=
+       if defined(k_new) then
+         yield
+       else
+         find [unique] u_1 = ri_4 <= Np suchthat defined(r[ri_4]) then
+           k_ref: key <- (x_O_7: pci <- pci_P; x_O_6: arfcn <- arfcn_P; find [unique]  suchthat defined(x_O_5[u_1], x_O_4[u_1], r_3[u_1]) && (x_O_7 = x_O_5[u_1]) && (x_O_6 = x_O_4[u_1]) then r_3[u_1] orfind u_9 = ri_18 <= Np, u_10 = ri_19 <= N suchthat defined(r_4[ri_18, ri_19], x_O_6[ri_18, ri_19], x_O_7[ri_18, ri_19], u_1[ri_18, ri_19]) && (u_1[ri_18, ri_19] = u_1) && (ri_19 = i) && (x_O_7 = x_O_7[ri_18, ri_19]) && (x_O_6 = x_O_6[ri_18, ri_19]) then r_4[u_9, u_10] orfind u_8 = ri_17 <= N suchthat defined(r_5[ri_17], x_O_8[ri_17], x_O_9[ri_17], u[ri_17]) && (u[ri_17] = u_1) && (ri_17 = i) && (x_O_7 = x_O_9[ri_17]) && (x_O_6 = x_O_8[ri_17]) then r_5[u_8] else r_4 <-R key; r_4);
+           return(k_ref)
+         else
+           r: key <- cst_key;
+           k_ref: key <- (x_O_5: pci <- pci_P; x_O_4: arfcn <- arfcn_P; {162}find [unique] u_6 = ri_13 <= Np, u_7 = ri_14 <= N suchthat defined(u_1[ri_13, ri_14], x_O_7[ri_13, ri_14], x_O_6[ri_13, ri_14], r_4[ri_13, ri_14]) && {171}((u_1[ri_13, ri_14] = kp) && (ri_14 = i) && (x_O_5 = x_O_7[ri_13, ri_14]) && (x_O_4 = x_O_6[ri_13, ri_14])) then r_4[u_6, u_7] orfind u_5 = ri_12 <= N suchthat defined(u[ri_12], x_O_9[ri_12], x_O_8[ri_12], r_5[ri_12]) && {207}((u[ri_12] = kp) && (ri_12 = i) && (x_O_5 = x_O_9[ri_12]) && (x_O_4 = x_O_8[ri_12])) then r_5[u_5] else r_3 <-R key; r_3);
+           return(k_ref)
+     ) | (
+       Orefresh(pci_C: pci, arfcn_C: arfcn) :=
+       find [unique] u = ri_1 <= Np suchthat defined(r[ri_1]) then
+         k_new: key <- (x_O_9: pci <- pci_C; x_O_8: arfcn <- arfcn_C; {256}find [unique]  suchthat defined(x_O_5[u], x_O_4[u], r_3[u]) && (x_O_9 = x_O_5[u]) && (x_O_8 = x_O_4[u]) then r_3[u] orfind u_3 = ri_8 <= Np, u_4 = ri_9 <= N suchthat defined(r_4[ri_8, ri_9], x_O_6[ri_8, ri_9], x_O_7[ri_8, ri_9], u_1[ri_8, ri_9]) && (u_1[ri_8, ri_9] = u) && (ri_9 = i) && (x_O_9 = x_O_7[ri_8, ri_9]) && (x_O_8 = x_O_6[ri_8, ri_9]) then r_4[u_3, u_4] orfind u_2 = ri_7 <= N suchthat defined(r_5[ri_7], x_O_8[ri_7], x_O_9[ri_7], u[ri_7]) && {326}((u[ri_7] = u) && (ri_7 = i) && (x_O_9 = x_O_9[ri_7]) && (x_O_8 = x_O_8[ri_7])) then r_5[u_2] else r_5 <-R key; r_5);
+         return()
+       else
+         r_2 <-R key;
+         k_new: key <- r_2;
+         return()
+     ))
+
+
+Applying simplify (non-expanded game)
+  - Simplification pass
+    - Replaced ((u[ri_12] = kp) && (ri_12 = i) && (x_O_5 = x_O_9[ri_12]) && (x_O_4 = x_O_8[ri_12])) with false at 207
+    - Remove branch 2 in find at 162
+    - Replaced ((u_1[ri_13, ri_14] = kp) && (ri_14 = i) && (x_O_5 = x_O_7[ri_13, ri_14]) && (x_O_4 = x_O_6[ri_13, ri_14])) with false at 171
+    - Remove branch 1 in find at 162
+    - Find at 162 removed (else branch kept if any)
+    - Replaced ((u[ri_7] = u) && (ri_7 = i) && (x_O_9 = x_O_9[ri_7]) && (x_O_8 = x_O_8[ri_7])) with false at 326
+    - Remove branch 3 in find at 256
+yields
+
+Game 12 is
+     foreach i <= N do
+     Ostart() :=
+     nh_prev <-R key;
+     k_target <-R key;
+     return(nh_prev, k_target);
+     ((
+       foreach kp <= Np do
+       Oprep(pci_P: pci, arfcn_P: arfcn) :=
+       if defined(k_new) then
+         yield
+       else
+         find [unique] u_1 = ri_4 <= Np suchthat defined(r[ri_4]) then
+           k_ref: key <- (x_O_7: pci <- pci_P; x_O_6: arfcn <- arfcn_P; {30}find [unique]  suchthat defined(x_O_5[u_1], x_O_4[u_1], r_3[u_1]) && (x_O_7 = x_O_5[u_1]) && (x_O_6 = x_O_4[u_1]) then r_3[u_1] orfind u_9 = ri_18 <= Np, u_10 = ri_19 <= N suchthat defined(r_4[ri_18, ri_19], x_O_6[ri_18, ri_19], x_O_7[ri_18, ri_19], u_1[ri_18, ri_19]) && (u_1[ri_18, ri_19] = u_1) && (ri_19 = i) && (x_O_7 = x_O_7[ri_18, ri_19]) && (x_O_6 = x_O_6[ri_18, ri_19]) then r_4[u_9, u_10] orfind u_8 = ri_17 <= N suchthat defined(r_5[ri_17], x_O_8[ri_17], x_O_9[ri_17], u[ri_17]) && (u[ri_17] = u_1) && (ri_17 = i) && (x_O_7 = x_O_9[ri_17]) && (x_O_6 = x_O_8[ri_17]) then r_5[u_8] else r_4 <-R key; r_4);
+           return(k_ref)
+         else
+           r: key <- cst_key;
+           k_ref: key <- (x_O_5: pci <- pci_P; x_O_4: arfcn <- arfcn_P; r_3 <-R key; r_3);
+           return(k_ref)
+     ) | (
+       Orefresh(pci_C: pci, arfcn_C: arfcn) :=
+       find [unique] u = ri_1 <= Np suchthat defined(r[ri_1]) then
+         k_new: key <- (x_O_9: pci <- pci_C; x_O_8: arfcn <- arfcn_C; find [unique]  suchthat defined(x_O_5[u], x_O_4[u], r_3[u]) && (x_O_9 = x_O_5[u]) && (x_O_8 = x_O_4[u]) then r_3[u] orfind u_3 = ri_8 <= Np, u_4 = ri_9 <= N suchthat defined(r_4[ri_8, ri_9], x_O_6[ri_8, ri_9], x_O_7[ri_8, ri_9], u_1[ri_8, ri_9]) && (u_1[ri_8, ri_9] = u) && (ri_9 = i) && (x_O_9 = x_O_7[ri_8, ri_9]) && (x_O_8 = x_O_6[ri_8, ri_9]) then r_4[u_3, u_4] else r_5 <-R key; r_5);
+         return()
+       else
+         r_2 <-R key;
+         k_new: key <- r_2;
+         return()
+     ))
+
+
+Applying expand
+  - Expand if/find/let
+    - Remove branch 3 in find at 30
+yields
+
+Game 13 is
+     foreach i <= N do
+     Ostart() :=
+     nh_prev <-R key;
+     k_target <-R key;
+     return(nh_prev, k_target);
+     ((
+       foreach kp <= Np do
+       Oprep(pci_P: pci, arfcn_P: arfcn) :=
+       if defined(k_new) then
+         yield
+       else
+         find [unique] u_1 = ri_4 <= Np suchthat defined(r[ri_4]) then
+           x_O_7: pci <- pci_P;
+           x_O_6: arfcn <- arfcn_P;
+           find [unique]  suchthat defined(x_O_5[u_1], x_O_4[u_1], r_3[u_1]) && (x_O_7 = x_O_5[u_1]) && (x_O_6 = x_O_4[u_1]) then
+             k_ref: key <- r_3[u_1];
+             return(k_ref)
+           orfind u_9 = ri_18 <= Np, u_10 = ri_19 <= N suchthat defined(r_4[ri_18, ri_19], x_O_6[ri_18, ri_19], x_O_7[ri_18, ri_19], u_1[ri_18, ri_19]) && (u_1[ri_18, ri_19] = u_1) && (ri_19 = i) && (x_O_7 = x_O_7[ri_18, ri_19]) && (x_O_6 = x_O_6[ri_18, ri_19]) then
+             k_ref: key <- r_4[u_9, u_10];
+             return(k_ref)
+           else
+             r_4 <-R key;
+             k_ref: key <- r_4;
+             return(k_ref)
+         else
+           r: key <- cst_key;
+           x_O_5: pci <- pci_P;
+           x_O_4: arfcn <- arfcn_P;
+           r_3 <-R key;
+           k_ref: key <- r_3;
+           return(k_ref)
+     ) | (
+       Orefresh(pci_C: pci, arfcn_C: arfcn) :=
+       find [unique] u = ri_1 <= Np suchthat defined(r[ri_1]) then
+         x_O_9: pci <- pci_C;
+         x_O_8: arfcn <- arfcn_C;
+         find [unique]  suchthat defined(x_O_5[u], x_O_4[u], r_3[u]) && (x_O_9 = x_O_5[u]) && (x_O_8 = x_O_4[u]) then
+           k_new: key <- r_3[u];
+           return()
+         orfind u_3 = ri_8 <= Np, u_4 = ri_9 <= N suchthat defined(r_4[ri_8, ri_9], x_O_6[ri_8, ri_9], x_O_7[ri_8, ri_9], u_1[ri_8, ri_9]) && (u_1[ri_8, ri_9] = u) && (ri_9 = i) && (x_O_9 = x_O_7[ri_8, ri_9]) && (x_O_8 = x_O_6[ri_8, ri_9]) then
+           k_new: key <- r_4[u_3, u_4];
+           return()
+         else
+           r_5 <-R key;
+           k_new: key <- r_5;
+           return()
+       else
+         r_2 <-R key;
+         k_new: key <- r_2;
+         return()
+     ))
+
+
+Applying remove assignments of findcond
+  - Remove assignments on x_O_9 (definition removed, all usages removed)
+  - Remove assignments on x_O_8 (definition removed, all usages removed)
+  - Remove assignments on r (definition removed, all usages removed)
+  - Remove assignments on x_O_5 (definition removed, all usages removed)
+  - Remove assignments on x_O_4 (definition removed, all usages removed)
+  - Remove assignments on k_ref (definition removed, all usages removed)
+  - Remove assignments on x_O_7 (definition point kept, all usages removed)
+  - Remove assignments on x_O_6 (definition removed, all usages removed)
+  - Remove assignments on k_ref (definition removed, all usages removed)
+  - Remove assignments on k_ref (definition removed, all usages removed)
+  - Remove assignments on k_ref (definition removed, all usages removed)
+yields
+
+Game 14 is
+     foreach i <= N do
+     Ostart() :=
+     nh_prev <-R key;
+     k_target <-R key;
+     return(nh_prev, k_target);
+     ((
+       foreach kp <= Np do
+       Oprep(pci_P: pci, arfcn_P: arfcn) :=
+       if defined(k_new) then
+         yield
+       else
+ {17}    find [unique] u_1 = ri_4 <= Np suchthat defined(r_3[ri_4]) then
+           x_O_7: pci <- cst_pci;
+ {23}      find [unique]  suchthat defined(pci_P[u_1], arfcn_P[u_1], r_3[u_1]) && (pci_P = pci_P[u_1]) && (arfcn_P = arfcn_P[u_1]) then
+             return(r_3[u_1])
+           orfind u_9 = ri_18 <= Np, u_10 = ri_19 <= N suchthat defined(arfcn_P[ri_18, ri_19], pci_P[ri_18, ri_19], x_O_7[ri_18, ri_19], r_4[ri_18, ri_19], u_1[ri_18, ri_19]) && (u_1[ri_18, ri_19] = u_1) && (ri_19 = i) && (pci_P = pci_P[ri_18, ri_19]) && (arfcn_P = arfcn_P[ri_18, ri_19]) then
+             return(r_4[u_9, u_10])
+           else
+             r_4 <-R key;
+             return(r_4)
+         else
+           r_3 <-R key;
+           return(r_3)
+     ) | (
+       Orefresh(pci_C: pci, arfcn_C: arfcn) :=
+{122}  find [unique] u = ri_1 <= Np suchthat defined(r_3[ri_1]) then
+{126}    find [unique]  suchthat defined(pci_P[u], arfcn_P[u], r_3[u]) && (pci_C = pci_P[u]) && (arfcn_C = arfcn_P[u]) then
+           k_new: key <- r_3[u];
+           return()
+         orfind u_3 = ri_8 <= Np, u_4 = ri_9 <= N suchthat defined(arfcn_P[ri_8, ri_9], pci_P[ri_8, ri_9], x_O_7[ri_8, ri_9], r_4[ri_8, ri_9], u_1[ri_8, ri_9]) && (u_1[ri_8, ri_9] = u) && (ri_9 = i) && (pci_C = pci_P[ri_8, ri_9]) && (arfcn_C = arfcn_P[ri_8, ri_9]) then
+           k_new: key <- r_4[u_3, u_4];
+           return()
+         else
+           r_5 <-R key;
+           k_new: key <- r_5;
+           return()
+       else
+         r_2 <-R key;
+         k_new: key <- r_2;
+         return()
+     ))
+
+
+Applying simplify
+  - Simplification pass
+    - Simplified find at 126 in branch of find at 122
+    - In branch 2 of find at 23, substituting u_10 with i
+    - Replaced defined condition arfcn_P[ri_18, ri_19], pci_P[ri_18, ri_19], x_O_7[ri_18, ri_19], r_4[ri_18, ri_19], u_1[ri_18, ri_19] with r_4[ri_18], arfcn_P[ri_18], pci_P[ri_18], u_1[ri_18] in find at 23
+    - Replaced defined condition pci_P[u_1], arfcn_P[u_1], r_3[u_1] with an empty condition in find at 23
+    - Replaced defined condition r_3[ri_4] with r_3[ri_4], arfcn_P[ri_4], pci_P[ri_4] in find at 17
+yields
+
+Game 15 is
+     foreach i <= N do
+     Ostart() :=
+     nh_prev <-R key;
+     k_target <-R key;
+     return(nh_prev, k_target);
+     ((
+       foreach kp <= Np do
+       Oprep(pci_P: pci, arfcn_P: arfcn) :=
+       if defined(k_new) then
+         yield
+       else
+         find [unique] u_1 = ri_4 <= Np suchthat defined(r_3[ri_4], arfcn_P[ri_4], pci_P[ri_4]) then
+           x_O_7: pci <- cst_pci;
+ {27}      find [unique]  suchthat (pci_P = pci_P[u_1]) && (arfcn_P = arfcn_P[u_1]) then
+             return(r_3[u_1])
+           orfind u_9 = ri_18 <= Np suchthat defined(r_4[ri_18], arfcn_P[ri_18], pci_P[ri_18], u_1[ri_18]) && {62}((u_1[ri_18] = u_1) && (i = i) && (pci_P = pci_P[ri_18]) && (arfcn_P = arfcn_P[ri_18])) then
+             u_10 <= N <- i;
+             return(r_4[u_9])
+           else
+             r_4 <-R key;
+             return(r_4)
+         else
+           r_3 <-R key;
+           return(r_3)
+     ) | (
+       Orefresh(pci_C: pci, arfcn_C: arfcn) :=
+{113}  find [unique] u = ri_1 <= Np suchthat defined(r_3[ri_1], pci_P[ri_1], arfcn_P[ri_1], r_3[ri_1]) && (pci_C = pci_P[ri_1]) && (arfcn_C = arfcn_P[ri_1]) then
+         k_new: key <- r_3[u];
+         return()
+       orfind u = ri_1 <= Np, u_3 = ri_8 <= Np, u_4 = ri_9 <= N suchthat defined(r_3[ri_1], arfcn_P[ri_8, ri_9], pci_P[ri_8, ri_9], x_O_7[ri_8, ri_9], r_4[ri_8, ri_9], u_1[ri_8, ri_9]) && (u_1[ri_8, ri_9] = ri_1) && (ri_9 = i) && (pci_C = pci_P[ri_8, ri_9]) && (arfcn_C = arfcn_P[ri_8, ri_9]) then
+         k_new: key <- r_4[u_3, u_4];
+         return()
+       else
+         find [unique] u = ri_1 <= Np suchthat defined(r_3[ri_1]) then
+           r_5 <-R key;
+           k_new: key <- r_5;
+           return()
+         else
+           r_2 <-R key;
+           k_new: key <- r_2;
+           return()
+     ))
+
+
+Applying simplify
+  - Simplification pass
+    - In branch 2 of find at 113, substituting u_4 with i, u with u_1[u_3]
+    - Replaced defined condition r_3[ri_1], arfcn_P[ri_8, ri_9], pci_P[ri_8, ri_9], x_O_7[ri_8, ri_9], r_4[ri_8, ri_9], u_1[ri_8, ri_9] with r_4[ri_8], arfcn_P[ri_8], pci_P[ri_8], u_1[ri_8] in find at 113
+    - Replaced defined condition r_3[ri_1], pci_P[ri_1], arfcn_P[ri_1], r_3[ri_1] with r_3[ri_1], arfcn_P[ri_1], pci_P[ri_1] in find at 113
+    - Replaced ((u_1[ri_18] = u_1) && (i = i) && (pci_P = pci_P[ri_18]) && (arfcn_P = arfcn_P[ri_18])) with ((pci_P = pci_P[ri_18]) && (arfcn_P = arfcn_P[ri_18])) at 62
+    - Replaced defined condition r_4[ri_18], arfcn_P[ri_18], pci_P[ri_18], u_1[ri_18] with r_4[ri_18], arfcn_P[ri_18], pci_P[ri_18] in find at 27
+yields
+
+Game 16 is
+     foreach i <= N do
+     Ostart() :=
+     nh_prev <-R key;
+     k_target <-R key;
+     return(nh_prev, k_target);
+     ((
+       foreach kp <= Np do
+       Oprep(pci_P: pci, arfcn_P: arfcn) :=
+       if defined(k_new) then
+         yield
+       else
+         find [unique] u_1 = ri_4 <= Np suchthat defined(r_3[ri_4], arfcn_P[ri_4], pci_P[ri_4]) then
+           x_O_7: pci <- cst_pci;
+           find [unique]  suchthat (pci_P = pci_P[u_1]) && (arfcn_P = arfcn_P[u_1]) then
+             return(r_3[u_1])
+           orfind u_9 = ri_18 <= Np suchthat defined(r_4[ri_18], arfcn_P[ri_18], pci_P[ri_18]) && (pci_P = pci_P[ri_18]) && (arfcn_P = arfcn_P[ri_18]) then
+             u_10 <= N <- i;
+             return(r_4[u_9])
+           else
+             r_4 <-R key;
+             return(r_4)
+         else
+           r_3 <-R key;
+           return(r_3)
+     ) | (
+       Orefresh(pci_C: pci, arfcn_C: arfcn) :=
+       find [unique] u = ri_1 <= Np suchthat defined(r_3[ri_1], arfcn_P[ri_1], pci_P[ri_1]) && (pci_C = pci_P[ri_1]) && (arfcn_C = arfcn_P[ri_1]) then
+         k_new: key <- r_3[u];
+         return()
+       orfind u_3 = ri_8 <= Np suchthat defined(r_4[ri_8], arfcn_P[ri_8], pci_P[ri_8], u_1[ri_8]) && (u_1[ri_8] = u_1[ri_8]) && (i = i) && (pci_C = pci_P[ri_8]) && (arfcn_C = arfcn_P[ri_8]) then
+         u_4 <= N <- i;
+         u <= Np <- u_1[u_3];
+         k_new: key <- r_4[u_3];
+         return()
+       else
+         find [unique] u = ri_1 <= Np suchthat defined(r_3[ri_1]) then
+           r_5 <-R key;
+           k_new: key <- r_5;
+           return()
+         else
+           r_2 <-R key;
+           k_new: key <- r_2;
+           return()
+     ))
+
+
+Applying SA rename u
+  - Rename variable u into u_13, u_12, u_11
+yields
+
+Game 17 is
+     foreach i <= N do
+     Ostart() :=
+     nh_prev <-R key;
+     k_target <-R key;
+     return(nh_prev, k_target);
+     ((
+       foreach kp <= Np do
+       Oprep(pci_P: pci, arfcn_P: arfcn) :=
+       if defined(k_new) then
+         yield
+       else
+         find [unique] u_1 = ri_4 <= Np suchthat defined(r_3[ri_4], arfcn_P[ri_4], pci_P[ri_4]) then
+           x_O_7: pci <- cst_pci;
+           find [unique]  suchthat (pci_P = pci_P[u_1]) && (arfcn_P = arfcn_P[u_1]) then
+             return(r_3[u_1])
+           orfind u_9 = ri_18 <= Np suchthat defined(r_4[ri_18], arfcn_P[ri_18], pci_P[ri_18]) && (pci_P = pci_P[ri_18]) && (arfcn_P = arfcn_P[ri_18]) then
+             u_10 <= N <- i;
+             return(r_4[u_9])
+           else
+             r_4 <-R key;
+             return(r_4)
+         else
+           r_3 <-R key;
+           return(r_3)
+     ) | (
+       Orefresh(pci_C: pci, arfcn_C: arfcn) :=
+       find [unique] u_11 = ri_1 <= Np suchthat defined(r_3[ri_1], arfcn_P[ri_1], pci_P[ri_1]) && (pci_C = pci_P[ri_1]) && (arfcn_C = arfcn_P[ri_1]) then
+         k_new: key <- r_3[u_11];
+         return()
+       orfind u_3 = ri_8 <= Np suchthat defined(r_4[ri_8], arfcn_P[ri_8], pci_P[ri_8], u_1[ri_8]) && (u_1[ri_8] = u_1[ri_8]) && (i = i) && (pci_C = pci_P[ri_8]) && (arfcn_C = arfcn_P[ri_8]) then
+         u_4 <= N <- i;
+         u_12 <= Np <- u_1[u_3];
+         k_new: key <- r_4[u_3];
+         return()
+       else
+         find [unique] u_13 = ri_1 <= Np suchthat defined(r_3[ri_1]) then
+           r_5 <-R key;
+           k_new: key <- r_5;
+           return()
+         else
+           r_2 <-R key;
+           k_new: key <- r_2;
+           return()
+     ))
+
+
+Applying SA rename new without array accesses and remove assignments of findcond
+  - Remove assignments on u_4 (definition removed, all usages removed)
+  - Remove assignments on u_12 (definition removed, all usages removed)
+  - Remove assignments on x_O_7 (definition removed, all usages removed)
+  - Remove assignments on u_10 (definition removed, all usages removed)
+yields
+
+Game 18 is
+     foreach i <= N do
+     Ostart() :=
+     nh_prev <-R key;
+     k_target <-R key;
+     return(nh_prev, k_target);
+     ((
+       foreach kp <= Np do
+       Oprep(pci_P: pci, arfcn_P: arfcn) :=
+       if defined(k_new) then
+         yield
+       else
+ {17}    find [unique] u_1 = ri_4 <= Np suchthat defined(r_3[ri_4], arfcn_P[ri_4], pci_P[ri_4]) then
+ {25}      find [unique]  suchthat (pci_P = pci_P[u_1]) && (arfcn_P = arfcn_P[u_1]) then
+             return(r_3[u_1])
+           orfind u_9 = ri_18 <= Np suchthat defined(r_4[ri_18], arfcn_P[ri_18], pci_P[ri_18]) && (pci_P = pci_P[ri_18]) && (arfcn_P = arfcn_P[ri_18]) then
+             return(r_4[u_9])
+           else
+             r_4 <-R key;
+             return(r_4)
+         else
+           r_3 <-R key;
+           return(r_3)
+     ) | (
+       Orefresh(pci_C: pci, arfcn_C: arfcn) :=
+ {93}  find [unique] u_11 = ri_1 <= Np suchthat defined(r_3[ri_1], arfcn_P[ri_1], pci_P[ri_1]) && (pci_C = pci_P[ri_1]) && (arfcn_C = arfcn_P[ri_1]) then
+         k_new: key <- r_3[u_11];
+         return()
+       orfind u_3 = ri_8 <= Np suchthat defined(r_4[ri_8], arfcn_P[ri_8], pci_P[ri_8], u_1[ri_8]) && {129}((u_1[ri_8] = u_1[ri_8]) && (i = i) && (pci_C = pci_P[ri_8]) && (arfcn_C = arfcn_P[ri_8])) then
+         k_new: key <- r_4[u_3];
+         return()
+       else
+         find [unique] u_13 = ri_1 <= Np suchthat defined(r_3[ri_1]) then
+           r_5 <-R key;
+           k_new: key <- r_5;
+           return()
+         else
+           r_2 <-R key;
+           k_new: key <- r_2;
+           return()
+     ))
+
+
+Applying simplify
+  - Simplification pass
+    - Replaced ((u_1[ri_8] = u_1[ri_8]) && (i = i) && (pci_C = pci_P[ri_8]) && (arfcn_C = arfcn_P[ri_8])) with ((pci_C = pci_P[ri_8]) && (arfcn_C = arfcn_P[ri_8])) at 129
+    - Replaced defined condition r_4[ri_8], arfcn_P[ri_8], pci_P[ri_8], u_1[ri_8] with r_4[ri_8], arfcn_P[ri_8], pci_P[ri_8] in find at 93
+    - Simplified find at 25 in branch of find at 17
+yields
+
+Game 19 is
+     foreach i <= N do
+     Ostart() :=
+     nh_prev <-R key;
+     k_target <-R key;
+     return(nh_prev, k_target);
+     ((
+       foreach kp <= Np do
+       Oprep(pci_P: pci, arfcn_P: arfcn) :=
+       if defined(k_new) then
+         yield
+       else
+ {17}    find [unique] u_1 = ri_4 <= Np suchthat defined(r_3[ri_4], arfcn_P[ri_4], pci_P[ri_4]) && (pci_P = pci_P[ri_4]) && (arfcn_P = arfcn_P[ri_4]) then
+           return(r_3[u_1])
+         orfind u_1 = ri_4 <= Np, u_9 = ri_18 <= Np suchthat defined(r_3[ri_4], arfcn_P[ri_4], pci_P[ri_4], r_4[ri_18], arfcn_P[ri_18], pci_P[ri_18]) && (pci_P = pci_P[ri_18]) && (arfcn_P = arfcn_P[ri_18]) then
+           return(r_4[u_9])
+         else
+ {80}      find [unique] u_1 = ri_4 <= Np suchthat defined(r_3[ri_4], arfcn_P[ri_4], pci_P[ri_4]) then
+             r_4 <-R key;
+             return(r_4)
+           else
+             r_3 <-R key;
+             return(r_3)
+     ) | (
+       Orefresh(pci_C: pci, arfcn_C: arfcn) :=
+       find [unique] u_11 = ri_1 <= Np suchthat defined(r_3[ri_1], arfcn_P[ri_1], pci_P[ri_1]) && (pci_C = pci_P[ri_1]) && (arfcn_C = arfcn_P[ri_1]) then
+         k_new: key <- r_3[u_11];
+         return()
+       orfind u_3 = ri_8 <= Np suchthat defined(r_4[ri_8], arfcn_P[ri_8], pci_P[ri_8]) && (pci_C = pci_P[ri_8]) && (arfcn_C = arfcn_P[ri_8]) then
+         k_new: key <- r_4[u_3];
+         return()
+       else
+         find [unique] u_13 = ri_1 <= Np suchthat defined(r_3[ri_1]) then
+           r_5 <-R key;
+           k_new: key <- r_5;
+           return()
+         else
+           r_2 <-R key;
+           k_new: key <- r_2;
+           return()
+     ))
+
+
+Applying simplify
+  - Simplification pass
+    - Replaced defined condition r_3[ri_4], arfcn_P[ri_4], pci_P[ri_4] with r_3[ri_4] in find at 80
+    - Replaced defined condition r_3[ri_4], arfcn_P[ri_4], pci_P[ri_4], r_4[ri_18], arfcn_P[ri_18], pci_P[ri_18] with r_3[ri_4], r_4[ri_18], arfcn_P[ri_18], pci_P[ri_18] in find at 17
+yields
+
+Game 20 is
+     foreach i <= N do
+     Ostart() :=
+     nh_prev <-R key;
+     k_target <-R key;
+     return(nh_prev, k_target);
+     ((
+       foreach kp <= Np do
+       Oprep(pci_P: pci, arfcn_P: arfcn) :=
+       if defined(k_new) then
+         yield
+       else
+         find [unique] u_1 = ri_4 <= Np suchthat defined(r_3[ri_4], arfcn_P[ri_4], pci_P[ri_4]) && (pci_P = pci_P[ri_4]) && (arfcn_P = arfcn_P[ri_4]) then
+           return(r_3[u_1])
+         orfind u_1 = ri_4 <= Np, u_9 = ri_18 <= Np suchthat defined(r_3[ri_4], r_4[ri_18], arfcn_P[ri_18], pci_P[ri_18]) && (pci_P = pci_P[ri_18]) && (arfcn_P = arfcn_P[ri_18]) then
+           return(r_4[u_9])
+         else
+           find [unique] u_1 = ri_4 <= Np suchthat defined(r_3[ri_4]) then
+             r_4 <-R key;
+             return(r_4)
+           else
+             r_3 <-R key;
+             return(r_3)
+     ) | (
+       Orefresh(pci_C: pci, arfcn_C: arfcn) :=
+       find [unique] u_11 = ri_1 <= Np suchthat defined(r_3[ri_1], arfcn_P[ri_1], pci_P[ri_1]) && (pci_C = pci_P[ri_1]) && (arfcn_C = arfcn_P[ri_1]) then
+         k_new: key <- r_3[u_11];
+         return()
+       orfind u_3 = ri_8 <= Np suchthat defined(r_4[ri_8], arfcn_P[ri_8], pci_P[ri_8]) && (pci_C = pci_P[ri_8]) && (arfcn_C = arfcn_P[ri_8]) then
+         k_new: key <- r_4[u_3];
+         return()
+       else
+         find [unique] u_13 = ri_1 <= Np suchthat defined(r_3[ri_1]) then
+           r_5 <-R key;
+           k_new: key <- r_5;
+           return()
+         else
+           r_2 <-R key;
+           k_new: key <- r_2;
+           return()
+     ))
+
+
+Applying SA rename u_1
+  - Rename variable u_1 into u_16, u_15, u_14
+yields
+
+Game 21 is
+     foreach i <= N do
+     Ostart() :=
+     nh_prev <-R key;
+     k_target <-R key;
+     return(nh_prev, k_target);
+     ((
+       foreach kp <= Np do
+       Oprep(pci_P: pci, arfcn_P: arfcn) :=
+       if defined(k_new) then
+         yield
+       else
+ {17}    find [unique] u_14 = ri_4 <= Np suchthat defined(r_3[ri_4], arfcn_P[ri_4], pci_P[ri_4]) && (pci_P = pci_P[ri_4]) && (arfcn_P = arfcn_P[ri_4]) then
+           return(r_3[u_14])
+         orfind u_15 = ri_4 <= Np, u_9 = ri_18 <= Np suchthat defined(r_3[ri_4], r_4[ri_18], arfcn_P[ri_18], pci_P[ri_18]) && (pci_P = pci_P[ri_18]) && (arfcn_P = arfcn_P[ri_18]) then
+           return(r_4[u_9])
+         else
+           find [unique] u_16 = ri_4 <= Np suchthat defined(r_3[ri_4]) then
+             r_4 <-R key;
+             return(r_4)
+           else
+             r_3 <-R key;
+             return(r_3)
+     ) | (
+       Orefresh(pci_C: pci, arfcn_C: arfcn) :=
+       find [unique] u_11 = ri_1 <= Np suchthat defined(r_3[ri_1], arfcn_P[ri_1], pci_P[ri_1]) && (pci_C = pci_P[ri_1]) && (arfcn_C = arfcn_P[ri_1]) then
+         k_new: key <- r_3[u_11];
+         return()
+       orfind u_3 = ri_8 <= Np suchthat defined(r_4[ri_8], arfcn_P[ri_8], pci_P[ri_8]) && (pci_C = pci_P[ri_8]) && (arfcn_C = arfcn_P[ri_8]) then
+         k_new: key <- r_4[u_3];
+         return()
+       else
+         find [unique] u_13 = ri_1 <= Np suchthat defined(r_3[ri_1]) then
+           r_5 <-R key;
+           k_new: key <- r_5;
+           return()
+         else
+           r_2 <-R key;
+           k_new: key <- r_2;
+           return()
+     ))
+
+
+Applying simplify
+  - Simplification pass
+    - In branch 2 of find at 17, substituting u_15 with u_16[u_9]
+    - Replaced defined condition r_3[ri_4], r_4[ri_18], arfcn_P[ri_18], pci_P[ri_18] with r_4[ri_18], u_16[ri_18], arfcn_P[ri_18], pci_P[ri_18] in find at 17
+yields
+
+Game 22 is
+     foreach i <= N do
+     Ostart() :=
+     nh_prev <-R key;
+     k_target <-R key;
+     return(nh_prev, k_target);
+     ((
+       foreach kp <= Np do
+       Oprep(pci_P: pci, arfcn_P: arfcn) :=
+       if defined(k_new) then
+         yield
+       else
+         find [unique] u_14 = ri_4 <= Np suchthat defined(r_3[ri_4], arfcn_P[ri_4], pci_P[ri_4]) && (pci_P = pci_P[ri_4]) && (arfcn_P = arfcn_P[ri_4]) then
+           return(r_3[u_14])
+         orfind u_9 = ri_18 <= Np suchthat defined(r_4[ri_18], u_16[ri_18], arfcn_P[ri_18], pci_P[ri_18]) && (pci_P = pci_P[ri_18]) && (arfcn_P = arfcn_P[ri_18]) then
+           u_15 <= Np <- u_16[u_9];
+           return(r_4[u_9])
+         else
+           find [unique] u_16 = ri_4 <= Np suchthat defined(r_3[ri_4]) then
+             r_4 <-R key;
+             return(r_4)
+           else
+             r_3 <-R key;
+             return(r_3)
+     ) | (
+       Orefresh(pci_C: pci, arfcn_C: arfcn) :=
+       find [unique] u_11 = ri_1 <= Np suchthat defined(r_3[ri_1], arfcn_P[ri_1], pci_P[ri_1]) && (pci_C = pci_P[ri_1]) && (arfcn_C = arfcn_P[ri_1]) then
+         k_new: key <- r_3[u_11];
+         return()
+       orfind u_3 = ri_8 <= Np suchthat defined(r_4[ri_8], arfcn_P[ri_8], pci_P[ri_8]) && (pci_C = pci_P[ri_8]) && (arfcn_C = arfcn_P[ri_8]) then
+         k_new: key <- r_4[u_3];
+         return()
+       else
+         find [unique] u_13 = ri_1 <= Np suchthat defined(r_3[ri_1]) then
+           r_5 <-R key;
+           k_new: key <- r_5;
+           return()
+         else
+           r_2 <-R key;
+           k_new: key <- r_2;
+           return()
+     ))
+
+
+Applying SA rename new without array accesses and remove assignments of findcond
+  - Remove assignments on u_15 (definition removed, all usages removed)
+yields
+
+Game 23 is
+     foreach i <= N do
+     Ostart() :=
+     nh_prev <-R key;
+     k_target <-R key;
+     return(nh_prev, k_target);
+     ((
+       foreach kp <= Np do
+       Oprep(pci_P: pci, arfcn_P: arfcn) :=
+       if defined(k_new) then
+         yield
+       else
+         find [unique] u_14 = ri_4 <= Np suchthat defined(r_3[ri_4], arfcn_P[ri_4], pci_P[ri_4]) && (pci_P = pci_P[ri_4]) && (arfcn_P = arfcn_P[ri_4]) then
+           return(r_3[u_14])
+         orfind u_9 = ri_18 <= Np suchthat defined(r_4[ri_18], u_16[ri_18], arfcn_P[ri_18], pci_P[ri_18]) && (pci_P = pci_P[ri_18]) && (arfcn_P = arfcn_P[ri_18]) then
+           return(r_4[u_9])
+         else
+           find [unique] u_16 = ri_4 <= Np suchthat defined(r_3[ri_4]) then
+             r_4 <-R key;
+             return(r_4)
+           else
+             r_3 <-R key;
+             return(r_3)
+     ) | (
+       Orefresh(pci_C: pci, arfcn_C: arfcn) :=
+       find [unique] u_11 = ri_1 <= Np suchthat defined(r_3[ri_1], arfcn_P[ri_1], pci_P[ri_1]) && (pci_C = pci_P[ri_1]) && (arfcn_C = arfcn_P[ri_1]) then
+         k_new: key <- r_3[u_11];
+         return()
+       orfind u_3 = ri_8 <= Np suchthat defined(r_4[ri_8], arfcn_P[ri_8], pci_P[ri_8]) && (pci_C = pci_P[ri_8]) && (arfcn_C = arfcn_P[ri_8]) then
+         k_new: key <- r_4[u_3];
+         return()
+       else
+{148}    find [unique] u_13 = ri_1 <= Np suchthat defined(r_3[ri_1]) then
+           r_5 <-R key;
+           k_new: key <- r_5;
+           return()
+         else
+           r_2 <-R key;
+           k_new: key <- r_2;
+           return()
+     ))
+
+
+Applying merge branches
+  - Merge all branches of find at 148
+yields
+
+Game 24 is
+     foreach i <= N do
+     Ostart() :=
+     nh_prev <-R key;
+     k_target <-R key;
+     return(nh_prev, k_target);
+     ((
+       foreach kp <= Np do
+       Oprep(pci_P: pci, arfcn_P: arfcn) :=
+       if defined(k_new) then
+         yield
+       else
+         find [unique] u_14 = ri_4 <= Np suchthat defined(r_3[ri_4], arfcn_P[ri_4], pci_P[ri_4]) && (pci_P = pci_P[ri_4]) && (arfcn_P = arfcn_P[ri_4]) then
+           return(r_3[u_14])
+         orfind u_9 = ri_18 <= Np suchthat defined(r_4[ri_18], u_16[ri_18], arfcn_P[ri_18], pci_P[ri_18]) && (pci_P = pci_P[ri_18]) && (arfcn_P = arfcn_P[ri_18]) then
+           return(r_4[u_9])
+         else
+           find [unique] u_16 = ri_4 <= Np suchthat defined(r_3[ri_4]) then
+             r_4 <-R key;
+             return(r_4)
+           else
+             r_3 <-R key;
+             return(r_3)
+     ) | (
+       Orefresh(pci_C: pci, arfcn_C: arfcn) :=
+       find [unique] u_11 = ri_1 <= Np suchthat defined(r_3[ri_1], arfcn_P[ri_1], pci_P[ri_1]) && (pci_C = pci_P[ri_1]) && (arfcn_C = arfcn_P[ri_1]) then
+         k_new: key <- r_3[u_11];
+         return()
+       orfind u_3 = ri_8 <= Np suchthat defined(r_4[ri_8], arfcn_P[ri_8], pci_P[ri_8]) && (pci_C = pci_P[ri_8]) && (arfcn_C = arfcn_P[ri_8]) then
+         k_new: key <- r_4[u_3];
+         return()
+       else
+         r_2 <-R key;
+         k_new: key <- r_2;
+         return()
+     ))
+
+RESULT time_1 = (#Oprep + N) * time(kdf_gnb) + time + (N - 1) * time(kdf_nh)
+RESULT time_2 = (#Oprep + 2 * N - 1) * time(kdf_gnb) + time
+RESULT time_3 = time + (#Oprep + N) * time(kdf_gnb)
+RESULT Could not prove secrecy of k_new.

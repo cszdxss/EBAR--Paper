@@ -1,0 +1,21 @@
+# p5.unreach.ltl.nodup.nc2.du1:UNREACH
+# defines: -DCLEAN=1 -DCLEANEP=1 -DDUREUSE=1 -DEPO=1 -DEPOCHREC=1 -DIDF=1 -DLIVE=3 -DMAXAB=2 -DMAXDUP=0 -DNC=2 -DNEG=1 -DNORESETUP=1 -DPEND=1 -DTIMEOUT=0
+# pan: ./pan -m200000 -a -f   (shortest trail found by pan -i for safety rows)
+# 'CU' rows are CU-visible events; DU/NET rows are invisible to the CU; {...} is ghost information
+
+  1. CU    | dispatch claim 0: send SETUP(id=0), epoch 0
+  2. CU    | claim 0 completes normally: send REL_CMD(id=0)
+  3.   DU  | SETUP(id=0): create context {owner claim 0}
+  4.   DU  | REL_CMD(id=0): release context {owner claim 0}, send REL_CMPL
+  5. CU    | dispatch claim 1: send SETUP(id=1), epoch 0
+  6. CU    | claim 1 completes normally: send REL_CMD(id=1)
+  7.   DU  | SETUP(id=1): create context {owner claim 1}
+  8.   DU  | REL_CMD(id=1): release context {owner claim 1}, send REL_CMPL
+  9. CU    | claim 0 fails: HELD -> QUAR
+ 10. CU    | cleanup of QUAR claim 0: send REL_CMD(id=0) (#1)
+ 11.   DU  | REL_CMD(id=0): unknown id, send ERR
+ 12. CU    | claim 1 fails: HELD -> QUAR
+ 13. CU    | cleanup of QUAR claim 1: send REL_CMD(id=1) (#1)
+ 14.   DU  | REL_CMD(id=1): unknown id, send ERR
+ 15. CU    | association abort observed (all in-flight messages lost)
+ 16. --    | <<< start of cycle (repeats forever) >>>

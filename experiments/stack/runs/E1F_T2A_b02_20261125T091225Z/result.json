@@ -1,0 +1,5419 @@
+{
+  "probe_secs": 9,
+  "scenario": "E1F_T2A",
+  "cfg": {
+    "local": 7,
+    "move": null,
+    "e1x": true,
+    "fix": true,
+    "env": {
+      "E1X_MODE": "T2A",
+      "E1X_DELAY_MS": "1500",
+      "E1X_REQUIRE_UP": "1",
+      "E1X_T_E1_MS": "2000"
+    }
+  },
+  "tag": "E1F_T2A_b02_20261125T091225Z",
+  "fixed_env": {
+    "R6_CAP_K": "1",
+    "R6_ISOLATE": "1",
+    "R6_RESUME": "1",
+    "R6_RETIRE": "1",
+    "R6_RETIRE_ORD": "1",
+    "R6_RETIRE_RETURN": "1",
+    "RF_DROP_CONFIRM": "0",
+    "RF_TRET_MS": "2000",
+    "RF_SUPPRESS": "0",
+    "RF_MODE": "L3"
+  },
+  "env_changed_by_this_condition": {
+    "E1X_MODE": "T2A",
+    "E1X_DELAY_MS": "1500",
+    "E1X_REQUIRE_UP": "1",
+    "E1X_T_E1_MS": "2000"
+  },
+  "ue1_ignore_ho": 0,
+  "status": "OK",
+  "e1_gate_campaign": true,
+  "timing_ms": {
+    "due_offset": 1700,
+    "move_offset": 850,
+    "move_retry": 100,
+    "move_last": 4350,
+    "contend_ue1": 780,
+    "observation": 5000
+  },
+  "obligation_local": 7,
+  "started_utc": "2026-11-25T09:12:26.262136+00:00",
+  "steps": [
+    {
+      "name": "bringup_done",
+      "mono_ns": 4191893275934
+    },
+    {
+      "armed": true,
+      "event": "ARMED",
+      "code": "0",
+      "ms": 8.5,
+      "name": "reservation",
+      "mono_ns": 4204534838869
+    },
+    {
+      "where": "arrival",
+      "name": "set_up",
+      "mono_ns": 4204534945370
+    },
+    {
+      "all_running": true,
+      "not_running": {},
+      "exempt": [],
+      "name": "ran_processes_end",
+      "mono_ns": 4210026946240
+    },
+    {
+      "confirmed": false,
+      "ue2_removed": true,
+      "name": "observed",
+      "mono_ns": 4210027242344
+    },
+    {
+      "label": "ue1_ordinary_handover",
+      "ue": 1,
+      "cell": 11111111,
+      "first": "4210.830809 [NR_RRC] A EBAR_DL event=ORDINARY_BOOKED t_ns=4210830808209 session=5145966997937682088 ue=1 context=9223372036854775809 handle=2 operation=1 version=3 code=0 reason=admitted ord_start_ns=4210830799209 ord_en",
+      "name": "admission",
+      "mono_ns": 4211076953406
+    }
+  ],
+  "bringup": {
+    "segments": [
+      {
+        "index": 1,
+        "desc": "mongo",
+        "seconds": 0.96
+      },
+      {
+        "index": 2,
+        "desc": "provision",
+        "seconds": 1.46
+      },
+      {
+        "index": 3,
+        "desc": "core",
+        "seconds": 11.86
+      },
+      {
+        "index": 4,
+        "desc": "target CU-CP",
+        "seconds": 0.38
+      },
+      {
+        "index": 5,
+        "desc": "source CU-CP",
+        "seconds": 0.4
+      },
+      {
+        "index": 6,
+        "desc": "CU-UPs, NG + Xn",
+        "seconds": 2.35
+      },
+      {
+        "index": 7,
+        "desc": "UEs",
+        "seconds": 0.62
+      },
+      {
+        "index": 8,
+        "desc": "source-du + UE2 attach",
+        "seconds": 10.46
+      },
+      {
+        "index": 9,
+        "desc": "target-du + UE1 attach",
+        "seconds": 8.06
+      },
+      {
+        "index": 10,
+        "desc": "target-du2",
+        "seconds": 2.62
+      },
+      {
+        "index": 11,
+        "desc": "target-du3",
+        "seconds": 2.68
+      }
+    ],
+    "started_utc": 1795597946.4273365,
+    "radio_advancing_after_bringup": true,
+    "finished_utc": 1795597990.7171948
+  },
+  "target_cucp_env": {
+    "OAI_EBAR_ARMED_FAILURE_FREE": "1",
+    "OAI_EBAR_DEADLINE_BG": "0",
+    "OAI_EBAR_DEADLINE_CAP_C": "2",
+    "OAI_EBAR_DEADLINE_CAP_K": "1",
+    "OAI_EBAR_DEADLINE_CARRIER": "samecell-fallback",
+    "OAI_EBAR_DEADLINE_ENABLE": "1",
+    "OAI_EBAR_DL_ISOLATE_ORDINARY_OVERRUN": "1",
+    "OAI_EBAR_DL_ISOLATE_TASK_FAILURE": "1",
+    "OAI_EBAR_DL_RESUME_AFTER_RELEASE": "1",
+    "OAI_EBAR_E1X_DELAY_MS": "1500",
+    "OAI_EBAR_E1X_MODE": "T2A",
+    "OAI_EBAR_E1X_NTH": "1",
+    "OAI_EBAR_E1X_REQUIRE_UP": "1",
+    "OAI_EBAR_E1X_T_E1_MS": "2000",
+    "OAI_EBAR_E1X_UE": "2",
+    "OAI_EBAR_E1_SINGLE": "1",
+    "OAI_EBAR_F1_COST_TRACE": "1",
+    "OAI_EBAR_PHASE_A0_CAMPAIGN": "0",
+    "OAI_EBAR_PHASE_A0_ENABLE": "1",
+    "OAI_EBAR_PHASE_A0_MULTIUE": "1",
+    "OAI_EBAR_PHASE_A0_RUN_ID": "2a1def63cb8d4aeca6e20be3f64db8d5",
+    "OAI_EBAR_QUERY_BIND_AT_DISPATCH": "1",
+    "OAI_EBAR_QUERY_PENDING": "16",
+    "OAI_EBAR_R_MODE": "L3",
+    "OAI_EBAR_R_RELEASE_STATE": "1",
+    "OAI_EBAR_R_RETIRE": "1",
+    "OAI_EBAR_R_RETIRE_ORDINARY": "1",
+    "OAI_EBAR_R_RETIRE_ORDINARY_RETURN": "1",
+    "OAI_EBAR_R_RS_AGE_FLOOR": "1",
+    "OAI_EBAR_R_SC_INSTANCE": "1",
+    "OAI_EBAR_R_SUPPRESS_RELEASE": "0",
+    "OAI_EBAR_R_T7_FIX": "1",
+    "OAI_EBAR_R_TRET_MS": "2000",
+    "OAI_EBAR_SAMECELL_SYNC": "1",
+    "OAI_EBAR_SC_RESPONSE_GATE": "off",
+    "OAI_EBAR_V728_MEASURE": "1",
+    "OAI_EBAR_V76C_DROP_UL_SN7": "0",
+    "OAI_EBAR_V76F_SKIP_FIRST_CFRA_RAR": "0",
+    "OAI_EBAR_V76_RELEASE_AT_FILE": "/opt/ebar-v720/target_ns",
+    "OAI_EBAR_V76_RELEASE_GATE": "off",
+    "OAI_EBAR_V76_TRACE": "1",
+    "OAI_EBAR_V8_DISPOSAL": "1",
+    "OAI_EBAR_V8_DROP_CONFIRM": "0",
+    "OAI_EBAR_XN_TAKEOVER": "1",
+    "OAI_EBAR_XN_VERTICAL_NH": "1"
+  },
+  "containers": {
+    "ebarp-h-target-du3-1": {
+      "oai_ebar_env": {}
+    },
+    "ebarxn-target-du3": {
+      "oai_ebar_env": {
+        "OAI_EBAR_E1_SINGLE": "1",
+        "OAI_EBAR_F1_COST_TRACE": "1",
+        "OAI_EBAR_QUERY_BIND_AT_DISPATCH": "1",
+        "OAI_EBAR_QUERY_PENDING": "16",
+        "OAI_EBAR_R_RELEASE_STATE": "1",
+        "OAI_EBAR_R_RS_AGE_FLOOR": "1",
+        "OAI_EBAR_R_SC_INSTANCE": "1",
+        "OAI_EBAR_R_T7_FIX": "1",
+        "OAI_EBAR_SAMECELL_SYNC": "1",
+        "OAI_EBAR_SC_RESPONSE_GATE": "off",
+        "OAI_EBAR_V728_MEASURE": "1",
+        "OAI_EBAR_V76_TRACE": "1"
+      }
+    },
+    "ebarp-h-target-du2-1": {
+      "oai_ebar_env": {}
+    },
+    "ebarxn-target-du2": {
+      "oai_ebar_env": {
+        "OAI_EBAR_E1_SINGLE": "1",
+        "OAI_EBAR_F1_COST_TRACE": "1",
+        "OAI_EBAR_QUERY_BIND_AT_DISPATCH": "1",
+        "OAI_EBAR_QUERY_PENDING": "16",
+        "OAI_EBAR_R_RELEASE_STATE": "1",
+        "OAI_EBAR_R_RS_AGE_FLOOR": "1",
+        "OAI_EBAR_R_SC_INSTANCE": "1",
+        "OAI_EBAR_R_T7_FIX": "1",
+        "OAI_EBAR_SAMECELL_SYNC": "1",
+        "OAI_EBAR_SC_RESPONSE_GATE": "off",
+        "OAI_EBAR_V728_MEASURE": "1",
+        "OAI_EBAR_V76_TRACE": "1"
+      }
+    },
+    "ebarp-h-target-du-1": {
+      "oai_ebar_env": {}
+    },
+    "ebarxn-target-du": {
+      "oai_ebar_env": {
+        "OAI_EBAR_E1_SINGLE": "1",
+        "OAI_EBAR_F1_COST_TRACE": "1",
+        "OAI_EBAR_QUERY_BIND_AT_DISPATCH": "1",
+        "OAI_EBAR_QUERY_PENDING": "16",
+        "OAI_EBAR_R_RELEASE_STATE": "1",
+        "OAI_EBAR_R_RS_AGE_FLOOR": "1",
+        "OAI_EBAR_R_SC_INSTANCE": "1",
+        "OAI_EBAR_R_T7_FIX": "1",
+        "OAI_EBAR_SAMECELL_SYNC": "1",
+        "OAI_EBAR_SC_RESPONSE_GATE": "off",
+        "OAI_EBAR_TEST_MOD_FAIL_STEP": "off",
+        "OAI_EBAR_V728_MEASURE": "1",
+        "OAI_EBAR_V76_TRACE": "1"
+      }
+    },
+    "ebarp-h-source-du-1": {
+      "oai_ebar_env": {}
+    },
+    "ebarxn-source-du": {
+      "oai_ebar_env": {
+        "OAI_EBAR_E1_SINGLE": "1",
+        "OAI_EBAR_F1_COST_TRACE": "1",
+        "OAI_EBAR_QUERY_BIND_AT_DISPATCH": "1",
+        "OAI_EBAR_QUERY_PENDING": "16",
+        "OAI_EBAR_R_RELEASE_STATE": "1",
+        "OAI_EBAR_R_RS_AGE_FLOOR": "1",
+        "OAI_EBAR_R_SC_INSTANCE": "1",
+        "OAI_EBAR_R_T7_FIX": "1",
+        "OAI_EBAR_SAMECELL_SYNC": "1",
+        "OAI_EBAR_SC_RESPONSE_GATE": "off",
+        "OAI_EBAR_V728_MEASURE": "1",
+        "OAI_EBAR_V76_TRACE": "1"
+      }
+    },
+    "ebarxn-ue": {
+      "oai_ebar_env": {
+        "OAI_EBAR_E1_SINGLE": "1",
+        "OAI_EBAR_F1_COST_TRACE": "1",
+        "OAI_EBAR_QUERY_BIND_AT_DISPATCH": "1",
+        "OAI_EBAR_QUERY_PENDING": "16",
+        "OAI_EBAR_R_RELEASE_STATE": "1",
+        "OAI_EBAR_R_RS_AGE_FLOOR": "1",
+        "OAI_EBAR_R_SC_INSTANCE": "1",
+        "OAI_EBAR_R_T7_FIX": "1",
+        "OAI_EBAR_SAMECELL_SYNC": "1",
+        "OAI_EBAR_SC_RESPONSE_GATE": "off",
+        "OAI_EBAR_UE_IGNORE_HO": "0",
+        "OAI_EBAR_V728_MEASURE": "1",
+        "OAI_EBAR_V76_TRACE": "1"
+      }
+    },
+    "ebarxn-ue2": {
+      "oai_ebar_env": {
+        "OAI_EBAR_E1X_UE_PDU_LOG": "1",
+        "OAI_EBAR_E1_SINGLE": "1",
+        "OAI_EBAR_F1_COST_TRACE": "1",
+        "OAI_EBAR_QUERY_BIND_AT_DISPATCH": "1",
+        "OAI_EBAR_QUERY_PENDING": "16",
+        "OAI_EBAR_R_RELEASE_STATE": "1",
+        "OAI_EBAR_R_RS_AGE_FLOOR": "1",
+        "OAI_EBAR_R_SC_INSTANCE": "1",
+        "OAI_EBAR_R_T7_FIX": "1",
+        "OAI_EBAR_SAMECELL_SYNC": "1",
+        "OAI_EBAR_SC_RESPONSE_GATE": "off",
+        "OAI_EBAR_V728_MEASURE": "1",
+        "OAI_EBAR_V76_TRACE": "1"
+      }
+    },
+    "ebarp-h-source-cuup-1": {
+      "oai_ebar_env": {}
+    },
+    "ebarp-h-target-cuup-1": {
+      "oai_ebar_env": {}
+    },
+    "ebarp-h-source-cucp-1": {
+      "oai_ebar_env": {}
+    },
+    "ebarxn-source-cuup": {
+      "oai_ebar_env": {
+        "OAI_EBAR_E1_SINGLE": "1",
+        "OAI_EBAR_F1_COST_TRACE": "1",
+        "OAI_EBAR_QUERY_BIND_AT_DISPATCH": "1",
+        "OAI_EBAR_QUERY_PENDING": "16",
+        "OAI_EBAR_R_RELEASE_STATE": "1",
+        "OAI_EBAR_R_RS_AGE_FLOOR": "1",
+        "OAI_EBAR_R_SC_INSTANCE": "1",
+        "OAI_EBAR_R_T7_FIX": "1",
+        "OAI_EBAR_SAMECELL_SYNC": "1",
+        "OAI_EBAR_SC_RESPONSE_GATE": "off",
+        "OAI_EBAR_V728_MEASURE": "1",
+        "OAI_EBAR_V76_TRACE": "1"
+      }
+    },
+    "ebarxn-target-cuup": {
+      "oai_ebar_env": {
+        "OAI_EBAR_E1X_DELAY_MS": "1500",
+        "OAI_EBAR_E1X_MODE": "T2A",
+        "OAI_EBAR_E1X_NTH": "1",
+        "OAI_EBAR_E1X_UE": "2",
+        "OAI_EBAR_E1_SINGLE": "1",
+        "OAI_EBAR_F1_COST_TRACE": "1",
+        "OAI_EBAR_QUERY_BIND_AT_DISPATCH": "1",
+        "OAI_EBAR_QUERY_PENDING": "16",
+        "OAI_EBAR_R_RELEASE_STATE": "1",
+        "OAI_EBAR_R_RS_AGE_FLOOR": "1",
+        "OAI_EBAR_R_SC_INSTANCE": "1",
+        "OAI_EBAR_R_T7_FIX": "1",
+        "OAI_EBAR_SAMECELL_SYNC": "1",
+        "OAI_EBAR_SC_RESPONSE_GATE": "off",
+        "OAI_EBAR_V728_MEASURE": "1",
+        "OAI_EBAR_V76_TRACE": "1"
+      }
+    },
+    "ebarxn-source-cucp": {
+      "oai_ebar_env": {
+        "OAI_EBAR_ARMED_FAILURE_FREE": "1",
+        "OAI_EBAR_E1_SINGLE": "1",
+        "OAI_EBAR_F1_COST_TRACE": "1",
+        "OAI_EBAR_QUERY_BIND_AT_DISPATCH": "1",
+        "OAI_EBAR_QUERY_PENDING": "16",
+        "OAI_EBAR_R_RELEASE_STATE": "1",
+        "OAI_EBAR_R_RS_AGE_FLOOR": "1",
+        "OAI_EBAR_R_SC_INSTANCE": "1",
+        "OAI_EBAR_R_T7_FIX": "1",
+        "OAI_EBAR_SAMECELL_SYNC": "1",
+        "OAI_EBAR_SC_RESPONSE_GATE": "off",
+        "OAI_EBAR_V728_MEASURE": "1",
+        "OAI_EBAR_V76_TRACE": "1",
+        "OAI_EBAR_XN_TAKEOVER": "1"
+      }
+    },
+    "ebarp-h-target-cucp-1": {
+      "oai_ebar_env": {}
+    },
+    "ebarxn-target-cucp": {
+      "oai_ebar_env": {
+        "OAI_EBAR_ARMED_FAILURE_FREE": "1",
+        "OAI_EBAR_DEADLINE_BG": "0",
+        "OAI_EBAR_DEADLINE_CAP_C": "2",
+        "OAI_EBAR_DEADLINE_CAP_K": "1",
+        "OAI_EBAR_DEADLINE_CARRIER": "samecell-fallback",
+        "OAI_EBAR_DEADLINE_ENABLE": "1",
+        "OAI_EBAR_DL_ISOLATE_ORDINARY_OVERRUN": "1",
+        "OAI_EBAR_DL_ISOLATE_TASK_FAILURE": "1",
+        "OAI_EBAR_DL_RESUME_AFTER_RELEASE": "1",
+        "OAI_EBAR_E1X_DELAY_MS": "1500",
+        "OAI_EBAR_E1X_MODE": "T2A",
+        "OAI_EBAR_E1X_NTH": "1",
+        "OAI_EBAR_E1X_REQUIRE_UP": "1",
+        "OAI_EBAR_E1X_T_E1_MS": "2000",
+        "OAI_EBAR_E1X_UE": "2",
+        "OAI_EBAR_E1_SINGLE": "1",
+        "OAI_EBAR_F1_COST_TRACE": "1",
+        "OAI_EBAR_PHASE_A0_CAMPAIGN": "0",
+        "OAI_EBAR_PHASE_A0_ENABLE": "1",
+        "OAI_EBAR_PHASE_A0_MULTIUE": "1",
+        "OAI_EBAR_PHASE_A0_RUN_ID": "2a1def63cb8d4aeca6e20be3f64db8d5",
+        "OAI_EBAR_QUERY_BIND_AT_DISPATCH": "1",
+        "OAI_EBAR_QUERY_PENDING": "16",
+        "OAI_EBAR_R_MODE": "L3",
+        "OAI_EBAR_R_RELEASE_STATE": "1",
+        "OAI_EBAR_R_RETIRE": "1",
+        "OAI_EBAR_R_RETIRE_ORDINARY": "1",
+        "OAI_EBAR_R_RETIRE_ORDINARY_RETURN": "1",
+        "OAI_EBAR_R_RS_AGE_FLOOR": "1",
+        "OAI_EBAR_R_SC_INSTANCE": "1",
+        "OAI_EBAR_R_SUPPRESS_RELEASE": "0",
+        "OAI_EBAR_R_T7_FIX": "1",
+        "OAI_EBAR_R_TRET_MS": "2000",
+        "OAI_EBAR_SAMECELL_SYNC": "1",
+        "OAI_EBAR_SC_RESPONSE_GATE": "off",
+        "OAI_EBAR_V728_MEASURE": "1",
+        "OAI_EBAR_V76C_DROP_UL_SN7": "0",
+        "OAI_EBAR_V76F_SKIP_FIRST_CFRA_RAR": "0",
+        "OAI_EBAR_V76_RELEASE_AT_FILE": "/opt/ebar-v720/target_ns",
+        "OAI_EBAR_V76_RELEASE_GATE": "off",
+        "OAI_EBAR_V76_TRACE": "1",
+        "OAI_EBAR_V8_DISPOSAL": "1",
+        "OAI_EBAR_V8_DROP_CONFIRM": "0",
+        "OAI_EBAR_XN_TAKEOVER": "1",
+        "OAI_EBAR_XN_VERTICAL_NH": "1"
+      }
+    },
+    "ebarp-h-amf-1": {
+      "oai_ebar_env": {}
+    },
+    "ebarxn-amf": {
+      "oai_ebar_env": {}
+    },
+    "ebarxn-nssf": {
+      "oai_ebar_env": {}
+    },
+    "ebarxn-udr": {
+      "oai_ebar_env": {}
+    },
+    "ebarxn-pcf": {
+      "oai_ebar_env": {}
+    },
+    "ebarxn-smf": {
+      "oai_ebar_env": {}
+    },
+    "ebarxn-ausf": {
+      "oai_ebar_env": {}
+    },
+    "ebarxn-udm": {
+      "oai_ebar_env": {}
+    },
+    "ebarxn-scp": {
+      "oai_ebar_env": {}
+    },
+    "ebarxn-extdn": {
+      "oai_ebar_env": {}
+    },
+    "ebarxn-nrf": {
+      "oai_ebar_env": {}
+    },
+    "ebarxn-upf": {
+      "oai_ebar_env": {}
+    },
+    "ebarxn-mongo": {
+      "oai_ebar_env": {}
+    }
+  },
+  "source_cucp_env": {
+    "OAI_EBAR_ARMED_FAILURE_FREE": "1",
+    "OAI_EBAR_E1_SINGLE": "1",
+    "OAI_EBAR_F1_COST_TRACE": "1",
+    "OAI_EBAR_QUERY_BIND_AT_DISPATCH": "1",
+    "OAI_EBAR_QUERY_PENDING": "16",
+    "OAI_EBAR_R_RELEASE_STATE": "1",
+    "OAI_EBAR_R_RS_AGE_FLOOR": "1",
+    "OAI_EBAR_R_SC_INSTANCE": "1",
+    "OAI_EBAR_R_T7_FIX": "1",
+    "OAI_EBAR_SAMECELL_SYNC": "1",
+    "OAI_EBAR_SC_RESPONSE_GATE": "off",
+    "OAI_EBAR_V728_MEASURE": "1",
+    "OAI_EBAR_V76_TRACE": "1",
+    "OAI_EBAR_XN_TAKEOVER": "1"
+  },
+  "part_b_switches": {
+    "target": {
+      "OAI_EBAR_XN_TAKEOVER": "1",
+      "OAI_EBAR_ARMED_FAILURE_FREE": "1",
+      "OAI_EBAR_T_HOLD_DISPATCH_UE": null,
+      "OAI_EBAR_XN_VERTICAL_NH": "1"
+    },
+    "source": {
+      "OAI_EBAR_XN_TAKEOVER": "1",
+      "OAI_EBAR_ARMED_FAILURE_FREE": "1",
+      "OAI_EBAR_T_XN_REFUSE_HO_N": null,
+      "OAI_EBAR_T_XN_REFUSE_HO_DELAY_MS": null
+    }
+  },
+  "part_b_policy_lines": [
+    "4164.108773 [NR_RRC] I EBAR_DL event=XN_TAKEOVER_POLICY t_ns=4164108772963 enabled=1 vertical_switch=1 preparation_hold_ms=775 rollback=runtime settlement=source_du_release_complete pairs=kept_with_material",
+    "4164.108775 [NR_RRC] I EBAR_DL event=ARMED_FAILURE_POLICY t_ns=4164108775163 enabled=1 collect=unauthorized_failed nh_outside_account=refused_from_first_offer source_release=at_arrival"
+  ],
+  "ue1_env_ignore_ho": "0",
+  "fixture": "RFX",
+  "ue_image_identity_checked": true,
+  "target_cuup_env": {
+    "OAI_EBAR_E1X_DELAY_MS": "1500",
+    "OAI_EBAR_E1X_MODE": "T2A",
+    "OAI_EBAR_E1X_NTH": "1",
+    "OAI_EBAR_E1X_UE": "2",
+    "OAI_EBAR_E1_SINGLE": "1",
+    "OAI_EBAR_F1_COST_TRACE": "1",
+    "OAI_EBAR_QUERY_BIND_AT_DISPATCH": "1",
+    "OAI_EBAR_QUERY_PENDING": "16",
+    "OAI_EBAR_R_RELEASE_STATE": "1",
+    "OAI_EBAR_R_RS_AGE_FLOOR": "1",
+    "OAI_EBAR_R_SC_INSTANCE": "1",
+    "OAI_EBAR_R_T7_FIX": "1",
+    "OAI_EBAR_SAMECELL_SYNC": "1",
+    "OAI_EBAR_SC_RESPONSE_GATE": "off",
+    "OAI_EBAR_V728_MEASURE": "1",
+    "OAI_EBAR_V76_TRACE": "1"
+  },
+  "e1_readback": {
+    "source": "docker inspect Config.Env of the running containers, after bring-up",
+    "target_cucp": {
+      "OAI_EBAR_E1X_REQUIRE_UP": "1",
+      "OAI_EBAR_E1X_T_E1_MS": "2000",
+      "OAI_EBAR_R_RETIRE": "1",
+      "OAI_EBAR_DEADLINE_ENABLE": "1",
+      "OAI_EBAR_DL_ISOLATE_TASK_FAILURE": "1"
+    },
+    "target_cuup": {
+      "OAI_EBAR_E1X_MODE": "T2A",
+      "OAI_EBAR_E1X_UE": "2",
+      "OAI_EBAR_E1X_NTH": "1",
+      "OAI_EBAR_E1X_DELAY_MS": "1500"
+    },
+    "requested": {
+      "E1X_REQUIRE_UP": "1",
+      "E1X_T_E1_MS": "2000",
+      "E1X_MODE": "T2A",
+      "E1X_DELAY_MS": "1500"
+    }
+  },
+  "e1x_env": {
+    "E1X_MODE": "T2A",
+    "E1X_UE": "2",
+    "E1X_NTH": "1",
+    "E1X_DELAY_MS": "1500",
+    "E1X_UE_PDU_LOG": "1",
+    "E1X_REQUIRE_UP": "1",
+    "E1X_T_E1_MS": "2000"
+  },
+  "e1_gate_option": false,
+  "e1_t_ms_option": 2000,
+  "ue_ids": {
+    "UE1_target": 1,
+    "UE2_source": 1,
+    "UE2_target": 2
+  },
+  "ping_before": {
+    "UE1": {
+      "returncode": 0
+    },
+    "UE2": {
+      "returncode": 0
+    }
+  },
+  "policy": {
+    "RETIRE_POLICY": "4164.108778 [NR_RRC] I EBAR_R event=RETIRE_POLICY t_ns=4164108778163 enabled=1 requires_task_isolation=1 t_ret_ms=2000 settlement=certificate",
+    "RETIRE_MODE": "4164.108781 [NR_RRC] I EBAR_R event=RETIRE_MODE t_ns=4164108781863 mode=L3 cross_association_settlement=reset_ack",
+    "RETIRE_ORDINARY_POLICY": "4164.108783 [NR_RRC] I EBAR_R event=RETIRE_ORDINARY_POLICY t_ns=4164108783463 enabled=1 requires_retire=1 trigger=ordinary_timeout action=core_release_plus_du_release",
+    "RETIRE_ORDINARY_RETURN_POLICY": "4164.108785 [NR_RRC] I EBAR_R event=RETIRE_ORDINARY_RETURN_POLICY t_ns=4164108785663 enabled=1 requires_retire_ordinary=1 action=route_booking_release_on_live_cookie evidence=du_release_complete",
+    "T7_FIX_POLICY": "4164.108786 [NR_RRC] I EBAR_R event=T7_FIX_POLICY t_ns=4164108786863 enabled=1 never_dispatched=execution_failed_no_claim qualification_instance=off",
+    "SC_INSTANCE_POLICY": "4164.108788 [NR_RRC] I EBAR_R event=SC_INSTANCE_POLICY t_ns=4164108788163 enabled=1 instance=samecell_exchange_context gnb_du_id=recorded_at_query requires=release_table",
+    "RS_AGE_FLOOR_POLICY": "4164.108789 [NR_RRC] I EBAR_R event=RS_AGE_FLOOR_POLICY t_ns=4164108789463 enabled=1 floor_ms=2000",
+    "RELEASE_STATE_POLICY": "4164.108795 [NR_RRC] I EBAR_R event=RELEASE_STATE_POLICY t_ns=4164108795563 enabled=1 key=ue_object+association_epoch+du_ue_id evidence=release_complete_of_recorded_command",
+    "TASK_ISOLATION_POLICY": "4164.108752 [NR_RRC] I EBAR_DL event=TASK_ISOLATION_POLICY t_ns=4164108752062 enabled=1 unknown_release=infinite_claim validation=all_commitments failed_context=fenced recovery=none",
+    "RELEASE_RESUME_POLICY": "4164.108796 [NR_RRC] I EBAR_DL event=RELEASE_RESUME_POLICY t_ns=4164108796863 enabled=1 trigger=attributed_release check=all_claims hard_stop=sticky failed_record=retained",
+    "ORDINARY_ISOLATION_POLICY": "4164.108797 [NR_RRC] I EBAR_DL event=ORDINARY_ISOLATION_POLICY t_ns=4164108797763 enabled=1 unknown_release=infinite_claim validation=all_commitments",
+    "ENABLED": "4164.108803 [NR_RRC] A EBAR_DL event=ENABLED t_ns=4164108803163 session=5145966997937682088 ue=0 context=0 handle=0 operation=0 version=0 code=0 phase=-1 due_ns=0 exposure_ns=0 endpoint_deadline_ns=0 local=0 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=0 ncc=-1"
+  },
+  "e1x4_policy": {
+    "POLICY": "4164.108814 [NR_RRC] A EBAR_E1X4 event=POLICY t_ns=4164108814463 enabled=1 t_e1_ms=2000 release_hold_max_ms=10000",
+    "REQUIRE_UP_POLICY": "4164.108807 [NR_RRC] A EBAR_E1X event=REQUIRE_UP_POLICY t_ns=4164108806863 enabled=1"
+  },
+  "log_cursor_before_procedure": {
+    "ebarxn-target-cucp": 16272,
+    "ebarxn-target-du": 508,
+    "ebarxn-target-du2": 413,
+    "ebarxn-target-du3": 414,
+    "ebarxn-target-cuup": 106,
+    "ebarxn-ue": 693,
+    "ebarxn-ue2": 316
+  },
+  "probe": {
+    "target_ip_is_ue2": true,
+    "interval_s": 0.002,
+    "secs": 9,
+    "start_monotonic_ns": 4204071591764,
+    "mono_minus_wall_ns_start": -1795593798823931600,
+    "mono_minus_wall_ns_end": -1795593798823931000,
+    "raw_file": "probe_raw.txt",
+    "conversion": "reply_ms = (wall_stamp_ns + (offset_start + offset_end)//2 - t_h_ns)/1e6; send_ms = reply_ms - rtt_ms; offsets are monotonic minus wall clock"
+  },
+  "xn_trigger": {
+    "reply_tail": "Xn handover queued for RRC UE ID 1 and neighbour PCI 1; the CU gate decides on the RRC thread, inspect EBAR_DL and XNAP_STAGE logs\n",
+    "accepted": true,
+    "mono_ns": 4205206602767
+  },
+  "e1x_test_ue_matches": true,
+  "install_command_ms": 7.1,
+  "material": {
+    "target_ue2": 2,
+    "generation": "1",
+    "ncc": "2",
+    "nonce_match": "true",
+    "t_ns": 2167429
+  },
+  "obligation": {
+    "session": "5145966997937682088",
+    "operation": "6",
+    "version_at_prepared": "0",
+    "carrier": "3",
+    "key_generation": "1",
+    "ncc": "2",
+    "exposure_ns_t_h": 4204525393442,
+    "prepared_t_ns": 4204528355782,
+    "due_ns": 4206225393442,
+    "requested_due_ns": 4206225393442,
+    "endpoint_deadline_ns": 4207625393442,
+    "trigger_to_ack_ms": 2.167
+  },
+  "prepared_line": "4204.528356 [NR_RRC] A EBAR_DL event=PREPARED t_ns=4204528355782 session=5145966997937682088 ue=2 context=4 handle=3 operation=6 version=0 code=0 phase=0 due_ns=0 exposure_ns=4204525393442 endpoint_deadline_ns=4207625393442 local=0 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=1 ncc=2",
+  "reservation": {
+    "line": "4204.533918 [NR_RRC] A EBAR_DL event=ARMED t_ns=4204533917557 session=5145966997937682088 ue=2 context=4 handle=3 operation=6 version=1 code=0 phase=1 due_ns=4206225393442 exposure_ns=4204525393442 endpoint_deadline_ns=4207625393442 local=1 ride=1 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=1 ncc=2",
+    "event": "ARMED",
+    "code": "0",
+    "armed": true,
+    "armed_due_ns": "4206225393442",
+    "local_echo": "1",
+    "ride_echo": "1",
+    "move_first_echo": "1",
+    "mode_echo_matches": true,
+    "due_not_reset_by_install": true,
+    "ms_from_t_h": 8.5,
+    "late_install": false
+  },
+  "set_up": true,
+  "set_up_at": {
+    "where": "arrival",
+    "mono_ns": 4204534940470,
+    "radio_required": [
+      "ebarxn-target-du",
+      "ebarxn-target-du2",
+      "ebarxn-target-du3"
+    ],
+    "radio_last_frame_slot_ms_before": {
+      "ebarxn-target-du": 529.5,
+      "ebarxn-target-du2": 530.8,
+      "ebarxn-target-du3": 530.4
+    }
+  },
+  "outcome_checks": {
+    "mode_echo_matches": true,
+    "armed": true
+  },
+  "schedule": [],
+  "ran_processes_at_end": {
+    "checked_at_ms": 5501.5,
+    "all_running": true,
+    "containers": {
+      "ebarxn-source-cucp": {
+        "status": "running",
+        "running": true,
+        "exit_code": 0,
+        "finished_at": "0001-01-01T00:00:00Z",
+        "started_at": "2026-11-25T09:12:41.3905345Z",
+        "oom_killed": false
+      },
+      "ebarxn-source-cuup": {
+        "status": "running",
+        "running": true,
+        "exit_code": 0,
+        "finished_at": "0001-01-01T00:00:00Z",
+        "started_at": "2026-11-25T09:12:42.062042097Z",
+        "oom_killed": false
+      },
+      "ebarxn-target-cucp": {
+        "status": "running",
+        "running": true,
+        "exit_code": 0,
+        "finished_at": "0001-01-01T00:00:00Z",
+        "started_at": "2026-11-25T09:12:40.988183509Z",
+        "oom_killed": false
+      },
+      "ebarxn-target-cuup": {
+        "status": "running",
+        "running": true,
+        "exit_code": 0,
+        "finished_at": "0001-01-01T00:00:00Z",
+        "started_at": "2026-11-25T09:12:41.869581318Z",
+        "oom_killed": false
+      },
+      "ebarxn-source-du": {
+        "status": "running",
+        "running": true,
+        "exit_code": 0,
+        "finished_at": "0001-01-01T00:00:00Z",
+        "started_at": "2026-11-25T09:12:44.749404304Z",
+        "oom_killed": false
+      },
+      "ebarxn-target-du": {
+        "status": "running",
+        "running": true,
+        "exit_code": 0,
+        "finished_at": "0001-01-01T00:00:00Z",
+        "started_at": "2026-11-25T09:12:55.211900212Z",
+        "oom_killed": false
+      },
+      "ebarxn-target-du2": {
+        "status": "running",
+        "running": true,
+        "exit_code": 0,
+        "finished_at": "0001-01-01T00:00:00Z",
+        "started_at": "2026-11-25T09:13:03.286987709Z",
+        "oom_killed": false
+      },
+      "ebarxn-target-du3": {
+        "status": "running",
+        "running": true,
+        "exit_code": 0,
+        "finished_at": "0001-01-01T00:00:00Z",
+        "started_at": "2026-11-25T09:13:05.924192177Z",
+        "oom_killed": false
+      },
+      "ebarxn-ue": {
+        "status": "running",
+        "running": true,
+        "exit_code": 0,
+        "finished_at": "0001-01-01T00:00:00Z",
+        "started_at": "2026-11-25T09:12:44.352510986Z",
+        "oom_killed": false
+      },
+      "ebarxn-ue2": {
+        "status": "running",
+        "running": true,
+        "exit_code": 0,
+        "finished_at": "0001-01-01T00:00:00Z",
+        "started_at": "2026-11-25T09:12:44.185387847Z",
+        "oom_killed": false
+      }
+    },
+    "not_running": {},
+    "exempt_by_scenario": []
+  },
+  "key_confirmed": null,
+  "ue2_removed": true,
+  "snapshots": {
+    "after_refresh": [
+      "4210.528628 [NR_RRC] I EBAR_V76_SNAPSHOT t_ns=4210528625361 broken=0 records=1 ordinary=0 active_identity=0 reserved_identity=0",
+      "4210.528634 [NR_RRC] I EBAR_V76_RECORD t_ns=4210528625361 operation=6 phase=4 due=4206225393442 authorized=4206229079963 end=4207029079963 confirmed=0 holding=0 released=1"
+    ],
+    "final": [
+      "4211.877913 [NR_RRC] I EBAR_V76_SNAPSHOT t_ns=4211877913036 broken=0 records=1 ordinary=1 active_identity=0 reserved_identity=0",
+      "4211.877917 [NR_RRC] I EBAR_V76_RECORD t_ns=4211877913036 operation=6 phase=4 due=4206225393442 authorized=4206229079963 end=4207029079963 confirmed=0 holding=0 released=1",
+      "4211.877918 [NR_RRC] I EBAR_V76_ORDINARY t_ns=4211877913036 operation=1 state=2 start=4210830799209 end=4211630799209 released=4211075466686 carried=0 late=0"
+    ]
+  },
+  "admission": {
+    "ue1_ordinary_handover": {
+      "ue": 1,
+      "cell": 11111111,
+      "first": "4210.830809 [NR_RRC] A EBAR_DL event=ORDINARY_BOOKED t_ns=4210830808209 session=5145966997937682088 ue=1 context=9223372036854775809 handle=2 operation=1 version=3 code=0 reason=admitted ord_start_ns=4210830799209 ord_end_ns=4211630799209 next_free_ns=0 ord_inflight=1 cap_c=2 cap_k=1 bg=0",
+      "released": "4211.075470 [NR_RRC] A EBAR_DL event=ORDINARY_RELEASED t_ns=4211075468786 session=5145966997937682088 ue=1 context=9223372036854775809 handle=2 operation=1 version=3 code=0 reason=release_complete ord_start_ns=4210830799209 ord_end_ns=4211630799209 next_free_ns=0 ord_inflight=0 cap_c=2 cap_k=1 bg=0",
+      "event_lines": [
+        "4210.830778 [NR_RRC] A EBAR_DL event=ORDINARY_HO_NO_OBLIGATION t_ns=4210830777808 session=5145966997937682088 ue=1 context=0 handle=0 operation=0 version=2 code=0 phase=-1 due_ns=0 exposure_ns=0 endpoint_deadline_ns=0 local=0 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=0 ncc=-1",
+        "4210.830809 [NR_RRC] A EBAR_DL event=ORDINARY_BOOKED t_ns=4210830808209 session=5145966997937682088 ue=1 context=9223372036854775809 handle=2 operation=1 version=3 code=0 reason=admitted ord_start_ns=4210830799209 ord_end_ns=4211630799209 next_free_ns=0 ord_inflight=1 cap_c=2 cap_k=1 bg=0",
+        "4211.075470 [NR_RRC] A EBAR_DL event=ORDINARY_RELEASED t_ns=4211075468786 session=5145966997937682088 ue=1 context=9223372036854775809 handle=2 operation=1 version=3 code=0 reason=release_complete ord_start_ns=4210830799209 ord_end_ns=4211630799209 next_free_ns=0 ord_inflight=0 cap_c=2 cap_k=1 bg=0"
+      ],
+      "reconf_complete": true
+    }
+  },
+  "obligation_events": [
+    {
+      "event": "PREPARED",
+      "code": "0",
+      "phase": "0",
+      "reason": null,
+      "ms_from_t_h": 3.0
+    },
+    {
+      "event": "F1_IDENTITY_RESERVE_TAKEN",
+      "code": "0",
+      "phase": null,
+      "reason": "qualified_admission",
+      "ms_from_t_h": 8.5
+    },
+    {
+      "event": "ARMED",
+      "code": "0",
+      "phase": "1",
+      "reason": null,
+      "ms_from_t_h": 8.5
+    },
+    {
+      "event": "MOVE_FIRST_POLICY",
+      "code": "1",
+      "phase": "1",
+      "reason": null,
+      "ms_from_t_h": 8.5
+    },
+    {
+      "event": "FALLBACK_AUTHORIZED",
+      "code": "0",
+      "phase": "2",
+      "reason": null,
+      "ms_from_t_h": 1703.7
+    },
+    {
+      "event": "F1_IDENTITY_RESERVE_RELEASED",
+      "code": "0",
+      "phase": null,
+      "reason": "samecell_dispatch",
+      "ms_from_t_h": 1703.7
+    },
+    {
+      "event": "RRC_SENT_BOUND",
+      "code": "0",
+      "phase": "2",
+      "reason": null,
+      "ms_from_t_h": 1706.2
+    },
+    {
+      "event": "SAMECELL_RESOURCES_RETIRED",
+      "code": "0",
+      "phase": "2",
+      "reason": null,
+      "ms_from_t_h": 1979.3
+    },
+    {
+      "event": "OBLIGATION_FAILED",
+      "code": "6",
+      "phase": "4",
+      "reason": null,
+      "ms_from_t_h": 3103.7
+    },
+    {
+      "event": "CONTEXT_CLEARED",
+      "code": "1",
+      "phase": "4",
+      "reason": null,
+      "ms_from_t_h": 3246.2
+    }
+  ],
+  "endpoints": {
+    "extraction_version": 2,
+    "t_h_ns": 4204525393442,
+    "ue2_cu_ue": "2",
+    "reservation": "ARMED",
+    "reservation_code": "0",
+    "E1_cu_key_confirmed": null,
+    "E1_ue_key_updates": [
+      {
+        "ms": -303.0,
+        "ncc": "0"
+      },
+      {
+        "ms": 1713.4,
+        "ncc": "2"
+      }
+    ],
+    "E5_ue": {
+      "rrc_release_ms": [
+        3118.3
+      ],
+      "idle_ms": [
+        3192.5
+      ],
+      "last_stats_ms": 3170.1,
+      "stats_after_t_h": [
+        {
+          "ms": 1338.1,
+          "rnti": "ac2b"
+        },
+        {
+          "ms": 3170.1,
+          "rnti": "ac2b"
+        }
+      ],
+      "rnti_changes_after_t_h": [
+        [
+          -303.0,
+          "ac2b"
+        ]
+      ]
+    },
+    "E4_cuup": {
+      "ue2_cu_up_ue": "2",
+      "mapping_found": true,
+      "mapping_ms": -324.0,
+      "number_reused_at_ms": null,
+      "bearer_updates": [
+        {
+          "ms": -309.8,
+          "pdcp_reestablished": true
+        },
+        {
+          "ms": -303.0,
+          "pdcp_reestablished": false
+        },
+        {
+          "ms": 3216.5,
+          "pdcp_reestablished": false
+        }
+      ],
+      "security_updates_after_t_h_ms": []
+    },
+    "E2_stop": {
+      "cuup_bearer_release_complete": [
+        {
+          "ms": 3104.2,
+          "cu_up_ue": "2",
+          "same_lifecycle": true
+        },
+        {
+          "ms": 3109.6,
+          "cu_up_ue": "2",
+          "same_lifecycle": true
+        },
+        {
+          "ms": 3111.9,
+          "cu_up_ue": "2",
+          "same_lifecycle": true
+        }
+      ],
+      "cu_f1_release_commands": [
+        {
+          "ms": 3107.5,
+          "gnb_du_id": "1234",
+          "du_ue": "ac2b",
+          "assoc": "922"
+        }
+      ],
+      "du_removals_of_this_number": [
+        {
+          "du": "du",
+          "gnb_du_id": "1234",
+          "du_ue": "ac2b",
+          "cause": "release_cmd_deferred",
+          "ms": 3245.6,
+          "ue2_rnti_at_that_time": "ac2b",
+          "is_serving_instance": true,
+          "cu_f1_release_cmd_ms": 3107.5
+        }
+      ],
+      "t_exec_ms": 3245.6,
+      "chain": {
+        "cu_up_release_ms": 3104.2,
+        "cu_up_ue": "2",
+        "du_removal": {
+          "du": "du",
+          "gnb_du_id": "1234",
+          "du_ue": "ac2b",
+          "cause": "release_cmd_deferred",
+          "ms": 3245.6,
+          "ue2_rnti_at_that_time": "ac2b",
+          "is_serving_instance": true,
+          "cu_f1_release_cmd_ms": 3107.5
+        }
+      },
+      "execution_not_verified": null
+    },
+    "aux": {
+      "rel_req_ignored": [],
+      "stop_decisions": [
+        {
+          "ms": 3103.7,
+          "cause": "obligation_failure_retire",
+          "ue": "2"
+        }
+      ],
+      "ordinary_retire_requested": 0
+    },
+    "E3_probe": {
+      "ran": true,
+      "timestamped": true,
+      "transmitted": 921,
+      "received": 207,
+      "replies": [
+        {
+          "seq": 1,
+          "send_ms": -363.1,
+          "reply_ms": -296.6,
+          "rtt_ms": 66.5
+        },
+        {
+          "seq": 2,
+          "send_ms": -353.1,
+          "reply_ms": -296.5,
+          "rtt_ms": 56.6
+        },
+        {
+          "seq": 3,
+          "send_ms": -342.9,
+          "reply_ms": -296.5,
+          "rtt_ms": 46.4
+        },
+        {
+          "seq": 4,
+          "send_ms": -332.8,
+          "reply_ms": -296.5,
+          "rtt_ms": 36.3
+        },
+        {
+          "seq": 37,
+          "send_ms": 3.9,
+          "reply_ms": 149.9,
+          "rtt_ms": 146.0
+        },
+        {
+          "seq": 38,
+          "send_ms": 13.9,
+          "reply_ms": 149.9,
+          "rtt_ms": 136.0
+        },
+        {
+          "seq": 39,
+          "send_ms": 24.9,
+          "reply_ms": 149.9,
+          "rtt_ms": 125.0
+        },
+        {
+          "seq": 40,
+          "send_ms": 34.9,
+          "reply_ms": 149.9,
+          "rtt_ms": 115.0
+        },
+        {
+          "seq": 41,
+          "send_ms": 44.9,
+          "reply_ms": 149.9,
+          "rtt_ms": 105.0
+        },
+        {
+          "seq": 42,
+          "send_ms": 55.1,
+          "reply_ms": 149.9,
+          "rtt_ms": 94.8
+        },
+        {
+          "seq": 43,
+          "send_ms": 65.2,
+          "reply_ms": 149.9,
+          "rtt_ms": 84.7
+        },
+        {
+          "seq": 44,
+          "send_ms": 75.3,
+          "reply_ms": 149.9,
+          "rtt_ms": 74.6
+        },
+        {
+          "seq": 45,
+          "send_ms": 85.5,
+          "reply_ms": 149.9,
+          "rtt_ms": 64.4
+        },
+        {
+          "seq": 46,
+          "send_ms": 95.6,
+          "reply_ms": 149.9,
+          "rtt_ms": 54.3
+        },
+        {
+          "seq": 47,
+          "send_ms": 105.7,
+          "reply_ms": 155.7,
+          "rtt_ms": 50.0
+        },
+        {
+          "seq": 48,
+          "send_ms": 115.9,
+          "reply_ms": 155.8,
+          "rtt_ms": 39.9
+        },
+        {
+          "seq": 49,
+          "send_ms": 126.0,
+          "reply_ms": 155.8,
+          "rtt_ms": 29.8
+        },
+        {
+          "seq": 50,
+          "send_ms": 136.1,
+          "reply_ms": 155.8,
+          "rtt_ms": 19.7
+        },
+        {
+          "seq": 51,
+          "send_ms": 146.2,
+          "reply_ms": 161.1,
+          "rtt_ms": 14.9
+        },
+        {
+          "seq": 52,
+          "send_ms": 150.0,
+          "reply_ms": 163.7,
+          "rtt_ms": 13.7
+        },
+        {
+          "seq": 53,
+          "send_ms": 155.9,
+          "reply_ms": 169.9,
+          "rtt_ms": 14.0
+        },
+        {
+          "seq": 54,
+          "send_ms": 161.3,
+          "reply_ms": 226.8,
+          "rtt_ms": 65.5
+        },
+        {
+          "seq": 55,
+          "send_ms": 163.8,
+          "reply_ms": 226.8,
+          "rtt_ms": 63.0
+        },
+        {
+          "seq": 56,
+          "send_ms": 170.0,
+          "reply_ms": 226.8,
+          "rtt_ms": 56.8
+        },
+        {
+          "seq": 57,
+          "send_ms": 180.1,
+          "reply_ms": 226.8,
+          "rtt_ms": 46.7
+        },
+        {
+          "seq": 58,
+          "send_ms": 190.2,
+          "reply_ms": 226.8,
+          "rtt_ms": 36.6
+        },
+        {
+          "seq": 59,
+          "send_ms": 200.3,
+          "reply_ms": 227.6,
+          "rtt_ms": 27.3
+        },
+        {
+          "seq": 60,
+          "send_ms": 210.5,
+          "reply_ms": 227.7,
+          "rtt_ms": 17.2
+        },
+        {
+          "seq": 61,
+          "send_ms": 220.8,
+          "reply_ms": 245.9,
+          "rtt_ms": 25.1
+        },
+        {
+          "seq": 62,
+          "send_ms": 226.9,
+          "reply_ms": 261.1,
+          "rtt_ms": 34.2
+        },
+        {
+          "seq": 63,
+          "send_ms": 237.8,
+          "reply_ms": 268.5,
+          "rtt_ms": 30.7
+        },
+        {
+          "seq": 64,
+          "send_ms": 246.0,
+          "reply_ms": 269.2,
+          "rtt_ms": 23.2
+        },
+        {
+          "seq": 65,
+          "send_ms": 256.1,
+          "reply_ms": 269.3,
+          "rtt_ms": 13.2
+        },
+        {
+          "seq": 66,
+          "send_ms": 261.2,
+          "reply_ms": 277.0,
+          "rtt_ms": 15.8
+        },
+        {
+          "seq": 67,
+          "send_ms": 268.6,
+          "reply_ms": 318.9,
+          "rtt_ms": 50.3
+        },
+        {
+          "seq": 68,
+          "send_ms": 277.2,
+          "reply_ms": 319.0,
+          "rtt_ms": 41.8
+        },
+        {
+          "seq": 69,
+          "send_ms": 287.3,
+          "reply_ms": 319.0,
+          "rtt_ms": 31.7
+        },
+        {
+          "seq": 70,
+          "send_ms": 297.5,
+          "reply_ms": 319.0,
+          "rtt_ms": 21.5
+        },
+        {
+          "seq": 71,
+          "send_ms": 307.5,
+          "reply_ms": 325.7,
+          "rtt_ms": 18.2
+        },
+        {
+          "seq": 72,
+          "send_ms": 317.7,
+          "reply_ms": 334.4,
+          "rtt_ms": 16.7
+        },
+        {
+          "seq": 73,
+          "send_ms": 325.8,
+          "reply_ms": 376.5,
+          "rtt_ms": 50.7
+        },
+        {
+          "seq": 74,
+          "send_ms": 334.5,
+          "reply_ms": 376.6,
+          "rtt_ms": 42.1
+        },
+        {
+          "seq": 75,
+          "send_ms": 345.1,
+          "reply_ms": 376.6,
+          "rtt_ms": 31.5
+        },
+        {
+          "seq": 76,
+          "send_ms": 355.3,
+          "reply_ms": 376.7,
+          "rtt_ms": 21.4
+        },
+        {
+          "seq": 77,
+          "send_ms": 367.1,
+          "reply_ms": 385.3,
+          "rtt_ms": 18.2
+        },
+        {
+          "seq": 78,
+          "send_ms": 376.3,
+          "reply_ms": 385.3,
+          "rtt_ms": 8.96
+        },
+        {
+          "seq": 79,
+          "send_ms": 385.4,
+          "reply_ms": 438.1,
+          "rtt_ms": 52.7
+        },
+        {
+          "seq": 80,
+          "send_ms": 395.5,
+          "reply_ms": 438.1,
+          "rtt_ms": 42.6
+        },
+        {
+          "seq": 81,
+          "send_ms": 405.6,
+          "reply_ms": 438.1,
+          "rtt_ms": 32.5
+        },
+        {
+          "seq": 82,
+          "send_ms": 415.7,
+          "reply_ms": 438.1,
+          "rtt_ms": 22.4
+        },
+        {
+          "seq": 83,
+          "send_ms": 425.8,
+          "reply_ms": 453.1,
+          "rtt_ms": 27.3
+        },
+        {
+          "seq": 84,
+          "send_ms": 436.0,
+          "reply_ms": 466.1,
+          "rtt_ms": 30.1
+        },
+        {
+          "seq": 85,
+          "send_ms": 438.2,
+          "reply_ms": 467.9,
+          "rtt_ms": 29.7
+        },
+        {
+          "seq": 86,
+          "send_ms": 448.3,
+          "reply_ms": 468.1,
+          "rtt_ms": 19.8
+        },
+        {
+          "seq": 87,
+          "send_ms": 453.3,
+          "reply_ms": 475.2,
+          "rtt_ms": 21.9
+        },
+        {
+          "seq": 88,
+          "send_ms": 463.4,
+          "reply_ms": 475.7,
+          "rtt_ms": 12.3
+        },
+        {
+          "seq": 89,
+          "send_ms": 466.3,
+          "reply_ms": 475.8,
+          "rtt_ms": 9.45
+        },
+        {
+          "seq": 90,
+          "send_ms": 475.3,
+          "reply_ms": 525.8,
+          "rtt_ms": 50.5
+        },
+        {
+          "seq": 91,
+          "send_ms": 485.9,
+          "reply_ms": 525.8,
+          "rtt_ms": 39.9
+        },
+        {
+          "seq": 92,
+          "send_ms": 496.0,
+          "reply_ms": 525.8,
+          "rtt_ms": 29.8
+        },
+        {
+          "seq": 93,
+          "send_ms": 506.1,
+          "reply_ms": 525.8,
+          "rtt_ms": 19.7
+        },
+        {
+          "seq": 94,
+          "send_ms": 516.2,
+          "reply_ms": 527.4,
+          "rtt_ms": 11.2
+        },
+        {
+          "seq": 95,
+          "send_ms": 525.9,
+          "reply_ms": 571.7,
+          "rtt_ms": 45.8
+        },
+        {
+          "seq": 96,
+          "send_ms": 537.7,
+          "reply_ms": 572.0,
+          "rtt_ms": 34.3
+        },
+        {
+          "seq": 97,
+          "send_ms": 547.8,
+          "reply_ms": 572.0,
+          "rtt_ms": 24.2
+        },
+        {
+          "seq": 98,
+          "send_ms": 557.9,
+          "reply_ms": 572.0,
+          "rtt_ms": 14.1
+        },
+        {
+          "seq": 99,
+          "send_ms": 568.1,
+          "reply_ms": 580.0,
+          "rtt_ms": 11.9
+        },
+        {
+          "seq": 100,
+          "send_ms": 572.0,
+          "reply_ms": 614.7,
+          "rtt_ms": 42.7
+        },
+        {
+          "seq": 101,
+          "send_ms": 580.1,
+          "reply_ms": 615.0,
+          "rtt_ms": 34.9
+        },
+        {
+          "seq": 102,
+          "send_ms": 590.3,
+          "reply_ms": 620.8,
+          "rtt_ms": 30.5
+        },
+        {
+          "seq": 103,
+          "send_ms": 600.4,
+          "reply_ms": 621.5,
+          "rtt_ms": 21.1
+        },
+        {
+          "seq": 104,
+          "send_ms": 610.5,
+          "reply_ms": 621.5,
+          "rtt_ms": 11.0
+        },
+        {
+          "seq": 105,
+          "send_ms": 614.8,
+          "reply_ms": 629.3,
+          "rtt_ms": 14.5
+        },
+        {
+          "seq": 106,
+          "send_ms": 621.2,
+          "reply_ms": 696.5,
+          "rtt_ms": 75.3
+        },
+        {
+          "seq": 107,
+          "send_ms": 629.4,
+          "reply_ms": 697.1,
+          "rtt_ms": 67.7
+        },
+        {
+          "seq": 108,
+          "send_ms": 639.5,
+          "reply_ms": 697.2,
+          "rtt_ms": 57.7
+        },
+        {
+          "seq": 109,
+          "send_ms": 649.6,
+          "reply_ms": 697.2,
+          "rtt_ms": 47.6
+        },
+        {
+          "seq": 110,
+          "send_ms": 659.7,
+          "reply_ms": 697.2,
+          "rtt_ms": 37.5
+        },
+        {
+          "seq": 111,
+          "send_ms": 669.8,
+          "reply_ms": 697.2,
+          "rtt_ms": 27.4
+        },
+        {
+          "seq": 112,
+          "send_ms": 680.0,
+          "reply_ms": 697.2,
+          "rtt_ms": 17.2
+        },
+        {
+          "seq": 113,
+          "send_ms": 690.1,
+          "reply_ms": 704.2,
+          "rtt_ms": 14.1
+        },
+        {
+          "seq": 114,
+          "send_ms": 696.5,
+          "reply_ms": 706.4,
+          "rtt_ms": 9.84
+        },
+        {
+          "seq": 115,
+          "send_ms": 704.4,
+          "reply_ms": 746.7,
+          "rtt_ms": 42.3
+        },
+        {
+          "seq": 116,
+          "send_ms": 706.4,
+          "reply_ms": 746.7,
+          "rtt_ms": 40.3
+        },
+        {
+          "seq": 117,
+          "send_ms": 716.6,
+          "reply_ms": 746.7,
+          "rtt_ms": 30.1
+        },
+        {
+          "seq": 118,
+          "send_ms": 727.3,
+          "reply_ms": 746.7,
+          "rtt_ms": 19.4
+        },
+        {
+          "seq": 119,
+          "send_ms": 737.5,
+          "reply_ms": 754.1,
+          "rtt_ms": 16.6
+        },
+        {
+          "seq": 120,
+          "send_ms": 746.8,
+          "reply_ms": 795.5,
+          "rtt_ms": 48.7
+        },
+        {
+          "seq": 121,
+          "send_ms": 754.2,
+          "reply_ms": 795.6,
+          "rtt_ms": 41.4
+        },
+        {
+          "seq": 122,
+          "send_ms": 764.4,
+          "reply_ms": 795.6,
+          "rtt_ms": 31.2
+        },
+        {
+          "seq": 123,
+          "send_ms": 774.5,
+          "reply_ms": 795.6,
+          "rtt_ms": 21.1
+        },
+        {
+          "seq": 124,
+          "send_ms": 784.9,
+          "reply_ms": 801.6,
+          "rtt_ms": 16.7
+        },
+        {
+          "seq": 125,
+          "send_ms": 795.1,
+          "reply_ms": 809.9,
+          "rtt_ms": 14.8
+        },
+        {
+          "seq": 126,
+          "send_ms": 803.8,
+          "reply_ms": 845.5,
+          "rtt_ms": 41.7
+        },
+        {
+          "seq": 127,
+          "send_ms": 812.0,
+          "reply_ms": 845.5,
+          "rtt_ms": 33.5
+        },
+        {
+          "seq": 128,
+          "send_ms": 820.2,
+          "reply_ms": 848.6,
+          "rtt_ms": 28.4
+        },
+        {
+          "seq": 129,
+          "send_ms": 830.3,
+          "reply_ms": 849.3,
+          "rtt_ms": 19.0
+        },
+        {
+          "seq": 130,
+          "send_ms": 840.5,
+          "reply_ms": 857.9,
+          "rtt_ms": 17.4
+        },
+        {
+          "seq": 131,
+          "send_ms": 845.7,
+          "reply_ms": 858.1,
+          "rtt_ms": 12.4
+        },
+        {
+          "seq": 132,
+          "send_ms": 848.7,
+          "reply_ms": 872.0,
+          "rtt_ms": 23.3
+        },
+        {
+          "seq": 133,
+          "send_ms": 859.1,
+          "reply_ms": 893.4,
+          "rtt_ms": 34.3
+        },
+        {
+          "seq": 134,
+          "send_ms": 868.2,
+          "reply_ms": 905.7,
+          "rtt_ms": 37.5
+        },
+        {
+          "seq": 135,
+          "send_ms": 872.0,
+          "reply_ms": 907.4,
+          "rtt_ms": 35.4
+        },
+        {
+          "seq": 136,
+          "send_ms": 882.2,
+          "reply_ms": 907.5,
+          "rtt_ms": 25.3
+        },
+        {
+          "seq": 137,
+          "send_ms": 893.5,
+          "reply_ms": 920.7,
+          "rtt_ms": 27.2
+        },
+        {
+          "seq": 138,
+          "send_ms": 903.9,
+          "reply_ms": 926.7,
+          "rtt_ms": 22.8
+        },
+        {
+          "seq": 139,
+          "send_ms": 905.9,
+          "reply_ms": 938.0,
+          "rtt_ms": 32.1
+        },
+        {
+          "seq": 140,
+          "send_ms": 917.6,
+          "reply_ms": 939.4,
+          "rtt_ms": 21.8
+        },
+        {
+          "seq": 141,
+          "send_ms": 920.9,
+          "reply_ms": 943.4,
+          "rtt_ms": 22.5
+        },
+        {
+          "seq": 142,
+          "send_ms": 926.7,
+          "reply_ms": 945.6,
+          "rtt_ms": 18.9
+        },
+        {
+          "seq": 143,
+          "send_ms": 937.0,
+          "reply_ms": 954.7,
+          "rtt_ms": 17.7
+        },
+        {
+          "seq": 144,
+          "send_ms": 939.5,
+          "reply_ms": 966.4,
+          "rtt_ms": 26.9
+        },
+        {
+          "seq": 145,
+          "send_ms": 943.5,
+          "reply_ms": 966.4,
+          "rtt_ms": 22.9
+        },
+        {
+          "seq": 146,
+          "send_ms": 945.7,
+          "reply_ms": 966.5,
+          "rtt_ms": 20.8
+        },
+        {
+          "seq": 147,
+          "send_ms": 954.8,
+          "reply_ms": 980.7,
+          "rtt_ms": 25.9
+        },
+        {
+          "seq": 148,
+          "send_ms": 965.2,
+          "reply_ms": 993.7,
+          "rtt_ms": 28.5
+        },
+        {
+          "seq": 149,
+          "send_ms": 976.8,
+          "reply_ms": 1000.6,
+          "rtt_ms": 23.8
+        },
+        {
+          "seq": 150,
+          "send_ms": 980.9,
+          "reply_ms": 1000.6,
+          "rtt_ms": 19.7
+        },
+        {
+          "seq": 151,
+          "send_ms": 991.0,
+          "reply_ms": 1005.7,
+          "rtt_ms": 14.7
+        },
+        {
+          "seq": 152,
+          "send_ms": 993.7,
+          "reply_ms": 1005.7,
+          "rtt_ms": 12.0
+        },
+        {
+          "seq": 153,
+          "send_ms": 1000.7,
+          "reply_ms": 1018.1,
+          "rtt_ms": 17.4
+        },
+        {
+          "seq": 154,
+          "send_ms": 1006.6,
+          "reply_ms": 1030.2,
+          "rtt_ms": 23.6
+        },
+        {
+          "seq": 155,
+          "send_ms": 1016.0,
+          "reply_ms": 1031.6,
+          "rtt_ms": 15.6
+        },
+        {
+          "seq": 156,
+          "send_ms": 1018.2,
+          "reply_ms": 1045.7,
+          "rtt_ms": 27.5
+        },
+        {
+          "seq": 157,
+          "send_ms": 1028.4,
+          "reply_ms": 1053.0,
+          "rtt_ms": 24.6
+        },
+        {
+          "seq": 158,
+          "send_ms": 1031.7,
+          "reply_ms": 1053.0,
+          "rtt_ms": 21.3
+        },
+        {
+          "seq": 159,
+          "send_ms": 1041.8,
+          "reply_ms": 1060.7,
+          "rtt_ms": 18.9
+        },
+        {
+          "seq": 160,
+          "send_ms": 1045.8,
+          "reply_ms": 1061.3,
+          "rtt_ms": 15.5
+        },
+        {
+          "seq": 161,
+          "send_ms": 1053.0,
+          "reply_ms": 1065.3,
+          "rtt_ms": 12.3
+        },
+        {
+          "seq": 162,
+          "send_ms": 1060.8,
+          "reply_ms": 1122.4,
+          "rtt_ms": 61.6
+        },
+        {
+          "seq": 163,
+          "send_ms": 1065.5,
+          "reply_ms": 1123.1,
+          "rtt_ms": 57.6
+        },
+        {
+          "seq": 164,
+          "send_ms": 1075.5,
+          "reply_ms": 1123.2,
+          "rtt_ms": 47.7
+        },
+        {
+          "seq": 165,
+          "send_ms": 1085.6,
+          "reply_ms": 1123.2,
+          "rtt_ms": 37.6
+        },
+        {
+          "seq": 166,
+          "send_ms": 1095.8,
+          "reply_ms": 1123.2,
+          "rtt_ms": 27.4
+        },
+        {
+          "seq": 167,
+          "send_ms": 1106.0,
+          "reply_ms": 1139.3,
+          "rtt_ms": 33.3
+        },
+        {
+          "seq": 168,
+          "send_ms": 1116.5,
+          "reply_ms": 1154.7,
+          "rtt_ms": 38.2
+        },
+        {
+          "seq": 169,
+          "send_ms": 1122.5,
+          "reply_ms": 1154.9,
+          "rtt_ms": 32.4
+        },
+        {
+          "seq": 170,
+          "send_ms": 1133.4,
+          "reply_ms": 1161.5,
+          "rtt_ms": 28.1
+        },
+        {
+          "seq": 171,
+          "send_ms": 1139.4,
+          "reply_ms": 1161.5,
+          "rtt_ms": 22.1
+        },
+        {
+          "seq": 172,
+          "send_ms": 1149.5,
+          "reply_ms": 1162.3,
+          "rtt_ms": 12.8
+        },
+        {
+          "seq": 173,
+          "send_ms": 1155.0,
+          "reply_ms": 1168.1,
+          "rtt_ms": 13.1
+        },
+        {
+          "seq": 174,
+          "send_ms": 1161.6,
+          "reply_ms": 1209.8,
+          "rtt_ms": 48.2
+        },
+        {
+          "seq": 175,
+          "send_ms": 1168.2,
+          "reply_ms": 1209.8,
+          "rtt_ms": 41.6
+        },
+        {
+          "seq": 176,
+          "send_ms": 1178.3,
+          "reply_ms": 1211.3,
+          "rtt_ms": 33.0
+        },
+        {
+          "seq": 177,
+          "send_ms": 1188.5,
+          "reply_ms": 1211.4,
+          "rtt_ms": 22.9
+        },
+        {
+          "seq": 178,
+          "send_ms": 1198.6,
+          "reply_ms": 1217.7,
+          "rtt_ms": 19.1
+        },
+        {
+          "seq": 179,
+          "send_ms": 1208.7,
+          "reply_ms": 1225.0,
+          "rtt_ms": 16.3
+        },
+        {
+          "seq": 180,
+          "send_ms": 1212.4,
+          "reply_ms": 1239.6,
+          "rtt_ms": 27.2
+        },
+        {
+          "seq": 181,
+          "send_ms": 1217.9,
+          "reply_ms": 1253.7,
+          "rtt_ms": 35.8
+        },
+        {
+          "seq": 182,
+          "send_ms": 1225.1,
+          "reply_ms": 1253.7,
+          "rtt_ms": 28.6
+        },
+        {
+          "seq": 183,
+          "send_ms": 1235.3,
+          "reply_ms": 1260.2,
+          "rtt_ms": 24.9
+        },
+        {
+          "seq": 184,
+          "send_ms": 1239.8,
+          "reply_ms": 1260.6,
+          "rtt_ms": 20.8
+        },
+        {
+          "seq": 185,
+          "send_ms": 1249.8,
+          "reply_ms": 1261.8,
+          "rtt_ms": 12.0
+        },
+        {
+          "seq": 186,
+          "send_ms": 1253.8,
+          "reply_ms": 1269.0,
+          "rtt_ms": 15.2
+        },
+        {
+          "seq": 187,
+          "send_ms": 1260.7,
+          "reply_ms": 1282.9,
+          "rtt_ms": 22.2
+        },
+        {
+          "seq": 188,
+          "send_ms": 1269.7,
+          "reply_ms": 1297.3,
+          "rtt_ms": 27.6
+        },
+        {
+          "seq": 189,
+          "send_ms": 1279.4,
+          "reply_ms": 1304.0,
+          "rtt_ms": 24.6
+        },
+        {
+          "seq": 190,
+          "send_ms": 1282.9,
+          "reply_ms": 1304.0,
+          "rtt_ms": 21.1
+        },
+        {
+          "seq": 191,
+          "send_ms": 1293.3,
+          "reply_ms": 1305.3,
+          "rtt_ms": 12.0
+        },
+        {
+          "seq": 192,
+          "send_ms": 1297.5,
+          "reply_ms": 1312.2,
+          "rtt_ms": 14.7
+        },
+        {
+          "seq": 193,
+          "send_ms": 1304.2,
+          "reply_ms": 1319.8,
+          "rtt_ms": 15.6
+        },
+        {
+          "seq": 194,
+          "send_ms": 1312.3,
+          "reply_ms": 1355.6,
+          "rtt_ms": 43.3
+        },
+        {
+          "seq": 195,
+          "send_ms": 1321.1,
+          "reply_ms": 1372.9,
+          "rtt_ms": 51.8
+        },
+        {
+          "seq": 196,
+          "send_ms": 1331.1,
+          "reply_ms": 1372.9,
+          "rtt_ms": 41.8
+        },
+        {
+          "seq": 197,
+          "send_ms": 1340.2,
+          "reply_ms": 1373.2,
+          "rtt_ms": 33.0
+        },
+        {
+          "seq": 198,
+          "send_ms": 1350.4,
+          "reply_ms": 1373.3,
+          "rtt_ms": 22.9
+        },
+        {
+          "seq": 199,
+          "send_ms": 1356.0,
+          "reply_ms": 1386.3,
+          "rtt_ms": 30.3
+        },
+        {
+          "seq": 200,
+          "send_ms": 1366.1,
+          "reply_ms": 1393.6,
+          "rtt_ms": 27.5
+        },
+        {
+          "seq": 201,
+          "send_ms": 1372.9,
+          "reply_ms": 1393.6,
+          "rtt_ms": 20.7
+        },
+        {
+          "seq": 202,
+          "send_ms": 1383.5,
+          "reply_ms": 1394.5,
+          "rtt_ms": 11.0
+        },
+        {
+          "seq": 203,
+          "send_ms": 1386.4,
+          "reply_ms": 1401.4,
+          "rtt_ms": 15.0
+        },
+        {
+          "seq": 204,
+          "send_ms": 1393.7,
+          "reply_ms": 1445.9,
+          "rtt_ms": 52.2
+        },
+        {
+          "seq": 205,
+          "send_ms": 1401.4,
+          "reply_ms": 1445.9,
+          "rtt_ms": 44.5
+        },
+        {
+          "seq": 206,
+          "send_ms": 1411.8,
+          "reply_ms": 1448.5,
+          "rtt_ms": 36.7
+        },
+        {
+          "seq": 207,
+          "send_ms": 1421.9,
+          "reply_ms": 1448.9,
+          "rtt_ms": 27.0
+        },
+        {
+          "seq": 208,
+          "send_ms": 1432.3,
+          "reply_ms": 1449.4,
+          "rtt_ms": 17.1
+        },
+        {
+          "seq": 209,
+          "send_ms": 1442.1,
+          "reply_ms": 1454.5,
+          "rtt_ms": 12.4
+        },
+        {
+          "seq": 210,
+          "send_ms": 1445.9,
+          "reply_ms": 1458.4,
+          "rtt_ms": 12.5
+        },
+        {
+          "seq": 211,
+          "send_ms": 1448.6,
+          "reply_ms": 1490.9,
+          "rtt_ms": 42.3
+        },
+        {
+          "seq": 212,
+          "send_ms": 1454.6,
+          "reply_ms": 1490.9,
+          "rtt_ms": 36.3
+        },
+        {
+          "seq": 213,
+          "send_ms": 1458.5,
+          "reply_ms": 1492.8,
+          "rtt_ms": 34.3
+        },
+        {
+          "seq": 214,
+          "send_ms": 1468.8,
+          "reply_ms": 1493.0,
+          "rtt_ms": 24.2
+        },
+        {
+          "seq": 215,
+          "send_ms": 1479.1,
+          "reply_ms": 1496.7,
+          "rtt_ms": 17.6
+        },
+        {
+          "seq": 216,
+          "send_ms": 1489.5,
+          "reply_ms": 1507.0,
+          "rtt_ms": 17.5
+        },
+        {
+          "seq": 217,
+          "send_ms": 1493.4,
+          "reply_ms": 1518.9,
+          "rtt_ms": 25.5
+        },
+        {
+          "seq": 218,
+          "send_ms": 1496.8,
+          "reply_ms": 1535.0,
+          "rtt_ms": 38.2
+        },
+        {
+          "seq": 219,
+          "send_ms": 1507.0,
+          "reply_ms": 1535.2,
+          "rtt_ms": 28.2
+        },
+        {
+          "seq": 220,
+          "send_ms": 1517.6,
+          "reply_ms": 1539.5,
+          "rtt_ms": 21.9
+        },
+        {
+          "seq": 221,
+          "send_ms": 1529.2,
+          "reply_ms": 1539.6,
+          "rtt_ms": 10.4
+        },
+        {
+          "seq": 222,
+          "send_ms": 1535.2,
+          "reply_ms": 1560.3,
+          "rtt_ms": 25.1
+        },
+        {
+          "seq": 223,
+          "send_ms": 1539.7,
+          "reply_ms": 1560.4,
+          "rtt_ms": 20.7
+        },
+        {
+          "seq": 224,
+          "send_ms": 1549.8,
+          "reply_ms": 1602.2,
+          "rtt_ms": 52.4
+        },
+        {
+          "seq": 225,
+          "send_ms": 1560.0,
+          "reply_ms": 1602.3,
+          "rtt_ms": 42.3
+        },
+        {
+          "seq": 226,
+          "send_ms": 1570.5,
+          "reply_ms": 1602.3,
+          "rtt_ms": 31.8
+        },
+        {
+          "seq": 227,
+          "send_ms": 1580.8,
+          "reply_ms": 1616.5,
+          "rtt_ms": 35.7
+        },
+        {
+          "seq": 228,
+          "send_ms": 1591.2,
+          "reply_ms": 1616.9,
+          "rtt_ms": 25.7
+        },
+        {
+          "seq": 229,
+          "send_ms": 1601.0,
+          "reply_ms": 1624.4,
+          "rtt_ms": 23.4
+        },
+        {
+          "seq": 230,
+          "send_ms": 1612.5,
+          "reply_ms": 1624.7,
+          "rtt_ms": 12.2
+        },
+        {
+          "seq": 231,
+          "send_ms": 1617.0,
+          "reply_ms": 1644.4,
+          "rtt_ms": 27.4
+        },
+        {
+          "seq": 232,
+          "send_ms": 1624.5,
+          "reply_ms": 1664.3,
+          "rtt_ms": 39.8
+        },
+        {
+          "seq": 233,
+          "send_ms": 1635.0,
+          "reply_ms": 1664.5,
+          "rtt_ms": 29.5
+        },
+        {
+          "seq": 234,
+          "send_ms": 1644.7,
+          "reply_ms": 1664.5,
+          "rtt_ms": 19.8
+        },
+        {
+          "seq": 235,
+          "send_ms": 1654.9,
+          "reply_ms": 1667.3,
+          "rtt_ms": 12.4
+        },
+        {
+          "seq": 236,
+          "send_ms": 1664.6,
+          "reply_ms": 1709.4,
+          "rtt_ms": 44.8
+        },
+        {
+          "seq": 237,
+          "send_ms": 1667.5,
+          "reply_ms": 1709.5,
+          "rtt_ms": 42.0
+        },
+        {
+          "seq": 238,
+          "send_ms": 1677.6,
+          "reply_ms": 1709.5,
+          "rtt_ms": 31.9
+        },
+        {
+          "seq": 239,
+          "send_ms": 1687.6,
+          "reply_ms": 1709.8,
+          "rtt_ms": 22.2
+        }
+      ],
+      "lost": [
+        {
+          "seq": 5,
+          "est_send_ms": 436.9
+        },
+        {
+          "seq": 6,
+          "est_send_ms": 636.9
+        },
+        {
+          "seq": 7,
+          "est_send_ms": 836.9
+        },
+        {
+          "seq": 8,
+          "est_send_ms": 1036.9
+        },
+        {
+          "seq": 9,
+          "est_send_ms": 1236.9
+        },
+        {
+          "seq": 10,
+          "est_send_ms": 1436.9
+        },
+        {
+          "seq": 11,
+          "est_send_ms": 1636.9
+        },
+        {
+          "seq": 12,
+          "est_send_ms": 1836.9
+        },
+        {
+          "seq": 13,
+          "est_send_ms": 2036.9
+        },
+        {
+          "seq": 14,
+          "est_send_ms": 2236.9
+        },
+        {
+          "seq": 15,
+          "est_send_ms": 2436.9
+        },
+        {
+          "seq": 16,
+          "est_send_ms": 2636.9
+        },
+        {
+          "seq": 17,
+          "est_send_ms": 2836.9
+        },
+        {
+          "seq": 18,
+          "est_send_ms": 3036.9
+        },
+        {
+          "seq": 19,
+          "est_send_ms": 3236.9
+        },
+        {
+          "seq": 20,
+          "est_send_ms": 3436.9
+        },
+        {
+          "seq": 21,
+          "est_send_ms": 3636.9
+        },
+        {
+          "seq": 22,
+          "est_send_ms": 3836.9
+        },
+        {
+          "seq": 23,
+          "est_send_ms": 4036.9
+        },
+        {
+          "seq": 24,
+          "est_send_ms": 4236.9
+        },
+        {
+          "seq": 25,
+          "est_send_ms": 4436.9
+        },
+        {
+          "seq": 26,
+          "est_send_ms": 4636.9
+        },
+        {
+          "seq": 27,
+          "est_send_ms": 4836.9
+        },
+        {
+          "seq": 28,
+          "est_send_ms": 5036.9
+        },
+        {
+          "seq": 29,
+          "est_send_ms": 5236.9
+        },
+        {
+          "seq": 30,
+          "est_send_ms": 5436.9
+        },
+        {
+          "seq": 31,
+          "est_send_ms": 5636.9
+        },
+        {
+          "seq": 32,
+          "est_send_ms": 5836.9
+        },
+        {
+          "seq": 33,
+          "est_send_ms": 6036.9
+        },
+        {
+          "seq": 34,
+          "est_send_ms": 6236.9
+        },
+        {
+          "seq": 35,
+          "est_send_ms": 6436.9
+        },
+        {
+          "seq": 36,
+          "est_send_ms": 6636.9
+        },
+        {
+          "seq": 240,
+          "est_send_ms": 47436.9
+        },
+        {
+          "seq": 241,
+          "est_send_ms": 47636.9
+        },
+        {
+          "seq": 242,
+          "est_send_ms": 47836.9
+        },
+        {
+          "seq": 243,
+          "est_send_ms": 48036.9
+        },
+        {
+          "seq": 244,
+          "est_send_ms": 48236.9
+        },
+        {
+          "seq": 245,
+          "est_send_ms": 48436.9
+        },
+        {
+          "seq": 246,
+          "est_send_ms": 48636.9
+        },
+        {
+          "seq": 247,
+          "est_send_ms": 48836.9
+        },
+        {
+          "seq": 248,
+          "est_send_ms": 49036.9
+        },
+        {
+          "seq": 249,
+          "est_send_ms": 49236.9
+        },
+        {
+          "seq": 250,
+          "est_send_ms": 49436.9
+        },
+        {
+          "seq": 251,
+          "est_send_ms": 49636.9
+        },
+        {
+          "seq": 252,
+          "est_send_ms": 49836.9
+        },
+        {
+          "seq": 253,
+          "est_send_ms": 50036.9
+        },
+        {
+          "seq": 254,
+          "est_send_ms": 50236.9
+        },
+        {
+          "seq": 255,
+          "est_send_ms": 50436.9
+        },
+        {
+          "seq": 256,
+          "est_send_ms": 50636.9
+        },
+        {
+          "seq": 257,
+          "est_send_ms": 50836.9
+        },
+        {
+          "seq": 258,
+          "est_send_ms": 51036.9
+        },
+        {
+          "seq": 259,
+          "est_send_ms": 51236.9
+        },
+        {
+          "seq": 260,
+          "est_send_ms": 51436.9
+        },
+        {
+          "seq": 261,
+          "est_send_ms": 51636.9
+        },
+        {
+          "seq": 262,
+          "est_send_ms": 51836.9
+        },
+        {
+          "seq": 263,
+          "est_send_ms": 52036.9
+        },
+        {
+          "seq": 264,
+          "est_send_ms": 52236.9
+        },
+        {
+          "seq": 265,
+          "est_send_ms": 52436.9
+        },
+        {
+          "seq": 266,
+          "est_send_ms": 52636.9
+        },
+        {
+          "seq": 267,
+          "est_send_ms": 52836.9
+        },
+        {
+          "seq": 268,
+          "est_send_ms": 53036.9
+        },
+        {
+          "seq": 269,
+          "est_send_ms": 53236.9
+        },
+        {
+          "seq": 270,
+          "est_send_ms": 53436.9
+        },
+        {
+          "seq": 271,
+          "est_send_ms": 53636.9
+        },
+        {
+          "seq": 272,
+          "est_send_ms": 53836.9
+        },
+        {
+          "seq": 273,
+          "est_send_ms": 54036.9
+        },
+        {
+          "seq": 274,
+          "est_send_ms": 54236.9
+        },
+        {
+          "seq": 275,
+          "est_send_ms": 54436.9
+        },
+        {
+          "seq": 276,
+          "est_send_ms": 54636.9
+        },
+        {
+          "seq": 277,
+          "est_send_ms": 54836.9
+        },
+        {
+          "seq": 278,
+          "est_send_ms": 55036.9
+        },
+        {
+          "seq": 279,
+          "est_send_ms": 55236.9
+        },
+        {
+          "seq": 280,
+          "est_send_ms": 55436.9
+        },
+        {
+          "seq": 281,
+          "est_send_ms": 55636.9
+        },
+        {
+          "seq": 282,
+          "est_send_ms": 55836.9
+        },
+        {
+          "seq": 283,
+          "est_send_ms": 56036.9
+        },
+        {
+          "seq": 284,
+          "est_send_ms": 56236.9
+        },
+        {
+          "seq": 285,
+          "est_send_ms": 56436.9
+        },
+        {
+          "seq": 286,
+          "est_send_ms": 56636.9
+        },
+        {
+          "seq": 287,
+          "est_send_ms": 56836.9
+        },
+        {
+          "seq": 288,
+          "est_send_ms": 57036.9
+        },
+        {
+          "seq": 289,
+          "est_send_ms": 57236.9
+        },
+        {
+          "seq": 290,
+          "est_send_ms": 57436.9
+        },
+        {
+          "seq": 291,
+          "est_send_ms": 57636.9
+        },
+        {
+          "seq": 292,
+          "est_send_ms": 57836.9
+        },
+        {
+          "seq": 293,
+          "est_send_ms": 58036.9
+        },
+        {
+          "seq": 294,
+          "est_send_ms": 58236.9
+        },
+        {
+          "seq": 295,
+          "est_send_ms": 58436.9
+        },
+        {
+          "seq": 296,
+          "est_send_ms": 58636.9
+        },
+        {
+          "seq": 297,
+          "est_send_ms": 58836.9
+        },
+        {
+          "seq": 298,
+          "est_send_ms": 59036.9
+        },
+        {
+          "seq": 299,
+          "est_send_ms": 59236.9
+        },
+        {
+          "seq": 300,
+          "est_send_ms": 59436.9
+        },
+        {
+          "seq": 301,
+          "est_send_ms": 59636.9
+        },
+        {
+          "seq": 302,
+          "est_send_ms": 59836.9
+        },
+        {
+          "seq": 303,
+          "est_send_ms": 60036.9
+        },
+        {
+          "seq": 304,
+          "est_send_ms": 60236.9
+        },
+        {
+          "seq": 305,
+          "est_send_ms": 60436.9
+        },
+        {
+          "seq": 306,
+          "est_send_ms": 60636.9
+        },
+        {
+          "seq": 307,
+          "est_send_ms": 60836.9
+        },
+        {
+          "seq": 308,
+          "est_send_ms": 61036.9
+        },
+        {
+          "seq": 309,
+          "est_send_ms": 61236.9
+        },
+        {
+          "seq": 310,
+          "est_send_ms": 61436.9
+        },
+        {
+          "seq": 311,
+          "est_send_ms": 61636.9
+        },
+        {
+          "seq": 312,
+          "est_send_ms": 61836.9
+        },
+        {
+          "seq": 313,
+          "est_send_ms": 62036.9
+        },
+        {
+          "seq": 314,
+          "est_send_ms": 62236.9
+        },
+        {
+          "seq": 315,
+          "est_send_ms": 62436.9
+        },
+        {
+          "seq": 316,
+          "est_send_ms": 62636.9
+        },
+        {
+          "seq": 317,
+          "est_send_ms": 62836.9
+        },
+        {
+          "seq": 318,
+          "est_send_ms": 63036.9
+        },
+        {
+          "seq": 319,
+          "est_send_ms": 63236.9
+        },
+        {
+          "seq": 320,
+          "est_send_ms": 63436.9
+        },
+        {
+          "seq": 321,
+          "est_send_ms": 63636.9
+        },
+        {
+          "seq": 322,
+          "est_send_ms": 63836.9
+        },
+        {
+          "seq": 323,
+          "est_send_ms": 64036.9
+        },
+        {
+          "seq": 324,
+          "est_send_ms": 64236.9
+        },
+        {
+          "seq": 325,
+          "est_send_ms": 64436.9
+        },
+        {
+          "seq": 326,
+          "est_send_ms": 64636.9
+        },
+        {
+          "seq": 327,
+          "est_send_ms": 64836.9
+        },
+        {
+          "seq": 328,
+          "est_send_ms": 65036.9
+        },
+        {
+          "seq": 329,
+          "est_send_ms": 65236.9
+        },
+        {
+          "seq": 330,
+          "est_send_ms": 65436.9
+        },
+        {
+          "seq": 331,
+          "est_send_ms": 65636.9
+        },
+        {
+          "seq": 332,
+          "est_send_ms": 65836.9
+        },
+        {
+          "seq": 333,
+          "est_send_ms": 66036.9
+        },
+        {
+          "seq": 334,
+          "est_send_ms": 66236.9
+        },
+        {
+          "seq": 335,
+          "est_send_ms": 66436.9
+        },
+        {
+          "seq": 336,
+          "est_send_ms": 66636.9
+        },
+        {
+          "seq": 337,
+          "est_send_ms": 66836.9
+        },
+        {
+          "seq": 338,
+          "est_send_ms": 67036.9
+        },
+        {
+          "seq": 339,
+          "est_send_ms": 67236.9
+        },
+        {
+          "seq": 340,
+          "est_send_ms": 67436.9
+        },
+        {
+          "seq": 341,
+          "est_send_ms": 67636.9
+        },
+        {
+          "seq": 342,
+          "est_send_ms": 67836.9
+        },
+        {
+          "seq": 343,
+          "est_send_ms": 68036.9
+        },
+        {
+          "seq": 344,
+          "est_send_ms": 68236.9
+        },
+        {
+          "seq": 345,
+          "est_send_ms": 68436.9
+        },
+        {
+          "seq": 346,
+          "est_send_ms": 68636.9
+        },
+        {
+          "seq": 347,
+          "est_send_ms": 68836.9
+        },
+        {
+          "seq": 348,
+          "est_send_ms": 69036.9
+        },
+        {
+          "seq": 349,
+          "est_send_ms": 69236.9
+        },
+        {
+          "seq": 350,
+          "est_send_ms": 69436.9
+        },
+        {
+          "seq": 351,
+          "est_send_ms": 69636.9
+        },
+        {
+          "seq": 352,
+          "est_send_ms": 69836.9
+        },
+        {
+          "seq": 353,
+          "est_send_ms": 70036.9
+        },
+        {
+          "seq": 354,
+          "est_send_ms": 70236.9
+        },
+        {
+          "seq": 355,
+          "est_send_ms": 70436.9
+        },
+        {
+          "seq": 356,
+          "est_send_ms": 70636.9
+        },
+        {
+          "seq": 357,
+          "est_send_ms": 70836.9
+        },
+        {
+          "seq": 358,
+          "est_send_ms": 71036.9
+        },
+        {
+          "seq": 359,
+          "est_send_ms": 71236.9
+        },
+        {
+          "seq": 360,
+          "est_send_ms": 71436.9
+        },
+        {
+          "seq": 361,
+          "est_send_ms": 71636.9
+        },
+        {
+          "seq": 362,
+          "est_send_ms": 71836.9
+        },
+        {
+          "seq": 363,
+          "est_send_ms": 72036.9
+        },
+        {
+          "seq": 364,
+          "est_send_ms": 72236.9
+        },
+        {
+          "seq": 365,
+          "est_send_ms": 72436.9
+        },
+        {
+          "seq": 366,
+          "est_send_ms": 72636.9
+        },
+        {
+          "seq": 367,
+          "est_send_ms": 72836.9
+        },
+        {
+          "seq": 368,
+          "est_send_ms": 73036.9
+        },
+        {
+          "seq": 369,
+          "est_send_ms": 73236.9
+        },
+        {
+          "seq": 370,
+          "est_send_ms": 73436.9
+        },
+        {
+          "seq": 371,
+          "est_send_ms": 73636.9
+        },
+        {
+          "seq": 372,
+          "est_send_ms": 73836.9
+        },
+        {
+          "seq": 373,
+          "est_send_ms": 74036.9
+        },
+        {
+          "seq": 374,
+          "est_send_ms": 74236.9
+        },
+        {
+          "seq": 375,
+          "est_send_ms": 74436.9
+        },
+        {
+          "seq": 376,
+          "est_send_ms": 74636.9
+        },
+        {
+          "seq": 377,
+          "est_send_ms": 74836.9
+        },
+        {
+          "seq": 378,
+          "est_send_ms": 75036.9
+        },
+        {
+          "seq": 379,
+          "est_send_ms": 75236.9
+        },
+        {
+          "seq": 380,
+          "est_send_ms": 75436.9
+        },
+        {
+          "seq": 381,
+          "est_send_ms": 75636.9
+        },
+        {
+          "seq": 382,
+          "est_send_ms": 75836.9
+        },
+        {
+          "seq": 383,
+          "est_send_ms": 76036.9
+        },
+        {
+          "seq": 384,
+          "est_send_ms": 76236.9
+        },
+        {
+          "seq": 385,
+          "est_send_ms": 76436.9
+        },
+        {
+          "seq": 386,
+          "est_send_ms": 76636.9
+        },
+        {
+          "seq": 387,
+          "est_send_ms": 76836.9
+        },
+        {
+          "seq": 388,
+          "est_send_ms": 77036.9
+        },
+        {
+          "seq": 389,
+          "est_send_ms": 77236.9
+        },
+        {
+          "seq": 390,
+          "est_send_ms": 77436.9
+        },
+        {
+          "seq": 391,
+          "est_send_ms": 77636.9
+        },
+        {
+          "seq": 392,
+          "est_send_ms": 77836.9
+        },
+        {
+          "seq": 393,
+          "est_send_ms": 78036.9
+        },
+        {
+          "seq": 394,
+          "est_send_ms": 78236.9
+        },
+        {
+          "seq": 395,
+          "est_send_ms": 78436.9
+        },
+        {
+          "seq": 396,
+          "est_send_ms": 78636.9
+        },
+        {
+          "seq": 397,
+          "est_send_ms": 78836.9
+        },
+        {
+          "seq": 398,
+          "est_send_ms": 79036.9
+        },
+        {
+          "seq": 399,
+          "est_send_ms": 79236.9
+        },
+        {
+          "seq": 400,
+          "est_send_ms": 79436.9
+        },
+        {
+          "seq": 401,
+          "est_send_ms": 79636.9
+        },
+        {
+          "seq": 402,
+          "est_send_ms": 79836.9
+        },
+        {
+          "seq": 403,
+          "est_send_ms": 80036.9
+        },
+        {
+          "seq": 404,
+          "est_send_ms": 80236.9
+        },
+        {
+          "seq": 405,
+          "est_send_ms": 80436.9
+        },
+        {
+          "seq": 406,
+          "est_send_ms": 80636.9
+        },
+        {
+          "seq": 407,
+          "est_send_ms": 80836.9
+        },
+        {
+          "seq": 408,
+          "est_send_ms": 81036.9
+        },
+        {
+          "seq": 409,
+          "est_send_ms": 81236.9
+        },
+        {
+          "seq": 410,
+          "est_send_ms": 81436.9
+        },
+        {
+          "seq": 411,
+          "est_send_ms": 81636.9
+        },
+        {
+          "seq": 412,
+          "est_send_ms": 81836.9
+        },
+        {
+          "seq": 413,
+          "est_send_ms": 82036.9
+        },
+        {
+          "seq": 414,
+          "est_send_ms": 82236.9
+        },
+        {
+          "seq": 415,
+          "est_send_ms": 82436.9
+        },
+        {
+          "seq": 416,
+          "est_send_ms": 82636.9
+        },
+        {
+          "seq": 417,
+          "est_send_ms": 82836.9
+        },
+        {
+          "seq": 418,
+          "est_send_ms": 83036.9
+        },
+        {
+          "seq": 419,
+          "est_send_ms": 83236.9
+        },
+        {
+          "seq": 420,
+          "est_send_ms": 83436.9
+        },
+        {
+          "seq": 421,
+          "est_send_ms": 83636.9
+        },
+        {
+          "seq": 422,
+          "est_send_ms": 83836.9
+        },
+        {
+          "seq": 423,
+          "est_send_ms": 84036.9
+        },
+        {
+          "seq": 424,
+          "est_send_ms": 84236.9
+        },
+        {
+          "seq": 425,
+          "est_send_ms": 84436.9
+        },
+        {
+          "seq": 426,
+          "est_send_ms": 84636.9
+        },
+        {
+          "seq": 427,
+          "est_send_ms": 84836.9
+        },
+        {
+          "seq": 428,
+          "est_send_ms": 85036.9
+        },
+        {
+          "seq": 429,
+          "est_send_ms": 85236.9
+        },
+        {
+          "seq": 430,
+          "est_send_ms": 85436.9
+        },
+        {
+          "seq": 431,
+          "est_send_ms": 85636.9
+        },
+        {
+          "seq": 432,
+          "est_send_ms": 85836.9
+        },
+        {
+          "seq": 433,
+          "est_send_ms": 86036.9
+        },
+        {
+          "seq": 434,
+          "est_send_ms": 86236.9
+        },
+        {
+          "seq": 435,
+          "est_send_ms": 86436.9
+        },
+        {
+          "seq": 436,
+          "est_send_ms": 86636.9
+        },
+        {
+          "seq": 437,
+          "est_send_ms": 86836.9
+        },
+        {
+          "seq": 438,
+          "est_send_ms": 87036.9
+        },
+        {
+          "seq": 439,
+          "est_send_ms": 87236.9
+        },
+        {
+          "seq": 440,
+          "est_send_ms": 87436.9
+        },
+        {
+          "seq": 441,
+          "est_send_ms": 87636.9
+        },
+        {
+          "seq": 442,
+          "est_send_ms": 87836.9
+        },
+        {
+          "seq": 443,
+          "est_send_ms": 88036.9
+        },
+        {
+          "seq": 444,
+          "est_send_ms": 88236.9
+        },
+        {
+          "seq": 445,
+          "est_send_ms": 88436.9
+        },
+        {
+          "seq": 446,
+          "est_send_ms": 88636.9
+        },
+        {
+          "seq": 447,
+          "est_send_ms": 88836.9
+        },
+        {
+          "seq": 448,
+          "est_send_ms": 89036.9
+        },
+        {
+          "seq": 449,
+          "est_send_ms": 89236.9
+        },
+        {
+          "seq": 450,
+          "est_send_ms": 89436.9
+        },
+        {
+          "seq": 451,
+          "est_send_ms": 89636.9
+        },
+        {
+          "seq": 452,
+          "est_send_ms": 89836.9
+        },
+        {
+          "seq": 453,
+          "est_send_ms": 90036.9
+        },
+        {
+          "seq": 454,
+          "est_send_ms": 90236.9
+        },
+        {
+          "seq": 455,
+          "est_send_ms": 90436.9
+        },
+        {
+          "seq": 456,
+          "est_send_ms": 90636.9
+        },
+        {
+          "seq": 457,
+          "est_send_ms": 90836.9
+        },
+        {
+          "seq": 458,
+          "est_send_ms": 91036.9
+        },
+        {
+          "seq": 459,
+          "est_send_ms": 91236.9
+        },
+        {
+          "seq": 460,
+          "est_send_ms": 91436.9
+        },
+        {
+          "seq": 461,
+          "est_send_ms": 91636.9
+        },
+        {
+          "seq": 462,
+          "est_send_ms": 91836.9
+        },
+        {
+          "seq": 463,
+          "est_send_ms": 92036.9
+        },
+        {
+          "seq": 464,
+          "est_send_ms": 92236.9
+        },
+        {
+          "seq": 465,
+          "est_send_ms": 92436.9
+        },
+        {
+          "seq": 466,
+          "est_send_ms": 92636.9
+        },
+        {
+          "seq": 467,
+          "est_send_ms": 92836.9
+        },
+        {
+          "seq": 468,
+          "est_send_ms": 93036.9
+        },
+        {
+          "seq": 469,
+          "est_send_ms": 93236.9
+        },
+        {
+          "seq": 470,
+          "est_send_ms": 93436.9
+        },
+        {
+          "seq": 471,
+          "est_send_ms": 93636.9
+        },
+        {
+          "seq": 472,
+          "est_send_ms": 93836.9
+        },
+        {
+          "seq": 473,
+          "est_send_ms": 94036.9
+        },
+        {
+          "seq": 474,
+          "est_send_ms": 94236.9
+        },
+        {
+          "seq": 475,
+          "est_send_ms": 94436.9
+        },
+        {
+          "seq": 476,
+          "est_send_ms": 94636.9
+        },
+        {
+          "seq": 477,
+          "est_send_ms": 94836.9
+        },
+        {
+          "seq": 478,
+          "est_send_ms": 95036.9
+        },
+        {
+          "seq": 479,
+          "est_send_ms": 95236.9
+        },
+        {
+          "seq": 480,
+          "est_send_ms": 95436.9
+        },
+        {
+          "seq": 481,
+          "est_send_ms": 95636.9
+        },
+        {
+          "seq": 482,
+          "est_send_ms": 95836.9
+        },
+        {
+          "seq": 483,
+          "est_send_ms": 96036.9
+        },
+        {
+          "seq": 484,
+          "est_send_ms": 96236.9
+        },
+        {
+          "seq": 485,
+          "est_send_ms": 96436.9
+        },
+        {
+          "seq": 486,
+          "est_send_ms": 96636.9
+        },
+        {
+          "seq": 487,
+          "est_send_ms": 96836.9
+        },
+        {
+          "seq": 488,
+          "est_send_ms": 97036.9
+        },
+        {
+          "seq": 489,
+          "est_send_ms": 97236.9
+        },
+        {
+          "seq": 490,
+          "est_send_ms": 97436.9
+        },
+        {
+          "seq": 491,
+          "est_send_ms": 97636.9
+        },
+        {
+          "seq": 492,
+          "est_send_ms": 97836.9
+        },
+        {
+          "seq": 493,
+          "est_send_ms": 98036.9
+        },
+        {
+          "seq": 494,
+          "est_send_ms": 98236.9
+        },
+        {
+          "seq": 495,
+          "est_send_ms": 98436.9
+        },
+        {
+          "seq": 496,
+          "est_send_ms": 98636.9
+        },
+        {
+          "seq": 497,
+          "est_send_ms": 98836.9
+        },
+        {
+          "seq": 498,
+          "est_send_ms": 99036.9
+        },
+        {
+          "seq": 499,
+          "est_send_ms": 99236.9
+        },
+        {
+          "seq": 500,
+          "est_send_ms": 99436.9
+        },
+        {
+          "seq": 501,
+          "est_send_ms": 99636.9
+        },
+        {
+          "seq": 502,
+          "est_send_ms": 99836.9
+        },
+        {
+          "seq": 503,
+          "est_send_ms": 100036.9
+        },
+        {
+          "seq": 504,
+          "est_send_ms": 100236.9
+        },
+        {
+          "seq": 505,
+          "est_send_ms": 100436.9
+        },
+        {
+          "seq": 506,
+          "est_send_ms": 100636.9
+        },
+        {
+          "seq": 507,
+          "est_send_ms": 100836.9
+        },
+        {
+          "seq": 508,
+          "est_send_ms": 101036.9
+        },
+        {
+          "seq": 509,
+          "est_send_ms": 101236.9
+        },
+        {
+          "seq": 510,
+          "est_send_ms": 101436.9
+        },
+        {
+          "seq": 511,
+          "est_send_ms": 101636.9
+        },
+        {
+          "seq": 512,
+          "est_send_ms": 101836.9
+        },
+        {
+          "seq": 513,
+          "est_send_ms": 102036.9
+        },
+        {
+          "seq": 514,
+          "est_send_ms": 102236.9
+        },
+        {
+          "seq": 515,
+          "est_send_ms": 102436.9
+        },
+        {
+          "seq": 516,
+          "est_send_ms": 102636.9
+        },
+        {
+          "seq": 517,
+          "est_send_ms": 102836.9
+        },
+        {
+          "seq": 518,
+          "est_send_ms": 103036.9
+        },
+        {
+          "seq": 519,
+          "est_send_ms": 103236.9
+        },
+        {
+          "seq": 520,
+          "est_send_ms": 103436.9
+        },
+        {
+          "seq": 521,
+          "est_send_ms": 103636.9
+        },
+        {
+          "seq": 522,
+          "est_send_ms": 103836.9
+        },
+        {
+          "seq": 523,
+          "est_send_ms": 104036.9
+        },
+        {
+          "seq": 524,
+          "est_send_ms": 104236.9
+        },
+        {
+          "seq": 525,
+          "est_send_ms": 104436.9
+        },
+        {
+          "seq": 526,
+          "est_send_ms": 104636.9
+        },
+        {
+          "seq": 527,
+          "est_send_ms": 104836.9
+        },
+        {
+          "seq": 528,
+          "est_send_ms": 105036.9
+        },
+        {
+          "seq": 529,
+          "est_send_ms": 105236.9
+        },
+        {
+          "seq": 530,
+          "est_send_ms": 105436.9
+        },
+        {
+          "seq": 531,
+          "est_send_ms": 105636.9
+        },
+        {
+          "seq": 532,
+          "est_send_ms": 105836.9
+        },
+        {
+          "seq": 533,
+          "est_send_ms": 106036.9
+        },
+        {
+          "seq": 534,
+          "est_send_ms": 106236.9
+        },
+        {
+          "seq": 535,
+          "est_send_ms": 106436.9
+        },
+        {
+          "seq": 536,
+          "est_send_ms": 106636.9
+        },
+        {
+          "seq": 537,
+          "est_send_ms": 106836.9
+        },
+        {
+          "seq": 538,
+          "est_send_ms": 107036.9
+        },
+        {
+          "seq": 539,
+          "est_send_ms": 107236.9
+        },
+        {
+          "seq": 540,
+          "est_send_ms": 107436.9
+        },
+        {
+          "seq": 541,
+          "est_send_ms": 107636.9
+        },
+        {
+          "seq": 542,
+          "est_send_ms": 107836.9
+        },
+        {
+          "seq": 543,
+          "est_send_ms": 108036.9
+        },
+        {
+          "seq": 544,
+          "est_send_ms": 108236.9
+        },
+        {
+          "seq": 545,
+          "est_send_ms": 108436.9
+        },
+        {
+          "seq": 546,
+          "est_send_ms": 108636.9
+        },
+        {
+          "seq": 547,
+          "est_send_ms": 108836.9
+        },
+        {
+          "seq": 548,
+          "est_send_ms": 109036.9
+        },
+        {
+          "seq": 549,
+          "est_send_ms": 109236.9
+        },
+        {
+          "seq": 550,
+          "est_send_ms": 109436.9
+        },
+        {
+          "seq": 551,
+          "est_send_ms": 109636.9
+        },
+        {
+          "seq": 552,
+          "est_send_ms": 109836.9
+        },
+        {
+          "seq": 553,
+          "est_send_ms": 110036.9
+        },
+        {
+          "seq": 554,
+          "est_send_ms": 110236.9
+        },
+        {
+          "seq": 555,
+          "est_send_ms": 110436.9
+        },
+        {
+          "seq": 556,
+          "est_send_ms": 110636.9
+        },
+        {
+          "seq": 557,
+          "est_send_ms": 110836.9
+        },
+        {
+          "seq": 558,
+          "est_send_ms": 111036.9
+        },
+        {
+          "seq": 559,
+          "est_send_ms": 111236.9
+        },
+        {
+          "seq": 560,
+          "est_send_ms": 111436.9
+        },
+        {
+          "seq": 561,
+          "est_send_ms": 111636.9
+        },
+        {
+          "seq": 562,
+          "est_send_ms": 111836.9
+        },
+        {
+          "seq": 563,
+          "est_send_ms": 112036.9
+        },
+        {
+          "seq": 564,
+          "est_send_ms": 112236.9
+        },
+        {
+          "seq": 565,
+          "est_send_ms": 112436.9
+        },
+        {
+          "seq": 566,
+          "est_send_ms": 112636.9
+        },
+        {
+          "seq": 567,
+          "est_send_ms": 112836.9
+        },
+        {
+          "seq": 568,
+          "est_send_ms": 113036.9
+        },
+        {
+          "seq": 569,
+          "est_send_ms": 113236.9
+        },
+        {
+          "seq": 570,
+          "est_send_ms": 113436.9
+        },
+        {
+          "seq": 571,
+          "est_send_ms": 113636.9
+        },
+        {
+          "seq": 572,
+          "est_send_ms": 113836.9
+        },
+        {
+          "seq": 573,
+          "est_send_ms": 114036.9
+        },
+        {
+          "seq": 574,
+          "est_send_ms": 114236.9
+        },
+        {
+          "seq": 575,
+          "est_send_ms": 114436.9
+        },
+        {
+          "seq": 576,
+          "est_send_ms": 114636.9
+        },
+        {
+          "seq": 577,
+          "est_send_ms": 114836.9
+        },
+        {
+          "seq": 578,
+          "est_send_ms": 115036.9
+        },
+        {
+          "seq": 579,
+          "est_send_ms": 115236.9
+        },
+        {
+          "seq": 580,
+          "est_send_ms": 115436.9
+        },
+        {
+          "seq": 581,
+          "est_send_ms": 115636.9
+        },
+        {
+          "seq": 582,
+          "est_send_ms": 115836.9
+        },
+        {
+          "seq": 583,
+          "est_send_ms": 116036.9
+        },
+        {
+          "seq": 584,
+          "est_send_ms": 116236.9
+        },
+        {
+          "seq": 585,
+          "est_send_ms": 116436.9
+        },
+        {
+          "seq": 586,
+          "est_send_ms": 116636.9
+        },
+        {
+          "seq": 587,
+          "est_send_ms": 116836.9
+        },
+        {
+          "seq": 588,
+          "est_send_ms": 117036.9
+        },
+        {
+          "seq": 589,
+          "est_send_ms": 117236.9
+        },
+        {
+          "seq": 590,
+          "est_send_ms": 117436.9
+        },
+        {
+          "seq": 591,
+          "est_send_ms": 117636.9
+        },
+        {
+          "seq": 592,
+          "est_send_ms": 117836.9
+        },
+        {
+          "seq": 593,
+          "est_send_ms": 118036.9
+        },
+        {
+          "seq": 594,
+          "est_send_ms": 118236.9
+        },
+        {
+          "seq": 595,
+          "est_send_ms": 118436.9
+        },
+        {
+          "seq": 596,
+          "est_send_ms": 118636.9
+        },
+        {
+          "seq": 597,
+          "est_send_ms": 118836.9
+        },
+        {
+          "seq": 598,
+          "est_send_ms": 119036.9
+        },
+        {
+          "seq": 599,
+          "est_send_ms": 119236.9
+        },
+        {
+          "seq": 600,
+          "est_send_ms": 119436.9
+        },
+        {
+          "seq": 601,
+          "est_send_ms": 119636.9
+        },
+        {
+          "seq": 602,
+          "est_send_ms": 119836.9
+        },
+        {
+          "seq": 603,
+          "est_send_ms": 120036.9
+        },
+        {
+          "seq": 604,
+          "est_send_ms": 120236.9
+        },
+        {
+          "seq": 605,
+          "est_send_ms": 120436.9
+        },
+        {
+          "seq": 606,
+          "est_send_ms": 120636.9
+        },
+        {
+          "seq": 607,
+          "est_send_ms": 120836.9
+        },
+        {
+          "seq": 608,
+          "est_send_ms": 121036.9
+        },
+        {
+          "seq": 609,
+          "est_send_ms": 121236.9
+        },
+        {
+          "seq": 610,
+          "est_send_ms": 121436.9
+        },
+        {
+          "seq": 611,
+          "est_send_ms": 121636.9
+        },
+        {
+          "seq": 612,
+          "est_send_ms": 121836.9
+        },
+        {
+          "seq": 613,
+          "est_send_ms": 122036.9
+        },
+        {
+          "seq": 614,
+          "est_send_ms": 122236.9
+        },
+        {
+          "seq": 615,
+          "est_send_ms": 122436.9
+        },
+        {
+          "seq": 616,
+          "est_send_ms": 122636.9
+        },
+        {
+          "seq": 617,
+          "est_send_ms": 122836.9
+        },
+        {
+          "seq": 618,
+          "est_send_ms": 123036.9
+        },
+        {
+          "seq": 619,
+          "est_send_ms": 123236.9
+        },
+        {
+          "seq": 620,
+          "est_send_ms": 123436.9
+        },
+        {
+          "seq": 621,
+          "est_send_ms": 123636.9
+        },
+        {
+          "seq": 622,
+          "est_send_ms": 123836.9
+        },
+        {
+          "seq": 623,
+          "est_send_ms": 124036.9
+        },
+        {
+          "seq": 624,
+          "est_send_ms": 124236.9
+        },
+        {
+          "seq": 625,
+          "est_send_ms": 124436.9
+        },
+        {
+          "seq": 626,
+          "est_send_ms": 124636.9
+        },
+        {
+          "seq": 627,
+          "est_send_ms": 124836.9
+        },
+        {
+          "seq": 628,
+          "est_send_ms": 125036.9
+        },
+        {
+          "seq": 629,
+          "est_send_ms": 125236.9
+        },
+        {
+          "seq": 630,
+          "est_send_ms": 125436.9
+        },
+        {
+          "seq": 631,
+          "est_send_ms": 125636.9
+        },
+        {
+          "seq": 632,
+          "est_send_ms": 125836.9
+        },
+        {
+          "seq": 633,
+          "est_send_ms": 126036.9
+        },
+        {
+          "seq": 634,
+          "est_send_ms": 126236.9
+        },
+        {
+          "seq": 635,
+          "est_send_ms": 126436.9
+        },
+        {
+          "seq": 636,
+          "est_send_ms": 126636.9
+        },
+        {
+          "seq": 637,
+          "est_send_ms": 126836.9
+        },
+        {
+          "seq": 638,
+          "est_send_ms": 127036.9
+        },
+        {
+          "seq": 639,
+          "est_send_ms": 127236.9
+        },
+        {
+          "seq": 640,
+          "est_send_ms": 127436.9
+        },
+        {
+          "seq": 641,
+          "est_send_ms": 127636.9
+        },
+        {
+          "seq": 642,
+          "est_send_ms": 127836.9
+        },
+        {
+          "seq": 643,
+          "est_send_ms": 128036.9
+        },
+        {
+          "seq": 644,
+          "est_send_ms": 128236.9
+        },
+        {
+          "seq": 645,
+          "est_send_ms": 128436.9
+        },
+        {
+          "seq": 646,
+          "est_send_ms": 128636.9
+        },
+        {
+          "seq": 647,
+          "est_send_ms": 128836.9
+        },
+        {
+          "seq": 648,
+          "est_send_ms": 129036.9
+        },
+        {
+          "seq": 649,
+          "est_send_ms": 129236.9
+        },
+        {
+          "seq": 650,
+          "est_send_ms": 129436.9
+        },
+        {
+          "seq": 651,
+          "est_send_ms": 129636.9
+        },
+        {
+          "seq": 652,
+          "est_send_ms": 129836.9
+        },
+        {
+          "seq": 653,
+          "est_send_ms": 130036.9
+        },
+        {
+          "seq": 654,
+          "est_send_ms": 130236.9
+        },
+        {
+          "seq": 655,
+          "est_send_ms": 130436.9
+        },
+        {
+          "seq": 656,
+          "est_send_ms": 130636.9
+        },
+        {
+          "seq": 657,
+          "est_send_ms": 130836.9
+        },
+        {
+          "seq": 658,
+          "est_send_ms": 131036.9
+        },
+        {
+          "seq": 659,
+          "est_send_ms": 131236.9
+        },
+        {
+          "seq": 660,
+          "est_send_ms": 131436.9
+        },
+        {
+          "seq": 661,
+          "est_send_ms": 131636.9
+        },
+        {
+          "seq": 662,
+          "est_send_ms": 131836.9
+        },
+        {
+          "seq": 663,
+          "est_send_ms": 132036.9
+        },
+        {
+          "seq": 664,
+          "est_send_ms": 132236.9
+        },
+        {
+          "seq": 665,
+          "est_send_ms": 132436.9
+        },
+        {
+          "seq": 666,
+          "est_send_ms": 132636.9
+        },
+        {
+          "seq": 667,
+          "est_send_ms": 132836.9
+        },
+        {
+          "seq": 668,
+          "est_send_ms": 133036.9
+        },
+        {
+          "seq": 669,
+          "est_send_ms": 133236.9
+        },
+        {
+          "seq": 670,
+          "est_send_ms": 133436.9
+        },
+        {
+          "seq": 671,
+          "est_send_ms": 133636.9
+        },
+        {
+          "seq": 672,
+          "est_send_ms": 133836.9
+        },
+        {
+          "seq": 673,
+          "est_send_ms": 134036.9
+        },
+        {
+          "seq": 674,
+          "est_send_ms": 134236.9
+        },
+        {
+          "seq": 675,
+          "est_send_ms": 134436.9
+        },
+        {
+          "seq": 676,
+          "est_send_ms": 134636.9
+        },
+        {
+          "seq": 677,
+          "est_send_ms": 134836.9
+        },
+        {
+          "seq": 678,
+          "est_send_ms": 135036.9
+        },
+        {
+          "seq": 679,
+          "est_send_ms": 135236.9
+        },
+        {
+          "seq": 680,
+          "est_send_ms": 135436.9
+        },
+        {
+          "seq": 681,
+          "est_send_ms": 135636.9
+        },
+        {
+          "seq": 682,
+          "est_send_ms": 135836.9
+        },
+        {
+          "seq": 683,
+          "est_send_ms": 136036.9
+        },
+        {
+          "seq": 684,
+          "est_send_ms": 136236.9
+        },
+        {
+          "seq": 685,
+          "est_send_ms": 136436.9
+        },
+        {
+          "seq": 686,
+          "est_send_ms": 136636.9
+        },
+        {
+          "seq": 687,
+          "est_send_ms": 136836.9
+        },
+        {
+          "seq": 688,
+          "est_send_ms": 137036.9
+        },
+        {
+          "seq": 689,
+          "est_send_ms": 137236.9
+        },
+        {
+          "seq": 690,
+          "est_send_ms": 137436.9
+        },
+        {
+          "seq": 691,
+          "est_send_ms": 137636.9
+        },
+        {
+          "seq": 692,
+          "est_send_ms": 137836.9
+        },
+        {
+          "seq": 693,
+          "est_send_ms": 138036.9
+        },
+        {
+          "seq": 694,
+          "est_send_ms": 138236.9
+        },
+        {
+          "seq": 695,
+          "est_send_ms": 138436.9
+        },
+        {
+          "seq": 696,
+          "est_send_ms": 138636.9
+        },
+        {
+          "seq": 697,
+          "est_send_ms": 138836.9
+        },
+        {
+          "seq": 698,
+          "est_send_ms": 139036.9
+        },
+        {
+          "seq": 699,
+          "est_send_ms": 139236.9
+        },
+        {
+          "seq": 700,
+          "est_send_ms": 139436.9
+        },
+        {
+          "seq": 701,
+          "est_send_ms": 139636.9
+        },
+        {
+          "seq": 702,
+          "est_send_ms": 139836.9
+        },
+        {
+          "seq": 703,
+          "est_send_ms": 140036.9
+        },
+        {
+          "seq": 704,
+          "est_send_ms": 140236.9
+        },
+        {
+          "seq": 705,
+          "est_send_ms": 140436.9
+        },
+        {
+          "seq": 706,
+          "est_send_ms": 140636.9
+        },
+        {
+          "seq": 707,
+          "est_send_ms": 140836.9
+        },
+        {
+          "seq": 708,
+          "est_send_ms": 141036.9
+        },
+        {
+          "seq": 709,
+          "est_send_ms": 141236.9
+        },
+        {
+          "seq": 710,
+          "est_send_ms": 141436.9
+        },
+        {
+          "seq": 711,
+          "est_send_ms": 141636.9
+        },
+        {
+          "seq": 712,
+          "est_send_ms": 141836.9
+        },
+        {
+          "seq": 713,
+          "est_send_ms": 142036.9
+        },
+        {
+          "seq": 714,
+          "est_send_ms": 142236.9
+        },
+        {
+          "seq": 715,
+          "est_send_ms": 142436.9
+        },
+        {
+          "seq": 716,
+          "est_send_ms": 142636.9
+        },
+        {
+          "seq": 717,
+          "est_send_ms": 142836.9
+        },
+        {
+          "seq": 718,
+          "est_send_ms": 143036.9
+        },
+        {
+          "seq": 719,
+          "est_send_ms": 143236.9
+        },
+        {
+          "seq": 720,
+          "est_send_ms": 143436.9
+        },
+        {
+          "seq": 721,
+          "est_send_ms": 143636.9
+        },
+        {
+          "seq": 722,
+          "est_send_ms": 143836.9
+        },
+        {
+          "seq": 723,
+          "est_send_ms": 144036.9
+        },
+        {
+          "seq": 724,
+          "est_send_ms": 144236.9
+        },
+        {
+          "seq": 725,
+          "est_send_ms": 144436.9
+        },
+        {
+          "seq": 726,
+          "est_send_ms": 144636.9
+        },
+        {
+          "seq": 727,
+          "est_send_ms": 144836.9
+        },
+        {
+          "seq": 728,
+          "est_send_ms": 145036.9
+        },
+        {
+          "seq": 729,
+          "est_send_ms": 145236.9
+        },
+        {
+          "seq": 730,
+          "est_send_ms": 145436.9
+        },
+        {
+          "seq": 731,
+          "est_send_ms": 145636.9
+        },
+        {
+          "seq": 732,
+          "est_send_ms": 145836.9
+        },
+        {
+          "seq": 733,
+          "est_send_ms": 146036.9
+        },
+        {
+          "seq": 734,
+          "est_send_ms": 146236.9
+        },
+        {
+          "seq": 735,
+          "est_send_ms": 146436.9
+        },
+        {
+          "seq": 736,
+          "est_send_ms": 146636.9
+        },
+        {
+          "seq": 737,
+          "est_send_ms": 146836.9
+        },
+        {
+          "seq": 738,
+          "est_send_ms": 147036.9
+        },
+        {
+          "seq": 739,
+          "est_send_ms": 147236.9
+        },
+        {
+          "seq": 740,
+          "est_send_ms": 147436.9
+        },
+        {
+          "seq": 741,
+          "est_send_ms": 147636.9
+        },
+        {
+          "seq": 742,
+          "est_send_ms": 147836.9
+        },
+        {
+          "seq": 743,
+          "est_send_ms": 148036.9
+        },
+        {
+          "seq": 744,
+          "est_send_ms": 148236.9
+        },
+        {
+          "seq": 745,
+          "est_send_ms": 148436.9
+        },
+        {
+          "seq": 746,
+          "est_send_ms": 148636.9
+        },
+        {
+          "seq": 747,
+          "est_send_ms": 148836.9
+        },
+        {
+          "seq": 748,
+          "est_send_ms": 149036.9
+        },
+        {
+          "seq": 749,
+          "est_send_ms": 149236.9
+        },
+        {
+          "seq": 750,
+          "est_send_ms": 149436.9
+        },
+        {
+          "seq": 751,
+          "est_send_ms": 149636.9
+        },
+        {
+          "seq": 752,
+          "est_send_ms": 149836.9
+        },
+        {
+          "seq": 753,
+          "est_send_ms": 150036.9
+        },
+        {
+          "seq": 754,
+          "est_send_ms": 150236.9
+        },
+        {
+          "seq": 755,
+          "est_send_ms": 150436.9
+        },
+        {
+          "seq": 756,
+          "est_send_ms": 150636.9
+        },
+        {
+          "seq": 757,
+          "est_send_ms": 150836.9
+        },
+        {
+          "seq": 758,
+          "est_send_ms": 151036.9
+        },
+        {
+          "seq": 759,
+          "est_send_ms": 151236.9
+        },
+        {
+          "seq": 760,
+          "est_send_ms": 151436.9
+        },
+        {
+          "seq": 761,
+          "est_send_ms": 151636.9
+        },
+        {
+          "seq": 762,
+          "est_send_ms": 151836.9
+        },
+        {
+          "seq": 763,
+          "est_send_ms": 152036.9
+        },
+        {
+          "seq": 764,
+          "est_send_ms": 152236.9
+        },
+        {
+          "seq": 765,
+          "est_send_ms": 152436.9
+        },
+        {
+          "seq": 766,
+          "est_send_ms": 152636.9
+        },
+        {
+          "seq": 767,
+          "est_send_ms": 152836.9
+        },
+        {
+          "seq": 768,
+          "est_send_ms": 153036.9
+        },
+        {
+          "seq": 769,
+          "est_send_ms": 153236.9
+        },
+        {
+          "seq": 770,
+          "est_send_ms": 153436.9
+        },
+        {
+          "seq": 771,
+          "est_send_ms": 153636.9
+        },
+        {
+          "seq": 772,
+          "est_send_ms": 153836.9
+        },
+        {
+          "seq": 773,
+          "est_send_ms": 154036.9
+        },
+        {
+          "seq": 774,
+          "est_send_ms": 154236.9
+        },
+        {
+          "seq": 775,
+          "est_send_ms": 154436.9
+        },
+        {
+          "seq": 776,
+          "est_send_ms": 154636.9
+        },
+        {
+          "seq": 777,
+          "est_send_ms": 154836.9
+        },
+        {
+          "seq": 778,
+          "est_send_ms": 155036.9
+        },
+        {
+          "seq": 779,
+          "est_send_ms": 155236.9
+        },
+        {
+          "seq": 780,
+          "est_send_ms": 155436.9
+        },
+        {
+          "seq": 781,
+          "est_send_ms": 155636.9
+        },
+        {
+          "seq": 782,
+          "est_send_ms": 155836.9
+        },
+        {
+          "seq": 783,
+          "est_send_ms": 156036.9
+        },
+        {
+          "seq": 784,
+          "est_send_ms": 156236.9
+        },
+        {
+          "seq": 785,
+          "est_send_ms": 156436.9
+        },
+        {
+          "seq": 786,
+          "est_send_ms": 156636.9
+        },
+        {
+          "seq": 787,
+          "est_send_ms": 156836.9
+        },
+        {
+          "seq": 788,
+          "est_send_ms": 157036.9
+        },
+        {
+          "seq": 789,
+          "est_send_ms": 157236.9
+        },
+        {
+          "seq": 790,
+          "est_send_ms": 157436.9
+        },
+        {
+          "seq": 791,
+          "est_send_ms": 157636.9
+        },
+        {
+          "seq": 792,
+          "est_send_ms": 157836.9
+        },
+        {
+          "seq": 793,
+          "est_send_ms": 158036.9
+        },
+        {
+          "seq": 794,
+          "est_send_ms": 158236.9
+        },
+        {
+          "seq": 795,
+          "est_send_ms": 158436.9
+        },
+        {
+          "seq": 796,
+          "est_send_ms": 158636.9
+        },
+        {
+          "seq": 797,
+          "est_send_ms": 158836.9
+        },
+        {
+          "seq": 798,
+          "est_send_ms": 159036.9
+        },
+        {
+          "seq": 799,
+          "est_send_ms": 159236.9
+        },
+        {
+          "seq": 800,
+          "est_send_ms": 159436.9
+        },
+        {
+          "seq": 801,
+          "est_send_ms": 159636.9
+        },
+        {
+          "seq": 802,
+          "est_send_ms": 159836.9
+        },
+        {
+          "seq": 803,
+          "est_send_ms": 160036.9
+        },
+        {
+          "seq": 804,
+          "est_send_ms": 160236.9
+        },
+        {
+          "seq": 805,
+          "est_send_ms": 160436.9
+        },
+        {
+          "seq": 806,
+          "est_send_ms": 160636.9
+        },
+        {
+          "seq": 807,
+          "est_send_ms": 160836.9
+        },
+        {
+          "seq": 808,
+          "est_send_ms": 161036.9
+        },
+        {
+          "seq": 809,
+          "est_send_ms": 161236.9
+        },
+        {
+          "seq": 810,
+          "est_send_ms": 161436.9
+        },
+        {
+          "seq": 811,
+          "est_send_ms": 161636.9
+        },
+        {
+          "seq": 812,
+          "est_send_ms": 161836.9
+        },
+        {
+          "seq": 813,
+          "est_send_ms": 162036.9
+        },
+        {
+          "seq": 814,
+          "est_send_ms": 162236.9
+        },
+        {
+          "seq": 815,
+          "est_send_ms": 162436.9
+        },
+        {
+          "seq": 816,
+          "est_send_ms": 162636.9
+        },
+        {
+          "seq": 817,
+          "est_send_ms": 162836.9
+        },
+        {
+          "seq": 818,
+          "est_send_ms": 163036.9
+        },
+        {
+          "seq": 819,
+          "est_send_ms": 163236.9
+        },
+        {
+          "seq": 820,
+          "est_send_ms": 163436.9
+        },
+        {
+          "seq": 821,
+          "est_send_ms": 163636.9
+        },
+        {
+          "seq": 822,
+          "est_send_ms": 163836.9
+        },
+        {
+          "seq": 823,
+          "est_send_ms": 164036.9
+        },
+        {
+          "seq": 824,
+          "est_send_ms": 164236.9
+        },
+        {
+          "seq": 825,
+          "est_send_ms": 164436.9
+        },
+        {
+          "seq": 826,
+          "est_send_ms": 164636.9
+        },
+        {
+          "seq": 827,
+          "est_send_ms": 164836.9
+        },
+        {
+          "seq": 828,
+          "est_send_ms": 165036.9
+        },
+        {
+          "seq": 829,
+          "est_send_ms": 165236.9
+        },
+        {
+          "seq": 830,
+          "est_send_ms": 165436.9
+        },
+        {
+          "seq": 831,
+          "est_send_ms": 165636.9
+        },
+        {
+          "seq": 832,
+          "est_send_ms": 165836.9
+        },
+        {
+          "seq": 833,
+          "est_send_ms": 166036.9
+        },
+        {
+          "seq": 834,
+          "est_send_ms": 166236.9
+        },
+        {
+          "seq": 835,
+          "est_send_ms": 166436.9
+        },
+        {
+          "seq": 836,
+          "est_send_ms": 166636.9
+        },
+        {
+          "seq": 837,
+          "est_send_ms": 166836.9
+        },
+        {
+          "seq": 838,
+          "est_send_ms": 167036.9
+        },
+        {
+          "seq": 839,
+          "est_send_ms": 167236.9
+        },
+        {
+          "seq": 840,
+          "est_send_ms": 167436.9
+        },
+        {
+          "seq": 841,
+          "est_send_ms": 167636.9
+        },
+        {
+          "seq": 842,
+          "est_send_ms": 167836.9
+        },
+        {
+          "seq": 843,
+          "est_send_ms": 168036.9
+        },
+        {
+          "seq": 844,
+          "est_send_ms": 168236.9
+        },
+        {
+          "seq": 845,
+          "est_send_ms": 168436.9
+        },
+        {
+          "seq": 846,
+          "est_send_ms": 168636.9
+        },
+        {
+          "seq": 847,
+          "est_send_ms": 168836.9
+        },
+        {
+          "seq": 848,
+          "est_send_ms": 169036.9
+        },
+        {
+          "seq": 849,
+          "est_send_ms": 169236.9
+        },
+        {
+          "seq": 850,
+          "est_send_ms": 169436.9
+        },
+        {
+          "seq": 851,
+          "est_send_ms": 169636.9
+        },
+        {
+          "seq": 852,
+          "est_send_ms": 169836.9
+        },
+        {
+          "seq": 853,
+          "est_send_ms": 170036.9
+        },
+        {
+          "seq": 854,
+          "est_send_ms": 170236.9
+        },
+        {
+          "seq": 855,
+          "est_send_ms": 170436.9
+        },
+        {
+          "seq": 856,
+          "est_send_ms": 170636.9
+        },
+        {
+          "seq": 857,
+          "est_send_ms": 170836.9
+        },
+        {
+          "seq": 858,
+          "est_send_ms": 171036.9
+        },
+        {
+          "seq": 859,
+          "est_send_ms": 171236.9
+        },
+        {
+          "seq": 860,
+          "est_send_ms": 171436.9
+        },
+        {
+          "seq": 861,
+          "est_send_ms": 171636.9
+        },
+        {
+          "seq": 862,
+          "est_send_ms": 171836.9
+        },
+        {
+          "seq": 863,
+          "est_send_ms": 172036.9
+        },
+        {
+          "seq": 864,
+          "est_send_ms": 172236.9
+        },
+        {
+          "seq": 865,
+          "est_send_ms": 172436.9
+        },
+        {
+          "seq": 866,
+          "est_send_ms": 172636.9
+        },
+        {
+          "seq": 867,
+          "est_send_ms": 172836.9
+        },
+        {
+          "seq": 868,
+          "est_send_ms": 173036.9
+        },
+        {
+          "seq": 869,
+          "est_send_ms": 173236.9
+        },
+        {
+          "seq": 870,
+          "est_send_ms": 173436.9
+        },
+        {
+          "seq": 871,
+          "est_send_ms": 173636.9
+        },
+        {
+          "seq": 872,
+          "est_send_ms": 173836.9
+        },
+        {
+          "seq": 873,
+          "est_send_ms": 174036.9
+        },
+        {
+          "seq": 874,
+          "est_send_ms": 174236.9
+        },
+        {
+          "seq": 875,
+          "est_send_ms": 174436.9
+        },
+        {
+          "seq": 876,
+          "est_send_ms": 174636.9
+        },
+        {
+          "seq": 877,
+          "est_send_ms": 174836.9
+        },
+        {
+          "seq": 878,
+          "est_send_ms": 175036.9
+        },
+        {
+          "seq": 879,
+          "est_send_ms": 175236.9
+        },
+        {
+          "seq": 880,
+          "est_send_ms": 175436.9
+        },
+        {
+          "seq": 881,
+          "est_send_ms": 175636.9
+        },
+        {
+          "seq": 882,
+          "est_send_ms": 175836.9
+        },
+        {
+          "seq": 883,
+          "est_send_ms": 176036.9
+        },
+        {
+          "seq": 884,
+          "est_send_ms": 176236.9
+        },
+        {
+          "seq": 885,
+          "est_send_ms": 176436.9
+        },
+        {
+          "seq": 886,
+          "est_send_ms": 176636.9
+        },
+        {
+          "seq": 887,
+          "est_send_ms": 176836.9
+        },
+        {
+          "seq": 888,
+          "est_send_ms": 177036.9
+        },
+        {
+          "seq": 889,
+          "est_send_ms": 177236.9
+        },
+        {
+          "seq": 890,
+          "est_send_ms": 177436.9
+        },
+        {
+          "seq": 891,
+          "est_send_ms": 177636.9
+        },
+        {
+          "seq": 892,
+          "est_send_ms": 177836.9
+        },
+        {
+          "seq": 893,
+          "est_send_ms": 178036.9
+        },
+        {
+          "seq": 894,
+          "est_send_ms": 178236.9
+        },
+        {
+          "seq": 895,
+          "est_send_ms": 178436.9
+        },
+        {
+          "seq": 896,
+          "est_send_ms": 178636.9
+        },
+        {
+          "seq": 897,
+          "est_send_ms": 178836.9
+        },
+        {
+          "seq": 898,
+          "est_send_ms": 179036.9
+        },
+        {
+          "seq": 899,
+          "est_send_ms": 179236.9
+        },
+        {
+          "seq": 900,
+          "est_send_ms": 179436.9
+        },
+        {
+          "seq": 901,
+          "est_send_ms": 179636.9
+        },
+        {
+          "seq": 902,
+          "est_send_ms": 179836.9
+        },
+        {
+          "seq": 903,
+          "est_send_ms": 180036.9
+        },
+        {
+          "seq": 904,
+          "est_send_ms": 180236.9
+        },
+        {
+          "seq": 905,
+          "est_send_ms": 180436.9
+        },
+        {
+          "seq": 906,
+          "est_send_ms": 180636.9
+        },
+        {
+          "seq": 907,
+          "est_send_ms": 180836.9
+        },
+        {
+          "seq": 908,
+          "est_send_ms": 181036.9
+        },
+        {
+          "seq": 909,
+          "est_send_ms": 181236.9
+        },
+        {
+          "seq": 910,
+          "est_send_ms": 181436.9
+        },
+        {
+          "seq": 911,
+          "est_send_ms": 181636.9
+        },
+        {
+          "seq": 912,
+          "est_send_ms": 181836.9
+        },
+        {
+          "seq": 913,
+          "est_send_ms": 182036.9
+        },
+        {
+          "seq": 914,
+          "est_send_ms": 182236.9
+        },
+        {
+          "seq": 915,
+          "est_send_ms": 182436.9
+        },
+        {
+          "seq": 916,
+          "est_send_ms": 182636.9
+        },
+        {
+          "seq": 917,
+          "est_send_ms": 182836.9
+        },
+        {
+          "seq": 918,
+          "est_send_ms": 183036.9
+        },
+        {
+          "seq": 919,
+          "est_send_ms": 183236.9
+        },
+        {
+          "seq": 920,
+          "est_send_ms": 183436.9
+        },
+        {
+          "seq": 921,
+          "est_send_ms": 183636.9
+        }
+      ],
+      "first_send_ms": -363.1,
+      "last_send_ms": 1687.6
+    },
+    "E4_security_events_after_t_h_ms": [
+      1713.4
+    ],
+    "deadline_ms": 3100.0,
+    "state_at_deadline": {
+      "state": "UNKNOWN",
+      "why": [
+        "no request/reply pair in the window and no positive evidence of attachment after d"
+      ],
+      "pairs": {
+        "in_window": 0,
+        "pre_refresh_at_reply": 0,
+        "spanning_a_security_update": 0,
+        "after_a_security_update": 0,
+        "seqs_pre_refresh": []
+      },
+      "confirmed_later": false
+    },
+    "state_at_ms": {
+      "2500": {
+        "state": "UNKNOWN",
+        "why": [
+          "no request/reply pair in the window and no positive evidence of attachment after d"
+        ],
+        "pairs": {
+          "in_window": 0,
+          "pre_refresh_at_reply": 0,
+          "spanning_a_security_update": 0,
+          "after_a_security_update": 0,
+          "seqs_pre_refresh": []
+        },
+        "confirmed_later": false
+      },
+      "3000": {
+        "state": "UNKNOWN",
+        "why": [
+          "no request/reply pair in the window and no positive evidence of attachment after d"
+        ],
+        "pairs": {
+          "in_window": 0,
+          "pre_refresh_at_reply": 0,
+          "spanning_a_security_update": 0,
+          "after_a_security_update": 0,
+          "seqs_pre_refresh": []
+        },
+        "confirmed_later": false
+      }
+    },
+    "window_ms": 4100.0
+  },
+  "ended_utc": "2026-11-25T09:13:32.454496+00:00",
+  "timeline": [
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 2167429,
+      "line": "4204.528314 [NR_RRC] W EBAR_A0_META event=pending outcome=ACKED_PENDING_XN generation=1 nonce_match=true ran_ue_id=2 amf_ue_id=1 request_assoc=909 tx_stream=1 expected_rx_stream=1 actual_rx_stream=1 pdu_count=1 pdu_id=1 sst=1 sd=ffffff nh_len=32 ncc=2 nsci=false t_req_ns=4204525393442 t_pending_ns=4204527560871 T_ps_rtt_ns=2167429 handler_did_not_activate=true clock=CLOCK_MONOTONIC timing_scope=queue_handoff_proxy"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 4204528352282,
+      "line": "4204.528352 [NR_RRC] A EBAR_DL event=MATERIAL_REGISTERED t_ns=4204528352282 session=5145966997937682088 ue=2 context=4 handle=3 pairs=0 last_authorize_ns=4207125393442 note=first_offer"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 4204528355782,
+      "line": "4204.528356 [NR_RRC] A EBAR_DL event=PREPARED t_ns=4204528355782 session=5145966997937682088 ue=2 context=4 handle=3 operation=6 version=0 code=0 phase=0 due_ns=0 exposure_ns=4204525393442 endpoint_deadline_ns=4207625393442 local=0 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=1 ncc=2"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 4204533911056,
+      "line": "4204.533912 [NR_RRC] A EBAR_DL event=F1_IDENTITY_RESERVE_TAKEN t_ns=4204533911056 session=5145966997937682088 ue=2 assoc=922 du=44075 operation=6 version=0 code=0 reason=qualified_admission identity_used=0 identity_reserved=1 identity_max=40"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 4204533917557,
+      "line": "4204.533918 [NR_RRC] A EBAR_DL event=ARMED t_ns=4204533917557 session=5145966997937682088 ue=2 context=4 handle=3 operation=6 version=1 code=0 phase=1 due_ns=4206225393442 exposure_ns=4204525393442 endpoint_deadline_ns=4207625393442 local=1 ride=1 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=1 ncc=2"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 4204533921757,
+      "line": "4204.533921 [NR_RRC] A EBAR_DL event=MOVE_FIRST_POLICY t_ns=4204533921757 session=5145966997937682088 ue=2 context=4 handle=3 operation=6 version=1 code=1 phase=1 due_ns=4206225393442 exposure_ns=4204525393442 endpoint_deadline_ns=4207625393442 local=1 ride=1 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=1 ncc=2"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 4206229085564,
+      "line": "4206.229086 [NR_RRC] A EBAR_DL event=FALLBACK_AUTHORIZED t_ns=4206229085564 session=5145966997937682088 ue=2 context=4 handle=3 operation=6 version=1 code=0 phase=2 due_ns=4206225393442 exposure_ns=4204525393442 endpoint_deadline_ns=4207625393442 local=1 ride=1 held=1 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=1 ncc=2"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 4206229090164,
+      "line": "4206.229090 [NR_RRC] A EBAR_DL event=F1_IDENTITY_RESERVE_RELEASED t_ns=4206229090164 session=5145966997937682088 ue=2 assoc=922 du=44075 operation=6 version=1 code=0 reason=samecell_dispatch identity_used=0 identity_reserved=0 identity_max=40"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 4206231406295,
+      "line": "4206.231406 [NR_RRC] A EBAR_DL event=DERIVATION_PAIR_STORED t_ns=4206231406295 ue=2 context=4 handle=3 pci=1 arfcn_ssb=621312 pairs=1"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 4206231557397,
+      "line": "4206.231557 [NR_RRC] A EBAR_DL event=RRC_SENT_BOUND t_ns=4206231557397 session=5145966997937682088 ue=2 context=4 handle=3 operation=6 version=1 code=0 phase=2 due_ns=4206225393442 exposure_ns=4204525393442 endpoint_deadline_ns=4207625393442 local=1 ride=1 held=1 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=1 ncc=2"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 4206504686855,
+      "line": "4206.504687 [NR_RRC] A EBAR_DL event=SAMECELL_RESOURCES_RETIRED t_ns=4206504686855 session=5145966997937682088 ue=2 context=4 handle=3 operation=6 version=1 code=0 phase=2 due_ns=4206225393442 exposure_ns=4204525393442 endpoint_deadline_ns=4207625393442 local=1 ride=1 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=1 ncc=2"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 4207629085618,
+      "line": "4207.629086 [NR_RRC] A EBAR_DL event=OBLIGATION_FAILED t_ns=4207629085618 session=5145966997937682088 ue=2 context=4 handle=3 operation=6 version=2 code=6 phase=4 due_ns=4206225393442 exposure_ns=4204525393442 endpoint_deadline_ns=4207625393442 local=1 ride=1 obligation_held=0 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=1 ncc=2 reported_on_break_edge=0 condition_at_report=endpoint_unconfirmed source_release=checked_now ledger_broken=0 failure_scope=task holding_unknown=0"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 4207629091318,
+      "line": "4207.629112 [NR_RRC] A EBAR_R5_CU event=E1_BEARER_RELEASE_CMD_SENT t_ns=4207629091318 ue=2 cu_up_ue=2 e1_assoc=912 cause=v8_disposal stop_evidence=0"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 4207629091318,
+      "line": "4207.629114 [NR_RRC] A EBAR_V8 ue=2 DISPOSAL_ISSUED operation=6 t_ns=4207629091318 reason=unconfirmed_committed_consumer scope=network_side_cuup"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 4207629122918,
+      "line": "4207.629123 [NR_RRC] A EBAR_R event=RETIRE_REQUESTED t_ns=4207629122918 session=5145966997937682088 ue=2 context=4 operation=6 t_ret_ns=2000000000 claim_instances=0 table=1 suppress=0"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 4207629126618,
+      "line": "4207.629126 [NR_RRC] A EBAR_R5_CU event=STOP_DECISION t_ns=4207629126618 ue=2 cause=obligation_failure_retire operation=6 ue_context=1 cuup_bearer=1 ho_context=0"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 4207629133218,
+      "line": "4207.629133 [NR_RRC] A EBAR_R5_CU event=STOP_SCOPE t_ns=4207629133218 ue=2 role=f1_current assoc=922 assoc_epoch=2 gnb_du_id=1234 du_ue=44075"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 4207629149119,
+      "line": "4207.629149 [NR_RRC] A EBAR_R5_CU event=CORE_RELEASE_REQUESTED t_ns=4207629149119 ue=2 ngap=ue_context_release_request"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 4207629842528,
+      "line": "4207.629842 [NR_RRC] A EBAR_R5_CU event=E1_BEARER_RELEASE_COMPLETE_RECEIVED t_ns=4207629842528 ue=2 cu_cp_ue=2 cu_up_ue=2"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 4207629849128,
+      "line": "4207.629849 [NR_RRC] A EBAR_V8 ue=2 DISPOSAL_EFFECTED t_ns=4207629849128 scope=network_side_cuup"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 4207632478563,
+      "line": "4207.632486 [NR_RRC] A EBAR_R5_CU event=NGAP_RELEASE_COMMAND_RECEIVED t_ns=4207632478563 ue=2 cuup_bearer=1 ho_context=0"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 4207632543764,
+      "line": "4207.632543 [NR_RRC] A EBAR_R5_CU event=E1_BEARER_RELEASE_CMD_SENT t_ns=4207632543764 ue=2 cu_up_ue=2 e1_assoc=912 cause=ngap_ue_context_release_command stop_evidence=0"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 4207632720767,
+      "line": "4207.632722 [NR_RRC] A EBAR_R5_CU event=REL_CMD_RECORDED t_ns=4207632720767 cu_ue=2 du_ue=44075 assoc=922 assoc_epoch=2 sender=S6 reason=send serial=1 object=2 note=-"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 4207632741167,
+      "line": "4207.632742 [NR_RRC] A EBAR_R5_CU event=F1_REL_CMD_QUEUED t_ns=4207632741167 cu_ue=2 du_ue=44075 assoc=922 assoc_epoch=2 gnb_du_id_registry=1234 cookie=0 tracked=0 cause_value=10 rrc_container=1 reason=handed_to_f1_task"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 4207632896769,
+      "line": "4207.632897 [F1AP]   A EBAR_R5_CU event=F1_REL_CMD_TRANSMITTED t_ns=4207632896769 cu_ue=2 du_ue=44075 assoc=922 assoc_epoch=2 gnb_du_id_registry=1234 cookie=0 tracked=0 accepted=0 stop_evidence=0"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 4207635114099,
+      "line": "4207.635114 [NR_RRC] A EBAR_R5_CU event=E1_BEARER_RELEASE_COMPLETE_RECEIVED t_ns=4207635114099 ue=2 cu_cp_ue=2 cu_up_ue=2"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 4207635115499,
+      "line": "4207.635115 [NR_RRC] A EBAR_V8 ue=2 DISPOSAL_EFFECTED t_ns=4207635115499 scope=network_side_cuup"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 4207637055925,
+      "line": "4207.637059 [NR_RRC] A EBAR_R5_CU event=NGAP_RELEASE_COMMAND_RECEIVED t_ns=4207637055925 ue=2 cuup_bearer=1 ho_context=0"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 4207637094425,
+      "line": "4207.637094 [NR_RRC] A EBAR_R5_CU event=E1_BEARER_RELEASE_CMD_SENT t_ns=4207637094425 ue=2 cu_up_ue=2 e1_assoc=912 cause=ngap_ue_context_release_command stop_evidence=0"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 4207637099825,
+      "line": "4207.637099 [NR_RRC] A EBAR_R5_CU event=REL_CMD_SUPPRESSED t_ns=4207637099825 cu_ue=2 du_ue=44075 assoc=922 sender=S6 reason=already_commanded action=wait_for_outstanding_complete"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 4207637541631,
+      "line": "4207.637541 [NR_RRC] A EBAR_R5_CU event=E1_BEARER_RELEASE_COMPLETE_RECEIVED t_ns=4207637541631 ue=2 cu_cp_ue=2 cu_up_ue=2"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 4207637543131,
+      "line": "4207.637543 [NR_RRC] A EBAR_V8 ue=2 DISPOSAL_EFFECTED t_ns=4207637543131 scope=network_side_cuup"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 4207771423425,
+      "line": "4207.771425 [F1AP]   A EBAR_R5_CU event=F1_REL_COMPLETE_RECEIVED t_ns=4207771423425 cu_ue=2 du_ue=44075 assoc=922 assoc_epoch=2 gnb_du_id_registry=1234 cookie=0 tracked=0 accepted=0 disposition=forwarded_untracked du_removal_proven=0"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 4207771520826,
+      "line": "4207.771521 [NR_RRC] A EBAR_R5_CU event=REL_COMPLETE_MATCHED t_ns=4207771520826 cu_ue=2 du_ue=44075 assoc=922 assoc_epoch=2 serial=1 sender=S6 object=2"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 4207771525926,
+      "line": "4207.771526 [NR_RRC] A EBAR_R5_CU event=REL_EVIDENCE_ROUTED t_ns=4207771525926 ue=2 assoc=922 assoc_epoch=2 du_ue=44075 tracked=0 cookie=0 claim_certified=0 branch=untracked_no_booking_effect rc=0"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 4207771618227,
+      "line": "4207.771618 [NR_RRC] A EBAR_DL event=MATERIAL_ENDED t_ns=4207771618227 session=5145966997937682088 ue=2 context=4 handle=3 pairs=1 last_authorize_ns=4207125393442 note=ue_context_cleared"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 4207771634827,
+      "line": "4207.771635 [NR_RRC] A EBAR_DL event=CONTEXT_CLEARED t_ns=4207771634827 session=5145966997937682088 ue=2 context=4 handle=3 operation=6 version=2 code=1 phase=4 due_ns=4206225393442 exposure_ns=4204525393442 endpoint_deadline_ns=4207625393442 local=1 ride=1 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=1 ncc=2"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 4209634108377,
+      "line": "4209.634109 [NR_RRC] A EBAR_R event=RETIRE_LOCAL_BOUND t_ns=4209634108377 session=5145966997937682088 ue=2 operation=6 t_ret_ns=2000000000"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 4210528640161,
+      "line": "4210.528641 [NR_RRC] A EBAR_DL event=COMMAND_BAD_ID t_ns=4210528640161 session=5145966997937682088 ue=0 context=0 handle=0 operation=0 version=2 code=2 phase=-1 due_ns=0 exposure_ns=0 endpoint_deadline_ns=0 local=0 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=0 ncc=-1"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 4210528644961,
+      "line": "4210.528645 [NR_RRC] A EBAR_DL event=COMMAND_BAD_ID_DETAIL t_ns=4210528644961 kind=2 ue=2 operation=0 session_match=0 reason=no_such_operation"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 4210830777808,
+      "line": "4210.830778 [NR_RRC] A EBAR_DL event=ORDINARY_HO_NO_OBLIGATION t_ns=4210830777808 session=5145966997937682088 ue=1 context=0 handle=0 operation=0 version=2 code=0 phase=-1 due_ns=0 exposure_ns=0 endpoint_deadline_ns=0 local=0 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=0 ncc=-1"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 4210830808209,
+      "line": "4210.830809 [NR_RRC] A EBAR_DL event=ORDINARY_BOOKED t_ns=4210830808209 session=5145966997937682088 ue=1 context=9223372036854775809 handle=2 operation=1 version=3 code=0 reason=admitted ord_start_ns=4210830799209 ord_end_ns=4211630799209 next_free_ns=0 ord_inflight=1 cap_c=2 cap_k=1 bg=0"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 4210830876910,
+      "line": "4210.830879 [NR_RRC] A EBAR_DL event=F1_IDENTITY_RESERVED t_ns=4210830876910 session=5145966997937682088 ue=1 assoc=922 du=32986 operation=1 version=3 code=0 reason=ordinary identity_used=1 identity_reserved=0 identity_max=40"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 4211072327944,
+      "line": "4211.072328 [NR_RRC] A EBAR_R5_CU event=REL_CMD_RECORDED t_ns=4211072327944 cu_ue=1 du_ue=32986 assoc=922 assoc_epoch=2 sender=S7 reason=send serial=2 object=1 note=-"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 4211072416145,
+      "line": "4211.072418 [NR_RRC] A EBAR_R5_CU event=F1_REL_CMD_QUEUED t_ns=4211072416145 cu_ue=1 du_ue=32986 assoc=922 assoc_epoch=2 gnb_du_id_registry=1234 cookie=1 tracked=1 cause_value=5 rrc_container=0 reason=handed_to_f1_task"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 4211072537947,
+      "line": "4211.072539 [F1AP]   A EBAR_R5_CU event=F1_REL_CMD_TRANSMITTED t_ns=4211072537947 cu_ue=1 du_ue=32986 assoc=922 assoc_epoch=2 gnb_du_id_registry=1234 cookie=1 tracked=1 accepted=0 stop_evidence=0"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 4211075347885,
+      "line": "4211.075349 [F1AP]   A EBAR_R5_CU event=F1_REL_COMPLETE_RECEIVED t_ns=4211075347885 cu_ue=1 du_ue=32986 assoc=922 assoc_epoch=2 gnb_du_id_registry=1234 cookie=1 tracked=1 accepted=1 disposition=forwarded_tracked du_removal_proven=0"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 4211075442186,
+      "line": "4211.075443 [NR_RRC] A EBAR_R5_CU event=REL_COMPLETE_MATCHED t_ns=4211075442186 cu_ue=1 du_ue=32986 assoc=922 assoc_epoch=2 serial=2 sender=S7 object=1"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 4211075468786,
+      "line": "4211.075470 [NR_RRC] A EBAR_DL event=ORDINARY_RELEASED t_ns=4211075468786 session=5145966997937682088 ue=1 context=9223372036854775809 handle=2 operation=1 version=3 code=0 reason=release_complete ord_start_ns=4210830799209 ord_end_ns=4211630799209 next_free_ns=0 ord_inflight=0 cap_c=2 cap_k=1 bg=0"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 4211075482286,
+      "line": "4211.075482 [NR_RRC] A EBAR_R5_CU event=REL_EVIDENCE_ROUTED t_ns=4211075482286 ue=1 assoc=922 assoc_epoch=2 du_ue=32986 tracked=1 cookie=1 claim_certified=0 branch=ordinary_release rc=0"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 4211877920636,
+      "line": "4211.877920 [NR_RRC] A EBAR_DL event=COMMAND_BAD_ID t_ns=4211877920636 session=5145966997937682088 ue=0 context=0 handle=0 operation=0 version=3 code=2 phase=-1 due_ns=0 exposure_ns=0 endpoint_deadline_ns=0 local=0 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=0 ncc=-1"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 4211877922836,
+      "line": "4211.877922 [NR_RRC] A EBAR_DL event=COMMAND_BAD_ID_DETAIL t_ns=4211877922836 kind=2 ue=2 operation=0 session_match=0 reason=no_such_operation"
+    }
+  ],
+  "fast_down_seconds": 6.2,
+  "teardown": {
+    "attempts": [
+      {
+        "attempt": 1,
+        "returncode": 0,
+        "stderr_tail": ""
+      }
+    ],
+    "cleanup_success": true,
+    "volumes_requested": true,
+    "compose_project": "ebarxn-abc",
+    "down_returncode": 0,
+    "down_attempted": true
+  }
+}

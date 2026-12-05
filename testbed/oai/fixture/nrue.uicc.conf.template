@@ -1,0 +1,26 @@
+# UE subscriber template; configure.py replaces the placeholders with fresh test values at run time.
+uicc0 = {
+  imsi = "__IMSI__";
+  key = "__KEY__";
+  opc = "__OPC__";
+  pdu_sessions = ({ dnn = "internet"; nssai_sst = 1; });
+}
+
+position0 = { x = 0.0; y = 0.0; z = 6377900.0; }
+thread-pool = "-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1";
+# Four RFsim frontends, one per DU carrier:
+#   4043 source DU 3619.20 MHz, 4044 target DU2 3649.44 MHz,
+#   4045 target DU3 3679.68 MHz, 4046 target DU 3319.68 MHz.
+rfsimulator = (
+    { serveraddr = "server"; serverport = 4043; },
+    { serveraddr = "server"; serverport = 4044; },
+    { serveraddr = "server"; serverport = 4045; },
+    { serveraddr = "server"; serverport = 4046; }
+);
+RUs = ({nb_tx=1;nb_rx=1;}, {nb_tx=1;nb_rx=1;}, {nb_tx=1;nb_rx=1;}, {nb_tx=1;nb_rx=1;});
+cells = (
+    {ru_id=0;band=78;rf_freq=3619200000L;numerology=1;N_RB_DL=106;ssb_start=516;},
+    {ru_id=1;band=78;rf_freq=3649440000L;numerology=1;N_RB_DL=106;ssb_start=516;},
+    {ru_id=2;band=78;rf_freq=3679680000L;numerology=1;N_RB_DL=106;ssb_start=516;},
+    {ru_id=3;band=78;rf_freq=3319680000L;numerology=1;N_RB_DL=106;ssb_start=516;}
+);

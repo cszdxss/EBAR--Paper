@@ -1,0 +1,378 @@
+## build
+build rc=0
+## run
+CASE C01 normal answer, then verified Complete
+  expected: request SEND; Response with DRB 1 modified -> item EVIDENCED; Complete -> CONFIRM; item destroyed
+    EBAR_E1X4 event=ASSOC_UP t_ns=0 ue=0 object=0 ctx=0 operation=0 generation=0 e1_assoc=10 assoc_epoch=1 proc=- outstanding=0 path=- reason=- ms=0.0
+    EBAR_E1X4 event=LC_OPENED t_ns=0 ue=2 object=101 ctx=0 operation=0 generation=0 e1_assoc=10 assoc_epoch=1 proc=- outstanding=0 path=- reason=- ms=0.0
+    EBAR_E1X4 event=PROC_SENT t_ns=0 ue=2 object=101 ctx=7 operation=1001 generation=3 e1_assoc=10 assoc_epoch=1 proc=mod outstanding=1 path=dedicated reason=- ms=0.0
+    EBAR_E1X4 event=UP_PENDING t_ns=0 ue=2 object=101 ctx=7 operation=1001 generation=3 e1_assoc=10 assoc_epoch=1 proc=mod outstanding=1 path=dedicated reason=- ms=0.0
+    EBAR_E1X4 event=PROC_ANSWERED t_ns=4000000 ue=2 object=101 ctx=7 operation=1001 generation=3 e1_assoc=10 assoc_epoch=1 proc=mod_resp outstanding=0 path=dedicated reason=- ms=4.0
+    EBAR_E1X4 event=UP_EVIDENCED t_ns=4000000 ue=2 object=101 ctx=7 operation=1001 generation=3 e1_assoc=10 assoc_epoch=1 proc=mod_resp outstanding=0 path=dedicated reason=- ms=4.0
+    EBAR_E1X4 event=UP_COMPLETED t_ns=180000000 ue=2 object=101 ctx=7 operation=1001 generation=3 e1_assoc=10 assoc_epoch=1 proc=- outstanding=0 path=dedicated reason=- ms=180.0
+  result: PASS
+CASE C02 verified Complete before the answer
+  expected: Complete -> WAIT (no confirmation); Response -> action CONFIRM carrying xid 5, seq 77, nonce, op, gen
+    EBAR_E1X4 event=ASSOC_UP t_ns=0 ue=0 object=0 ctx=0 operation=0 generation=0 e1_assoc=10 assoc_epoch=1 proc=- outstanding=0 path=- reason=- ms=0.0
+    EBAR_E1X4 event=LC_OPENED t_ns=0 ue=2 object=101 ctx=0 operation=0 generation=0 e1_assoc=10 assoc_epoch=1 proc=- outstanding=0 path=- reason=- ms=0.0
+    EBAR_E1X4 event=PROC_SENT t_ns=0 ue=2 object=101 ctx=7 operation=1001 generation=3 e1_assoc=10 assoc_epoch=1 proc=mod outstanding=1 path=dedicated reason=- ms=0.0
+    EBAR_E1X4 event=UP_PENDING t_ns=0 ue=2 object=101 ctx=7 operation=1001 generation=3 e1_assoc=10 assoc_epoch=1 proc=mod outstanding=1 path=dedicated reason=- ms=0.0
+    EBAR_E1X4 event=CP_WAITING_UP t_ns=2000000 ue=2 object=101 ctx=7 operation=1001 generation=3 e1_assoc=10 assoc_epoch=1 proc=- outstanding=1 path=dedicated reason=- ms=2.0
+    EBAR_E1X4 event=PROC_ANSWERED t_ns=5000000 ue=2 object=101 ctx=7 operation=1001 generation=3 e1_assoc=10 assoc_epoch=1 proc=mod_resp outstanding=0 path=dedicated reason=- ms=5.0
+    EBAR_E1X4 event=UP_EVIDENCED t_ns=5000000 ue=2 object=101 ctx=7 operation=1001 generation=3 e1_assoc=10 assoc_epoch=1 proc=mod_resp outstanding=0 path=dedicated reason=- ms=5.0
+    EBAR_E1X4 event=UP_COMPLETED t_ns=5000000 ue=2 object=101 ctx=7 operation=1001 generation=3 e1_assoc=10 assoc_epoch=1 proc=- outstanding=0 path=dedicated reason=- ms=5.0
+  result: PASS
+CASE C03 Bearer Context Modification Failure
+  expected: item FAILED (failure_answer); actions RELEASE_BEARER+RETIRE; connection ENDED; Complete refused; no further key or modification request; the release is allowed and its answer matched
+    EBAR_E1X4 event=ASSOC_UP t_ns=0 ue=0 object=0 ctx=0 operation=0 generation=0 e1_assoc=10 assoc_epoch=1 proc=- outstanding=0 path=- reason=- ms=0.0
+    EBAR_E1X4 event=LC_OPENED t_ns=0 ue=2 object=101 ctx=0 operation=0 generation=0 e1_assoc=10 assoc_epoch=1 proc=- outstanding=0 path=- reason=- ms=0.0
+    EBAR_E1X4 event=PROC_SENT t_ns=0 ue=2 object=101 ctx=7 operation=1001 generation=3 e1_assoc=10 assoc_epoch=1 proc=mod outstanding=1 path=dedicated reason=- ms=0.0
+    EBAR_E1X4 event=UP_PENDING t_ns=0 ue=2 object=101 ctx=7 operation=1001 generation=3 e1_assoc=10 assoc_epoch=1 proc=mod outstanding=1 path=dedicated reason=- ms=0.0
+    EBAR_E1X4 event=PROC_ANSWERED t_ns=3000000 ue=2 object=101 ctx=7 operation=1001 generation=3 e1_assoc=10 assoc_epoch=1 proc=mod_fail outstanding=0 path=dedicated reason=- ms=3.0
+    EBAR_E1X4 event=UP_FAILED t_ns=3000000 ue=2 object=101 ctx=7 operation=1001 generation=3 e1_assoc=10 assoc_epoch=1 proc=- outstanding=0 path=dedicated reason=failure_answer ms=3.0
+    EBAR_E1X4 event=LC_ENDED t_ns=3000000 ue=2 object=101 ctx=0 operation=0 generation=0 e1_assoc=10 assoc_epoch=1 proc=- outstanding=0 path=- reason=failure_answer ms=0.0
+    EBAR_E1X4 event=CP_REFUSED t_ns=100000000 ue=2 object=101 ctx=0 operation=0 generation=0 e1_assoc=10 assoc_epoch=1 proc=- outstanding=0 path=- reason=no_item ms=0.0
+    EBAR_E1X4 event=KEY_REQUEST_REFUSED t_ns=110000000 ue=2 object=101 ctx=0 operation=0 generation=0 e1_assoc=10 assoc_epoch=1 proc=mod outstanding=0 path=- reason=connection_ended ms=0.0
+    EBAR_E1X4 event=REQUEST_REFUSED t_ns=111000000 ue=2 object=101 ctx=0 operation=0 generation=0 e1_assoc=10 assoc_epoch=1 proc=mod outstanding=0 path=- reason=connection_ended ms=0.0
+    EBAR_E1X4 event=PROC_SENT t_ns=112000000 ue=2 object=101 ctx=0 operation=0 generation=0 e1_assoc=10 assoc_epoch=1 proc=release outstanding=1 path=- reason=- ms=0.0
+    EBAR_E1X4 event=PROC_ANSWERED t_ns=113000000 ue=2 object=101 ctx=0 operation=0 generation=0 e1_assoc=10 assoc_epoch=1 proc=release_cplt outstanding=0 path=- reason=- ms=1.0
+  result: PASS
+CASE C04 no answer until T_e1
+  expected: no action before T_e1; at T_e1: PROC_TIMEOUT, item FAILED (timeout), RELEASE_BEARER+RETIRE, connection ENDED; the late Response is stale (no confirmation); the release answer is matched
+    EBAR_E1X4 event=ASSOC_UP t_ns=0 ue=0 object=0 ctx=0 operation=0 generation=0 e1_assoc=10 assoc_epoch=1 proc=- outstanding=0 path=- reason=- ms=0.0
+    EBAR_E1X4 event=LC_OPENED t_ns=0 ue=2 object=101 ctx=0 operation=0 generation=0 e1_assoc=10 assoc_epoch=1 proc=- outstanding=0 path=- reason=- ms=0.0
+    EBAR_E1X4 event=PROC_SENT t_ns=0 ue=2 object=101 ctx=7 operation=1001 generation=3 e1_assoc=10 assoc_epoch=1 proc=mod outstanding=1 path=dedicated reason=- ms=0.0
+    EBAR_E1X4 event=UP_PENDING t_ns=0 ue=2 object=101 ctx=7 operation=1001 generation=3 e1_assoc=10 assoc_epoch=1 proc=mod outstanding=1 path=dedicated reason=- ms=0.0
+    EBAR_E1X4 event=PROC_TIMEOUT t_ns=500000000 ue=2 object=101 ctx=7 operation=1001 generation=3 e1_assoc=10 assoc_epoch=1 proc=mod outstanding=1 path=dedicated reason=timeout ms=500.0
+    EBAR_E1X4 event=UP_FAILED t_ns=500000000 ue=2 object=101 ctx=7 operation=1001 generation=3 e1_assoc=10 assoc_epoch=1 proc=- outstanding=0 path=dedicated reason=timeout ms=500.0
+    EBAR_E1X4 event=LC_ENDED t_ns=500000000 ue=2 object=101 ctx=0 operation=0 generation=0 e1_assoc=10 assoc_epoch=1 proc=- outstanding=0 path=- reason=timeout ms=0.0
+    EBAR_E1X4 event=PROC_SENT t_ns=500000000 ue=2 object=101 ctx=0 operation=0 generation=0 e1_assoc=10 assoc_epoch=1 proc=release outstanding=1 path=- reason=- ms=0.0
+    EBAR_E1X4 event=ANSWER_STALE t_ns=600000000 ue=2 object=101 ctx=0 operation=0 generation=0 e1_assoc=10 assoc_epoch=1 proc=mod_resp outstanding=1 path=- reason=kind_mismatch ms=0.0
+    EBAR_E1X4 event=CP_REFUSED t_ns=650000000 ue=2 object=101 ctx=0 operation=0 generation=0 e1_assoc=10 assoc_epoch=1 proc=- outstanding=0 path=- reason=no_item ms=0.0
+    EBAR_E1X4 event=PROC_ANSWERED t_ns=660000000 ue=2 object=101 ctx=0 operation=0 generation=0 e1_assoc=10 assoc_epoch=1 proc=release_cplt outstanding=0 path=- reason=- ms=160.0
+  result: PASS
+CASE C05 answer when no request is outstanding
+  expected: ANSWER_STALE (no_outstanding), nothing changes, no action; also for an unknown number
+    EBAR_E1X4 event=ASSOC_UP t_ns=0 ue=0 object=0 ctx=0 operation=0 generation=0 e1_assoc=10 assoc_epoch=1 proc=- outstanding=0 path=- reason=- ms=0.0
+    EBAR_E1X4 event=LC_OPENED t_ns=0 ue=2 object=101 ctx=0 operation=0 generation=0 e1_assoc=10 assoc_epoch=1 proc=- outstanding=0 path=- reason=- ms=0.0
+    EBAR_E1X4 event=PROC_SENT t_ns=0 ue=2 object=101 ctx=7 operation=1001 generation=3 e1_assoc=10 assoc_epoch=1 proc=mod outstanding=1 path=dedicated reason=- ms=0.0
+    EBAR_E1X4 event=UP_PENDING t_ns=0 ue=2 object=101 ctx=7 operation=1001 generation=3 e1_assoc=10 assoc_epoch=1 proc=mod outstanding=1 path=dedicated reason=- ms=0.0
+    EBAR_E1X4 event=PROC_ANSWERED t_ns=4000000 ue=2 object=101 ctx=7 operation=1001 generation=3 e1_assoc=10 assoc_epoch=1 proc=mod_resp outstanding=0 path=dedicated reason=- ms=4.0
+    EBAR_E1X4 event=UP_EVIDENCED t_ns=4000000 ue=2 object=101 ctx=7 operation=1001 generation=3 e1_assoc=10 assoc_epoch=1 proc=mod_resp outstanding=0 path=dedicated reason=- ms=4.0
+    EBAR_E1X4 event=UP_COMPLETED t_ns=10000000 ue=2 object=101 ctx=7 operation=1001 generation=3 e1_assoc=10 assoc_epoch=1 proc=- outstanding=0 path=dedicated reason=- ms=10.0
+    EBAR_E1X4 event=ANSWER_STALE t_ns=20000000 ue=2 object=101 ctx=0 operation=0 generation=0 e1_assoc=10 assoc_epoch=1 proc=mod_resp outstanding=0 path=- reason=no_outstanding ms=0.0
+    EBAR_E1X4 event=ANSWER_STALE t_ns=21000000 ue=99 object=0 ctx=0 operation=0 generation=0 e1_assoc=0 assoc_epoch=0 proc=mod_resp outstanding=0 path=- reason=no_outstanding ms=0.0
+  result: PASS
+CASE C06 key change while another request is outstanding (L2)
+  expected: key request DEFERRED; the answer of the earlier request is not evidence (Complete -> WAIT) and releases SEND_DEFERRED; the re-sent key request is SEND; its answer -> CONFIRM
+    EBAR_E1X4 event=ASSOC_UP t_ns=0 ue=0 object=0 ctx=0 operation=0 generation=0 e1_assoc=10 assoc_epoch=1 proc=- outstanding=0 path=- reason=- ms=0.0
+    EBAR_E1X4 event=LC_OPENED t_ns=0 ue=2 object=101 ctx=0 operation=0 generation=0 e1_assoc=10 assoc_epoch=1 proc=- outstanding=0 path=- reason=- ms=0.0
+    EBAR_E1X4 event=PROC_SENT t_ns=0 ue=2 object=101 ctx=0 operation=0 generation=0 e1_assoc=10 assoc_epoch=1 proc=mod outstanding=1 path=- reason=- ms=0.0
+    EBAR_E1X4 event=UP_DEFERRED t_ns=1000000 ue=2 object=101 ctx=7 operation=1001 generation=3 e1_assoc=10 assoc_epoch=1 proc=mod outstanding=1 path=dedicated reason=- ms=0.0
+    EBAR_E1X4 event=PROC_ANSWERED t_ns=3000000 ue=2 object=101 ctx=7 operation=1001 generation=3 e1_assoc=10 assoc_epoch=1 proc=mod_resp outstanding=0 path=dedicated reason=- ms=3.0
+    EBAR_E1X4 event=UP_DEFERRED_DUE t_ns=3000000 ue=2 object=101 ctx=7 operation=1001 generation=3 e1_assoc=10 assoc_epoch=1 proc=mod outstanding=0 path=dedicated reason=- ms=0.0
+    EBAR_E1X4 event=CP_WAITING_UP t_ns=3000001 ue=2 object=101 ctx=7 operation=1001 generation=3 e1_assoc=10 assoc_epoch=1 proc=- outstanding=0 path=dedicated reason=- ms=2.0
+    EBAR_E1X4 event=PROC_SENT t_ns=3000002 ue=2 object=101 ctx=7 operation=1001 generation=3 e1_assoc=10 assoc_epoch=1 proc=mod outstanding=1 path=dedicated reason=- ms=0.0
+    EBAR_E1X4 event=UP_PENDING t_ns=3000002 ue=2 object=101 ctx=7 operation=1001 generation=3 e1_assoc=10 assoc_epoch=1 proc=mod outstanding=1 path=dedicated reason=- ms=0.0
+    EBAR_E1X4 event=PROC_ANSWERED t_ns=6000000 ue=2 object=101 ctx=7 operation=1001 generation=3 e1_assoc=10 assoc_epoch=1 proc=mod_resp outstanding=0 path=dedicated reason=- ms=3.0
+    EBAR_E1X4 event=UP_EVIDENCED t_ns=6000000 ue=2 object=101 ctx=7 operation=1001 generation=3 e1_assoc=10 assoc_epoch=1 proc=mod_resp outstanding=0 path=dedicated reason=- ms=3.0
+    EBAR_E1X4 event=UP_COMPLETED t_ns=6000000 ue=2 object=101 ctx=7 operation=1001 generation=3 e1_assoc=10 assoc_epoch=1 proc=- outstanding=0 path=dedicated reason=- ms=3.0
+  result: PASS
+CASE C06b a later operation while the earlier key request is outstanding
+  expected: earlier item FAILED (superseded); later DEFERRED; the earlier answer -> ANSWER_NO_ITEM and SEND_DEFERRED; Complete of the earlier operation refused
+    EBAR_E1X4 event=ASSOC_UP t_ns=0 ue=0 object=0 ctx=0 operation=0 generation=0 e1_assoc=10 assoc_epoch=1 proc=- outstanding=0 path=- reason=- ms=0.0
+    EBAR_E1X4 event=LC_OPENED t_ns=0 ue=2 object=101 ctx=0 operation=0 generation=0 e1_assoc=10 assoc_epoch=1 proc=- outstanding=0 path=- reason=- ms=0.0
+    EBAR_E1X4 event=PROC_SENT t_ns=0 ue=2 object=101 ctx=7 operation=1001 generation=3 e1_assoc=10 assoc_epoch=1 proc=mod outstanding=1 path=dedicated reason=- ms=0.0
+    EBAR_E1X4 event=UP_PENDING t_ns=0 ue=2 object=101 ctx=7 operation=1001 generation=3 e1_assoc=10 assoc_epoch=1 proc=mod outstanding=1 path=dedicated reason=- ms=0.0
+    EBAR_E1X4 event=UP_FAILED t_ns=1000000 ue=2 object=101 ctx=7 operation=1001 generation=3 e1_assoc=10 assoc_epoch=1 proc=- outstanding=1 path=dedicated reason=superseded ms=1.0
+    EBAR_E1X4 event=UP_DEFERRED t_ns=1000000 ue=2 object=101 ctx=7 operation=1002 generation=4 e1_assoc=10 assoc_epoch=1 proc=mod outstanding=1 path=dedicated reason=- ms=0.0
+    EBAR_E1X4 event=PROC_ANSWERED t_ns=3000000 ue=2 object=101 ctx=7 operation=1002 generation=4 e1_assoc=10 assoc_epoch=1 proc=mod_resp outstanding=0 path=dedicated reason=- ms=3.0
+    EBAR_E1X4 event=ANSWER_NO_ITEM t_ns=3000000 ue=2 object=101 ctx=7 operation=1002 generation=4 e1_assoc=10 assoc_epoch=1 proc=mod_resp outstanding=0 path=dedicated reason=item_mismatch ms=0.0
+    EBAR_E1X4 event=UP_DEFERRED_DUE t_ns=3000000 ue=2 object=101 ctx=7 operation=1002 generation=4 e1_assoc=10 assoc_epoch=1 proc=mod outstanding=0 path=dedicated reason=- ms=0.0
+    EBAR_E1X4 event=CP_REFUSED t_ns=4000000 ue=2 object=101 ctx=7 operation=1002 generation=4 e1_assoc=10 assoc_epoch=1 proc=- outstanding=0 path=dedicated reason=item_mismatch ms=0.0
+  result: PASS
+CASE C07 UE context released with an item pending; new UE with the same number; answer for it (L1, L6, L8)
+  expected: release -> item FAILED (released); UE gone -> number HELD; old answers consumed without effect (ANSWER_NO_ITEM); Release Complete -> FREE_NUMBER; new UE object B with the same number: its own answer is evidence for B only; A's Complete refused, B's confirmed
+    EBAR_E1X4 event=ASSOC_UP t_ns=0 ue=0 object=0 ctx=0 operation=0 generation=0 e1_assoc=10 assoc_epoch=1 proc=- outstanding=0 path=- reason=- ms=0.0
+    EBAR_E1X4 event=LC_OPENED t_ns=0 ue=2 object=101 ctx=0 operation=0 generation=0 e1_assoc=10 assoc_epoch=1 proc=- outstanding=0 path=- reason=- ms=0.0
+    EBAR_E1X4 event=PROC_SENT t_ns=0 ue=2 object=101 ctx=7 operation=1001 generation=3 e1_assoc=10 assoc_epoch=1 proc=mod outstanding=1 path=dedicated reason=- ms=0.0
+    EBAR_E1X4 event=UP_PENDING t_ns=0 ue=2 object=101 ctx=7 operation=1001 generation=3 e1_assoc=10 assoc_epoch=1 proc=mod outstanding=1 path=dedicated reason=- ms=0.0
+    EBAR_E1X4 event=UP_FAILED t_ns=10000000 ue=2 object=101 ctx=7 operation=1001 generation=3 e1_assoc=10 assoc_epoch=1 proc=- outstanding=1 path=dedicated reason=released ms=10.0
+    EBAR_E1X4 event=PROC_SENT t_ns=10000000 ue=2 object=101 ctx=0 operation=0 generation=0 e1_assoc=10 assoc_epoch=1 proc=release outstanding=2 path=- reason=- ms=0.0
+    EBAR_E1X4 event=LC_ENDED t_ns=10000000 ue=2 object=101 ctx=0 operation=0 generation=0 e1_assoc=10 assoc_epoch=1 proc=- outstanding=2 path=- reason=released ms=0.0
+    EBAR_E1X4 event=NUMBER_HELD t_ns=11000000 ue=2 object=101 ctx=0 operation=0 generation=0 e1_assoc=10 assoc_epoch=1 proc=mod outstanding=2 path=- reason=ue_gone ms=0.0
+    EBAR_E1X4 event=PROC_ANSWERED t_ns=12000000 ue=2 object=101 ctx=0 operation=0 generation=0 e1_assoc=10 assoc_epoch=1 proc=mod_resp outstanding=1 path=- reason=- ms=12.0
+    EBAR_E1X4 event=ANSWER_NO_ITEM t_ns=12000000 ue=2 object=101 ctx=0 operation=0 generation=0 e1_assoc=10 assoc_epoch=1 proc=mod_resp outstanding=1 path=- reason=no_item ms=0.0
+    EBAR_E1X4 event=PROC_ANSWERED t_ns=13000000 ue=2 object=101 ctx=0 operation=0 generation=0 e1_assoc=10 assoc_epoch=1 proc=release_cplt outstanding=0 path=- reason=- ms=3.0
+    EBAR_E1X4 event=NUMBER_FREED t_ns=13000000 ue=2 object=101 ctx=0 operation=0 generation=0 e1_assoc=10 assoc_epoch=1 proc=- outstanding=0 path=- reason=- ms=2.0
+    EBAR_E1X4 event=LC_OPENED t_ns=20000000 ue=2 object=102 ctx=0 operation=0 generation=0 e1_assoc=10 assoc_epoch=1 proc=- outstanding=0 path=- reason=- ms=0.0
+    EBAR_E1X4 event=PROC_SENT t_ns=20000000 ue=2 object=102 ctx=9 operation=1005 generation=1 e1_assoc=10 assoc_epoch=1 proc=mod outstanding=1 path=dedicated reason=- ms=0.0
+    EBAR_E1X4 event=UP_PENDING t_ns=20000000 ue=2 object=102 ctx=9 operation=1005 generation=1 e1_assoc=10 assoc_epoch=1 proc=mod outstanding=1 path=dedicated reason=- ms=0.0
+    EBAR_E1X4 event=PROC_ANSWERED t_ns=24000000 ue=2 object=102 ctx=9 operation=1005 generation=1 e1_assoc=10 assoc_epoch=1 proc=mod_resp outstanding=0 path=dedicated reason=- ms=4.0
+    EBAR_E1X4 event=UP_EVIDENCED t_ns=24000000 ue=2 object=102 ctx=9 operation=1005 generation=1 e1_assoc=10 assoc_epoch=1 proc=mod_resp outstanding=0 path=dedicated reason=- ms=4.0
+    EBAR_E1X4 event=CP_REFUSED t_ns=30000000 ue=2 object=101 ctx=0 operation=0 generation=0 e1_assoc=10 assoc_epoch=1 proc=- outstanding=0 path=- reason=no_item ms=0.0
+    EBAR_E1X4 event=UP_COMPLETED t_ns=31000000 ue=2 object=102 ctx=9 operation=1005 generation=1 e1_assoc=10 assoc_epoch=1 proc=- outstanding=0 path=dedicated reason=- ms=11.0
+  result: PASS
+CASE C07b number given to a new UE while the old one still holds it (L8 violated by the caller)
+  expected: L8_VIOLATION logged; the old outstanding request stays at the head as foreign; B's key request DEFERRED; A's late answer is consumed without effect and releases B's request; B's Complete waits
+    EBAR_E1X4 event=ASSOC_UP t_ns=0 ue=0 object=0 ctx=0 operation=0 generation=0 e1_assoc=10 assoc_epoch=1 proc=- outstanding=0 path=- reason=- ms=0.0
+    EBAR_E1X4 event=LC_OPENED t_ns=0 ue=2 object=101 ctx=0 operation=0 generation=0 e1_assoc=10 assoc_epoch=1 proc=- outstanding=0 path=- reason=- ms=0.0
+    EBAR_E1X4 event=PROC_SENT t_ns=0 ue=2 object=101 ctx=7 operation=1001 generation=3 e1_assoc=10 assoc_epoch=1 proc=mod outstanding=1 path=dedicated reason=- ms=0.0
+    EBAR_E1X4 event=UP_PENDING t_ns=0 ue=2 object=101 ctx=7 operation=1001 generation=3 e1_assoc=10 assoc_epoch=1 proc=mod outstanding=1 path=dedicated reason=- ms=0.0
+    EBAR_E1X4 event=UP_FAILED t_ns=1000000 ue=2 object=101 ctx=7 operation=1001 generation=3 e1_assoc=10 assoc_epoch=1 proc=- outstanding=1 path=dedicated reason=ue_gone ms=1.0
+    EBAR_E1X4 event=NUMBER_HELD t_ns=1000000 ue=2 object=101 ctx=0 operation=0 generation=0 e1_assoc=10 assoc_epoch=1 proc=mod outstanding=1 path=- reason=ue_gone ms=0.0
+    EBAR_E1X4 event=L8_VIOLATION t_ns=2000000 ue=2 object=101 ctx=0 operation=0 generation=0 e1_assoc=10 assoc_epoch=1 proc=- outstanding=1 path=- reason=l8_violation ms=0.0
+    EBAR_E1X4 event=LC_OPENED t_ns=2000000 ue=2 object=102 ctx=0 operation=0 generation=0 e1_assoc=10 assoc_epoch=1 proc=- outstanding=1 path=- reason=- ms=0.0
+    EBAR_E1X4 event=UP_DEFERRED t_ns=2000000 ue=2 object=102 ctx=9 operation=1005 generation=1 e1_assoc=10 assoc_epoch=1 proc=mod outstanding=1 path=dedicated reason=- ms=0.0
+    EBAR_E1X4 event=CP_WAITING_UP t_ns=3000000 ue=2 object=102 ctx=9 operation=1005 generation=1 e1_assoc=10 assoc_epoch=1 proc=- outstanding=1 path=dedicated reason=- ms=1.0
+    EBAR_E1X4 event=PROC_ANSWERED t_ns=4000000 ue=2 object=102 ctx=9 operation=1005 generation=1 e1_assoc=10 assoc_epoch=1 proc=mod_resp outstanding=0 path=dedicated reason=- ms=4.0
+    EBAR_E1X4 event=UP_DEFERRED_DUE t_ns=4000000 ue=2 object=102 ctx=9 operation=1005 generation=1 e1_assoc=10 assoc_epoch=1 proc=mod outstanding=0 path=dedicated reason=- ms=0.0
+  result: PASS
+CASE C08 association loss and re-establishment (L5)
+  expected: pending item FAILED (association_lost), connection ENDED, held number of a gone UE FREED; late answer stale; new epoch after re-establishment; the old lifecycle refuses new requests; a new UE on the new epoch works
+    EBAR_E1X4 event=ASSOC_UP t_ns=0 ue=0 object=0 ctx=0 operation=0 generation=0 e1_assoc=10 assoc_epoch=1 proc=- outstanding=0 path=- reason=- ms=0.0
+    EBAR_E1X4 event=LC_OPENED t_ns=0 ue=2 object=101 ctx=0 operation=0 generation=0 e1_assoc=10 assoc_epoch=1 proc=- outstanding=0 path=- reason=- ms=0.0
+    EBAR_E1X4 event=PROC_SENT t_ns=0 ue=2 object=101 ctx=7 operation=1001 generation=3 e1_assoc=10 assoc_epoch=1 proc=mod outstanding=1 path=dedicated reason=- ms=0.0
+    EBAR_E1X4 event=UP_PENDING t_ns=0 ue=2 object=101 ctx=7 operation=1001 generation=3 e1_assoc=10 assoc_epoch=1 proc=mod outstanding=1 path=dedicated reason=- ms=0.0
+    EBAR_E1X4 event=LC_OPENED t_ns=1000000 ue=3 object=103 ctx=0 operation=0 generation=0 e1_assoc=10 assoc_epoch=1 proc=- outstanding=0 path=- reason=- ms=0.0
+    EBAR_E1X4 event=PROC_SENT t_ns=1000000 ue=3 object=103 ctx=0 operation=0 generation=0 e1_assoc=10 assoc_epoch=1 proc=release outstanding=1 path=- reason=- ms=0.0
+    EBAR_E1X4 event=LC_ENDED t_ns=1000000 ue=3 object=103 ctx=0 operation=0 generation=0 e1_assoc=10 assoc_epoch=1 proc=- outstanding=1 path=- reason=released ms=0.0
+    EBAR_E1X4 event=NUMBER_HELD t_ns=2000000 ue=3 object=103 ctx=0 operation=0 generation=0 e1_assoc=10 assoc_epoch=1 proc=release outstanding=1 path=- reason=ue_gone ms=0.0
+    EBAR_E1X4 event=ASSOC_LOST t_ns=3000000 ue=0 object=0 ctx=0 operation=0 generation=0 e1_assoc=10 assoc_epoch=1 proc=- outstanding=0 path=- reason=association_lost ms=0.0
+    EBAR_E1X4 event=UP_FAILED t_ns=3000000 ue=2 object=101 ctx=7 operation=1001 generation=3 e1_assoc=10 assoc_epoch=1 proc=- outstanding=0 path=dedicated reason=association_lost ms=3.0
+    EBAR_E1X4 event=LC_ENDED t_ns=3000000 ue=2 object=101 ctx=0 operation=0 generation=0 e1_assoc=10 assoc_epoch=1 proc=- outstanding=0 path=- reason=association_lost ms=0.0
+    EBAR_E1X4 event=NUMBER_FREED t_ns=3000000 ue=3 object=103 ctx=0 operation=0 generation=0 e1_assoc=10 assoc_epoch=1 proc=- outstanding=0 path=- reason=association_lost ms=0.0
+    EBAR_E1X4 event=ANSWER_STALE t_ns=4000000 ue=2 object=101 ctx=0 operation=0 generation=0 e1_assoc=10 assoc_epoch=1 proc=mod_resp outstanding=0 path=- reason=no_outstanding ms=0.0
+    EBAR_E1X4 event=ASSOC_UP t_ns=50000000 ue=0 object=0 ctx=0 operation=0 generation=0 e1_assoc=10 assoc_epoch=2 proc=- outstanding=0 path=- reason=- ms=0.0
+    EBAR_E1X4 event=KEY_REQUEST_REFUSED t_ns=60000000 ue=2 object=101 ctx=0 operation=0 generation=0 e1_assoc=10 assoc_epoch=1 proc=mod outstanding=0 path=- reason=connection_ended ms=0.0
+    EBAR_E1X4 event=LC_OPENED t_ns=70000000 ue=4 object=104 ctx=0 operation=0 generation=0 e1_assoc=10 assoc_epoch=2 proc=- outstanding=0 path=- reason=- ms=0.0
+    EBAR_E1X4 event=PROC_SENT t_ns=70000000 ue=4 object=104 ctx=13 operation=1005 generation=1 e1_assoc=10 assoc_epoch=2 proc=mod outstanding=1 path=dedicated reason=- ms=0.0
+    EBAR_E1X4 event=UP_PENDING t_ns=70000000 ue=4 object=104 ctx=13 operation=1005 generation=1 e1_assoc=10 assoc_epoch=2 proc=mod outstanding=1 path=dedicated reason=- ms=0.0
+    EBAR_E1X4 event=PROC_ANSWERED t_ns=74000000 ue=4 object=104 ctx=13 operation=1005 generation=1 e1_assoc=10 assoc_epoch=2 proc=mod_resp outstanding=0 path=dedicated reason=- ms=4.0
+    EBAR_E1X4 event=UP_EVIDENCED t_ns=74000000 ue=4 object=104 ctx=13 operation=1005 generation=1 e1_assoc=10 assoc_epoch=2 proc=mod_resp outstanding=0 path=dedicated reason=- ms=4.0
+    EBAR_E1X4 event=UP_COMPLETED t_ns=80000000 ue=4 object=104 ctx=13 operation=1005 generation=1 e1_assoc=10 assoc_epoch=2 proc=- outstanding=0 path=dedicated reason=- ms=10.0
+  result: PASS
+CASE C09 a later refresh in the same lifecycle (L4)
+  expected: op1 completes; op2 evidenced; Complete for op1 refused (item_mismatch), op2 confirmed; evidence of op1 never completes op2
+    EBAR_E1X4 event=ASSOC_UP t_ns=0 ue=0 object=0 ctx=0 operation=0 generation=0 e1_assoc=10 assoc_epoch=1 proc=- outstanding=0 path=- reason=- ms=0.0
+    EBAR_E1X4 event=LC_OPENED t_ns=0 ue=2 object=101 ctx=0 operation=0 generation=0 e1_assoc=10 assoc_epoch=1 proc=- outstanding=0 path=- reason=- ms=0.0
+    EBAR_E1X4 event=PROC_SENT t_ns=0 ue=2 object=101 ctx=7 operation=1001 generation=3 e1_assoc=10 assoc_epoch=1 proc=mod outstanding=1 path=dedicated reason=- ms=0.0
+    EBAR_E1X4 event=UP_PENDING t_ns=0 ue=2 object=101 ctx=7 operation=1001 generation=3 e1_assoc=10 assoc_epoch=1 proc=mod outstanding=1 path=dedicated reason=- ms=0.0
+    EBAR_E1X4 event=PROC_ANSWERED t_ns=4000000 ue=2 object=101 ctx=7 operation=1001 generation=3 e1_assoc=10 assoc_epoch=1 proc=mod_resp outstanding=0 path=dedicated reason=- ms=4.0
+    EBAR_E1X4 event=UP_EVIDENCED t_ns=4000000 ue=2 object=101 ctx=7 operation=1001 generation=3 e1_assoc=10 assoc_epoch=1 proc=mod_resp outstanding=0 path=dedicated reason=- ms=4.0
+    EBAR_E1X4 event=UP_COMPLETED t_ns=10000000 ue=2 object=101 ctx=7 operation=1001 generation=3 e1_assoc=10 assoc_epoch=1 proc=- outstanding=0 path=dedicated reason=- ms=10.0
+    EBAR_E1X4 event=PROC_SENT t_ns=1000000000 ue=2 object=101 ctx=7 operation=1002 generation=4 e1_assoc=10 assoc_epoch=1 proc=mod outstanding=1 path=dedicated reason=- ms=0.0
+    EBAR_E1X4 event=UP_PENDING t_ns=1000000000 ue=2 object=101 ctx=7 operation=1002 generation=4 e1_assoc=10 assoc_epoch=1 proc=mod outstanding=1 path=dedicated reason=- ms=0.0
+    EBAR_E1X4 event=PROC_ANSWERED t_ns=1004000000 ue=2 object=101 ctx=7 operation=1002 generation=4 e1_assoc=10 assoc_epoch=1 proc=mod_resp outstanding=0 path=dedicated reason=- ms=4.0
+    EBAR_E1X4 event=UP_EVIDENCED t_ns=1004000000 ue=2 object=101 ctx=7 operation=1002 generation=4 e1_assoc=10 assoc_epoch=1 proc=mod_resp outstanding=0 path=dedicated reason=- ms=4.0
+    EBAR_E1X4 event=CP_REFUSED t_ns=1010000000 ue=2 object=101 ctx=7 operation=1002 generation=4 e1_assoc=10 assoc_epoch=1 proc=- outstanding=0 path=dedicated reason=item_mismatch ms=0.0
+    EBAR_E1X4 event=UP_COMPLETED t_ns=1011000000 ue=2 object=101 ctx=7 operation=1002 generation=4 e1_assoc=10 assoc_epoch=1 proc=- outstanding=0 path=dedicated reason=- ms=11.0
+    EBAR_E1X4 event=PROC_SENT t_ns=2000000000 ue=2 object=101 ctx=7 operation=1011 generation=5 e1_assoc=10 assoc_epoch=1 proc=mod outstanding=1 path=dedicated reason=- ms=0.0
+    EBAR_E1X4 event=UP_PENDING t_ns=2000000000 ue=2 object=101 ctx=7 operation=1011 generation=5 e1_assoc=10 assoc_epoch=1 proc=mod outstanding=1 path=dedicated reason=- ms=0.0
+    EBAR_E1X4 event=PROC_ANSWERED t_ns=2004000000 ue=2 object=101 ctx=7 operation=1011 generation=5 e1_assoc=10 assoc_epoch=1 proc=mod_resp outstanding=0 path=dedicated reason=- ms=4.0
+    EBAR_E1X4 event=UP_EVIDENCED t_ns=2004000000 ue=2 object=101 ctx=7 operation=1011 generation=5 e1_assoc=10 assoc_epoch=1 proc=mod_resp outstanding=0 path=dedicated reason=- ms=4.0
+    EBAR_E1X4 event=UP_FAILED t_ns=2100000000 ue=2 object=101 ctx=7 operation=1011 generation=5 e1_assoc=10 assoc_epoch=1 proc=- outstanding=0 path=dedicated reason=superseded ms=100.0
+    EBAR_E1X4 event=PROC_SENT t_ns=2100000000 ue=2 object=101 ctx=7 operation=1012 generation=6 e1_assoc=10 assoc_epoch=1 proc=mod outstanding=1 path=dedicated reason=- ms=0.0
+    EBAR_E1X4 event=UP_PENDING t_ns=2100000000 ue=2 object=101 ctx=7 operation=1012 generation=6 e1_assoc=10 assoc_epoch=1 proc=mod outstanding=1 path=dedicated reason=- ms=0.0
+    EBAR_E1X4 event=CP_WAITING_UP t_ns=2101000000 ue=2 object=101 ctx=7 operation=1012 generation=6 e1_assoc=10 assoc_epoch=1 proc=- outstanding=1 path=dedicated reason=- ms=1.0
+  result: PASS
+CASE C10 answer after the refresh failed (L7)
+  expected: refresh_ended -> item FAILED (refresh_ended); the answer -> ANSWER_NO_ITEM, no confirmation; Complete refused; refresh_ended with another nonce does not touch an item
+    EBAR_E1X4 event=ASSOC_UP t_ns=0 ue=0 object=0 ctx=0 operation=0 generation=0 e1_assoc=10 assoc_epoch=1 proc=- outstanding=0 path=- reason=- ms=0.0
+    EBAR_E1X4 event=LC_OPENED t_ns=0 ue=2 object=101 ctx=0 operation=0 generation=0 e1_assoc=10 assoc_epoch=1 proc=- outstanding=0 path=- reason=- ms=0.0
+    EBAR_E1X4 event=PROC_SENT t_ns=0 ue=2 object=101 ctx=7 operation=1001 generation=3 e1_assoc=10 assoc_epoch=1 proc=mod outstanding=1 path=dedicated reason=- ms=0.0
+    EBAR_E1X4 event=UP_PENDING t_ns=0 ue=2 object=101 ctx=7 operation=1001 generation=3 e1_assoc=10 assoc_epoch=1 proc=mod outstanding=1 path=dedicated reason=- ms=0.0
+    EBAR_E1X4 event=UP_FAILED t_ns=1400000000 ue=2 object=101 ctx=7 operation=1001 generation=3 e1_assoc=10 assoc_epoch=1 proc=- outstanding=1 path=dedicated reason=refresh_ended ms=1400.0
+    EBAR_E1X4 event=PROC_ANSWERED t_ns=1500000000 ue=2 object=101 ctx=0 operation=0 generation=0 e1_assoc=10 assoc_epoch=1 proc=mod_resp outstanding=0 path=- reason=- ms=1500.0
+    EBAR_E1X4 event=ANSWER_NO_ITEM t_ns=1500000000 ue=2 object=101 ctx=0 operation=0 generation=0 e1_assoc=10 assoc_epoch=1 proc=mod_resp outstanding=0 path=- reason=no_item ms=0.0
+    EBAR_E1X4 event=CP_REFUSED t_ns=1501000000 ue=2 object=101 ctx=0 operation=0 generation=0 e1_assoc=10 assoc_epoch=1 proc=- outstanding=0 path=- reason=no_item ms=0.0
+  result: PASS
+CASE C11 partial result: a requested DRB missing from the modified list (L9)
+  expected: item FAILED (drb_not_modified); RELEASE_BEARER+RETIRE
+    EBAR_E1X4 event=ASSOC_UP t_ns=0 ue=0 object=0 ctx=0 operation=0 generation=0 e1_assoc=10 assoc_epoch=1 proc=- outstanding=0 path=- reason=- ms=0.0
+    EBAR_E1X4 event=LC_OPENED t_ns=0 ue=2 object=101 ctx=0 operation=0 generation=0 e1_assoc=10 assoc_epoch=1 proc=- outstanding=0 path=- reason=- ms=0.0
+    EBAR_E1X4 event=PROC_SENT t_ns=0 ue=2 object=101 ctx=7 operation=1001 generation=3 e1_assoc=10 assoc_epoch=1 proc=mod outstanding=1 path=dedicated reason=- ms=0.0
+    EBAR_E1X4 event=UP_PENDING t_ns=0 ue=2 object=101 ctx=7 operation=1001 generation=3 e1_assoc=10 assoc_epoch=1 proc=mod outstanding=1 path=dedicated reason=- ms=0.0
+    EBAR_E1X4 event=PROC_ANSWERED t_ns=4000000 ue=2 object=101 ctx=7 operation=1001 generation=3 e1_assoc=10 assoc_epoch=1 proc=mod_resp outstanding=0 path=dedicated reason=- ms=4.0
+    EBAR_E1X4 event=UP_FAILED t_ns=4000000 ue=2 object=101 ctx=7 operation=1001 generation=3 e1_assoc=10 assoc_epoch=1 proc=- outstanding=0 path=dedicated reason=drb_not_modified ms=4.0
+    EBAR_E1X4 event=LC_ENDED t_ns=4000000 ue=2 object=101 ctx=0 operation=0 generation=0 e1_assoc=10 assoc_epoch=1 proc=- outstanding=0 path=- reason=drb_not_modified ms=0.0
+  result: PASS
+CASE C12 partial result: a requested DRB in a failed list (L9)
+  expected: item FAILED (drb_failed); RELEASE_BEARER+RETIRE
+    EBAR_E1X4 event=ASSOC_UP t_ns=0 ue=0 object=0 ctx=0 operation=0 generation=0 e1_assoc=10 assoc_epoch=1 proc=- outstanding=0 path=- reason=- ms=0.0
+    EBAR_E1X4 event=LC_OPENED t_ns=0 ue=2 object=101 ctx=0 operation=0 generation=0 e1_assoc=10 assoc_epoch=1 proc=- outstanding=0 path=- reason=- ms=0.0
+    EBAR_E1X4 event=PROC_SENT t_ns=0 ue=2 object=101 ctx=7 operation=1001 generation=3 e1_assoc=10 assoc_epoch=1 proc=mod outstanding=1 path=dedicated reason=- ms=0.0
+    EBAR_E1X4 event=UP_PENDING t_ns=0 ue=2 object=101 ctx=7 operation=1001 generation=3 e1_assoc=10 assoc_epoch=1 proc=mod outstanding=1 path=dedicated reason=- ms=0.0
+    EBAR_E1X4 event=PROC_ANSWERED t_ns=4000000 ue=2 object=101 ctx=7 operation=1001 generation=3 e1_assoc=10 assoc_epoch=1 proc=mod_resp outstanding=0 path=dedicated reason=- ms=4.0
+    EBAR_E1X4 event=UP_FAILED t_ns=4000000 ue=2 object=101 ctx=7 operation=1001 generation=3 e1_assoc=10 assoc_epoch=1 proc=- outstanding=0 path=dedicated reason=drb_failed ms=4.0
+    EBAR_E1X4 event=LC_ENDED t_ns=4000000 ue=2 object=101 ctx=0 operation=0 generation=0 e1_assoc=10 assoc_epoch=1 proc=- outstanding=0 path=- reason=drb_failed ms=0.0
+  result: PASS
+CASE C13 a bearer not named in the request is absent from the answer (L9)
+  expected: DRB 2 removed by the request, DRB 1 re-established; Response lists DRB 1 (and an unrequested DRB 5) -> EVIDENCED, then CONFIRM
+    EBAR_E1X4 event=ASSOC_UP t_ns=0 ue=0 object=0 ctx=0 operation=0 generation=0 e1_assoc=10 assoc_epoch=1 proc=- outstanding=0 path=- reason=- ms=0.0
+    EBAR_E1X4 event=LC_OPENED t_ns=0 ue=2 object=101 ctx=0 operation=0 generation=0 e1_assoc=10 assoc_epoch=1 proc=- outstanding=0 path=- reason=- ms=0.0
+    EBAR_E1X4 event=PROC_SENT t_ns=0 ue=2 object=101 ctx=7 operation=1001 generation=3 e1_assoc=10 assoc_epoch=1 proc=mod outstanding=1 path=dedicated reason=- ms=0.0
+    EBAR_E1X4 event=UP_PENDING t_ns=0 ue=2 object=101 ctx=7 operation=1001 generation=3 e1_assoc=10 assoc_epoch=1 proc=mod outstanding=1 path=dedicated reason=- ms=0.0
+    EBAR_E1X4 event=PROC_ANSWERED t_ns=4000000 ue=2 object=101 ctx=7 operation=1001 generation=3 e1_assoc=10 assoc_epoch=1 proc=mod_resp outstanding=0 path=dedicated reason=- ms=4.0
+    EBAR_E1X4 event=UP_EVIDENCED t_ns=4000000 ue=2 object=101 ctx=7 operation=1001 generation=3 e1_assoc=10 assoc_epoch=1 proc=mod_resp outstanding=0 path=dedicated reason=- ms=4.0
+    EBAR_E1X4 event=UP_COMPLETED t_ns=10000000 ue=2 object=101 ctx=7 operation=1001 generation=3 e1_assoc=10 assoc_epoch=1 proc=- outstanding=0 path=dedicated reason=- ms=10.0
+  result: PASS
+CASE C14 coverage check fails when the request is built (L9 part 3)
+  expected: REFUSE (not sent, nothing outstanding); item FAILED (coverage); RELEASE_BEARER+RETIRE; Complete refused
+    EBAR_E1X4 event=ASSOC_UP t_ns=0 ue=0 object=0 ctx=0 operation=0 generation=0 e1_assoc=10 assoc_epoch=1 proc=- outstanding=0 path=- reason=- ms=0.0
+    EBAR_E1X4 event=LC_OPENED t_ns=0 ue=2 object=101 ctx=0 operation=0 generation=0 e1_assoc=10 assoc_epoch=1 proc=- outstanding=0 path=- reason=- ms=0.0
+    EBAR_E1X4 event=UP_FAILED t_ns=0 ue=2 object=101 ctx=7 operation=1001 generation=3 e1_assoc=10 assoc_epoch=1 proc=- outstanding=0 path=dedicated reason=coverage ms=0.0
+    EBAR_E1X4 event=LC_ENDED t_ns=0 ue=2 object=101 ctx=0 operation=0 generation=0 e1_assoc=10 assoc_epoch=1 proc=- outstanding=0 path=- reason=coverage ms=0.0
+    EBAR_E1X4 event=CP_REFUSED t_ns=10000000 ue=2 object=101 ctx=0 operation=0 generation=0 e1_assoc=10 assoc_epoch=1 proc=- outstanding=0 path=- reason=no_item ms=0.0
+  result: PASS
+CASE C15 Xn take-over: confirmation on the local Release Complete; abort on no answer
+  expected: Release Complete -> TAKEOVER_CONFIRM with the saved generation and NCC; second UE: T_e1 without answer -> TAKEOVER_ABORT, no second release, no retirement
+    EBAR_E1X4 event=ASSOC_UP t_ns=0 ue=0 object=0 ctx=0 operation=0 generation=0 e1_assoc=10 assoc_epoch=1 proc=- outstanding=0 path=- reason=- ms=0.0
+    EBAR_E1X4 event=LC_OPENED t_ns=0 ue=2 object=101 ctx=0 operation=0 generation=0 e1_assoc=10 assoc_epoch=1 proc=- outstanding=0 path=- reason=- ms=0.0
+    EBAR_E1X4 event=PROC_SENT t_ns=0 ue=2 object=101 ctx=7 operation=1001 generation=6 e1_assoc=10 assoc_epoch=1 proc=release outstanding=1 path=xn_takeover reason=- ms=0.0
+    EBAR_E1X4 event=LC_ENDED t_ns=0 ue=2 object=101 ctx=7 operation=1001 generation=6 e1_assoc=10 assoc_epoch=1 proc=- outstanding=1 path=xn_takeover reason=released ms=0.0
+    EBAR_E1X4 event=TAKEOVER_RELEASE_WAIT t_ns=0 ue=2 object=101 ctx=7 operation=1001 generation=6 e1_assoc=10 assoc_epoch=1 proc=release outstanding=1 path=xn_takeover reason=- ms=0.0
+    EBAR_E1X4 event=PROC_ANSWERED t_ns=2000000 ue=2 object=101 ctx=7 operation=1001 generation=6 e1_assoc=10 assoc_epoch=1 proc=release_cplt outstanding=0 path=xn_takeover reason=- ms=2.0
+    EBAR_E1X4 event=TAKEOVER_EVIDENCED t_ns=2000000 ue=2 object=101 ctx=7 operation=1001 generation=6 e1_assoc=10 assoc_epoch=1 proc=release_cplt outstanding=0 path=xn_takeover reason=- ms=2.0
+    EBAR_E1X4 event=LC_OPENED t_ns=10000000 ue=3 object=103 ctx=0 operation=0 generation=0 e1_assoc=10 assoc_epoch=1 proc=- outstanding=0 path=- reason=- ms=0.0
+    EBAR_E1X4 event=PROC_SENT t_ns=10000000 ue=3 object=103 ctx=11 operation=1002 generation=7 e1_assoc=10 assoc_epoch=1 proc=release outstanding=1 path=xn_takeover reason=- ms=0.0
+    EBAR_E1X4 event=LC_ENDED t_ns=10000000 ue=3 object=103 ctx=11 operation=1002 generation=7 e1_assoc=10 assoc_epoch=1 proc=- outstanding=1 path=xn_takeover reason=released ms=0.0
+    EBAR_E1X4 event=TAKEOVER_RELEASE_WAIT t_ns=10000000 ue=3 object=103 ctx=11 operation=1002 generation=7 e1_assoc=10 assoc_epoch=1 proc=release outstanding=1 path=xn_takeover reason=- ms=0.0
+    EBAR_E1X4 event=PROC_TIMEOUT t_ns=510000000 ue=3 object=103 ctx=11 operation=1002 generation=7 e1_assoc=10 assoc_epoch=1 proc=release outstanding=1 path=xn_takeover reason=timeout ms=500.0
+    EBAR_E1X4 event=UP_FAILED t_ns=510000000 ue=3 object=103 ctx=11 operation=1002 generation=7 e1_assoc=10 assoc_epoch=1 proc=- outstanding=0 path=xn_takeover reason=timeout ms=500.0
+  result: PASS
+CASE C16 key change without a request: no DRB / DRBs without CU-UP
+  expected: no DRB -> EVIDENCED (nothing on the user plane uses the keys), Complete confirmed; DRBs but no CU-UP -> FAILED (no_cuup), Complete refused
+    EBAR_E1X4 event=ASSOC_UP t_ns=0 ue=0 object=0 ctx=0 operation=0 generation=0 e1_assoc=10 assoc_epoch=1 proc=- outstanding=0 path=- reason=- ms=0.0
+    EBAR_E1X4 event=LC_OPENED t_ns=0 ue=2 object=101 ctx=0 operation=0 generation=0 e1_assoc=0 assoc_epoch=0 proc=- outstanding=0 path=- reason=- ms=0.0
+    EBAR_E1X4 event=UP_EVIDENCED t_ns=0 ue=2 object=101 ctx=7 operation=1001 generation=3 e1_assoc=0 assoc_epoch=0 proc=none outstanding=0 path=dedicated reason=- ms=0.0
+    EBAR_E1X4 event=UP_COMPLETED t_ns=10000000 ue=2 object=101 ctx=7 operation=1001 generation=3 e1_assoc=0 assoc_epoch=0 proc=- outstanding=0 path=dedicated reason=- ms=10.0
+    EBAR_E1X4 event=LC_OPENED t_ns=20000000 ue=3 object=103 ctx=0 operation=0 generation=0 e1_assoc=0 assoc_epoch=0 proc=- outstanding=0 path=- reason=- ms=0.0
+    EBAR_E1X4 event=UP_FAILED t_ns=20000000 ue=3 object=103 ctx=11 operation=1002 generation=3 e1_assoc=0 assoc_epoch=0 proc=- outstanding=0 path=dedicated reason=no_cuup ms=0.0
+    EBAR_E1X4 event=CP_REFUSED t_ns=30000000 ue=3 object=103 ctx=0 operation=0 generation=0 e1_assoc=0 assoc_epoch=0 proc=- outstanding=0 path=- reason=no_item ms=0.0
+  result: PASS
+CASE C17 UE gone, its release never answered (L8 bound)
+  expected: number HELD; at T_e1 the release times out (no second release, still held); at the hold bound FREE_NUMBER (hold_expired)
+    EBAR_E1X4 event=ASSOC_UP t_ns=0 ue=0 object=0 ctx=0 operation=0 generation=0 e1_assoc=10 assoc_epoch=1 proc=- outstanding=0 path=- reason=- ms=0.0
+    EBAR_E1X4 event=LC_OPENED t_ns=0 ue=2 object=101 ctx=0 operation=0 generation=0 e1_assoc=10 assoc_epoch=1 proc=- outstanding=0 path=- reason=- ms=0.0
+    EBAR_E1X4 event=PROC_SENT t_ns=0 ue=2 object=101 ctx=0 operation=0 generation=0 e1_assoc=10 assoc_epoch=1 proc=release outstanding=1 path=- reason=- ms=0.0
+    EBAR_E1X4 event=LC_ENDED t_ns=0 ue=2 object=101 ctx=0 operation=0 generation=0 e1_assoc=10 assoc_epoch=1 proc=- outstanding=1 path=- reason=released ms=0.0
+    EBAR_E1X4 event=NUMBER_HELD t_ns=1000000 ue=2 object=101 ctx=0 operation=0 generation=0 e1_assoc=10 assoc_epoch=1 proc=release outstanding=1 path=- reason=ue_gone ms=0.0
+    EBAR_E1X4 event=PROC_TIMEOUT t_ns=500000000 ue=2 object=101 ctx=0 operation=0 generation=0 e1_assoc=10 assoc_epoch=1 proc=release outstanding=1 path=- reason=timeout ms=500.0
+    EBAR_E1X4 event=NUMBER_FREED t_ns=10001000000 ue=2 object=101 ctx=0 operation=0 generation=0 e1_assoc=10 assoc_epoch=1 proc=- outstanding=0 path=- reason=hold_expired ms=10000.0
+  result: PASS
+CASE C18 UE gone with a modification unanswered (L3 + L8)
+  expected: number HELD; at T_e1 RELEASE_BEARER for the gone UE (no retirement); its Release Complete -> FREE_NUMBER
+    EBAR_E1X4 event=ASSOC_UP t_ns=0 ue=0 object=0 ctx=0 operation=0 generation=0 e1_assoc=10 assoc_epoch=1 proc=- outstanding=0 path=- reason=- ms=0.0
+    EBAR_E1X4 event=LC_OPENED t_ns=0 ue=2 object=101 ctx=0 operation=0 generation=0 e1_assoc=10 assoc_epoch=1 proc=- outstanding=0 path=- reason=- ms=0.0
+    EBAR_E1X4 event=PROC_SENT t_ns=0 ue=2 object=101 ctx=0 operation=0 generation=0 e1_assoc=10 assoc_epoch=1 proc=mod outstanding=1 path=- reason=- ms=0.0
+    EBAR_E1X4 event=NUMBER_HELD t_ns=1000000 ue=2 object=101 ctx=0 operation=0 generation=0 e1_assoc=10 assoc_epoch=1 proc=mod outstanding=1 path=- reason=ue_gone ms=0.0
+    EBAR_E1X4 event=PROC_TIMEOUT t_ns=500000000 ue=2 object=101 ctx=0 operation=0 generation=0 e1_assoc=10 assoc_epoch=1 proc=mod outstanding=1 path=- reason=timeout ms=500.0
+    EBAR_E1X4 event=PROC_SENT t_ns=500000000 ue=2 object=101 ctx=0 operation=0 generation=0 e1_assoc=10 assoc_epoch=1 proc=release outstanding=1 path=- reason=- ms=0.0
+    EBAR_E1X4 event=PROC_ANSWERED t_ns=502000000 ue=2 object=101 ctx=0 operation=0 generation=0 e1_assoc=10 assoc_epoch=1 proc=release_cplt outstanding=0 path=- reason=- ms=2.0
+    EBAR_E1X4 event=NUMBER_FREED t_ns=502000000 ue=2 object=101 ctx=0 operation=0 generation=0 e1_assoc=10 assoc_epoch=1 proc=- outstanding=0 path=- reason=- ms=501.0
+  result: PASS
+CASE C19 answer of another procedure kind than the outstanding one
+  expected: ANSWER_STALE (kind_mismatch), the setup stays outstanding; the Setup Response is then matched
+    EBAR_E1X4 event=ASSOC_UP t_ns=0 ue=0 object=0 ctx=0 operation=0 generation=0 e1_assoc=10 assoc_epoch=1 proc=- outstanding=0 path=- reason=- ms=0.0
+    EBAR_E1X4 event=LC_OPENED t_ns=0 ue=2 object=101 ctx=0 operation=0 generation=0 e1_assoc=10 assoc_epoch=1 proc=- outstanding=0 path=- reason=- ms=0.0
+    EBAR_E1X4 event=PROC_SENT t_ns=0 ue=2 object=101 ctx=0 operation=0 generation=0 e1_assoc=10 assoc_epoch=1 proc=setup outstanding=1 path=- reason=- ms=0.0
+    EBAR_E1X4 event=ANSWER_STALE t_ns=1000000 ue=2 object=101 ctx=0 operation=0 generation=0 e1_assoc=10 assoc_epoch=1 proc=mod_resp outstanding=1 path=- reason=kind_mismatch ms=0.0
+    EBAR_E1X4 event=PROC_ANSWERED t_ns=2000000 ue=2 object=101 ctx=0 operation=0 generation=0 e1_assoc=10 assoc_epoch=1 proc=setup_resp outstanding=0 path=- reason=- ms=2.0
+  result: PASS
+CASE C20 after a failed key change, neither a take-over nor a key change without request is accepted (V3)
+  expected: Failure -> RELEASE_BEARER+RETIRE, connection ENDED; the release is recorded; take-over REFUSED (connection_ended), nothing queued, no action; the release answer gives no TAKEOVER_CONFIRM; key change without request REFUSED (connection_ended), no item; Complete refused
+    EBAR_E1X4 event=ASSOC_UP t_ns=0 ue=0 object=0 ctx=0 operation=0 generation=0 e1_assoc=10 assoc_epoch=1 proc=- outstanding=0 path=- reason=- ms=0.0
+    EBAR_E1X4 event=LC_OPENED t_ns=0 ue=2 object=101 ctx=0 operation=0 generation=0 e1_assoc=10 assoc_epoch=1 proc=- outstanding=0 path=- reason=- ms=0.0
+    EBAR_E1X4 event=PROC_SENT t_ns=0 ue=2 object=101 ctx=7 operation=1001 generation=3 e1_assoc=10 assoc_epoch=1 proc=mod outstanding=1 path=dedicated reason=- ms=0.0
+    EBAR_E1X4 event=UP_PENDING t_ns=0 ue=2 object=101 ctx=7 operation=1001 generation=3 e1_assoc=10 assoc_epoch=1 proc=mod outstanding=1 path=dedicated reason=- ms=0.0
+    EBAR_E1X4 event=PROC_ANSWERED t_ns=3000000 ue=2 object=101 ctx=7 operation=1001 generation=3 e1_assoc=10 assoc_epoch=1 proc=mod_fail outstanding=0 path=dedicated reason=- ms=3.0
+    EBAR_E1X4 event=UP_FAILED t_ns=3000000 ue=2 object=101 ctx=7 operation=1001 generation=3 e1_assoc=10 assoc_epoch=1 proc=- outstanding=0 path=dedicated reason=failure_answer ms=3.0
+    EBAR_E1X4 event=LC_ENDED t_ns=3000000 ue=2 object=101 ctx=0 operation=0 generation=0 e1_assoc=10 assoc_epoch=1 proc=- outstanding=0 path=- reason=failure_answer ms=0.0
+    EBAR_E1X4 event=PROC_SENT t_ns=3000000 ue=2 object=101 ctx=0 operation=0 generation=0 e1_assoc=10 assoc_epoch=1 proc=release outstanding=1 path=- reason=- ms=0.0
+    EBAR_E1X4 event=TAKEOVER_REFUSED t_ns=10000000 ue=2 object=101 ctx=0 operation=0 generation=0 e1_assoc=10 assoc_epoch=1 proc=release outstanding=1 path=- reason=connection_ended ms=0.0
+    EBAR_E1X4 event=PROC_ANSWERED t_ns=12000000 ue=2 object=101 ctx=0 operation=0 generation=0 e1_assoc=10 assoc_epoch=1 proc=release_cplt outstanding=0 path=- reason=- ms=9.0
+    EBAR_E1X4 event=KEY_REQUEST_REFUSED t_ns=20000000 ue=2 object=101 ctx=0 operation=0 generation=0 e1_assoc=10 assoc_epoch=1 proc=none outstanding=0 path=- reason=connection_ended ms=0.0
+    EBAR_E1X4 event=CP_REFUSED t_ns=21000000 ue=2 object=101 ctx=0 operation=0 generation=0 e1_assoc=10 assoc_epoch=1 proc=- outstanding=0 path=- reason=no_item ms=0.0
+  result: PASS
+CASE C21 take-over while E1EV_QMAX procedures are outstanding (V1)
+  expected: take-over REFUSED (queue_full) before anything changes: the pending key item is not superseded, keeps its serial, the lifecycle stays ACTIVE; the key request's answer is still its evidence
+    EBAR_E1X4 event=ASSOC_UP t_ns=0 ue=0 object=0 ctx=0 operation=0 generation=0 e1_assoc=10 assoc_epoch=1 proc=- outstanding=0 path=- reason=- ms=0.0
+    EBAR_E1X4 event=LC_OPENED t_ns=0 ue=2 object=101 ctx=0 operation=0 generation=0 e1_assoc=10 assoc_epoch=1 proc=- outstanding=0 path=- reason=- ms=0.0
+    EBAR_E1X4 event=PROC_SENT t_ns=0 ue=2 object=101 ctx=7 operation=1001 generation=3 e1_assoc=10 assoc_epoch=1 proc=mod outstanding=1 path=dedicated reason=- ms=0.0
+    EBAR_E1X4 event=UP_PENDING t_ns=0 ue=2 object=101 ctx=7 operation=1001 generation=3 e1_assoc=10 assoc_epoch=1 proc=mod outstanding=1 path=dedicated reason=- ms=0.0
+    EBAR_E1X4 event=PROC_OVERLAP t_ns=1000000 ue=2 object=101 ctx=7 operation=1001 generation=3 e1_assoc=10 assoc_epoch=1 proc=mod outstanding=1 path=dedicated reason=- ms=0.0
+    EBAR_E1X4 event=PROC_SENT t_ns=1000000 ue=2 object=101 ctx=7 operation=1001 generation=3 e1_assoc=10 assoc_epoch=1 proc=mod outstanding=2 path=dedicated reason=- ms=0.0
+    EBAR_E1X4 event=PROC_OVERLAP t_ns=2000000 ue=2 object=101 ctx=7 operation=1001 generation=3 e1_assoc=10 assoc_epoch=1 proc=mod outstanding=2 path=dedicated reason=- ms=0.0
+    EBAR_E1X4 event=PROC_SENT t_ns=2000000 ue=2 object=101 ctx=7 operation=1001 generation=3 e1_assoc=10 assoc_epoch=1 proc=mod outstanding=3 path=dedicated reason=- ms=0.0
+    EBAR_E1X4 event=PROC_OVERLAP t_ns=3000000 ue=2 object=101 ctx=7 operation=1001 generation=3 e1_assoc=10 assoc_epoch=1 proc=mod outstanding=3 path=dedicated reason=- ms=0.0
+    EBAR_E1X4 event=PROC_SENT t_ns=3000000 ue=2 object=101 ctx=7 operation=1001 generation=3 e1_assoc=10 assoc_epoch=1 proc=mod outstanding=4 path=dedicated reason=- ms=0.0
+    EBAR_E1X4 event=PROC_OVERLAP t_ns=4000000 ue=2 object=101 ctx=7 operation=1001 generation=3 e1_assoc=10 assoc_epoch=1 proc=mod outstanding=4 path=dedicated reason=- ms=0.0
+    EBAR_E1X4 event=PROC_SENT t_ns=4000000 ue=2 object=101 ctx=7 operation=1001 generation=3 e1_assoc=10 assoc_epoch=1 proc=mod outstanding=5 path=dedicated reason=- ms=0.0
+    EBAR_E1X4 event=PROC_OVERLAP t_ns=5000000 ue=2 object=101 ctx=7 operation=1001 generation=3 e1_assoc=10 assoc_epoch=1 proc=mod outstanding=5 path=dedicated reason=- ms=0.0
+    EBAR_E1X4 event=PROC_SENT t_ns=5000000 ue=2 object=101 ctx=7 operation=1001 generation=3 e1_assoc=10 assoc_epoch=1 proc=mod outstanding=6 path=dedicated reason=- ms=0.0
+    EBAR_E1X4 event=PROC_OVERLAP t_ns=6000000 ue=2 object=101 ctx=7 operation=1001 generation=3 e1_assoc=10 assoc_epoch=1 proc=mod outstanding=6 path=dedicated reason=- ms=0.0
+    EBAR_E1X4 event=PROC_SENT t_ns=6000000 ue=2 object=101 ctx=7 operation=1001 generation=3 e1_assoc=10 assoc_epoch=1 proc=mod outstanding=7 path=dedicated reason=- ms=0.0
+    EBAR_E1X4 event=PROC_OVERLAP t_ns=7000000 ue=2 object=101 ctx=7 operation=1001 generation=3 e1_assoc=10 assoc_epoch=1 proc=mod outstanding=7 path=dedicated reason=- ms=0.0
+    EBAR_E1X4 event=PROC_SENT t_ns=7000000 ue=2 object=101 ctx=7 operation=1001 generation=3 e1_assoc=10 assoc_epoch=1 proc=mod outstanding=8 path=dedicated reason=- ms=0.0
+    EBAR_E1X4 event=TAKEOVER_REFUSED t_ns=10000000 ue=2 object=101 ctx=7 operation=1001 generation=3 e1_assoc=10 assoc_epoch=1 proc=release outstanding=8 path=dedicated reason=queue_full ms=0.0
+    EBAR_E1X4 event=PROC_ANSWERED t_ns=12000000 ue=2 object=101 ctx=7 operation=1001 generation=3 e1_assoc=10 assoc_epoch=1 proc=mod_resp outstanding=7 path=dedicated reason=- ms=12.0
+    EBAR_E1X4 event=UP_EVIDENCED t_ns=12000000 ue=2 object=101 ctx=7 operation=1001 generation=3 e1_assoc=10 assoc_epoch=1 proc=mod_resp outstanding=7 path=dedicated reason=- ms=12.0
+  result: PASS
+CASE C22 deferred key change that is not sent when it is due (S1)
+  expected: key change DEFERRED behind a modification; that answer gives SEND_DEFERRED once; the caller does not send it (refresh no longer RUNNING) and an ordinary modification goes instead; its answer ends the item (UP_DEFERRED_NOT_SENT, UP_FAILED refresh_ended) instead of a second SEND_DEFERRED; Complete refused
+    EBAR_E1X4 event=ASSOC_UP t_ns=0 ue=0 object=0 ctx=0 operation=0 generation=0 e1_assoc=10 assoc_epoch=1 proc=- outstanding=0 path=- reason=- ms=0.0
+    EBAR_E1X4 event=LC_OPENED t_ns=0 ue=2 object=101 ctx=0 operation=0 generation=0 e1_assoc=10 assoc_epoch=1 proc=- outstanding=0 path=- reason=- ms=0.0
+    EBAR_E1X4 event=PROC_SENT t_ns=0 ue=2 object=101 ctx=0 operation=0 generation=0 e1_assoc=10 assoc_epoch=1 proc=mod outstanding=1 path=- reason=- ms=0.0
+    EBAR_E1X4 event=UP_DEFERRED t_ns=1000000 ue=2 object=101 ctx=7 operation=1001 generation=3 e1_assoc=10 assoc_epoch=1 proc=mod outstanding=1 path=dedicated reason=- ms=0.0
+    EBAR_E1X4 event=PROC_ANSWERED t_ns=3000000 ue=2 object=101 ctx=7 operation=1001 generation=3 e1_assoc=10 assoc_epoch=1 proc=mod_resp outstanding=0 path=dedicated reason=- ms=3.0
+    EBAR_E1X4 event=UP_DEFERRED_DUE t_ns=3000000 ue=2 object=101 ctx=7 operation=1001 generation=3 e1_assoc=10 assoc_epoch=1 proc=mod outstanding=0 path=dedicated reason=- ms=0.0
+    EBAR_E1X4 event=PROC_SENT t_ns=4000000 ue=2 object=101 ctx=7 operation=1001 generation=3 e1_assoc=10 assoc_epoch=1 proc=mod outstanding=1 path=dedicated reason=- ms=0.0
+    EBAR_E1X4 event=PROC_ANSWERED t_ns=6000000 ue=2 object=101 ctx=7 operation=1001 generation=3 e1_assoc=10 assoc_epoch=1 proc=mod_resp outstanding=0 path=dedicated reason=- ms=2.0
+    EBAR_E1X4 event=UP_DEFERRED_NOT_SENT t_ns=6000000 ue=2 object=101 ctx=7 operation=1001 generation=3 e1_assoc=10 assoc_epoch=1 proc=mod outstanding=0 path=dedicated reason=refresh_ended ms=0.0
+    EBAR_E1X4 event=UP_FAILED t_ns=6000000 ue=2 object=101 ctx=7 operation=1001 generation=3 e1_assoc=10 assoc_epoch=1 proc=- outstanding=0 path=dedicated reason=refresh_ended ms=5.0
+    EBAR_E1X4 event=CP_REFUSED t_ns=7000000 ue=2 object=101 ctx=0 operation=0 generation=0 e1_assoc=10 assoc_epoch=1 proc=- outstanding=0 path=- reason=no_item ms=0.0
+  result: PASS
+CASE C23 a lifecycle opened without an association is bound by its first real request (V4)
+  expected: key change without request (no DRB) opens the lifecycle unbound (assoc 0, epoch 0) and is confirmed; the setup binds it (LC_BOUND, assoc and its current epoch); a request on another association is REFUSED (assoc_changed), the binding stays; the loss of the bound association ends the lifecycle and clears its queue; a later tick gives no action
+    EBAR_E1X4 event=ASSOC_UP t_ns=0 ue=0 object=0 ctx=0 operation=0 generation=0 e1_assoc=10 assoc_epoch=1 proc=- outstanding=0 path=- reason=- ms=0.0
+    EBAR_E1X4 event=LC_OPENED t_ns=0 ue=2 object=101 ctx=0 operation=0 generation=0 e1_assoc=0 assoc_epoch=0 proc=- outstanding=0 path=- reason=- ms=0.0
+    EBAR_E1X4 event=UP_EVIDENCED t_ns=0 ue=2 object=101 ctx=7 operation=1001 generation=3 e1_assoc=0 assoc_epoch=0 proc=none outstanding=0 path=dedicated reason=- ms=0.0
+    EBAR_E1X4 event=UP_COMPLETED t_ns=1000000 ue=2 object=101 ctx=7 operation=1001 generation=3 e1_assoc=0 assoc_epoch=0 proc=- outstanding=0 path=dedicated reason=- ms=1.0
+    EBAR_E1X4 event=LC_BOUND t_ns=10000000 ue=2 object=101 ctx=0 operation=0 generation=0 e1_assoc=10 assoc_epoch=1 proc=- outstanding=0 path=- reason=- ms=0.0
+    EBAR_E1X4 event=PROC_SENT t_ns=10000000 ue=2 object=101 ctx=0 operation=0 generation=0 e1_assoc=10 assoc_epoch=1 proc=setup outstanding=1 path=- reason=- ms=0.0
+    EBAR_E1X4 event=ASSOC_CHANGE_REFUSED t_ns=11000000 ue=2 object=101 ctx=0 operation=0 generation=0 e1_assoc=11 assoc_epoch=1 proc=- outstanding=0 path=- reason=assoc_changed ms=0.0
+    EBAR_E1X4 event=REQUEST_REFUSED t_ns=11000000 ue=2 object=101 ctx=0 operation=0 generation=0 e1_assoc=10 assoc_epoch=1 proc=mod outstanding=1 path=- reason=assoc_changed ms=0.0
+    EBAR_E1X4 event=ASSOC_LOST t_ns=20000000 ue=0 object=0 ctx=0 operation=0 generation=0 e1_assoc=10 assoc_epoch=1 proc=- outstanding=0 path=- reason=association_lost ms=0.0
+    EBAR_E1X4 event=LC_ENDED t_ns=20000000 ue=2 object=101 ctx=0 operation=0 generation=0 e1_assoc=10 assoc_epoch=1 proc=- outstanding=0 path=- reason=association_lost ms=0.0
+  result: PASS
+CASE C24 a release (e.g. the AMF-commanded one) unanswered until T_e1 while the UE object still exists (V5)
+  expected: release recorded, connection ENDED; at T_e1 PROC_TIMEOUT and no action at all (no second release, no retirement); the late Release Complete is stale
+    EBAR_E1X4 event=ASSOC_UP t_ns=0 ue=0 object=0 ctx=0 operation=0 generation=0 e1_assoc=10 assoc_epoch=1 proc=- outstanding=0 path=- reason=- ms=0.0
+    EBAR_E1X4 event=LC_OPENED t_ns=0 ue=2 object=101 ctx=0 operation=0 generation=0 e1_assoc=10 assoc_epoch=1 proc=- outstanding=0 path=- reason=- ms=0.0
+    EBAR_E1X4 event=PROC_SENT t_ns=0 ue=2 object=101 ctx=0 operation=0 generation=0 e1_assoc=10 assoc_epoch=1 proc=setup outstanding=1 path=- reason=- ms=0.0
+    EBAR_E1X4 event=PROC_ANSWERED t_ns=2000000 ue=2 object=101 ctx=0 operation=0 generation=0 e1_assoc=10 assoc_epoch=1 proc=setup_resp outstanding=0 path=- reason=- ms=2.0
+    EBAR_E1X4 event=PROC_SENT t_ns=10000000 ue=2 object=101 ctx=0 operation=0 generation=0 e1_assoc=10 assoc_epoch=1 proc=release outstanding=1 path=- reason=- ms=0.0
+    EBAR_E1X4 event=LC_ENDED t_ns=10000000 ue=2 object=101 ctx=0 operation=0 generation=0 e1_assoc=10 assoc_epoch=1 proc=- outstanding=1 path=- reason=released ms=0.0
+    EBAR_E1X4 event=PROC_TIMEOUT t_ns=510000000 ue=2 object=101 ctx=0 operation=0 generation=0 e1_assoc=10 assoc_epoch=1 proc=release outstanding=1 path=- reason=timeout ms=500.0
+    EBAR_E1X4 event=ANSWER_STALE t_ns=515000000 ue=2 object=101 ctx=0 operation=0 generation=0 e1_assoc=10 assoc_epoch=1 proc=release_cplt outstanding=0 path=- reason=no_outstanding ms=0.0
+  result: PASS
+CASE C25 timeout of a modification on a lifecycle already ENDED by a failed key change (V5)
+  expected: Failure -> RELEASE_BEARER+RETIRE; the release is queued behind an overlapping modification; at that modification's T_e1 no action (no second release, no second retirement) and the release stays outstanding; UE gone -> number HELD; Release Complete -> FREE_NUMBER
+    EBAR_E1X4 event=ASSOC_UP t_ns=0 ue=0 object=0 ctx=0 operation=0 generation=0 e1_assoc=10 assoc_epoch=1 proc=- outstanding=0 path=- reason=- ms=0.0
+    EBAR_E1X4 event=LC_OPENED t_ns=0 ue=2 object=101 ctx=0 operation=0 generation=0 e1_assoc=10 assoc_epoch=1 proc=- outstanding=0 path=- reason=- ms=0.0
+    EBAR_E1X4 event=PROC_SENT t_ns=0 ue=2 object=101 ctx=7 operation=1001 generation=3 e1_assoc=10 assoc_epoch=1 proc=mod outstanding=1 path=dedicated reason=- ms=0.0
+    EBAR_E1X4 event=UP_PENDING t_ns=0 ue=2 object=101 ctx=7 operation=1001 generation=3 e1_assoc=10 assoc_epoch=1 proc=mod outstanding=1 path=dedicated reason=- ms=0.0
+    EBAR_E1X4 event=PROC_OVERLAP t_ns=1000000 ue=2 object=101 ctx=7 operation=1001 generation=3 e1_assoc=10 assoc_epoch=1 proc=mod outstanding=1 path=dedicated reason=- ms=0.0
+    EBAR_E1X4 event=PROC_SENT t_ns=1000000 ue=2 object=101 ctx=7 operation=1001 generation=3 e1_assoc=10 assoc_epoch=1 proc=mod outstanding=2 path=dedicated reason=- ms=0.0
+    EBAR_E1X4 event=PROC_ANSWERED t_ns=3000000 ue=2 object=101 ctx=7 operation=1001 generation=3 e1_assoc=10 assoc_epoch=1 proc=mod_fail outstanding=1 path=dedicated reason=- ms=3.0
+    EBAR_E1X4 event=UP_FAILED t_ns=3000000 ue=2 object=101 ctx=7 operation=1001 generation=3 e1_assoc=10 assoc_epoch=1 proc=- outstanding=1 path=dedicated reason=failure_answer ms=3.0
+    EBAR_E1X4 event=LC_ENDED t_ns=3000000 ue=2 object=101 ctx=0 operation=0 generation=0 e1_assoc=10 assoc_epoch=1 proc=- outstanding=1 path=- reason=failure_answer ms=0.0
+    EBAR_E1X4 event=PROC_SENT t_ns=3000000 ue=2 object=101 ctx=0 operation=0 generation=0 e1_assoc=10 assoc_epoch=1 proc=release outstanding=2 path=- reason=- ms=0.0
+    EBAR_E1X4 event=PROC_TIMEOUT t_ns=501000000 ue=2 object=101 ctx=0 operation=0 generation=0 e1_assoc=10 assoc_epoch=1 proc=mod outstanding=2 path=- reason=timeout ms=500.0
+    EBAR_E1X4 event=NUMBER_HELD t_ns=502000000 ue=2 object=101 ctx=0 operation=0 generation=0 e1_assoc=10 assoc_epoch=1 proc=release outstanding=1 path=- reason=ue_gone ms=0.0
+    EBAR_E1X4 event=PROC_ANSWERED t_ns=503000000 ue=2 object=101 ctx=0 operation=0 generation=0 e1_assoc=10 assoc_epoch=1 proc=release_cplt outstanding=0 path=- reason=- ms=500.0
+    EBAR_E1X4 event=NUMBER_FREED t_ns=503000000 ue=2 object=101 ctx=0 operation=0 generation=0 e1_assoc=10 assoc_epoch=1 proc=- outstanding=0 path=- reason=- ms=1.0
+  result: PASS
+SUMMARY cases=27 failed=0
+run rc=0

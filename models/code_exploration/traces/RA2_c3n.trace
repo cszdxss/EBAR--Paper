@@ -1,0 +1,57 @@
+# RA2_c3n: shortest trace to a violation of G1 (breadth-first search)
+t=0     TICK                    
+      ebar_dl_watchdog -> OK
+t=0     OFFER                    UE0 refresh0 due=2 deadline=10
+      ebar_dl_collect_completed -> OK collected=0
+      ebar_dl_register op1 handle1 -> OK
+      ebar_dl_install -> OK
+t=0     OFFER                    UE1 refresh0 due=7 deadline=10
+      ebar_dl_collect_completed -> OK collected=0
+      ebar_dl_register op2 handle2 -> OK
+      ebar_dl_install -> OK
+t=0     OWN_MOVE_REQUEST         UE1 ebar_dl_ordinary_check -> CAPACITY
+      ebar_room_admit(booking, commit=0) -> OK outcome=admitted others=1 set=1 tries=3
+; ebar_dl_ordinary_book -> CAPACITY
+      ebar_room_admit(booking, commit=1) -> OK outcome=admitted others=1 set=1 tries=3
+ RELOCATION_ADMITTED
+t=0     OWN_MOVE_NOT_DISPATCHED  UE1 ebar_dl_ordinary_cancel -> OK; RELOCATION_NOT_DISPATCHED
+t=0     ADVANCE                 
+t=1     TICK                    
+      ebar_dl_watchdog -> OK
+t=1     ADVANCE                 
+t=2     TICK                    
+      ebar_dl_watchdog -> OK
+t=2     ADVANCE                 
+t=3     TICK                    
+      ebar_dl_watchdog -> OK
+t=3     ADVANCE                 
+t=4     TICK                    
+      ebar_dl_watchdog -> OK
+t=4     ADVANCE                 
+t=5     TICK                    
+      ebar_dl_watchdog -> OK
+t=5     ADVANCE                 
+t=6     TICK                    
+      ebar_dl_watchdog -> OK
+t=6     ADVANCE                 
+t=7     TICK                    
+      UE1 op2 dedicated ebar_dl_authorize -> OK
+      step-1 response: ebar_sc_accept -> 1, keyed command sent
+      ebar_dl_watchdog -> OK
+t=7     ADVANCE                 
+t=8     TICK                    
+      ebar_dl_watchdog -> OK
+t=8     ADVANCE                 
+t=9     TICK                    
+      ebar_dl_watchdog -> OK
+t=9     COMPLETE                 UE1 refresh0
+      ebar_dl_confirm -> OK
+t=9     RELEASE_EVIDENCE         UE1 refresh0 step-3 response: ebar_sc_accept -> 1
+      ebar_dl_release -> OK
+t=9     ADVANCE                 
+t=10    TICK                    
+      ebar_dl_watchdog -> OK
+t=10    ADVANCE                 
+t=11    TICK                    
+      ebar_dl_watchdog -> OK
+trace length: 29 transitions (18 not counting time advances)

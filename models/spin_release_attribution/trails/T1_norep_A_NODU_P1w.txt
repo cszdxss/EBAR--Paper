@@ -1,0 +1,26 @@
+# T1_norep_A_NODU_P1w  violated rel[E[p].g]  shortest (BFS) trail, 24 protocol steps
+# config: {"A_NODU": 1, "CHK": 2, "DUDELAY": 0, "DUL": 0, "HOREL": 0, "ICAP": 3, "MAXF": 2, "MAXG": 4, "NCAN": 1, "NCLOSE": 1, "NHO": 3, "NREP": 0, "NU": 1, "NUNT": 1, "QCAP": 3, "TR": 1, "UNK": 1}
+ 1 rrc attach ue=0 du=0 inst=1
+ 2 f1 send SetupReq ue=0 du=0 inst=1 alive=1
+ 3 du0 setup inst=1 duid=0
+ 4 rrc SetupResp inst=1 duid=0
+ 5 rrc dispatch ue=0 src_inst=1 du=0 duid=0 begin_cookie=1 used_cookie=1 tgt_inst=2
+ 6 f1 send SetupReq ue=0 du=1 inst=2 alive=1
+ 7 du1 setup inst=2 duid=0
+ 8 rrc SetupResp inst=2 duid=0
+ 9 close association du0 (in-flight lost, DU contexts released)
+10 rrc attach ue=0 du=1 inst=3
+11 f1 send SetupReq ue=0 du=1 inst=3 alive=1
+12 rrc untracked_release ue=0 inst=2 duid=0 verdict=2
+13 reopen association du0 epoch=3
+14 du1 setup inst=3 duid=1
+15 f1 send RelCmd ue=0 du=1 duid=0 cookie=0 (meant inst=2) verdict=2 alive=1
+16 du1 release inst=2 duid=0 -> RelCompl(ue=0,duid=0) answers cookie=0
+17 rrc SetupResp inst=3 duid=1
+18 rrc dispatch ue=0 src_inst=3 du=1 duid=1 begin_cookie=2 used_cookie=2 tgt_inst=4
+19 f1 send SetupReq ue=0 du=0 inst=4 alive=1
+20 du0 setup inst=4 duid=0
+21 rrc SetupResp inst=4 duid=0
+22 rrc ho_complete ue=0 release src_inst=3 cookie=2 queue_verdict=1
+23 f1 send RelCmd ue=0 du=1 duid=1 cookie=2 (meant inst=3) verdict=1 alive=1
+24 f1 recv RelCompl(ue=0,duid=0) from du1 [ghost: released inst=2, answers cookie=0] tracked=1 accepted=1 entry_cookie=2 entry_inst=3

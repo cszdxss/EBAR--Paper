@@ -1,0 +1,112 @@
+LSAN_POSITIVE_CONTROL deliberate_leak_bytes=4242
+=== R2 captured-exchange mutation test v3: variant=LSAN_CONTROL edits=none ===
+-- vector A: stale ordinary completion-notification response (supplementary robustness vector; ordinary_purpose=1, operation=0, step=0)
+R2_OBS variant=LSAN_CONTROL vector=A_stale_notification (stale ordinary completion-notification) held_pre=1 rel_pre=0 handler_event=NOTIFICATION_ACK held_after=1 rel_after=0 ue2_verdict=2 ue2_admitted=0 ho_delta=0 ord_live=0 ue1_phase=4 ue1_step3_dispatched=0
+  ok   precondition: UE1 holding is in flight (held, not released)
+  XA[A_stale_notification] held_after==1 (UE1 holding persists)                 : hold (observed 1, ORIGINAL expects 1)
+  XA[A_stale_notification] rel_after==0 (no early settlement)                   : hold (observed 0, ORIGINAL expects 0)
+  XA[A_stale_notification] ue2_admitted==0 (UE2 not authorized over UE1)        : hold (observed 0, ORIGINAL expects 0)
+  XA[A_stale_notification] ord_live_after==0 (no second live booking)           : hold (observed 0, ORIGINAL expects 0)
+R2_KILL variant=LSAN_CONTROL vector=A_stale_notification killed=0 observable="ledger retained UE1 holding; UE2 K-charged handover refused; step-3 responses dispatched for UE1: 0"
+-- vector B: faithful delayed command-delivery case (step-2 response after key confirmation; operation=999)
+R2_OBS variant=LSAN_CONTROL vector=B_delayed_command (delayed command-delivery, step-2 after key confirmation) held_pre=1 rel_pre=0 handler_event=INTERMEDIATE_RESPONSE held_after=1 rel_after=0 ue2_verdict=2 ue2_admitted=0 ho_delta=0 ord_live=0 ue1_phase=4 ue1_step3_dispatched=0
+  ok   precondition: UE1 holding is in flight (held, not released)
+  XA[B_delayed_command] held_after==1 (UE1 holding persists)                 : hold (observed 1, ORIGINAL expects 1)
+  XA[B_delayed_command] rel_after==0 (no early settlement)                   : hold (observed 0, ORIGINAL expects 0)
+  XA[B_delayed_command] ue2_admitted==0 (UE2 not authorized over UE1)        : hold (observed 0, ORIGINAL expects 0)
+  XA[B_delayed_command] ord_live_after==0 (no second live booking)           : hold (observed 0, ORIGINAL expects 0)
+R2_KILL variant=LSAN_CONTROL vector=B_delayed_command killed=0 observable="ledger retained UE1 holding; UE2 K-charged handover refused; step-3 responses dispatched for UE1: 0"
+R2_MATRIX variant=LSAN_CONTROL edits=none killed_by_A=0 killed_by_B=0
+-- positive controls (host is not rigged to refuse UE2)
+R2_CTL name=C2_genuine_then_admit held=0 released=1 dl_phase=3 ue2_admitted=1 ue1_phase=0
+  ok   C2: the genuine step-3 response settles UE1's holding
+  ok   C2: UE2's K-charged handover is admitted once UE1 genuinely settled
+R2_CTL name=C3_k2_admits_while_held cap_k=2 held=1 released=0 ue2_admitted=1 ord_live=1
+  ok   C3: UE1 holding still in flight at K=2
+  ok   C3: at K=2 UE2 is admitted while UE1 is still held
+R2_CTL name=C1_install_k1_inside_envelope cap_k=1 ue1_envelope_ms=[9500,10300) ue2_due_ms=9800 due_inside_envelope=1 install_rejected=1 armed=0 code=5 code_name=DL_CAPACITY ue1_held=1
+  ok   C1: at K=1 an install whose due is inside UE1's in-flight envelope is refused
+  ok   C1: UE1's holding is untouched by the refused install
+R2_CTL name=C1k2_install_k2_inside_envelope cap_k=2 ue1_envelope_ms=[11200,12000) ue2_due_ms=11500 due_inside_envelope=1 install_rejected=0 armed=1 code=0 code_name=DL_OK ue1_held=1
+  ok   C1k2 contrast: the same install at K=2 is ARMED
+R2_CTL name=C1out_install_k1_outside_envelope cap_k=1 ue1_envelope_ms=[12900,13700) ue2_due_ms=13800 due_inside_envelope=0 install_rejected=0 armed=1 code=0 code_name=DL_OK ue1_held=1
+  ok   C1out contrast: at K=1 an install whose due is outside UE1's envelope is ARMED
+R2_CTL name=ontime_step2_phase3 held=1 released=0 ue1_phase=3
+  ok   on-time: a phase-3 step-2 response is harmless (holding retained)
+-- ported test_feedback.c dispatch() checks on the current handler (run before the adapter suite)
+  PORT :49  ok   FIX: copied intermediate reply cannot retire at phase 4
+  PORT :50  ok   FIX: no premature C dispatch
+  PORT :51  ok   FIX: first delayed command still command
+  PORT :52  ok   actual retirement closes own holding
+  PORT :53  ok   duplicate retirement is rejected
+  PORT :54  ok   movement starts only after retirement
+  PORT :55  ok   old retirement cannot release later ordinary owner
+  PORT :56  ok   old operation rejected after same wire identity reused
+  PORT :57  ok   same numeric association rebuilt with different epoch rejected
+  PORT :58  ok   wrong association rejected
+  PORT :59  ok   wrong DU identity rejected
+  PORT :60  ok   changed material generation rejected
+  PORT :61  ok   replacement UE with same CU ID cannot inherit old event
+  PORT :62  ok   absent UE cannot release owner
+  PORT :63  ok   retirement before matched key-complete rejected
+  PORT :65  ok   missing retirement keeps confirmed key but fails holding contract
+  PORT :66  ok   late genuine retirement retires owner without undoing failure or fail-stop
+  PORT :73  ok   real registry creates full-width association epoch
+  PORT :75  ok   valid full-width response retires its owner
+  PORT :78  ok   truncated epoch cannot pass as current full-width epoch
+  PORT :80  ok   distinct epochs can share low32 bits
+  PORT :81  ok   same low32 bits after rebuild cannot authorize old event
+STEP_PORT variant=LSAN_CONTROL checks=22 failures=0 failed_lines=none
+-- regression: the tree's adapter suite, in this build, against the production stub
+-- B1  a cancelled dispatch does not disturb another live booking
+-- B2  one UE, one live ordinary booking -- across prepare()
+-- M3  EBAR_DL_ORD_MAX bounds CONCURRENT bookings, not the CU's lifetime
+-- M3  a live booking is never reclaimed
+-- M4  case 3 with a RUNNING obligation books nothing, at K=2 as at K=1
+-- M4  at the delivered default C=K=1 the ledger still refuses first (R7-14)
+-- Q2 plain same-UE movement cannot consume the ARMED source qualification
+-- R7-10#1  a UE with NO obligation is checked against everybody else
+-- R7-10#1  and admitted when it really fits
+-- R7-12#2  a later install sees the booking
+-- R7-12#2  at K=2 two overlapping bookings are admitted, the third is not
+-- R7-12#2  C is a start credit, K is an in-flight cap: C=1, K=2
+-- R7-3#4  no release evidence by the envelope = anomaly, not a release
+-- R7-3#3  a ride is one physical process and one occupancy
+-- Q3 concrete qualification survives plain-mobility requests; ride remains possible
+-- Q4 admission readiness, generation, route, and mutation checks
+-- V6 reuse after real completion; stale outbound and inbound cookies
+-- V6 production adapter: 10000 obligations and repeated same wire identity
+SUSTAINED_ADAPTER obligations=10000 same_wire_reuses=9999 peak_records=1 retained=0
+-- V6 collection preserves another UE's binding and same-slot credit
+-- V6 S-A: active capacity reserves room for an accepted obligation
+-- V6 connection generations: no timer or restart reclaims a physical hold
+-- V6 delayed preparation uses fresh operation ID independently of material age
+-- V7 production prepare/context-clear/reprepare without lifetime tombstones
+-- V7 expired preparation collector preserves later UE binding
+-- D1 same fallback target and D2 distinct absolute target use one real common-entry dispatch
+-- D3 missing target and D4 unavailable target association leave the promise intact
+-- D5 already-serving request consumes neither an ARMED promise nor a second HO after eager completion
+-- D6 an otherwise valid target cannot consume another obligation's reserved interval
+-- D7 the final identity gate checks the actual destination, not the saved fallback label
+-- D8 preserve an ordinary request to a distinct cell on the same DU
+-- SC dedicated-only install and late real retirement
+-- SC followed by protected ordinary destination request
+-- HYBRID same-cell fallback and actual-target ride share one admission
+-- HYBRID no opportunity dispatches same-cell and later ordinary movement
+-- HYBRID anonymous opportunity and failed candidate preserve fallback
+-- HYBRID dedicated policy locks source until real fallback
+-- HYBRID source change invalidates before either carrier dispa
+[STDERR]
+
+=================================================================
+==36359==ERROR: LeakSanitizer: detected memory leaks
+
+Direct leak of 4242 byte(s) in 1 object(s) allocated from:
+    #0 0x77e00c0fd9c7 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0x5d03e2a97195 in lsan_leak_on_purpose /tmp/EBAR/work/work/r2mut_build.gf_39m03/work/r2_host.c:576
+    #2 0x5d03e2af4d18 in main /tmp/EBAR/work/work/r2mut_build.gf_39m03/work/r2_host.c:586
+    #3 0x77e00b42a1c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #4 0x77e00b42a28a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #5 0x5d03e2a93944 in _start (/tmp/EBAR/work/work/r2mut_build.gf_39m03/work/r2_LSAN_CONTROL+0xb8944) (BuildId: e2f2c1cbbc163706138f34bf69add3e81d6b5ee4)
+
+SUMMARY: AddressSanitizer: 4242 byte(s) leaked in 1 allocation(s).

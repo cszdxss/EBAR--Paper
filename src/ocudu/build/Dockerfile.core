@@ -1,0 +1,20 @@
+# Open5GS v2.7.6 built from the official source (github.com/open5gs/open5gs), all NFs in the "5gc"
+# test binary, following OCUDU docker/open5gs/Dockerfile, but WITHOUT the in-container MongoDB and WITHOUT the
+# web UI (which needs a piped nodesource install script). MongoDB runs in a separate container (local mongo:7.0).
+# Build context: a copy of ocudu/docker/open5gs plus mc_entrypoint.sh
+FROM ubuntu:22.04
+ARG DEBIAN_FRONTEND=noninteractive
+RUN apt-get update && apt-get install -y python3-pip python3-setuptools python3-wheel ninja-build build-essential \
+    flex bison git libsctp-dev libgnutls28-dev libgcrypt-dev libssl-dev libidn11-dev libmongoc-dev libbson-dev \
+    libyaml-dev libnghttp2-dev libmicrohttpd-dev libcurl4-gnutls-dev libtins-dev meson curl gettext iproute2 \
+    nftables iputils-ping netcat-openbsd iperf3 libtalloc-dev cmake tcpdump && rm -rf /var/lib/apt/lists/*
+ARG OPEN5GS_VERSION=v2.7.6
+RUN git clone --depth 1 --branch ${OPEN5GS_VERSION} https://github.com/open5gs/open5gs /open5gs \
+    && cd /open5gs && git rev-parse HEAD > /open5gs/COMMIT && meson build --prefix=/open5gs/install \
+    && ninja -j 6 -C build && cd build && ninja install
+RUN python3 -m pip install pymongo click pyroute2 ipaddress
+WORKDIR /open5gs
+COPY open5gs-5gc.yml open5gs-5gc.yml.in
+COPY add_users.py setup_tun.py mc_entrypoint.sh ./
+ENV PATH="${PATH}:/open5gs/build/tests/app/"
+ENTRYPOINT [ "./mc_entrypoint.sh" ]

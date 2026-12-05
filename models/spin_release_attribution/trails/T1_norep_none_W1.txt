@@ -1,0 +1,16 @@
+# T1_norep_none_W1  violated ((tg!=E[p].g)||(nho<2))  shortest (BFS) trail, 14 protocol steps
+# config: {"CHK": 5, "DUDELAY": 0, "DUL": 0, "HOREL": 0, "ICAP": 3, "MAXF": 2, "MAXG": 4, "NCAN": 1, "NCLOSE": 1, "NHO": 3, "NREP": 0, "NU": 1, "NUNT": 1, "QCAP": 3, "TR": 1, "UNK": 1}
+ 1 rrc attach ue=0 du=0 inst=1
+ 2 f1 send SetupReq ue=0 du=0 inst=1 alive=1
+ 3 du0 setup inst=1 duid=0
+ 4 rrc SetupResp inst=1 duid=0
+ 5 rrc dispatch ue=0 src_inst=1 du=0 duid=0 begin_cookie=1 used_cookie=1 tgt_inst=2
+ 6 f1 send SetupReq ue=0 du=1 inst=2 alive=1
+ 7 du1 setup inst=2 duid=0
+ 8 rrc SetupResp inst=2 duid=0
+ 9 rrc ho_complete ue=0 release src_inst=1 cookie=1 queue_verdict=1
+10 f1 send RelCmd ue=0 du=0 duid=0 cookie=1 (meant inst=1) verdict=1 alive=1
+11 rrc dispatch ue=0 src_inst=2 du=1 duid=0 begin_cookie=2 used_cookie=2 tgt_inst=3
+12 du0 release inst=1 duid=0 -> RelCompl(ue=0,duid=0) answers cookie=1
+13 f1 recv RelCompl(ue=0,duid=0) from du0 [ghost: released inst=1, answers cookie=1] tracked=1 accepted=1 entry_cookie=1 entry_inst=1
+14 rrc SETTLE cookie=1 entry_inst=1 by RelCompl[ghost inst=1]

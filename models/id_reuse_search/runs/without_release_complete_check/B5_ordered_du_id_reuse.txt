@@ -1,0 +1,234 @@
+# reuse of the CU UE identifier -- configuration B5_ordered_du_id_reuse
+# command: ./reuse_check MAXFAIL=1 BEGIN_AFTER_REL=0 OTHERPATH=0 RC1=0 TRACES=1 QTRACES=1
+config: ORD=1 DUREUSE=1 AR=0 MAXFAIL=1 OTHERPATH=0 RR1=1 AUTOGEN=0 BEGIN_AFTER_REL=0 TXHOP=1 NGAPNUM=1 DEFER=1 RC1=0 MAXSTATES=60000000 MUT_CREL_NODU=0 MUT_CREL_HOLDER=0 MUT_SETTLE_AT_SETUP=0 MUT_ACK_ANY=0
+bounds: lifecycles=2 numbers=2 du_ue_ids=2 assoc_numbers=3 queues(d2c,c2d,rrc,tx)=9,10,11,11 state_bytes=312
+search: distinct_states=930185 distinct_transitions=2448675 max_depth=43 terminal_states=4081 overflow_hits=0 (no truncation)
+queues: largest occupancy seen d2c=6 c2d=6 rrc=8 tx=8 (capacities 9,10,11,11)
+result: P-a no violation (0)  P-b[F1, CU object] VIOLATED (932)  P-b[DU context] VIOLATED (9242)  P-b[NGAP] no violation (0)  P-c VIOLATED (160)   [counts = distinct transitions]
+events (count of distinct transitions on which each fires; terminal observations count states):
+  ok                  0  P-a  C-REL certified a claim whose DU context instance is still present
+  ok                  0  P-a  C-REL certified a claim on the removal of a DIFFERENT context instance
+  ok                  0  P-a  registry consumed a booking whose DU context instance is still present
+  ok                  0  P-a  registry consumed a booking on the removal of a DIFFERENT context instance
+  ok                  0  P-a  Reset-ACK certified a claim whose DU context instance is still present
+  ok                  0  P-a  Reset-ACK certified a claim whose context was created after that Reset was processed
+  ok                  0  P-a  (mutant) F1 Setup certified a claim whose DU context instance is still present
+  VIOLATION         932  P-b  Release Complete that neither answers a command for lifecycle Y nor removed Y's context completed the removal of Y's UE object
+  ok                  0  P-b  Release Request about lifecycle X was accepted for the UE object of lifecycle Y
+  VIOLATION        9242  P-b(DU side)  Release Command issued for lifecycle X removed the DU context of lifecycle Y
+  ok                  0  P-b(NGAP)  AMF release command issued for lifecycle X was applied, by number, to the UE object of lifecycle Y
+  ok                  0  P-c  legitimate Release Complete processed by RRC, its own claim not certified
+  VIOLATION         160  P-c  legitimate Release Complete dropped at the F1AP stage (tracked, not accepted)
+  reached           992  premise  two uncertified claims carry the same CU UE number
+  unreached           0  premise  two uncertified claims carry the identical (number, association, epoch, DU UE id)
+  reached          4840  premise  Release Complete about lifecycle X processed while the number is held by lifecycle Y
+  unreached           0  premise  Release Request about lifecycle X processed while the number is held by lifecycle Y
+  unreached           0  premise  Release Request ignored by the release-request check
+  reached         34520  premise  a claim certified by C-REL
+  unreached           0  premise  claim of lifecycle X certified by C-REL while the number is held by lifecycle Y
+  reached         34200  premise  legitimate Release Complete (real removal of the claim's own instance, same incarnation) processed
+  unreached           0  premise  legitimate Release Complete processed while the number is held by another lifecycle
+  reached         22136  observation  real removal of the claim's instance, but the association was re-established before RRC processing
+  reached         16718  premise  registry consumed a tracked Release Complete
+  reached          2866  premise  Reset-ACK certified at least one claim
+  unreached           0  premise  Reset-ACK ignored (no matching recovery)
+  reached           176  premise  initial access deferred by the reset gate
+  reached        180312  observation  cookie-less release command dropped at the queue stage: tuple tracked by the registry
+  reached         54738  observation  release command dropped at the transmit stage (registry changed after the queue stage)
+  reached           304  observation  Release Complete dropped at F1AP (tracked, not accepted)
+  reached           320  observation  a claim certified by C-REL on an echo (DU had no such context)
+  reached         12608  observation  claim opened without any instance (never certifiable)
+  reached          3314  observation  DU removed a context on a release command without sending a Release Complete (no CU UE id stored)
+  reached          1060  observation  terminal state: uncertified claim although its DU context instance is gone
+  reached          2096  observation  terminal state: UE object waits for a Release Complete with an_release set
+  reached           744  observation  a claim or booking settled on the removal of its OWN instance, caused by a command issued for another lifecycle
+  reached          1840  observation  a UE object removed on the removal of its OWN context, caused by a command issued for another lifecycle
+  unreached           0  RC check  Release Complete not applied to the holder of the number: it names a DU UE id the holder does not hold
+  unreached           0  RC check  Release Complete that removed the holder's OWN context was not applied (its F1 identity no longer matches)
+  unreached           0  RC check  Release Complete of another lifecycle finished a DETACHED holder (association lost, release commanded)
+  shortest trace to: P-b  Release Complete that neither answers a command for lifecycle Y nor removed Y's context completed the removal of Y's UE object
+       1. DU   : a UE attaches (lifecycle 1), DU UE id 7
+       2. F1AP : CU receives on association number 1: InitialUL(du_ue=7) [lifecycle 1, context #1]
+       3. RRC  : CU processes InitialUL(du_ue=7) [lifecycle 1, context #1]
+       4. RRC  : the timer retires lifecycle 1: claim opened, cookie-less release command queued
+       5. RRC  : AMF release command issued for lifecycle 1 (applied to the holder of its number; F1 release command with RRC container, or removal if the DU is offline)
+       6. F1AP : CU transmit stage, association number 1: DLRRCMessageTransfer(cu_ue=1,du_ue=7)
+       7. DU   : processes DLRRCMessageTransfer(cu_ue=1,du_ue=7) -> stores the CU UE id for that DU UE id
+       8. F1AP : CU transmit stage, association number 1: ReleaseCommand(cu_ue=1,du_ue=7) [issued for lifecycle 1]
+       9. DU   : processes ReleaseCommand(cu_ue=1,du_ue=7) [issued for lifecycle 1] -> removes its context #1 (lifecycle 1)
+      10. DU   : a UE attaches (lifecycle 2), DU UE id 8
+      11. F1AP : CU receives on association number 1: ReleaseComplete(cu_ue=1,du_ue=7) [answers the command issued for lifecycle 1; real removal] [removed context #1]
+      12. F1AP : CU receives on association number 1: InitialUL(du_ue=8) [lifecycle 2, context #2]
+      13. F1AP : CU transmit stage, association number 1: ReleaseCommand(cu_ue=1,du_ue=7,RRC container) [issued for lifecycle 1]
+      14. DU   : processes ReleaseCommand(cu_ue=1,du_ue=7,RRC container) [issued for lifecycle 1] -> unknown id, echoes
+      15. RRC  : CU processes ReleaseComplete(cu_ue=1,du_ue=7) [answers the command issued for lifecycle 1; real removal] [removed context #1] [assoc=1 tracked=0]
+      16. RRC  : CU processes InitialUL(du_ue=8) [lifecycle 2, context #2]
+      17. RRC  : the timer retires lifecycle 2: claim opened, cookie-less release command queued
+      18. RRC  : AMF release command issued for lifecycle 2 (applied to the holder of its number; F1 release command with RRC container, or removal if the DU is offline)
+      19. F1AP : CU receives on association number 1: ReleaseComplete(cu_ue=1,du_ue=7) [answers the command issued for lifecycle 1; echo, no context]
+      20. RRC  : CU processes ReleaseComplete(cu_ue=1,du_ue=7) [answers the command issued for lifecycle 1; echo, no context] [assoc=1 tracked=0]
+        ^ the event fires on this step, taken from:
+        state: incarnation 1 up, association number 1 (epoch 2); DU contexts: [du_ue=8 #2 lifecycle 2 stored cu_ue=0]; CU objects: [number 1 lifecycle 2 assoc=1 du_ue=8 an_release=1]; registry:; claims: [lifecycle 1: (1,1,epoch 2,7) du_id=1 sent=1 certified=1 context #1] [lifecycle 2: (1,1,epoch 2,8) du_id=1 sent=1 certified=0 context #2]
+  shortest trace to: P-b(DU side)  Release Command issued for lifecycle X removed the DU context of lifecycle Y
+       1. DU   : a UE attaches (lifecycle 1), DU UE id 7
+       2. F1AP : CU receives on association number 1: InitialUL(du_ue=7) [lifecycle 1, context #1]
+       3. RRC  : CU processes InitialUL(du_ue=7) [lifecycle 1, context #1]
+       4. RRC  : the timer retires lifecycle 1: claim opened, cookie-less release command queued
+       5. RRC  : AMF release command issued for lifecycle 1 (applied to the holder of its number; F1 release command with RRC container, or removal if the DU is offline)
+       6. F1AP : CU transmit stage, association number 1: DLRRCMessageTransfer(cu_ue=1,du_ue=7)
+       7. DU   : processes DLRRCMessageTransfer(cu_ue=1,du_ue=7) -> stores the CU UE id for that DU UE id
+       8. F1AP : CU transmit stage, association number 1: ReleaseCommand(cu_ue=1,du_ue=7) [issued for lifecycle 1]
+       9. DU   : processes ReleaseCommand(cu_ue=1,du_ue=7) [issued for lifecycle 1] -> removes its context #1 (lifecycle 1)
+      10. DU   : a UE attaches (lifecycle 2), DU UE id 7
+      11. F1AP : CU transmit stage, association number 1: ReleaseCommand(cu_ue=1,du_ue=7,RRC container) [issued for lifecycle 1]
+      12. DU   : processes ReleaseCommand(cu_ue=1,du_ue=7,RRC container) [issued for lifecycle 1] -> forwards RRC Release to its context #2 (lifecycle 2), removal pending
+      13. DU   : release timer: removes its context #2 (lifecycle 2), du_ue=7; no CU UE id stored, no Release Complete
+        ^ the event fires on this step, taken from:
+        state: incarnation 1 up, association number 1 (epoch 2); DU contexts: [du_ue=7 #2 lifecycle 2 stored cu_ue=0 removal pending]; CU objects: [number 1 lifecycle 1 assoc=1 du_ue=7 an_release=1]; registry:; claims: [lifecycle 1: (1,1,epoch 2,7) du_id=1 sent=1 certified=0 context #1]
+  shortest trace to: P-c  legitimate Release Complete dropped at the F1AP stage (tracked, not accepted)
+       1. DU   : a UE attaches (lifecycle 1), DU UE id 7
+       2. F1AP : CU receives on association number 1: InitialUL(du_ue=7) [lifecycle 1, context #1]
+       3. RRC  : CU processes InitialUL(du_ue=7) [lifecycle 1, context #1]
+       4. RRC  : the timer retires lifecycle 1: claim opened, cookie-less release command queued
+       5. RRC  : AMF release command issued for lifecycle 1 (applied to the holder of its number; F1 release command with RRC container, or removal if the DU is offline)
+       6. F1AP : CU transmit stage, association number 1: DLRRCMessageTransfer(cu_ue=1,du_ue=7)
+       7. DU   : processes DLRRCMessageTransfer(cu_ue=1,du_ue=7) -> stores the CU UE id for that DU UE id
+       8. F1AP : CU transmit stage, association number 1: ReleaseCommand(cu_ue=1,du_ue=7) [issued for lifecycle 1]
+       9. DU   : processes ReleaseCommand(cu_ue=1,du_ue=7) [issued for lifecycle 1] -> removes its context #1 (lifecycle 1)
+      10. DU   : a UE attaches (lifecycle 2), DU UE id 7
+      11. F1AP : CU receives on association number 1: ReleaseComplete(cu_ue=1,du_ue=7) [answers the command issued for lifecycle 1; real removal] [removed context #1]
+      12. F1AP : CU receives on association number 1: InitialUL(du_ue=7) [lifecycle 2, context #2]
+      13. F1AP : CU transmit stage, association number 1: ReleaseCommand(cu_ue=1,du_ue=7,RRC container) [issued for lifecycle 1]
+      14. DU   : processes ReleaseCommand(cu_ue=1,du_ue=7,RRC container) [issued for lifecycle 1] -> forwards RRC Release to its context #2 (lifecycle 2), removal pending
+      15. RRC  : CU processes ReleaseComplete(cu_ue=1,du_ue=7) [answers the command issued for lifecycle 1; real removal] [removed context #1] [assoc=1 tracked=0]
+      16. RRC  : CU processes InitialUL(du_ue=7) [lifecycle 2, context #2]
+      17. RRC  : a tracked procedure starts for lifecycle 2 (registry entry on its tuple, if admitted)
+      18. RRC  : the timer retires lifecycle 2: claim opened, cookie-less release command queued
+      19. F1AP : CU transmit stage, association number 1: DLRRCMessageTransfer(cu_ue=1,du_ue=7)
+      20. DU   : processes DLRRCMessageTransfer(cu_ue=1,du_ue=7) -> stores the CU UE id for that DU UE id
+      21. DU   : release timer: removes its context #2 (lifecycle 2), du_ue=7
+      22. F1AP : CU receives on association number 1: ReleaseComplete(cu_ue=1,du_ue=7) [answers the command issued for lifecycle 1; real removal] [removed context #2]
+        ^ the event fires on this step, taken from:
+        state: incarnation 1 up, association number 1 (epoch 2); DU contexts:; CU objects: [number 1 lifecycle 2 assoc=1 du_ue=7 an_release=0]; registry: [cookie 1 (1,1,7) epoch 2 lifecycle 2 q=0 tx=0 rx=0]; claims: [lifecycle 1: (1,1,epoch 2,7) du_id=1 sent=1 certified=1 context #1] [lifecycle 2: (1,1,epoch 2,7) du_id=1 sent=1 certified=0 context #2]
+  first witness of: premise  two uncertified claims carry the same CU UE number
+       1. DU   : a UE attaches (lifecycle 1), DU UE id 7
+       2. F1AP : CU receives on association number 1: InitialUL(du_ue=7) [lifecycle 1, context #1]
+       3. RRC  : CU processes InitialUL(du_ue=7) [lifecycle 1, context #1]
+       4. ENV  : association fails (messages in flight are lost)
+       5. ENV  : association re-established, fresh association number; DU sends F1SetupRequest
+       6. F1AP : CU receives on association number 2: F1SetupRequest [incarnation 2]
+       7. F1AP : CU transmit stage, association number 1: DLRRCMessageTransfer(cu_ue=1,du_ue=7) -> that association is not established, lost
+       8. RRC  : CU processes LostConnection(assoc=1)
+       9. RRC  : CU processes F1SetupRequest [incarnation 2]
+      10. RRC  : the timer retires lifecycle 1: claim opened, cookie-less release command queued
+      11. RRC  : AMF release command issued for lifecycle 1 (applied to the holder of its number; F1 release command with RRC container, or removal if the DU is offline)
+      12. F1AP : CU transmit stage, association number 2: F1SetupResponse
+      13. DU   : processes F1SetupResponse -> clears every UE context (no Release Complete), cell active
+      14. DU   : a UE attaches (lifecycle 2), DU UE id 7
+      15. F1AP : CU receives on association number 2: InitialUL(du_ue=7) [lifecycle 2, context #2]
+      16. RRC  : CU processes InitialUL(du_ue=7) [lifecycle 2, context #2]
+      17. RRC  : the timer retires lifecycle 2: claim opened, cookie-less release command queued
+        ^ the event fires on this step, taken from:
+        state: incarnation 2 up, association number 2 (epoch 4); DU contexts: [du_ue=7 #2 lifecycle 2 stored cu_ue=0]; CU objects: [number 1 lifecycle 2 assoc=2 du_ue=7 an_release=0]; registry:; claims: [lifecycle 1: (1,1,epoch 2,7) du_id=0 sent=1 certified=0 context #1]
+  first witness of: premise  Release Complete about lifecycle X processed while the number is held by lifecycle Y
+       1. DU   : a UE attaches (lifecycle 1), DU UE id 7
+       2. F1AP : CU receives on association number 1: InitialUL(du_ue=7) [lifecycle 1, context #1]
+       3. RRC  : CU processes InitialUL(du_ue=7) [lifecycle 1, context #1]
+       4. RRC  : the timer retires lifecycle 1: claim opened, cookie-less release command queued
+       5. RRC  : AMF release command issued for lifecycle 1 (applied to the holder of its number; F1 release command with RRC container, or removal if the DU is offline)
+       6. F1AP : CU transmit stage, association number 1: DLRRCMessageTransfer(cu_ue=1,du_ue=7)
+       7. DU   : processes DLRRCMessageTransfer(cu_ue=1,du_ue=7) -> stores the CU UE id for that DU UE id
+       8. F1AP : CU transmit stage, association number 1: ReleaseCommand(cu_ue=1,du_ue=7) [issued for lifecycle 1]
+       9. DU   : processes ReleaseCommand(cu_ue=1,du_ue=7) [issued for lifecycle 1] -> removes its context #1 (lifecycle 1)
+      10. DU   : a UE attaches (lifecycle 2), DU UE id 8
+      11. F1AP : CU receives on association number 1: ReleaseComplete(cu_ue=1,du_ue=7) [answers the command issued for lifecycle 1; real removal] [removed context #1]
+      12. F1AP : CU receives on association number 1: InitialUL(du_ue=8) [lifecycle 2, context #2]
+      13. F1AP : CU transmit stage, association number 1: ReleaseCommand(cu_ue=1,du_ue=7,RRC container) [issued for lifecycle 1]
+      14. DU   : processes ReleaseCommand(cu_ue=1,du_ue=7,RRC container) [issued for lifecycle 1] -> unknown id, echoes
+      15. F1AP : CU receives on association number 1: ReleaseComplete(cu_ue=1,du_ue=7) [answers the command issued for lifecycle 1; echo, no context]
+      16. RRC  : CU processes ReleaseComplete(cu_ue=1,du_ue=7) [answers the command issued for lifecycle 1; real removal] [removed context #1] [assoc=1 tracked=0]
+      17. RRC  : CU processes InitialUL(du_ue=8) [lifecycle 2, context #2]
+      18. RRC  : CU processes ReleaseComplete(cu_ue=1,du_ue=7) [answers the command issued for lifecycle 1; echo, no context] [assoc=1 tracked=0]
+        ^ the event fires on this step, taken from:
+        state: incarnation 1 up, association number 1 (epoch 2); DU contexts: [du_ue=8 #2 lifecycle 2 stored cu_ue=0]; CU objects: [number 1 lifecycle 2 assoc=1 du_ue=8 an_release=0]; registry:; claims: [lifecycle 1: (1,1,epoch 2,7) du_id=1 sent=1 certified=1 context #1]
+  first witness of: observation  real removal of the claim's instance, but the association was re-established before RRC processing
+       1. DU   : a UE attaches (lifecycle 1), DU UE id 7
+       2. F1AP : CU receives on association number 1: InitialUL(du_ue=7) [lifecycle 1, context #1]
+       3. RRC  : CU processes InitialUL(du_ue=7) [lifecycle 1, context #1]
+       4. RRC  : the timer retires lifecycle 1: claim opened, cookie-less release command queued
+       5. F1AP : CU transmit stage, association number 1: DLRRCMessageTransfer(cu_ue=1,du_ue=7)
+       6. DU   : processes DLRRCMessageTransfer(cu_ue=1,du_ue=7) -> stores the CU UE id for that DU UE id
+       7. F1AP : CU transmit stage, association number 1: ReleaseCommand(cu_ue=1,du_ue=7) [issued for lifecycle 1]
+       8. DU   : processes ReleaseCommand(cu_ue=1,du_ue=7) [issued for lifecycle 1] -> removes its context #1 (lifecycle 1)
+       9. F1AP : CU receives on association number 1: ReleaseComplete(cu_ue=1,du_ue=7) [answers the command issued for lifecycle 1; real removal] [removed context #1]
+      10. ENV  : association fails (messages in flight are lost)
+      11. ENV  : association re-established, fresh association number; DU sends F1SetupRequest
+      12. RRC  : CU processes ReleaseComplete(cu_ue=1,du_ue=7) [answers the command issued for lifecycle 1; real removal] [removed context #1] [assoc=1 tracked=0]
+        ^ the event fires on this step, taken from:
+        state: incarnation 2 up, association number 2 (epoch 3); DU contexts:; CU objects: [number 1 lifecycle 1 assoc=1 du_ue=7 an_release=0]; registry:; claims: [lifecycle 1: (1,1,epoch 2,7) du_id=1 sent=1 certified=0 context #1]
+  first witness of: premise  Reset-ACK certified at least one claim
+       1. DU   : a UE attaches (lifecycle 1), DU UE id 7
+       2. F1AP : CU receives on association number 1: InitialUL(du_ue=7) [lifecycle 1, context #1]
+       3. RRC  : CU processes InitialUL(du_ue=7) [lifecycle 1, context #1]
+       4. RRC  : a tracked procedure starts for lifecycle 1 (registry entry on its tuple, if admitted)
+       5. RRC  : the timer retires lifecycle 1: claim opened, cookie-less release command queued
+       6. ENV  : association fails (messages in flight are lost)
+       7. ENV  : association re-established, fresh association number; DU sends F1SetupRequest
+       8. F1AP : CU receives on association number 2: F1SetupRequest [incarnation 2]
+       9. F1AP : CU transmit stage, association number 1: DLRRCMessageTransfer(cu_ue=1,du_ue=7) -> that association is not established, lost
+      10. RRC  : CU processes LostConnection(assoc=1)
+      11. RRC  : CU processes F1SetupRequest [incarnation 2]
+      12. F1AP : CU transmit stage, association number 2: F1SetupResponse
+      13. DU   : processes F1SetupResponse -> clears every UE context (no Release Complete), cell active
+      14. F1AP : CU transmit stage, association number 2: Reset(txn=1)
+      15. DU   : processes Reset(txn=1) -> clears every UE context, acknowledges
+      16. F1AP : CU receives on association number 2: ResetAck(txn=1)
+      17. RRC  : CU processes ResetAck(txn=1)
+        ^ the event fires on this step, taken from:
+        state: incarnation 2 up, association number 2 (epoch 4); DU contexts:; CU objects: [number 1 lifecycle 1 assoc=0 du_ue=7 an_release=0]; registry:; claims: [lifecycle 1: (1,1,epoch 2,7) du_id=1 sent=1 certified=0 context #1]
+  first witness of: observation  release command dropped at the transmit stage (registry changed after the queue stage)
+       1. DU   : a UE attaches (lifecycle 1), DU UE id 7
+       2. F1AP : CU receives on association number 1: InitialUL(du_ue=7) [lifecycle 1, context #1]
+       3. RRC  : CU processes InitialUL(du_ue=7) [lifecycle 1, context #1]
+       4. RRC  : a tracked procedure starts for lifecycle 1 (registry entry on its tuple, if admitted)
+       5. RRC  : the timer retires lifecycle 1: claim opened, cookie-bearing release command queued
+       6. ENV  : association fails (messages in flight are lost)
+       7. F1AP : CU transmit stage, association number 1: DLRRCMessageTransfer(cu_ue=1,du_ue=7) -> that association is not established, lost
+       8. F1AP : CU transmit stage, association number 1: ReleaseCommand(cu_ue=1,du_ue=7) [issued for lifecycle 1] [cookie 1] -> that association is not established, lost
+        ^ the event fires on this step, taken from:
+        state: incarnation 1 down, association number 1 (epoch 0); DU contexts: [du_ue=7 #1 lifecycle 1 stored cu_ue=0]; CU objects: [number 1 lifecycle 1 assoc=1 du_ue=7 an_release=0]; registry: [cookie 1 (1,1,7) epoch 2 lifecycle 1 q=1 tx=0 rx=0]; claims: [lifecycle 1: (1,1,epoch 2,7) du_id=1 sent=1 certified=0 context #1]
+  first witness of: observation  DU removed a context on a release command without sending a Release Complete (no CU UE id stored)
+       1. DU   : a UE attaches (lifecycle 1), DU UE id 7
+       2. F1AP : CU receives on association number 1: InitialUL(du_ue=7) [lifecycle 1, context #1]
+       3. RRC  : CU processes InitialUL(du_ue=7) [lifecycle 1, context #1]
+       4. RRC  : the timer retires lifecycle 1: claim opened, cookie-less release command queued
+       5. RRC  : AMF release command issued for lifecycle 1 (applied to the holder of its number; F1 release command with RRC container, or removal if the DU is offline)
+       6. F1AP : CU transmit stage, association number 1: DLRRCMessageTransfer(cu_ue=1,du_ue=7)
+       7. DU   : processes DLRRCMessageTransfer(cu_ue=1,du_ue=7) -> stores the CU UE id for that DU UE id
+       8. F1AP : CU transmit stage, association number 1: ReleaseCommand(cu_ue=1,du_ue=7) [issued for lifecycle 1]
+       9. DU   : processes ReleaseCommand(cu_ue=1,du_ue=7) [issued for lifecycle 1] -> removes its context #1 (lifecycle 1)
+      10. DU   : a UE attaches (lifecycle 2), DU UE id 7
+      11. F1AP : CU transmit stage, association number 1: ReleaseCommand(cu_ue=1,du_ue=7,RRC container) [issued for lifecycle 1]
+      12. DU   : processes ReleaseCommand(cu_ue=1,du_ue=7,RRC container) [issued for lifecycle 1] -> forwards RRC Release to its context #2 (lifecycle 2), removal pending
+      13. DU   : release timer: removes its context #2 (lifecycle 2), du_ue=7; no CU UE id stored, no Release Complete
+        ^ the event fires on this step, taken from:
+        state: incarnation 1 up, association number 1 (epoch 2); DU contexts: [du_ue=7 #2 lifecycle 2 stored cu_ue=0 removal pending]; CU objects: [number 1 lifecycle 1 assoc=1 du_ue=7 an_release=1]; registry:; claims: [lifecycle 1: (1,1,epoch 2,7) du_id=1 sent=1 certified=0 context #1]
+  first witness of: observation  terminal state: uncertified claim although its DU context instance is gone
+       1. DU   : a UE attaches (lifecycle 1), DU UE id 7
+       2. DU   : a UE attaches (lifecycle 2), DU UE id 8
+       3. F1AP : CU receives on association number 1: InitialUL(du_ue=7) [lifecycle 1, context #1]
+       4. RRC  : CU processes InitialUL(du_ue=7) [lifecycle 1, context #1]
+       5. ENV  : association fails (messages in flight are lost)
+       6. ENV  : association re-established, fresh association number; DU sends F1SetupRequest
+       7. F1AP : CU receives on association number 2: F1SetupRequest [incarnation 2]
+       8. F1AP : CU transmit stage, association number 1: DLRRCMessageTransfer(cu_ue=1,du_ue=7) -> that association is not established, lost
+       9. RRC  : CU processes LostConnection(assoc=1)
+      10. RRC  : CU processes F1SetupRequest [incarnation 2]
+      11. RRC  : the timer retires lifecycle 1: claim opened, cookie-less release command queued
+      12. RRC  : AMF release command issued for lifecycle 1 (applied to the holder of its number; F1 release command with RRC container, or removal if the DU is offline)
+      13. F1AP : CU transmit stage, association number 2: F1SetupResponse
+      14. DU   : processes F1SetupResponse -> clears every UE context (no Release Complete), cell active
+      15. F1AP : CU transmit stage, association number 1: ReleaseCommand(cu_ue=1,du_ue=7) [issued for lifecycle 1] -> that association is not established, lost
+        state: incarnation 2 up, association number 2 (epoch 4); DU contexts:; CU objects:; registry:; claims: [lifecycle 1: (1,1,epoch 2,7) du_id=0 sent=1 certified=0 context #1]
+# elapsed=2.42s maxrss=303296kB
+# exit=0

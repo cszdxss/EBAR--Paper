@@ -1,0 +1,31 @@
+S1 stale DU instance of an earlier holder, SAME DU, number reused
+  ok    S1 the current holder is NOT reported to the AMF for release
+  ok    S1 nothing is sent and no handover state is changed
+S2 genuine request from the UE's own DU instance
+  ok    S2 forwarded to the AMF once, for that UE object
+  ok    S2 no other effect
+S3 stale instance on ANOTHER association
+  ok    S3 ignored
+S4 the current holder is in a handover; stale request arrives on its SOURCE association
+  ok    S4 no release command is sent to the holder's source instance
+  ok    S4 the holder's handover is not finalised, nothing goes to the AMF
+S5 handover in progress; genuine request from the source DU instance
+  ok    S5 stock behaviour kept: release command to the source instance
+  ok    S5 stock behaviour kept: handover finalised, AMF not asked
+S6 handover in progress; genuine request from the target DU instance
+  ok    S6 stock behaviour kept: finalised and forwarded to the AMF
+  ok    S6 no release command
+S7 handover in progress; stale request arrives on the TARGET association
+  ok    S7 ignored: handover not finalised, AMF not asked
+S8 no UE object holds the number
+  ok    S8 stock behaviour kept: auto-generated release for the unknown number
+S9 handover in progress after the F1 identity moved to the target (source id kept in the handover context)
+  ok    S9 stock behaviour kept: source request still recognised
+S10 two holders in sequence: the SAME stale request before and after the number changes hands
+  ok    S10 while the earlier holder exists the request is its own and is forwarded
+  ok    S10 after the hand-over of the number the same request touches nobody
+S11 [patched only] UE object without an F1 identity and without a handover context
+  ok    S11 ignored without reading a missing F1 entry
+S12 [patched only] the ignore line names both identities
+  ok    S12 REL_REQ_IGNORED carries the request's and the holder's identity
+TOTAL release-request checks=18 failed=0

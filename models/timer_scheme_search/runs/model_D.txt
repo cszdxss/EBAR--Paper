@@ -1,0 +1,17 @@
+== D1 R4: no retry: states 56
+  ONCE: holds
+  INJ: holds
+  MISMATCH: holds
+== D2 timer scheme: retry after timeout, Completes matched by transaction id: states 219
+  ONCE: VIOLATED, shortest run 4 steps: init: refresh committed, attempt 1 derived, command sent > tick > tick > tick > CU_timeout_rederives_attempt2
+      state: now=3 att=2 cq=1/2 ue=0 cp=– conf=0 inj=0 fb=0 obs=t/t/t/R
+  INJ: holds
+  MISMATCH: holds
+== D3 timer scheme: retry after timeout, Completes matched by key only: states 219
+  ONCE: VIOLATED, shortest run 4 steps: init: refresh committed, attempt 1 derived, command sent > tick > tick > tick > CU_timeout_rederives_attempt2
+      state: now=3 att=2 cq=1/2 ue=0 cp=– conf=0 inj=0 fb=0 obs=t/t/t/R
+  INJ: VIOLATED, shortest run 6 steps: init: refresh committed, attempt 1 derived, command sent > UE_applies_attempt1 > tick > tick > tick > CU_timeout_rederives_attempt2 > CU_receives_Complete(attempt1)
+      state: now=3 att=2 cq=2 ue=1 cp=– conf=2 inj=1 fb=0 obs=t/t/t/R/C1
+  MISMATCH: VIOLATED, shortest run 7 steps: init: refresh committed, attempt 1 derived, command sent > UE_applies_attempt1 > tick > tick > tick > CU_timeout_rederives_attempt2 > UE_derives_horizontally_on_attempt2 > CU_receives_Complete(attempt1)
+      state: now=3 att=2 cq=– ue=9 cp=– conf=2 inj=1 fb=0 obs=t/t/t/R/C1
+== D4 indistinguishability (policy none): CU observation sequences shared by 'UE applied, not confirmed' and 'UE never applied': 1; example: t/t/t/t/t/t

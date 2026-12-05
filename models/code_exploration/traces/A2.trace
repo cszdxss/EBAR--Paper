@@ -1,0 +1,20 @@
+# A2: shortest trace to a violation of SOUND+DONE (breadth-first search)
+t=0     TICK                    
+      ebar_dl_watchdog -> OK
+t=0     OFFER                    UE0 refresh0 due=2 deadline=10
+      ebar_dl_collect_completed -> OK collected=0
+      ebar_dl_register op1 handle1 -> OK
+      ebar_dl_install -> OK
+t=0     ADVANCE                 
+t=1     TICK                    
+      ebar_dl_watchdog -> OK
+t=1     ADVANCE                 
+t=2     TICK                    
+      UE0 op1 dedicated ebar_dl_authorize -> OK
+      step-1 response: ebar_sc_accept -> 1, keyed command sent
+      ebar_dl_watchdog -> OK
+t=2     COMPLETE                 UE0 refresh0
+      ebar_dl_confirm -> OK
+t=2     STEP2_RESPONSE           UE0 refresh0 ebar_sc_accept(step2) -> 1
+      ebar_dl_release -> OK
+trace length: 8 transitions (6 not counting time advances)

@@ -1,0 +1,18 @@
+# REA3_04: shortest trace to a violation of QUAL+RPEND (breadth-first search)
+t=0     TICK                    
+      ebar_dl_watchdog -> OK
+t=0     OFFER                    UE0 refresh0 due=2 deadline=10
+      ebar_dl_collect_completed -> OK collected=0
+      ebar_dl_register op1 handle1 -> OK
+      ebar_dl_install -> OK
+t=0     ADVANCE                 
+t=1     TICK                    
+      ebar_dl_watchdog -> OK
+t=1     ADVANCE                 
+t=2     REESTABLISHMENT_ACCEPTED UE0 new DU context; REESTABLISH_REQUALIFY_PENDING
+t=2     TICK                    
+      UE0 REESTABLISH: transient reason, waits
+      UE0 op1 dedicated ebar_dl_authorize -> OK
+      step-1 response: ebar_sc_accept -> 1, keyed command sent
+      ebar_dl_watchdog -> OK
+trace length: 7 transitions (5 not counting time advances)

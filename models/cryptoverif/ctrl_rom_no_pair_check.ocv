@@ -1,0 +1,49 @@
+(* Must-fail control for keysec_rom.ocv: identical except that the refresh oracle does not compare its
+   pair (PCI, ARFCN) with the pairs of earlier Oprep calls, so the adversary can obtain through Oprep
+   the key for the cell parameters of the key that is sent.
+   Expected: CryptoVerif cannot prove the secrecy queries. *)
+
+param N, Np.
+
+type hashkey [fixed].       (* selects the random oracle *)
+type key [large, fixed].
+type count [bounded].
+type pci [bounded].
+type arfcn [bounded].
+
+expand ROM_hash_2(hashkey, key, bitstring, key, kdf, kdf_oracle, qH).
+
+fun in_kgnb(count): bitstring [data].        (* FC = 0x6E *)
+fun in_nh(key): bitstring [data].            (* FC = 0x6F *)
+fun in_star(pci, arfcn): bitstring [data].   (* FC = 0x70 *)
+
+equation forall c: count, x: key; in_kgnb(c) <> in_nh(x).
+equation forall c: count, p: pci, a: arfcn; in_kgnb(c) <> in_star(p, a).
+equation forall x: key, p: pci, a: arfcn; in_nh(x) <> in_star(p, a).
+
+query secret k_new.
+
+process
+  Oinit() :=
+    hk <-R hashkey;
+    return();
+  (run kdf_oracle(hk) |
+   foreach i <= N do
+   Ostart(nas_count: count, pci_T: pci, arfcn_T: arfcn) :=
+     k_amf <-R key;
+     k_gnb0: key <- kdf(hk, k_amf, in_kgnb(nas_count));
+     nh_1: key <- kdf(hk, k_amf, in_nh(k_gnb0));
+     nh_prev: key <- kdf(hk, k_amf, in_nh(nh_1));
+     k_target: key <- kdf(hk, nh_prev, in_star(pci_T, arfcn_T));
+     return(k_gnb0, nh_1, nh_prev, k_target);
+   ((foreach kp <= Np do
+     Oprep(pci_P: pci, arfcn_P: arfcn) :=
+       find suchthat defined(k_new) then yield else      (* no derivation after the final one *)
+       nh_fresh_p: key <- kdf(hk, k_amf, in_nh(nh_prev));
+       k_ref: key <- kdf(hk, nh_fresh_p, in_star(pci_P, arfcn_P));   (* key of a refused preparation *)
+       return(k_ref))                                 (* given to the adversary *)
+    |
+    Orefresh(pci_C: pci, arfcn_C: arfcn) :=
+     nh_fresh: key <- kdf(hk, k_amf, in_nh(nh_prev));
+     k_new: key <- kdf(hk, nh_fresh, in_star(pci_C, arfcn_C));
+     return()))

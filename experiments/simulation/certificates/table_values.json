@@ -1,0 +1,209 @@
+{
+ "description": "Values of the tables in README.md. Cell = (N UEs, K = C_start, fault probability p, fault mix, policy); the setting is N = 16, K = 2, p = 0.05, mixed faults unless stated.",
+ "items": [
+  {
+   "id": "setting",
+   "expected": {
+    "N": 16,
+    "K": 2,
+    "p": 0.05,
+    "mix": "mix",
+    "traces": 40,
+    "t_end_ms": 42000
+   }
+  },
+  {
+   "id": "baseline_admission",
+   "cell": [
+    16,
+    2,
+    0.05,
+    "mix",
+    "P0"
+   ],
+   "metric": "adm_all",
+   "scale": 100,
+   "digits": 1,
+   "expected": [
+    34.9,
+    29.9,
+    40.0
+   ]
+  },
+  {
+   "id": "baseline_holdings_not_returned",
+   "cell": [
+    16,
+    2,
+    0.05,
+    "mix",
+    "P0"
+   ],
+   "expected": [
+    75,
+    101
+   ]
+  },
+  {
+   "id": "certificates_admission",
+   "cell": [
+    16,
+    2,
+    0.05,
+    "mix",
+    "P3"
+   ],
+   "metric": "adm_all",
+   "scale": 100,
+   "digits": 1,
+   "expected": [
+    55.1,
+    50.8,
+    59.5
+   ]
+  },
+  {
+   "id": "certificates_no_live_release",
+   "policy": "P3",
+   "expected": {
+    "cells": 168,
+    "unsafe_releases": 0,
+    "traces_above_K": 0
+   }
+  },
+  {
+   "id": "timer_0.5s",
+   "cell": [
+    16,
+    2,
+    0.05,
+    "mix",
+    "P1_500"
+   ],
+   "expected": {
+    "admission_pct_1dp": 63.4,
+    "unsafe_share_pct_0dp": 56
+   }
+  },
+  {
+   "id": "timer_5s",
+   "cell": [
+    16,
+    2,
+    0.05,
+    "mix",
+    "P1_5000"
+   ],
+   "expected": {
+    "admission_pct_1dp": 56.9,
+    "unsafe_share_pct_0dp": 18
+   }
+  },
+  {
+   "id": "release_at_association_drop",
+   "cell": [
+    16,
+    2,
+    0.05,
+    "mix",
+    "P2"
+   ],
+   "expected": {
+    "admission_pct_1dp": 62.8,
+    "unsafe_share_pct_0dp": 43
+   }
+  },
+  {
+   "id": "reference_admission",
+   "cell": [
+    16,
+    2,
+    0.05,
+    "mix",
+    "ORACLE"
+   ],
+   "metric": "adm_all",
+   "scale": 100,
+   "digits": 1,
+   "expected": [
+    55.7,
+    51.3,
+    60.0
+   ]
+  },
+  {
+   "id": "ratio_to_reference",
+   "expected": {
+    "cells": 160,
+    "median_2dp": 1.0,
+    "min_2dp": 0.84,
+    "max_2dp": 1.17
+   }
+  },
+  {
+   "id": "median_return_time",
+   "cell_certificates": [
+    16,
+    2,
+    0.05,
+    "mix",
+    "P3"
+   ],
+   "cell_reference": [
+    16,
+    2,
+    0.05,
+    "mix",
+    "ORACLE"
+   ],
+   "expected": [
+    881,
+    778
+   ]
+  },
+  {
+   "id": "du_never_answers",
+   "cell_certificates": [
+    16,
+    2,
+    0.05,
+    "d",
+    "P3"
+   ],
+   "cell_baseline": [
+    16,
+    2,
+    0.05,
+    "d",
+    "P0"
+   ],
+   "expected": {
+    "certificates_pct_1dp": 29.0,
+    "baseline_pct_1dp": 28.7
+   }
+  },
+  {
+   "id": "du_never_answers_reference",
+   "cell": [
+    16,
+    2,
+    0.05,
+    "d",
+    "ORACLE"
+   ],
+   "expected": {
+    "reference_pct_1dp": 29.6
+   }
+  },
+  {
+   "id": "per_trace_reaggregation",
+   "expected": {
+    "cells": 21,
+    "policies": 14,
+    "rows": 294,
+    "runs": 11760,
+    "rows_differing": 0
+   }
+  }
+ ]
+}

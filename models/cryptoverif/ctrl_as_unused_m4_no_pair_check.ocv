@@ -1,0 +1,61 @@
+(* Must-fail control for keysec_as_unused_m4.ocv: identical except that the refresh oracle does not compare its
+   pair (PCI, ARFCN) with the pairs of earlier Oprep calls, so the adversary can obtain through Oprep
+   the key for the cell parameters of the key that is sent.
+   Expected: CryptoVerif cannot prove the secrecy queries. *)
+
+param N, Np.
+
+type key [large, fixed].
+type count [bounded].
+type pci [bounded].
+type arfcn [bounded].
+type algdist [bounded].
+type algid [bounded].
+
+proba Pprf.
+
+expand PRF(key, bitstring, key, kdf, Pprf).
+
+fun in_kgnb(count): bitstring [data].           (* FC = 0x6E *)
+fun in_nh(key): bitstring [data].               (* FC = 0x6F *)
+fun in_star(pci, arfcn): bitstring [data].      (* FC = 0x70 *)
+fun in_alg(algdist, algid): bitstring [data].   (* FC = 0x69 *)
+
+equation forall c: count, x: key; in_kgnb(c) <> in_nh(x).
+equation forall c: count, p: pci, a: arfcn; in_kgnb(c) <> in_star(p, a).
+equation forall x: key, p: pci, a: arfcn; in_nh(x) <> in_star(p, a).
+equation forall c: count, d: algdist, g: algid; in_kgnb(c) <> in_alg(d, g).
+equation forall x: key, d: algdist, g: algid; in_nh(x) <> in_alg(d, g).
+equation forall p: pci, a: arfcn, d: algdist, g: algid; in_star(p, a) <> in_alg(d, g).
+
+const n_rrc_enc, n_rrc_int, n_up_enc, n_up_int: algdist.
+
+query secret k_star.
+query secret k_rrcint.
+
+process
+  foreach i <= N do
+  Ostart(nas_count: count, pci_T: pci, arfcn_T: arfcn) :=
+    k_amf <-R key;
+    k_gnb0: key <- kdf(k_amf, in_kgnb(nas_count));
+    nh_1: key <- kdf(k_amf, in_nh(k_gnb0));
+    nh_2: key <- kdf(k_amf, in_nh(nh_1));
+    nh_3: key <- kdf(k_amf, in_nh(nh_2));
+    nh_prev: key <- kdf(k_amf, in_nh(nh_3));          (* NH_4 *)
+    k_target: key <- kdf(nh_prev, in_star(pci_T, arfcn_T));
+    return(k_gnb0, nh_1, nh_2, nh_3, nh_prev, k_target);
+  ((foreach kp <= Np do
+    Oprep(pci_P: pci, arfcn_P: arfcn) :=
+      find suchthat defined(k_star) then yield else      (* no derivation after the final one *)
+      nh_fresh_p: key <- kdf(k_amf, in_nh(nh_prev));
+      k_ref: key <- kdf(nh_fresh_p, in_star(pci_P, arfcn_P));   (* key of a refused preparation *)
+      return(k_ref))                                 (* given to the adversary *)
+   |
+   Orefresh(pci_C: pci, arfcn_C: arfcn, a_rrcenc: algid, a_rrcint: algid, a_upenc: algid, a_upint: algid) :=
+    nh_fresh: key <- kdf(k_amf, in_nh(nh_prev));
+    k_star: key <- kdf(nh_fresh, in_star(pci_C, arfcn_C));
+    k_rrcenc: key <- kdf(k_star, in_alg(n_rrc_enc, a_rrcenc));
+    k_rrcint: key <- kdf(k_star, in_alg(n_rrc_int, a_rrcint));
+    k_upenc: key <- kdf(k_star, in_alg(n_up_enc, a_upenc));
+    k_upint: key <- kdf(k_star, in_alg(n_up_int, a_upint));
+    return())

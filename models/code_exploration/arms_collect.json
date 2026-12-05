@@ -1,0 +1,26 @@
+{
+ "COLtest": {
+  "change": "core compiled with -DEBAR_PARTB_TEST_ARMS: the clause reduced to phase == FAILED",
+  "diff": ""
+ },
+ "COLauth": {
+  "change": "collection clause without `!authorized_set` (an authorized FAILED record that holds nothing is collected)",
+  "diff": "--- a/nr_ebar_deadline.c\n+++ b/nr_ebar_deadline.c\n@@ -418,8 +418,7 @@\n       && r->resource_released && !r->resource_held && r->context_released\n       && r->authorized_set && r->authorized/c->slot<floor_slot;\n     /* A FAILED record that was never authorized and holds nothing.  Gated on the cell option. */\n-    const bool unauthorized_failed=c->collect_unauthorized_failed && r->phase==DL_FAILED && !r->authorized_set\n-      && !r->resource_held && !r->resource_released && !r->security_confirmed;\n+    const bool unauthorized_failed=c->collect_unauthorized_failed && r->phase==DL_FAILED && !r->resource_held && !r->resource_released && !r->security_confirmed; /* arm */\n #ifdef EBAR_PARTB_TEST_ARMS\n     /* Host tests only: the arm that drops \"holds nothing / never authorized\" from the clause. */\n     extern bool ebar_partb_arm_collect_holding;\n"
+ },
+ "COLheld": {
+  "change": "collection clause without `!resource_held` (a FAILED record that still holds is collected)",
+  "diff": "--- a/nr_ebar_deadline.c\n+++ b/nr_ebar_deadline.c\n@@ -418,8 +418,7 @@\n       && r->resource_released && !r->resource_held && r->context_released\n       && r->authorized_set && r->authorized/c->slot<floor_slot;\n     /* A FAILED record that was never authorized and holds nothing.  Gated on the cell option. */\n-    const bool unauthorized_failed=c->collect_unauthorized_failed && r->phase==DL_FAILED && !r->authorized_set\n-      && !r->resource_held && !r->resource_released && !r->security_confirmed;\n+    const bool unauthorized_failed=c->collect_unauthorized_failed && r->phase==DL_FAILED && !r->authorized_set && !r->resource_released && !r->security_confirmed; /* arm */\n #ifdef EBAR_PARTB_TEST_ARMS\n     /* Host tests only: the arm that drops \"holds nothing / never authorized\" from the clause. */\n     extern bool ebar_partb_arm_collect_holding;\n"
+ },
+ "COLrel": {
+  "change": "collection clause without `!resource_released`",
+  "diff": "--- a/nr_ebar_deadline.c\n+++ b/nr_ebar_deadline.c\n@@ -418,8 +418,7 @@\n       && r->resource_released && !r->resource_held && r->context_released\n       && r->authorized_set && r->authorized/c->slot<floor_slot;\n     /* A FAILED record that was never authorized and holds nothing.  Gated on the cell option. */\n-    const bool unauthorized_failed=c->collect_unauthorized_failed && r->phase==DL_FAILED && !r->authorized_set\n-      && !r->resource_held && !r->resource_released && !r->security_confirmed;\n+    const bool unauthorized_failed=c->collect_unauthorized_failed && r->phase==DL_FAILED && !r->authorized_set && !r->resource_held && !r->security_confirmed; /* arm */\n #ifdef EBAR_PARTB_TEST_ARMS\n     /* Host tests only: the arm that drops \"holds nothing / never authorized\" from the clause. */\n     extern bool ebar_partb_arm_collect_holding;\n"
+ },
+ "COLconf": {
+  "change": "collection clause without `!security_confirmed`",
+  "diff": "--- a/nr_ebar_deadline.c\n+++ b/nr_ebar_deadline.c\n@@ -418,8 +418,7 @@\n       && r->resource_released && !r->resource_held && r->context_released\n       && r->authorized_set && r->authorized/c->slot<floor_slot;\n     /* A FAILED record that was never authorized and holds nothing.  Gated on the cell option. */\n-    const bool unauthorized_failed=c->collect_unauthorized_failed && r->phase==DL_FAILED && !r->authorized_set\n-      && !r->resource_held && !r->resource_released && !r->security_confirmed;\n+    const bool unauthorized_failed=c->collect_unauthorized_failed && r->phase==DL_FAILED && !r->authorized_set && !r->resource_held && !r->resource_released; /* arm */\n #ifdef EBAR_PARTB_TEST_ARMS\n     /* Host tests only: the arm that drops \"holds nothing / never authorized\" from the clause. */\n     extern bool ebar_partb_arm_collect_holding;\n"
+ },
+ "REARMnoadm": {
+  "change": "re-arm: ebar_dl_rollback_opportunity without its joint feasibility check (the kept start re-armed without admission)",
+  "diff": "--- a/nr_ebar_deadline.c\n+++ b/nr_ebar_deadline.c\n@@ -1362,7 +1362,7 @@\n   /* Joint feasibility.  On refusal nothing below has run, so\n    * the record is unchanged and the caller's existing\n    * invalidate branch takes over. */\n-  rc=rollback_check(c,r);if(rc!=DL_OK)return rc;\n+  (void)rollback_check; /* arm: no admission check at the re-arm */\n   r->phase=DL_ARMED;\n   r->resource_held=false;\n   r->reserved_end=0;\n"
+ }
+}

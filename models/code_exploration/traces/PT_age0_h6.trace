@@ -1,0 +1,83 @@
+RESULT pt maxage=0 horizon=6 nopending=0 pt3_checked=1 complete_search=1 states=1907546 transitions=5385195 violation=none horizon_states=869306 permit_returned=328182 held_source_complete_missing=338732 held_setup_unanswered_no_reset_ack=16128 held_late_release_refused_no_reset_ack=19056 held_target_release_not_commanded_no_reset_ack=18720 held_target_release_not_completed_on_its_epoch_no_reset_ack=148488 held_OTHER=0 time_s=11.14
+# example of a held final state, class source_complete_missing
+t=0 ADVANCE
+t=1 ADVANCE
+t=2 ADVANCE
+t=3 ADVANCE
+t=4 ADVANCE
+t=5 ADVANCE
+#   booking state 4, source Complete 0, request 0, answer 0, handover completed 0, target Complete matched 0, reset ack 0
+# example of a held final state, class setup_unanswered_no_reset_ack
+t=0 ADVANCE
+t=1 ADVANCE
+t=2 ADVANCE
+t=3 ADVANCE
+t=4 ADVANCE
+t=5 ADVANCE
+t=6 SETUP_REQUEST_SENT
+      ebar_pt_put_pending -> TARGET_SETUP_PENDING
+t=6 SOURCE_RELEASE_COMMAND
+      ebar_rs_begin(object 11, assoc 1, du 1) -> send
+t=6 SOURCE_RELEASE_COMPLETE
+      ebar_rs_complete -> matched=1 object=11
+      ordinary release deferred (pt_defer)
+#   booking state 4, source Complete 1, request 1, answer 0, handover completed 0, target Complete matched 0, reset ack 0
+# example of a held final state, class late_release_refused_no_reset_ack
+t=0 ADVANCE
+t=1 ADVANCE
+t=2 ADVANCE
+t=3 ADVANCE
+t=4 ADVANCE
+t=5 ADVANCE
+t=6 SETUP_REQUEST_SENT
+      ebar_pt_put_pending -> TARGET_SETUP_PENDING
+t=6 TARGET_DU_CREATES_CONTEXT
+t=6 SETUP_RESPONSE_DELIVERED [transport refuses the release command]
+      TARGET_SETUP_ANSWER_LATE
+      ebar_rs_begin(object 11, assoc 2, du 1) -> send
+      transport refuses: ebar_rs_unsent
+      TARGET_RELEASE_DROPPED
+t=6 SOURCE_RELEASE_COMMAND
+      ebar_rs_begin(object 11, assoc 1, du 1) -> send
+t=6 SOURCE_RELEASE_COMPLETE
+      ebar_rs_complete -> matched=1 object=11
+      ordinary release deferred (pt_defer)
+#   booking state 4, source Complete 1, request 1, answer 1, handover completed 0, target Complete matched 0, reset ack 0
+# example of a held final state, class target_release_not_commanded_no_reset_ack
+t=0 ADVANCE
+t=1 ADVANCE
+t=2 SETUP_REQUEST_SENT
+      ebar_pt_put_pending -> TARGET_SETUP_PENDING
+t=2 TARGET_DU_CREATES_CONTEXT
+t=2 SETUP_RESPONSE_DELIVERED
+      TARGET_CONTEXT_RECORDED (pursued: passed on)
+t=2 ADVANCE
+t=3 ADVANCE
+t=4 ADVANCE
+t=5 ADVANCE
+t=6 SOURCE_RELEASE_COMMAND
+      ebar_rs_begin(object 11, assoc 1, du 1) -> send
+t=6 SOURCE_RELEASE_COMPLETE
+      ebar_rs_complete -> matched=1 object=11
+      ordinary release deferred (pt_defer)
+#   booking state 4, source Complete 1, request 1, answer 1, handover completed 0, target Complete matched 0, reset ack 0
+# example of a held final state, class target_release_not_completed_on_its_epoch_no_reset_ack
+t=0 ADVANCE
+t=1 ADVANCE
+t=2 ADVANCE
+t=3 ADVANCE
+t=4 ADVANCE
+t=5 ADVANCE
+t=6 SETUP_REQUEST_SENT
+      ebar_pt_put_pending -> TARGET_SETUP_PENDING
+t=6 TARGET_DU_CREATES_CONTEXT
+t=6 SETUP_RESPONSE_DELIVERED
+      TARGET_SETUP_ANSWER_LATE
+      ebar_rs_begin(object 11, assoc 2, du 1) -> send
+      TARGET_RELEASE_COMMANDED
+t=6 SOURCE_RELEASE_COMMAND
+      ebar_rs_begin(object 11, assoc 1, du 1) -> send
+t=6 SOURCE_RELEASE_COMPLETE
+      ebar_rs_complete -> matched=1 object=11
+      ordinary release deferred (pt_defer)
+#   booking state 4, source Complete 1, request 1, answer 1, handover completed 0, target Complete matched 0, reset ack 0

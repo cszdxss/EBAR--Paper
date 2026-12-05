@@ -1,0 +1,997 @@
+{
+ "A": {
+  "A0 timer scheme, K=1, two timers only (no handover, no ordinary procedure)": {
+   "config": {
+    "HU": [],
+    "K": 1,
+    "ORD": false,
+    "g_ord": "inst",
+    "g_take": "inst",
+    "g_timer": "inst",
+    "reserve": false
+   },
+   "states": 723,
+   "tr:UE0_handover_as_ordinary": 0,
+   "tr:UE0_handover_takes_over": 0,
+   "tr:UE1_handover_takes_over": 0,
+   "tr:ordinary_refused": 0,
+   "traces": {
+    "PROMISE": [
+     "init: due0=1 due1=1",
+     "tick",
+     "UE0_timer_starts_refresh(t=1)",
+     "tick",
+     "tick"
+    ]
+   },
+   "violated": {
+    "PROMISE": 4
+   }
+  },
+  "A1 timer scheme, K=1, no handover (dedicated only)": {
+   "config": {
+    "HU": [],
+    "K": 1,
+    "g_ord": "inst",
+    "g_take": "inst",
+    "g_timer": "inst",
+    "reserve": false
+   },
+   "states": 3817,
+   "tr:UE0_handover_as_ordinary": 0,
+   "tr:UE0_handover_takes_over": 0,
+   "tr:UE1_handover_takes_over": 0,
+   "tr:ordinary_refused": 282,
+   "traces": {
+    "PROMISE": [
+     "init: due0=1 due1=1",
+     "ordinary_starts(t=0)",
+     "tick",
+     "tick",
+     "tick"
+    ]
+   },
+   "violated": {
+    "PROMISE": 4
+   }
+  },
+  "A10 reservations, take-over on full account minus own reservation (R1)": {
+   "config": {
+    "K": 1,
+    "g_take": "full"
+   },
+   "states": 10047,
+   "tr:UE0_handover_as_ordinary": 763,
+   "tr:UE0_handover_takes_over": 256,
+   "tr:UE1_handover_takes_over": 0,
+   "tr:ordinary_refused": 1297,
+   "traces": {},
+   "violated": {}
+  },
+  "A11 = A10, K=2, handovers of both UEs": {
+   "config": {
+    "HU": [
+     0,
+     1
+    ],
+    "K": 2,
+    "g_take": "full"
+   },
+   "states": 216730,
+   "tr:UE0_handover_as_ordinary": 23036,
+   "tr:UE0_handover_takes_over": 1928,
+   "tr:UE1_handover_takes_over": 1928,
+   "tr:ordinary_refused": 8126,
+   "traces": {},
+   "violated": {}
+  },
+  "A12 K=2, C=1, take-over checks K but not the start credit": {
+   "config": {
+    "C": 1,
+    "HU": [
+     0,
+     1
+    ],
+    "K": 2,
+    "g_ord": "full",
+    "g_take": "fullK"
+   },
+   "states": 178595,
+   "tr:UE0_handover_as_ordinary": 16797,
+   "tr:UE0_handover_takes_over": 1655,
+   "tr:UE1_handover_takes_over": 891,
+   "tr:ordinary_refused": 8739,
+   "traces": {
+    "CSTART": [
+     "init: due0=1 due1=3",
+     "tick",
+     "UE0_handover_takes_over(t=1)",
+     "UE1_handover_takes_over(t=1)"
+    ],
+    "PROMISE": [
+     "init: due0=1 due1=3",
+     "tick",
+     "tick",
+     "UE1_handover_takes_over(t=2)",
+     "tick"
+    ]
+   },
+   "violated": {
+    "CSTART": 3,
+    "PROMISE": 4
+   }
+  },
+  "A13 K=2, C=1, take-over checks K and start credit (R1 with C_start)": {
+   "config": {
+    "C": 1,
+    "HU": [
+     0,
+     1
+    ],
+    "K": 2,
+    "g_ord": "full",
+    "g_take": "full"
+   },
+   "states": 164398,
+   "tr:UE0_handover_as_ordinary": 16003,
+   "tr:UE0_handover_takes_over": 1366,
+   "tr:UE1_handover_takes_over": 717,
+   "tr:ordinary_refused": 8403,
+   "traces": {},
+   "violated": {}
+  },
+  "A14 R1, no window, handover as fast as the refresh (B_H=2)": {
+   "config": {
+    "BH": 2,
+    "K": 1,
+    "g_take": "full",
+    "window": false
+   },
+   "states": 10047,
+   "tr:UE0_handover_as_ordinary": 763,
+   "tr:UE0_handover_takes_over": 256,
+   "tr:UE1_handover_takes_over": 0,
+   "tr:ordinary_refused": 1297,
+   "traces": {},
+   "violated": {}
+  },
+  "A15 R1, no window, handover slower (B_H=3)": {
+   "config": {
+    "BH": 3,
+    "K": 1,
+    "g_take": "full",
+    "window": false
+   },
+   "states": 10047,
+   "tr:UE0_handover_as_ordinary": 763,
+   "tr:UE0_handover_takes_over": 256,
+   "tr:UE1_handover_takes_over": 0,
+   "tr:ordinary_refused": 1297,
+   "traces": {
+    "PROMISE": [
+     "init: due0=1 due1=1 (UE1 refused at acceptance)",
+     "tick",
+     "tick",
+     "UE0_handover_takes_over(t=2)"
+    ]
+   },
+   "violated": {
+    "PROMISE": 3
+   }
+  },
+  "A16 R1 and window, handover slower (B_H=3)": {
+   "config": {
+    "BH": 3,
+    "K": 1,
+    "g_take": "full",
+    "window": true
+   },
+   "states": 9300,
+   "tr:UE0_handover_as_ordinary": 763,
+   "tr:UE0_handover_takes_over": 177,
+   "tr:UE1_handover_takes_over": 0,
+   "tr:ordinary_refused": 1235,
+   "traces": {},
+   "violated": {}
+  },
+  "A17 containment, no window, handover slower (B_H=3)": {
+   "config": {
+    "BH": 3,
+    "K": 1,
+    "g_take": "contain",
+    "window": false
+   },
+   "states": 8800,
+   "tr:UE0_handover_as_ordinary": 776,
+   "tr:UE0_handover_takes_over": 158,
+   "tr:UE1_handover_takes_over": 0,
+   "tr:ordinary_refused": 1374,
+   "traces": {
+    "PROMISE": [
+     "init: due0=1 due1=1 (UE1 refused at acceptance)",
+     "tick",
+     "tick",
+     "UE0_handover_takes_over(t=2)"
+    ]
+   },
+   "violated": {
+    "PROMISE": 3
+   }
+  },
+  "A18 dedicated only, reservations, K=2, C=1, ordinary checks K only": {
+   "config": {
+    "C": 1,
+    "HU": [],
+    "K": 2,
+    "g_ord": "fullK"
+   },
+   "states": 5060,
+   "tr:UE0_handover_as_ordinary": 0,
+   "tr:UE0_handover_takes_over": 0,
+   "tr:UE1_handover_takes_over": 0,
+   "tr:ordinary_refused": 92,
+   "traces": {
+    "CSTART": [
+     "init: due0=1 due1=1 (UE1 refused at acceptance)",
+     "tick",
+     "UE0_timer_starts_refresh(t=1)",
+     "ordinary_starts(t=1)"
+    ],
+    "PROMISE": [
+     "init: due0=1 due1=1 (UE1 refused at acceptance)",
+     "tick",
+     "tick",
+     "ordinary_starts(t=2)",
+     "tick"
+    ]
+   },
+   "violated": {
+    "CSTART": 3,
+    "PROMISE": 4
+   }
+  },
+  "A2 timer scheme, K=1, handover of UE0": {
+   "config": {
+    "K": 1,
+    "g_ord": "inst",
+    "g_take": "inst",
+    "g_timer": "inst",
+    "reserve": false
+   },
+   "states": 15853,
+   "tr:UE0_handover_as_ordinary": 1537,
+   "tr:UE0_handover_takes_over": 194,
+   "tr:UE1_handover_takes_over": 0,
+   "tr:ordinary_refused": 1716,
+   "traces": {
+    "PROMISE": [
+     "init: due0=1 due1=1",
+     "ordinary_starts(t=0)",
+     "tick",
+     "tick",
+     "tick"
+    ]
+   },
+   "violated": {
+    "PROMISE": 4
+   }
+  },
+  "A3 timer scheme, K=2, handovers of UE0 and UE1": {
+   "config": {
+    "HU": [
+     0,
+     1
+    ],
+    "K": 2,
+    "g_ord": "inst",
+    "g_take": "inst",
+    "g_timer": "inst",
+    "reserve": false
+   },
+   "states": 292967,
+   "tr:UE0_handover_as_ordinary": 31869,
+   "tr:UE0_handover_takes_over": 1723,
+   "tr:UE1_handover_takes_over": 1723,
+   "tr:ordinary_refused": 8279,
+   "traces": {
+    "PROMISE": [
+     "init: due0=1 due1=1",
+     "ordinary_starts(t=0)",
+     "tick",
+     "UE0_handover_takes_over(t=1)",
+     "tick",
+     "tick"
+    ]
+   },
+   "violated": {
+    "PROMISE": 5
+   }
+  },
+  "A4 dedicated only, reservations, ordinary admitted on instantaneous count": {
+   "config": {
+    "HU": [],
+    "K": 1,
+    "g_ord": "inst"
+   },
+   "states": 2998,
+   "tr:UE0_handover_as_ordinary": 0,
+   "tr:UE0_handover_takes_over": 0,
+   "tr:UE1_handover_takes_over": 0,
+   "tr:ordinary_refused": 174,
+   "traces": {
+    "PROMISE": [
+     "init: due0=1 due1=1 (UE1 refused at acceptance)",
+     "ordinary_starts(t=0)",
+     "tick",
+     "tick",
+     "tick"
+    ]
+   },
+   "violated": {
+    "PROMISE": 4
+   }
+  },
+  "A5 dedicated only, reservations, ordinary admitted on full account": {
+   "config": {
+    "HU": [],
+    "K": 1,
+    "g_ord": "full"
+   },
+   "states": 2179,
+   "tr:UE0_handover_as_ordinary": 0,
+   "tr:UE0_handover_takes_over": 0,
+   "tr:UE1_handover_takes_over": 0,
+   "tr:ordinary_refused": 278,
+   "traces": {},
+   "violated": {}
+  },
+  "A6 dedicated only, reservations, K=2, ordinary on instantaneous count": {
+   "config": {
+    "HU": [],
+    "K": 2,
+    "g_ord": "inst"
+   },
+   "states": 6720,
+   "tr:UE0_handover_as_ordinary": 0,
+   "tr:UE0_handover_takes_over": 0,
+   "tr:UE1_handover_takes_over": 0,
+   "tr:ordinary_refused": 142,
+   "traces": {
+    "PROMISE": [
+     "init: due0=1 due1=1",
+     "ordinary_starts(t=0)",
+     "tick",
+     "tick",
+     "tick"
+    ]
+   },
+   "violated": {
+    "PROMISE": 4
+   }
+  },
+  "A7 reservations, take-over on instantaneous count (reservations, without R1)": {
+   "config": {
+    "K": 1,
+    "g_take": "inst"
+   },
+   "states": 10130,
+   "tr:UE0_handover_as_ordinary": 763,
+   "tr:UE0_handover_takes_over": 260,
+   "tr:UE1_handover_takes_over": 0,
+   "tr:ordinary_refused": 1301,
+   "traces": {
+    "PROMISE": [
+     "init: due0=5 due1=1",
+     "tick",
+     "UE0_handover_takes_over(t=1)",
+     "tick",
+     "tick"
+    ]
+   },
+   "violated": {
+    "PROMISE": 4
+   }
+  },
+  "A8 reservations, take-over checks own reservation only (ticket)": {
+   "config": {
+    "K": 1,
+    "g_take": "own"
+   },
+   "states": 10787,
+   "tr:UE0_handover_as_ordinary": 763,
+   "tr:UE0_handover_takes_over": 339,
+   "tr:UE1_handover_takes_over": 0,
+   "tr:ordinary_refused": 1308,
+   "traces": {
+    "CAP": [
+     "init: due0=3 due1=1 (UE1 refused at acceptance)",
+     "ordinary_starts(t=0)",
+     "tick",
+     "UE0_handover_takes_over(t=1)"
+    ],
+    "PROMISE": [
+     "init: due0=5 due1=1",
+     "tick",
+     "UE0_handover_takes_over(t=1)",
+     "tick",
+     "tick"
+    ]
+   },
+   "violated": {
+    "CAP": 3,
+    "PROMISE": 4
+   }
+  },
+  "A9 reservations, take-over only inside own reservation (containment, no account read)": {
+   "config": {
+    "K": 1,
+    "g_take": "contain"
+   },
+   "states": 8800,
+   "tr:UE0_handover_as_ordinary": 776,
+   "tr:UE0_handover_takes_over": 158,
+   "tr:UE1_handover_takes_over": 0,
+   "tr:ordinary_refused": 1374,
+   "traces": {},
+   "violated": {}
+  }
+ },
+ "B": {
+  "B1 timer scheme: async cancel, no callback check, atomic take-over, per-UE mutex": {
+   "config": {},
+   "states": 220,
+   "tr:callback_derives_and_starts_refresh": 42,
+   "tr:callback_drops (obligation taken)": 0,
+   "tr:owner_takes_over: check+derive+cancel": 8,
+   "traces": {
+    "ONCE": [
+     "init: obligation ARMED, timer armed for t=2",
+     "tick",
+     "handover_request",
+     "owner_takes_over: check+derive+cancel",
+     "tick",
+     "timer_fires: callback queued",
+     "tick",
+     "callback_derives_and_starts_refresh"
+    ]
+   },
+   "violated": {
+    "ONCE": 7
+   }
+  },
+  "B2 timer scheme with synchronous cancel, no callback check": {
+   "config": {
+    "cancel": "sync"
+   },
+   "states": 134,
+   "tr:callback_derives_and_starts_refresh": 22,
+   "tr:callback_drops (obligation taken)": 0,
+   "tr:owner_takes_over: check+derive+cancel": 8,
+   "traces": {
+    "ONCE": [
+     "init: obligation ARMED, timer armed for t=2",
+     "tick",
+     "handover_request",
+     "tick",
+     "timer_fires: callback queued",
+     "owner_takes_over: check+derive+cancel",
+     "tick",
+     "tick",
+     "callback_derives_and_starts_refresh"
+    ]
+   },
+   "violated": {
+    "ONCE": 8
+   }
+  },
+  "B3 timer scheme without per-UE mutex": {
+   "config": {
+    "mutex": false
+   },
+   "states": 304,
+   "tr:callback_derives_and_starts_refresh": 66,
+   "tr:callback_drops (obligation taken)": 0,
+   "tr:owner_takes_over: check+derive+cancel": 8,
+   "traces": {
+    "ONCE": [
+     "init: obligation ARMED, timer armed for t=2",
+     "tick",
+     "handover_request",
+     "owner_takes_over: check+derive+cancel",
+     "tick",
+     "timer_fires: callback queued",
+     "callback_derives_and_starts_refresh"
+    ],
+    "PERUE": [
+     "init: obligation ARMED, timer armed for t=2",
+     "tick",
+     "handover_request",
+     "owner_takes_over: check+derive+cancel",
+     "tick",
+     "timer_fires: callback queued",
+     "callback_derives_and_starts_refresh"
+    ]
+   },
+   "violated": {
+    "ONCE": 6,
+    "PERUE": 6
+   }
+  },
+  "B4 callback check, but take-over check and commit split": {
+   "config": {
+    "atomic": false,
+    "cb_check": true
+   },
+   "states": 273,
+   "tr:callback_derives_and_starts_refresh": 18,
+   "tr:callback_drops (obligation taken)": 0,
+   "tr:owner_takes_over: check+derive+cancel": 0,
+   "traces": {
+    "ONCE": [
+     "init: obligation ARMED, timer armed for t=2",
+     "tick",
+     "handover_request",
+     "owner_checks_obligation",
+     "tick",
+     "timer_fires: callback queued",
+     "callback_derives_and_starts_refresh",
+     "tick",
+     "tick",
+     "owner_commits: derive+cancel"
+    ]
+   },
+   "violated": {
+    "ONCE": 9
+   }
+  },
+  "B5 callback check, take-over split, synchronous cancel": {
+   "config": {
+    "atomic": false,
+    "cancel": "sync",
+    "cb_check": true
+   },
+   "states": 184,
+   "tr:callback_derives_and_starts_refresh": 18,
+   "tr:callback_drops (obligation taken)": 0,
+   "tr:owner_takes_over: check+derive+cancel": 0,
+   "traces": {
+    "ONCE": [
+     "init: obligation ARMED, timer armed for t=2",
+     "tick",
+     "handover_request",
+     "owner_checks_obligation",
+     "tick",
+     "timer_fires: callback queued",
+     "callback_derives_and_starts_refresh",
+     "tick",
+     "tick",
+     "owner_commits: derive+cancel"
+    ]
+   },
+   "violated": {
+    "ONCE": 9
+   }
+  },
+  "B6 callback check + atomic take-over (EBAR serialized commit)": {
+   "config": {
+    "cb_check": true
+   },
+   "states": 204,
+   "tr:callback_derives_and_starts_refresh": 12,
+   "tr:callback_drops (obligation taken)": 0,
+   "tr:owner_takes_over: check+derive+cancel": 8,
+   "traces": {},
+   "violated": {}
+  },
+  "B7 = B6 without per-UE mutex": {
+   "config": {
+    "cb_check": true,
+    "mutex": false
+   },
+   "states": 204,
+   "tr:callback_derives_and_starts_refresh": 12,
+   "tr:callback_drops (obligation taken)": 0,
+   "tr:owner_takes_over: check+derive+cancel": 8,
+   "traces": {},
+   "violated": {}
+  },
+  "B8 = B6 with synchronous cancel": {
+   "config": {
+    "cancel": "sync",
+    "cb_check": true
+   },
+   "states": 135,
+   "tr:callback_derives_and_starts_refresh": 12,
+   "tr:callback_drops (obligation taken)": 0,
+   "tr:owner_takes_over: check+derive+cancel": 8,
+   "traces": {},
+   "violated": {}
+  }
+ },
+ "C": {
+  "C1 settle on confirmation (R3 removed), no faults": {
+   "LEAK": 0,
+   "config": {
+    "F": 0,
+    "settle": "confirm"
+   },
+   "end_states": 5,
+   "states": 72,
+   "traces": {
+    "SOUND": [
+     "init: P1 of UE A live and held, DU UE id x",
+     "UE_A_Complete_confirmed"
+    ]
+   },
+   "violated": {
+    "SOUND": 1
+   }
+  },
+  "C2 settle on release evidence or on a timeout (timer scheme, safe time-out)": {
+   "LEAK": 0,
+   "config": {
+    "F": 0,
+    "settle": "timeout"
+   },
+   "end_states": 6,
+   "states": 97,
+   "traces": {
+    "SOUND": [
+     "init: P1 of UE A live and held, DU UE id x",
+     "UE_A_Complete_confirmed",
+     "tick",
+     "tick",
+     "tick",
+     "CU_timeout_settles_P1"
+    ]
+   },
+   "violated": {
+    "SOUND": 5
+   }
+  },
+  "C3 evidence matched by DU UE id only, id reused, no faults": {
+   "LEAK": 3,
+   "config": {
+    "F": 0,
+    "settle": "evid_id"
+   },
+   "end_states": 8,
+   "states": 96,
+   "traces": {
+    "ATTR": [
+     "init: P1 of UE A live and held, DU UE id x",
+     "UE_A_Complete_confirmed",
+     "CU_sends_release_command(gen1)",
+     "DU_executes_release(gen1)",
+     "UE_N_initial_access_reuses_id_x",
+     "CU_receives_Release_Complete(gen1)"
+    ],
+    "LEAK": [
+     "init: P1 of UE A live and held, DU UE id x",
+     "UE_A_Complete_confirmed",
+     "CU_sends_release_command(gen1)",
+     "DU_executes_release(gen1)",
+     "UE_N_initial_access_reuses_id_x",
+     "CU_receives_Release_Complete(gen1)",
+     "tick",
+     "tick",
+     "tick",
+     "tick",
+     "tick",
+     "tick",
+     "tick"
+    ],
+    "SOUND": [
+     "init: P1 of UE A live and held, DU UE id x",
+     "UE_A_Complete_confirmed",
+     "CU_sends_release_command(gen1)",
+     "DU_executes_release(gen1)",
+     "UE_N_initial_access_reuses_id_x",
+     "UE_N_procedure_admitted(gen2)",
+     "CU_receives_Release_Complete(gen1)"
+    ]
+   },
+   "violated": {
+    "ATTR": 5,
+    "LEAK": 12,
+    "SOUND": 6
+   }
+  },
+  "C4 evidence matched by id + exchange tag, resend of the release command on timeout": {
+   "LEAK": 1,
+   "config": {
+    "F": 0,
+    "resend": true,
+    "settle": "evid_tx"
+   },
+   "end_states": 11,
+   "states": 197,
+   "traces": {
+    "LEAK": [
+     "init: P1 of UE A live and held, DU UE id x",
+     "UE_A_Complete_confirmed",
+     "CU_sends_release_command(gen1)",
+     "DU_executes_release(gen1)",
+     "UE_N_initial_access_reuses_id_x",
+     "UE_N_procedure_admitted(gen2)",
+     "tick",
+     "tick",
+     "tick",
+     "CU_timeout_resends_release_command(gen1)",
+     "DU_executes_release(gen1)",
+     "CU_receives_Release_Complete(gen1)",
+     "CU_receives_Release_Complete(gen1)",
+     "tick",
+     "tick",
+     "tick",
+     "tick"
+    ],
+    "UNREL": [
+     "init: P1 of UE A live and held, DU UE id x",
+     "UE_A_Complete_confirmed",
+     "CU_sends_release_command(gen1)",
+     "DU_executes_release(gen1)",
+     "UE_N_initial_access_reuses_id_x",
+     "tick",
+     "tick",
+     "tick",
+     "CU_timeout_resends_release_command(gen1)",
+     "DU_executes_release(gen1)"
+    ]
+   },
+   "violated": {
+    "LEAK": 16,
+    "UNREL": 9
+   }
+  },
+  "C5 evidence matched by id + exchange tag, one command per context, DU reset ignored": {
+   "LEAK": 12,
+   "config": {
+    "F": 1,
+    "reset": "ignore",
+    "settle": "evid_tx"
+   },
+   "end_states": 21,
+   "states": 200,
+   "traces": {
+    "LEAK": [
+     "init: P1 of UE A live and held, DU UE id x",
+     "F_DU_reset_then_Reset_Ack",
+     "tick",
+     "tick",
+     "tick",
+     "tick",
+     "tick",
+     "tick",
+     "tick"
+    ]
+   },
+   "violated": {
+    "LEAK": 8
+   }
+  },
+  "C6 id + exchange tag, one command per context, reset settles by epoch, one fault": {
+   "LEAK": 3,
+   "config": {
+    "F": 1,
+    "reset": "settle",
+    "settle": "evid_tx"
+   },
+   "end_states": 15,
+   "states": 152,
+   "traces": {
+    "LEAK": [
+     "init: P1 of UE A live and held, DU UE id x",
+     "UE_A_Complete_confirmed",
+     "CU_sends_release_command(gen1)",
+     "DU_executes_release(gen1)",
+     "F_Release_Complete_lost(gen1)",
+     "tick",
+     "tick",
+     "tick",
+     "tick",
+     "tick",
+     "tick",
+     "tick"
+    ]
+   },
+   "violated": {
+    "LEAK": 11
+   }
+  },
+  "C7 = C6 without identifier reuse, id-only matching": {
+   "LEAK": 1,
+   "config": {
+    "F": 1,
+    "reset": "settle",
+    "reuse": false,
+    "settle": "evid_id"
+   },
+   "end_states": 6,
+   "states": 64,
+   "traces": {
+    "LEAK": [
+     "init: P1 of UE A live and held, DU UE id x",
+     "UE_A_Complete_confirmed",
+     "CU_sends_release_command(gen1)",
+     "DU_executes_release(gen1)",
+     "F_Release_Complete_lost(gen1)",
+     "tick",
+     "tick",
+     "tick",
+     "tick",
+     "tick",
+     "tick",
+     "tick"
+    ]
+   },
+   "violated": {
+    "LEAK": 11
+   }
+  }
+ },
+ "D": {
+  "D1 R4: no retry": {
+   "config": {
+    "policy": "none"
+   },
+   "states": 56,
+   "traces": {},
+   "violated": {}
+  },
+  "D2 timer scheme: retry after timeout, Completes matched by transaction id": {
+   "config": {
+    "match": "tx",
+    "policy": "retry"
+   },
+   "states": 219,
+   "traces": {
+    "ONCE": [
+     "init: refresh committed, attempt 1 derived, command sent",
+     "tick",
+     "tick",
+     "tick",
+     "CU_timeout_rederives_attempt2"
+    ]
+   },
+   "violated": {
+    "ONCE": 4
+   }
+  },
+  "D3 timer scheme: retry after timeout, Completes matched by key only": {
+   "config": {
+    "match": "ue",
+    "policy": "retry"
+   },
+   "states": 219,
+   "traces": {
+    "INJ": [
+     "init: refresh committed, attempt 1 derived, command sent",
+     "UE_applies_attempt1",
+     "tick",
+     "tick",
+     "tick",
+     "CU_timeout_rederives_attempt2",
+     "CU_receives_Complete(attempt1)"
+    ],
+    "MISMATCH": [
+     "init: refresh committed, attempt 1 derived, command sent",
+     "UE_applies_attempt1",
+     "tick",
+     "tick",
+     "tick",
+     "CU_timeout_rederives_attempt2",
+     "UE_derives_horizontally_on_attempt2",
+     "CU_receives_Complete(attempt1)"
+    ],
+    "ONCE": [
+     "init: refresh committed, attempt 1 derived, command sent",
+     "tick",
+     "tick",
+     "tick",
+     "CU_timeout_rederives_attempt2"
+    ]
+   },
+   "violated": {
+    "INJ": 6,
+    "MISMATCH": 7,
+    "ONCE": 4
+   }
+  },
+  "D4 indistinguishability": {
+   "example": [
+    [
+     "t",
+     "t",
+     "t",
+     "t",
+     "t",
+     "t"
+    ]
+   ],
+   "shared_observations": 1
+  }
+ },
+ "G": {
+  "G1 K=1, handover of UE0": {
+   "R1+window": {
+    "admits/safe": 256,
+    "admits/unsafe": 0,
+    "refuses/safe": 0,
+    "refuses/unsafe": 83
+   },
+   "containment+window": {
+    "admits/safe": 158,
+    "admits/unsafe": 0,
+    "refuses/safe": 98,
+    "refuses/unsafe": 83
+   },
+   "no-credit+window": {
+    "admits/safe": 13,
+    "admits/unsafe": 0,
+    "refuses/safe": 243,
+    "refuses/unsafe": 83
+   }
+  },
+  "G2 K=2, handovers of UE0 and UE1": {
+   "R1+window": {
+    "admits/safe": 3856,
+    "admits/unsafe": 0,
+    "refuses/safe": 30,
+    "refuses/unsafe": 728
+   },
+   "containment+window": {
+    "admits/safe": 2844,
+    "admits/unsafe": 0,
+    "refuses/safe": 1042,
+    "refuses/unsafe": 728
+   },
+   "no-credit+window": {
+    "admits/safe": 976,
+    "admits/unsafe": 0,
+    "refuses/safe": 2910,
+    "refuses/unsafe": 728
+   }
+  },
+  "G3 K=2, C=1, handovers of UE0 and UE1": {
+   "R1+window": {
+    "admits/safe": 2083,
+    "admits/unsafe": 0,
+    "refuses/safe": 42,
+    "refuses/unsafe": 821
+   },
+   "containment+window": {
+    "admits/safe": 1530,
+    "admits/unsafe": 0,
+    "refuses/safe": 595,
+    "refuses/unsafe": 821
+   },
+   "no-credit+window": {
+    "admits/safe": 378,
+    "admits/unsafe": 0,
+    "refuses/safe": 1747,
+    "refuses/unsafe": 821
+   }
+  },
+  "G4 K=1, B_H=3 (slower handover)": {
+   "R1+window": {
+    "admits/safe": 177,
+    "admits/unsafe": 0,
+    "refuses/safe": 0,
+    "refuses/unsafe": 162
+   },
+   "containment+window": {
+    "admits/safe": 79,
+    "admits/unsafe": 0,
+    "refuses/safe": 98,
+    "refuses/unsafe": 162
+   },
+   "no-credit+window": {
+    "admits/safe": 13,
+    "admits/unsafe": 0,
+    "refuses/safe": 164,
+    "refuses/unsafe": 162
+   }
+  }
+ }
+}

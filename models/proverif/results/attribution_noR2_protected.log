@@ -1,0 +1,680 @@
+Process 0 (that is, the initial process):
+{1}!
+{2}new proc: bitstring;
+{3}new sq: bitstring;
+{4}new k_new: key;
+{5}new q: channel;
+{6}new go2: channel;
+{7}new go3: channel;
+{8}out(c, sq);
+(
+    {9}let proc_1: bitstring = proc in
+    {10}let sq_1: bitstring = sq in
+    {11}in(c, (=ue_ctx_mod_req,=cu_ue_id,=du_ue_id));
+    {12}let mt: bitstring = ue_ctx_mod_resp in
+    {13}let ie: bitstring = cell_group in
+    {14}let n: bitstring = n1 in
+    {15}out(c, (mt,cu_ue_id,du_ue_id,ie,sq_1,n,mac((mt,cu_ue_id,du_ue_id,ie,sq_1,n),k_f1)));
+    {16}in(c, (=ue_ctx_mod_req,=cu_ue_id,=du_ue_id));
+    {17}let mt_1: bitstring = ue_ctx_mod_resp in
+    {18}let ie_1: bitstring = no_ie in
+    {19}let n_1: bitstring = n2 in
+    {20}out(c, (mt_1,cu_ue_id,du_ue_id,ie_1,sq_1,n_1,mac((mt_1,cu_ue_id,du_ue_id,ie_1,sq_1,n_1),k_f1)));
+    {21}out(c, rrc_reconf);
+    {22}in(c, ul: bitstring);
+    {23}let mt_2: bitstring = ul_rrc_transfer in
+    {24}let n_2: bitstring = n3 in
+    {25}out(c, (mt_2,cu_ue_id,du_ue_id,ul,sq_1,n_2,mac((mt_2,cu_ue_id,du_ue_id,ul,sq_1,n_2),k_f1)));
+    {26}in(c, (=ue_ctx_mod_req,=cu_ue_id,=du_ue_id));
+    {27}event DUreleased(proc_1);
+    {28}let mt_3: bitstring = ue_ctx_mod_resp in
+    {29}let ie_2: bitstring = no_ie in
+    {30}let n_3: bitstring = n4 in
+    {31}out(c, (mt_3,cu_ue_id,du_ue_id,ie_2,sq_1,n_3,mac((mt_3,cu_ue_id,du_ue_id,ie_2,sq_1,n_3),k_f1)))
+) | (
+    {32}let k_new_1: key = k_new in
+    {33}in(c, =rrc_reconf);
+    {34}out(c, (rrc_complete,mac(rrc_complete,k_new_1)))
+) | (
+    {35}let sq_2: bitstring = sq in
+    {36}let q_1: channel = q in
+    {37}let go2_1: channel = go2 in
+    {38}let go3_1: channel = go3 in
+    {39}out(c, (ue_ctx_mod_req,cu_ue_id,du_ue_id));
+    {40}in(c, (mt1: bitstring,=cu_ue_id,=du_ue_id,ie1: bitstring,=sq_2,=n1,t1: bitstring));
+    {41}if (t1 = mac((mt1,cu_ue_id,du_ue_id,ie1,sq_2,n1),k_f1)) then
+    (
+        {42}out(q_1, (mt1,ie1,step1))
+    ) | (
+        {43}in(go2_1, x2: bitstring);
+        {44}out(c, (ue_ctx_mod_req,cu_ue_id,du_ue_id));
+        {45}in(c, (mt2: bitstring,=cu_ue_id,=du_ue_id,ie2: bitstring,=sq_2,=n2,t2: bitstring));
+        {46}if (t2 = mac((mt2,cu_ue_id,du_ue_id,ie2,sq_2,n2),k_f1)) then
+        (
+            {47}out(q_1, (mt2,ie2,step2))
+        ) | (
+            {48}in(c, (mt3: bitstring,=cu_ue_id,=du_ue_id,ie3: bitstring,=sq_2,=n3,t3: bitstring));
+            {49}if (t3 = mac((mt3,cu_ue_id,du_ue_id,ie3,sq_2,n3),k_f1)) then
+            (
+                {50}out(q_1, (mt3,ie3,step2))
+            ) | (
+                {51}in(go3_1, x3: bitstring);
+                {52}out(c, (ue_ctx_mod_req,cu_ue_id,du_ue_id));
+                {53}in(c, (mt4: bitstring,=cu_ue_id,=du_ue_id,ie4: bitstring,=sq_2,=n4,t4: bitstring));
+                {54}if (t4 = mac((mt4,cu_ue_id,du_ue_id,ie4,sq_2,n4),k_f1)) then
+                {55}out(q_1, (mt4,ie4,step3))
+            )
+        )
+    )
+) | (
+    {56}let proc_2: bitstring = proc in
+    {57}let k_new_2: key = k_new in
+    {58}let q_2: channel = q in
+    {59}let go2_2: channel = go2 in
+    {60}let go3_2: channel = go3 in
+    {61}in(q_2, (=ue_ctx_mod_resp,ie1_1: bitstring,tg1: tag));
+    {62}out(go2_2, ie1_1);
+    {63}in(q_2, (mt_4: bitstring,m: bitstring,tg2: tag));
+    {64}if (mt_4 = ue_ctx_mod_resp) then
+    (
+        {65}in(q_2, (=ul_rrc_transfer,m2: bitstring,tg3: tag));
+        {66}let (=rrc_complete,mi: bitstring) = m2 in
+        {67}if (mi = mac(rrc_complete,k_new_2)) then
+        {68}event CUconfirms(proc_2);
+        (
+            {69}out(go3_2, no_ie)
+        ) | (
+            {70}in(q_2, (=ue_ctx_mod_resp,ie_3: bitstring,tg: tag));
+            {71}event CUsettles(proc_2)
+        )
+    )
+    else
+        {72}if (mt_4 = ul_rrc_transfer) then
+        {73}let (=rrc_complete,mi_1: bitstring) = m in
+        {74}if (mi_1 = mac(rrc_complete,k_new_2)) then
+        {75}event CUconfirms(proc_2);
+        (
+            {76}out(go3_2, no_ie)
+        ) | (
+            {77}in(q_2, (=ue_ctx_mod_resp,ie_4: bitstring,tg_1: tag));
+            {78}event CUsettles(proc_2)
+        )
+)
+
+--  Process 1 (that is, process 0, with let moved downwards):
+{1}!
+{2}new proc: bitstring;
+{3}new sq: bitstring;
+{4}new k_new: key;
+{5}new q: channel;
+{6}new go2: channel;
+{7}new go3: channel;
+{8}out(c, sq);
+(
+    {11}in(c, (=ue_ctx_mod_req,=cu_ue_id,=du_ue_id));
+    {14}let n: bitstring = n1 in
+    {13}let ie: bitstring = cell_group in
+    {12}let mt: bitstring = ue_ctx_mod_resp in
+    {10}let sq_1: bitstring = sq in
+    {15}out(c, (mt,cu_ue_id,du_ue_id,ie,sq_1,n,mac((mt,cu_ue_id,du_ue_id,ie,sq_1,n),k_f1)));
+    {16}in(c, (=ue_ctx_mod_req,=cu_ue_id,=du_ue_id));
+    {19}let n_1: bitstring = n2 in
+    {18}let ie_1: bitstring = no_ie in
+    {17}let mt_1: bitstring = ue_ctx_mod_resp in
+    {20}out(c, (mt_1,cu_ue_id,du_ue_id,ie_1,sq_1,n_1,mac((mt_1,cu_ue_id,du_ue_id,ie_1,sq_1,n_1),k_f1)));
+    {21}out(c, rrc_reconf);
+    {22}in(c, ul: bitstring);
+    {24}let n_2: bitstring = n3 in
+    {23}let mt_2: bitstring = ul_rrc_transfer in
+    {25}out(c, (mt_2,cu_ue_id,du_ue_id,ul,sq_1,n_2,mac((mt_2,cu_ue_id,du_ue_id,ul,sq_1,n_2),k_f1)));
+    {26}in(c, (=ue_ctx_mod_req,=cu_ue_id,=du_ue_id));
+    {9}let proc_1: bitstring = proc in
+    {27}event DUreleased(proc_1);
+    {30}let n_3: bitstring = n4 in
+    {29}let ie_2: bitstring = no_ie in
+    {28}let mt_3: bitstring = ue_ctx_mod_resp in
+    {31}out(c, (mt_3,cu_ue_id,du_ue_id,ie_2,sq_1,n_3,mac((mt_3,cu_ue_id,du_ue_id,ie_2,sq_1,n_3),k_f1)))
+) | (
+    {33}in(c, =rrc_reconf);
+    {32}let k_new_1: key = k_new in
+    {34}out(c, (rrc_complete,mac(rrc_complete,k_new_1)))
+) | (
+    {39}out(c, (ue_ctx_mod_req,cu_ue_id,du_ue_id));
+    {35}let sq_2: bitstring = sq in
+    {40}in(c, (mt1: bitstring,=cu_ue_id,=du_ue_id,ie1: bitstring,=sq_2,=n1,t1: bitstring));
+    {41}if (t1 = mac((mt1,cu_ue_id,du_ue_id,ie1,sq_2,n1),k_f1)) then
+    {36}let q_1: channel = q in
+    (
+        {42}out(q_1, (mt1,ie1,step1))
+    ) | (
+        {37}let go2_1: channel = go2 in
+        {43}in(go2_1, x2: bitstring);
+        {44}out(c, (ue_ctx_mod_req,cu_ue_id,du_ue_id));
+        {45}in(c, (mt2: bitstring,=cu_ue_id,=du_ue_id,ie2: bitstring,=sq_2,=n2,t2: bitstring));
+        {46}if (t2 = mac((mt2,cu_ue_id,du_ue_id,ie2,sq_2,n2),k_f1)) then
+        (
+            {47}out(q_1, (mt2,ie2,step2))
+        ) | (
+            {48}in(c, (mt3: bitstring,=cu_ue_id,=du_ue_id,ie3: bitstring,=sq_2,=n3,t3: bitstring));
+            {49}if (t3 = mac((mt3,cu_ue_id,du_ue_id,ie3,sq_2,n3),k_f1)) then
+            (
+                {50}out(q_1, (mt3,ie3,step2))
+            ) | (
+                {38}let go3_1: channel = go3 in
+                {51}in(go3_1, x3: bitstring);
+                {52}out(c, (ue_ctx_mod_req,cu_ue_id,du_ue_id));
+                {53}in(c, (mt4: bitstring,=cu_ue_id,=du_ue_id,ie4: bitstring,=sq_2,=n4,t4: bitstring));
+                {54}if (t4 = mac((mt4,cu_ue_id,du_ue_id,ie4,sq_2,n4),k_f1)) then
+                {55}out(q_1, (mt4,ie4,step3))
+            )
+        )
+    )
+) | (
+    {58}let q_2: channel = q in
+    {61}in(q_2, (=ue_ctx_mod_resp,ie1_1: bitstring,tg1: tag));
+    {59}let go2_2: channel = go2 in
+    {62}out(go2_2, ie1_1);
+    {63}in(q_2, (mt_4: bitstring,m: bitstring,tg2: tag));
+    {60}let go3_2: channel = go3 in
+    {57}let k_new_2: key = k_new in
+    {56}let proc_2: bitstring = proc in
+    {64}if (mt_4 = ue_ctx_mod_resp) then
+    (
+        {65}in(q_2, (=ul_rrc_transfer,m2: bitstring,tg3: tag));
+        {66}let (=rrc_complete,mi: bitstring) = m2 in
+        {67}if (mi = mac(rrc_complete,k_new_2)) then
+        {68}event CUconfirms(proc_2);
+        (
+            {69}out(go3_2, no_ie)
+        ) | (
+            {70}in(q_2, (=ue_ctx_mod_resp,ie_3: bitstring,tg: tag));
+            {71}event CUsettles(proc_2)
+        )
+    )
+    else
+        {72}if (mt_4 = ul_rrc_transfer) then
+        {73}let (=rrc_complete,mi_1: bitstring) = m in
+        {74}if (mi_1 = mac(rrc_complete,k_new_2)) then
+        {75}event CUconfirms(proc_2);
+        (
+            {76}out(go3_2, no_ie)
+        ) | (
+            {77}in(q_2, (=ue_ctx_mod_resp,ie_4: bitstring,tg_1: tag));
+            {78}event CUsettles(proc_2)
+        )
+)
+
+-- Query inj-event(CUsettles(x)) ==> inj-event(DUreleased(x)) in process 1.
+Translating the process into Horn clauses...
+Completing...
+200 rules inserted. Base: 176 rules (40 with conclusion selected). Queue: 36 rules.
+Starting query inj-event(CUsettles(x)) ==> inj-event(DUreleased(x))
+goal reachable: b-event(@p_act(@occ77_1,(ue_ctx_mod_resp,cell_group,step1))) && b-event(@p_act(@occ33_1,rrc_reconf)) && b-event(@p_act(@occ22_1,(rrc_complete,mac(rrc_complete,k_new_3)))) && b-event(@p_act(@occ48_1,(ul_rrc_transfer,cu_ue_id[],du_ue_id[],(rrc_complete,mac(rrc_complete,k_new_3)),sq_3,n3,mac((ul_rrc_transfer,cu_ue_id[],du_ue_id[],(rrc_complete,mac(rrc_complete,k_new_3)),sq_3,n3),k_f1[])))) && b-event(@p_act(@occ16_1,(ue_ctx_mod_req,cu_ue_id[],du_ue_id[]))) && b-event(@p_act(@occ45_1,(ue_ctx_mod_resp,cu_ue_id[],du_ue_id[],no_ie,sq_3,n2,mac((ue_ctx_mod_resp,cu_ue_id[],du_ue_id[],no_ie,sq_3,n2),k_f1[])))) && b-event(@p_act(@occ43_1,cell_group)) && b-event(@p_act(@occ63_1,(ul_rrc_transfer,(rrc_complete,mac(rrc_complete,k_new_3)),step2))) && b-event(@p_act(@occ11_1,(ue_ctx_mod_req,cu_ue_id[],du_ue_id[]))) && b-event(@p_act(@occ40_1,(ue_ctx_mod_resp,cu_ue_id[],du_ue_id[],cell_group,sq_3,n1,mac((ue_ctx_mod_resp,cu_ue_id[],du_ue_id[],cell_group,sq_3,n1),k_f1[])))) && b-event(@p_act(@occ61_1,(ue_ctx_mod_resp,cell_group,step1))) -> inj-event(CUsettles(proc_3),@occ78_1)
+Abbreviations:
+proc_3 = proc[!1 = @sid]
+k_new_3 = k_new[!1 = @sid]
+@occ78_1 = @occ78[tg_1 = step1,ie_4 = cell_group,tg2 = step2,m = (rrc_complete,mac(rrc_complete,k_new_3)),mt_4 = ul_rrc_transfer,tg1 = step1,ie1_1 = cell_group,!1 = @sid]
+@occ77_1 = @occ77[!1 = @sid]
+@occ33_1 = @occ33[!1 = @sid]
+@occ22_1 = @occ22[!1 = @sid]
+@occ48_1 = @occ48[!1 = @sid]
+sq_3 = sq[!1 = @sid]
+@occ16_1 = @occ16[!1 = @sid]
+@occ45_1 = @occ45[!1 = @sid]
+@occ43_1 = @occ43[!1 = @sid]
+@occ63_1 = @occ63[!1 = @sid]
+@occ11_1 = @occ11[!1 = @sid]
+@occ40_1 = @occ40[!1 = @sid]
+@occ61_1 = @occ61[!1 = @sid]
+
+Derivation:
+Abbreviations:
+proc_3 = proc[!1 = @sid]
+k_new_3 = k_new[!1 = @sid]
+@occ78_1 = @occ78[tg_1 = step1,ie_4 = cell_group,tg2 = step2,m = (rrc_complete,mac(rrc_complete,k_new_3)),mt_4 = ul_rrc_transfer,tg1 = step1,ie1_1 = cell_group,!1 = @sid]
+q_3 = q[!1 = @sid]
+@occ77_1 = @occ77[!1 = @sid]
+sq_3 = sq[!1 = @sid]
+@occ33_1 = @occ33[!1 = @sid]
+@occ22_1 = @occ22[!1 = @sid]
+@occ16_1 = @occ16[!1 = @sid]
+@occ11_1 = @occ11[!1 = @sid]
+@occ48_1 = @occ48[!1 = @sid]
+@occ45_1 = @occ45[!1 = @sid]
+go2_3 = go2[!1 = @sid]
+@occ61_1 = @occ61[!1 = @sid]
+@occ43_1 = @occ43[!1 = @sid]
+@occ40_1 = @occ40[!1 = @sid]
+@occ63_1 = @occ63[!1 = @sid]
+
+1. The attacker initially knows du_ue_id[].
+attacker(du_ue_id[]).
+
+2. The attacker initially knows cu_ue_id[].
+attacker(cu_ue_id[]).
+
+3. Using the function ue_ctx_mod_req the attacker may obtain ue_ctx_mod_req.
+attacker(ue_ctx_mod_req).
+
+4. By 3, the attacker may know ue_ctx_mod_req.
+By 2, the attacker may know cu_ue_id[].
+By 1, the attacker may know du_ue_id[].
+Using the function 3-tuple the attacker may obtain (ue_ctx_mod_req,cu_ue_id[],du_ue_id[]).
+attacker((ue_ctx_mod_req,cu_ue_id[],du_ue_id[])).
+
+5. The event @p_act(@occ11_1,(ue_ctx_mod_req,cu_ue_id[],du_ue_id[])) records how variables are instantiated at {11}.
+The message (ue_ctx_mod_req,cu_ue_id[],du_ue_id[]) that the attacker may have by 4 may be received at input {11}.
+So the message (ue_ctx_mod_resp,cu_ue_id[],du_ue_id[],cell_group,sq_3,n1,mac((ue_ctx_mod_resp,cu_ue_id[],du_ue_id[],cell_group,sq_3,n1),k_f1[])) may be sent to the attacker at output {15}.
+attacker((ue_ctx_mod_resp,cu_ue_id[],du_ue_id[],cell_group,sq_3,n1,mac((ue_ctx_mod_resp,cu_ue_id[],du_ue_id[],cell_group,sq_3,n1),k_f1[]))).
+
+6. By 5, the attacker may know (ue_ctx_mod_resp,cu_ue_id[],du_ue_id[],cell_group,sq_3,n1,mac((ue_ctx_mod_resp,cu_ue_id[],du_ue_id[],cell_group,sq_3,n1),k_f1[])).
+Using the function 7-proj-7-tuple the attacker may obtain mac((ue_ctx_mod_resp,cu_ue_id[],du_ue_id[],cell_group,sq_3,n1),k_f1[]).
+attacker(mac((ue_ctx_mod_resp,cu_ue_id[],du_ue_id[],cell_group,sq_3,n1),k_f1[])).
+
+7. Using the function n1 the attacker may obtain n1.
+attacker(n1).
+
+8. The message sq_3 may be sent to the attacker at output {8}.
+attacker(sq_3).
+
+9. Using the function cell_group the attacker may obtain cell_group.
+attacker(cell_group).
+
+10. Using the function ue_ctx_mod_resp the attacker may obtain ue_ctx_mod_resp.
+attacker(ue_ctx_mod_resp).
+
+11. By 10, the attacker may know ue_ctx_mod_resp.
+By 2, the attacker may know cu_ue_id[].
+By 1, the attacker may know du_ue_id[].
+By 9, the attacker may know cell_group.
+By 8, the attacker may know sq_3.
+By 7, the attacker may know n1.
+By 6, the attacker may know mac((ue_ctx_mod_resp,cu_ue_id[],du_ue_id[],cell_group,sq_3,n1),k_f1[]).
+Using the function 7-tuple the attacker may obtain (ue_ctx_mod_resp,cu_ue_id[],du_ue_id[],cell_group,sq_3,n1,mac((ue_ctx_mod_resp,cu_ue_id[],du_ue_id[],cell_group,sq_3,n1),k_f1[])).
+attacker((ue_ctx_mod_resp,cu_ue_id[],du_ue_id[],cell_group,sq_3,n1,mac((ue_ctx_mod_resp,cu_ue_id[],du_ue_id[],cell_group,sq_3,n1),k_f1[]))).
+
+12. The event @p_act(@occ40_1,(ue_ctx_mod_resp,cu_ue_id[],du_ue_id[],cell_group,sq_3,n1,mac((ue_ctx_mod_resp,cu_ue_id[],du_ue_id[],cell_group,sq_3,n1),k_f1[]))) records how variables are instantiated at {40}.
+The message (ue_ctx_mod_resp,cu_ue_id[],du_ue_id[],cell_group,sq_3,n1,mac((ue_ctx_mod_resp,cu_ue_id[],du_ue_id[],cell_group,sq_3,n1),k_f1[])) that the attacker may have by 11 may be received at input {40}.
+So the message (ue_ctx_mod_resp,cell_group,step1) may be sent on channel q_3 at output {42}.
+mess(q_3,(ue_ctx_mod_resp,cell_group,step1)).
+
+13. The event @p_act(@occ61_1,(ue_ctx_mod_resp,cell_group,step1)) records how variables are instantiated at {61}.
+The message (ue_ctx_mod_resp,cell_group,step1) that may be sent on channel q_3 by 12 may be received at input {61}.
+So the message cell_group may be sent on channel go2_3 at output {62}.
+mess(go2_3,cell_group).
+
+14. The event @p_act(@occ11_1,(ue_ctx_mod_req,cu_ue_id[],du_ue_id[])) records how variables are instantiated at {11}.
+The message (ue_ctx_mod_req,cu_ue_id[],du_ue_id[]) that the attacker may have by 4 may be received at input {11}.
+The event @p_act(@occ16_1,(ue_ctx_mod_req,cu_ue_id[],du_ue_id[])) records how variables are instantiated at {16}.
+The message (ue_ctx_mod_req,cu_ue_id[],du_ue_id[]) that the attacker may have by 4 may be received at input {16}.
+So the message (ue_ctx_mod_resp,cu_ue_id[],du_ue_id[],no_ie,sq_3,n2,mac((ue_ctx_mod_resp,cu_ue_id[],du_ue_id[],no_ie,sq_3,n2),k_f1[])) may be sent to the attacker at output {20}.
+attacker((ue_ctx_mod_resp,cu_ue_id[],du_ue_id[],no_ie,sq_3,n2,mac((ue_ctx_mod_resp,cu_ue_id[],du_ue_id[],no_ie,sq_3,n2),k_f1[]))).
+
+15. By 14, the attacker may know (ue_ctx_mod_resp,cu_ue_id[],du_ue_id[],no_ie,sq_3,n2,mac((ue_ctx_mod_resp,cu_ue_id[],du_ue_id[],no_ie,sq_3,n2),k_f1[])).
+Using the function 7-proj-7-tuple the attacker may obtain mac((ue_ctx_mod_resp,cu_ue_id[],du_ue_id[],no_ie,sq_3,n2),k_f1[]).
+attacker(mac((ue_ctx_mod_resp,cu_ue_id[],du_ue_id[],no_ie,sq_3,n2),k_f1[])).
+
+16. Using the function n2 the attacker may obtain n2.
+attacker(n2).
+
+17. Using the function no_ie the attacker may obtain no_ie.
+attacker(no_ie).
+
+18. By 10, the attacker may know ue_ctx_mod_resp.
+By 2, the attacker may know cu_ue_id[].
+By 1, the attacker may know du_ue_id[].
+By 17, the attacker may know no_ie.
+By 8, the attacker may know sq_3.
+By 16, the attacker may know n2.
+By 15, the attacker may know mac((ue_ctx_mod_resp,cu_ue_id[],du_ue_id[],no_ie,sq_3,n2),k_f1[]).
+Using the function 7-tuple the attacker may obtain (ue_ctx_mod_resp,cu_ue_id[],du_ue_id[],no_ie,sq_3,n2,mac((ue_ctx_mod_resp,cu_ue_id[],du_ue_id[],no_ie,sq_3,n2),k_f1[])).
+attacker((ue_ctx_mod_resp,cu_ue_id[],du_ue_id[],no_ie,sq_3,n2,mac((ue_ctx_mod_resp,cu_ue_id[],du_ue_id[],no_ie,sq_3,n2),k_f1[]))).
+
+19. Using the function rrc_reconf the attacker may obtain rrc_reconf.
+attacker(rrc_reconf).
+
+20. The event @p_act(@occ33_1,rrc_reconf) records how variables are instantiated at {33}.
+The message rrc_reconf that the attacker may have by 19 may be received at input {33}.
+So the message (rrc_complete,mac(rrc_complete,k_new_3)) may be sent to the attacker at output {34}.
+attacker((rrc_complete,mac(rrc_complete,k_new_3))).
+
+21. By 20, the attacker may know (rrc_complete,mac(rrc_complete,k_new_3)).
+Using the function 2-proj-2-tuple the attacker may obtain mac(rrc_complete,k_new_3).
+attacker(mac(rrc_complete,k_new_3)).
+
+22. Using the function rrc_complete the attacker may obtain rrc_complete.
+attacker(rrc_complete).
+
+23. By 22, the attacker may know rrc_complete.
+By 21, the attacker may know mac(rrc_complete,k_new_3).
+Using the function 2-tuple the attacker may obtain (rrc_complete,mac(rrc_complete,k_new_3)).
+attacker((rrc_complete,mac(rrc_complete,k_new_3))).
+
+24. The event @p_act(@occ11_1,(ue_ctx_mod_req,cu_ue_id[],du_ue_id[])) records how variables are instantiated at {11}.
+The message (ue_ctx_mod_req,cu_ue_id[],du_ue_id[]) that the attacker may have by 4 may be received at input {11}.
+The event @p_act(@occ16_1,(ue_ctx_mod_req,cu_ue_id[],du_ue_id[])) records how variables are instantiated at {16}.
+The message (ue_ctx_mod_req,cu_ue_id[],du_ue_id[]) that the attacker may have by 4 may be received at input {16}.
+The event @p_act(@occ22_1,(rrc_complete,mac(rrc_complete,k_new_3))) records how variables are instantiated at {22}.
+The message (rrc_complete,mac(rrc_complete,k_new_3)) that the attacker may have by 23 may be received at input {22}.
+So the message (ul_rrc_transfer,cu_ue_id[],du_ue_id[],(rrc_complete,mac(rrc_complete,k_new_3)),sq_3,n3,mac((ul_rrc_transfer,cu_ue_id[],du_ue_id[],(rrc_complete,mac(rrc_complete,k_new_3)),sq_3,n3),k_f1[])) may be sent to the attacker at output {25}.
+attacker((ul_rrc_transfer,cu_ue_id[],du_ue_id[],(rrc_complete,mac(rrc_complete,k_new_3)),sq_3,n3,mac((ul_rrc_transfer,cu_ue_id[],du_ue_id[],(rrc_complete,mac(rrc_complete,k_new_3)),sq_3,n3),k_f1[]))).
+
+25. By 24, the attacker may know (ul_rrc_transfer,cu_ue_id[],du_ue_id[],(rrc_complete,mac(rrc_complete,k_new_3)),sq_3,n3,mac((ul_rrc_transfer,cu_ue_id[],du_ue_id[],(rrc_complete,mac(rrc_complete,k_new_3)),sq_3,n3),k_f1[])).
+Using the function 7-proj-7-tuple the attacker may obtain mac((ul_rrc_transfer,cu_ue_id[],du_ue_id[],(rrc_complete,mac(rrc_complete,k_new_3)),sq_3,n3),k_f1[]).
+attacker(mac((ul_rrc_transfer,cu_ue_id[],du_ue_id[],(rrc_complete,mac(rrc_complete,k_new_3)),sq_3,n3),k_f1[])).
+
+26. Using the function n3 the attacker may obtain n3.
+attacker(n3).
+
+27. Using the function ul_rrc_transfer the attacker may obtain ul_rrc_transfer.
+attacker(ul_rrc_transfer).
+
+28. By 27, the attacker may know ul_rrc_transfer.
+By 2, the attacker may know cu_ue_id[].
+By 1, the attacker may know du_ue_id[].
+By 23, the attacker may know (rrc_complete,mac(rrc_complete,k_new_3)).
+By 8, the attacker may know sq_3.
+By 26, the attacker may know n3.
+By 25, the attacker may know mac((ul_rrc_transfer,cu_ue_id[],du_ue_id[],(rrc_complete,mac(rrc_complete,k_new_3)),sq_3,n3),k_f1[]).
+Using the function 7-tuple the attacker may obtain (ul_rrc_transfer,cu_ue_id[],du_ue_id[],(rrc_complete,mac(rrc_complete,k_new_3)),sq_3,n3,mac((ul_rrc_transfer,cu_ue_id[],du_ue_id[],(rrc_complete,mac(rrc_complete,k_new_3)),sq_3,n3),k_f1[])).
+attacker((ul_rrc_transfer,cu_ue_id[],du_ue_id[],(rrc_complete,mac(rrc_complete,k_new_3)),sq_3,n3,mac((ul_rrc_transfer,cu_ue_id[],du_ue_id[],(rrc_complete,mac(rrc_complete,k_new_3)),sq_3,n3),k_f1[]))).
+
+29. The event @p_act(@occ40_1,(ue_ctx_mod_resp,cu_ue_id[],du_ue_id[],cell_group,sq_3,n1,mac((ue_ctx_mod_resp,cu_ue_id[],du_ue_id[],cell_group,sq_3,n1),k_f1[]))) records how variables are instantiated at {40}.
+The message (ue_ctx_mod_resp,cu_ue_id[],du_ue_id[],cell_group,sq_3,n1,mac((ue_ctx_mod_resp,cu_ue_id[],du_ue_id[],cell_group,sq_3,n1),k_f1[])) that the attacker may have by 11 may be received at input {40}.
+The event @p_act(@occ43_1,cell_group) records how variables are instantiated at {43}.
+The message cell_group that may be sent on channel go2_3 by 13 may be received at input {43}.
+The event @p_act(@occ45_1,(ue_ctx_mod_resp,cu_ue_id[],du_ue_id[],no_ie,sq_3,n2,mac((ue_ctx_mod_resp,cu_ue_id[],du_ue_id[],no_ie,sq_3,n2),k_f1[]))) records how variables are instantiated at {45}.
+The message (ue_ctx_mod_resp,cu_ue_id[],du_ue_id[],no_ie,sq_3,n2,mac((ue_ctx_mod_resp,cu_ue_id[],du_ue_id[],no_ie,sq_3,n2),k_f1[])) that the attacker may have by 18 may be received at input {45}.
+The event @p_act(@occ48_1,(ul_rrc_transfer,cu_ue_id[],du_ue_id[],(rrc_complete,mac(rrc_complete,k_new_3)),sq_3,n3,mac((ul_rrc_transfer,cu_ue_id[],du_ue_id[],(rrc_complete,mac(rrc_complete,k_new_3)),sq_3,n3),k_f1[]))) records how variables are instantiated at {48}.
+The message (ul_rrc_transfer,cu_ue_id[],du_ue_id[],(rrc_complete,mac(rrc_complete,k_new_3)),sq_3,n3,mac((ul_rrc_transfer,cu_ue_id[],du_ue_id[],(rrc_complete,mac(rrc_complete,k_new_3)),sq_3,n3),k_f1[])) that the attacker may have by 28 may be received at input {48}.
+So the message (ul_rrc_transfer,(rrc_complete,mac(rrc_complete,k_new_3)),step2) may be sent on channel q_3 at output {50}.
+mess(q_3,(ul_rrc_transfer,(rrc_complete,mac(rrc_complete,k_new_3)),step2)).
+
+30. The event @p_act(@occ61_1,(ue_ctx_mod_resp,cell_group,step1)) records how variables are instantiated at {61}.
+The message (ue_ctx_mod_resp,cell_group,step1) that may be sent on channel q_3 by 12 may be received at input {61}.
+The event @p_act(@occ63_1,(ul_rrc_transfer,(rrc_complete,mac(rrc_complete,k_new_3)),step2)) records how variables are instantiated at {63}.
+The message (ul_rrc_transfer,(rrc_complete,mac(rrc_complete,k_new_3)),step2) that may be sent on channel q_3 by 29 may be received at input {63}.
+The event @p_act(@occ77_1,(ue_ctx_mod_resp,cell_group,step1)) records how variables are instantiated at {77}.
+The message (ue_ctx_mod_resp,cell_group,step1) that may be sent on channel q_3 by 12 may be received at input {77}.
+So event CUsettles(proc_3) may be executed at {78} in session @sid.
+inj-event(CUsettles(proc_3),@occ78_1).
+
+31. By 30, inj-event(CUsettles(proc_3),@occ78_1).
+The goal is reached, represented in the following fact:
+inj-event(CUsettles(proc_3),@occ78_1).
+
+
+Could not find a trace corresponding to this derivation.
+goal reachable: b-event(@p_act(@occ77_1,(ue_ctx_mod_resp,no_ie,step2))) && b-event(@p_act(@occ33_1,rrc_reconf)) && b-event(@p_act(@occ22_1,(rrc_complete,mac(rrc_complete,k_new_3)))) && b-event(@p_act(@occ48_1,(ul_rrc_transfer,cu_ue_id[],du_ue_id[],(rrc_complete,mac(rrc_complete,k_new_3)),sq_3,n3,mac((ul_rrc_transfer,cu_ue_id[],du_ue_id[],(rrc_complete,mac(rrc_complete,k_new_3)),sq_3,n3),k_f1[])))) && b-event(@p_act(@occ16_1,(ue_ctx_mod_req,cu_ue_id[],du_ue_id[]))) && b-event(@p_act(@occ45_1,(ue_ctx_mod_resp,cu_ue_id[],du_ue_id[],no_ie,sq_3,n2,mac((ue_ctx_mod_resp,cu_ue_id[],du_ue_id[],no_ie,sq_3,n2),k_f1[])))) && b-event(@p_act(@occ43_1,cell_group)) && b-event(@p_act(@occ63_1,(ul_rrc_transfer,(rrc_complete,mac(rrc_complete,k_new_3)),step2))) && b-event(@p_act(@occ11_1,(ue_ctx_mod_req,cu_ue_id[],du_ue_id[]))) && b-event(@p_act(@occ40_1,(ue_ctx_mod_resp,cu_ue_id[],du_ue_id[],cell_group,sq_3,n1,mac((ue_ctx_mod_resp,cu_ue_id[],du_ue_id[],cell_group,sq_3,n1),k_f1[])))) && b-event(@p_act(@occ61_1,(ue_ctx_mod_resp,cell_group,step1))) -> inj-event(CUsettles(proc_3),@occ78_1)
+Abbreviations:
+proc_3 = proc[!1 = @sid]
+k_new_3 = k_new[!1 = @sid]
+@occ78_1 = @occ78[tg_1 = step2,ie_4 = no_ie,tg2 = step2,m = (rrc_complete,mac(rrc_complete,k_new_3)),mt_4 = ul_rrc_transfer,tg1 = step1,ie1_1 = cell_group,!1 = @sid]
+@occ77_1 = @occ77[!1 = @sid]
+@occ33_1 = @occ33[!1 = @sid]
+@occ22_1 = @occ22[!1 = @sid]
+@occ48_1 = @occ48[!1 = @sid]
+sq_3 = sq[!1 = @sid]
+@occ16_1 = @occ16[!1 = @sid]
+@occ45_1 = @occ45[!1 = @sid]
+@occ43_1 = @occ43[!1 = @sid]
+@occ63_1 = @occ63[!1 = @sid]
+@occ11_1 = @occ11[!1 = @sid]
+@occ40_1 = @occ40[!1 = @sid]
+@occ61_1 = @occ61[!1 = @sid]
+
+Derivation:
+Abbreviations:
+proc_3 = proc[!1 = @sid]
+k_new_3 = k_new[!1 = @sid]
+@occ78_1 = @occ78[tg_1 = step2,ie_4 = no_ie,tg2 = step2,m = (rrc_complete,mac(rrc_complete,k_new_3)),mt_4 = ul_rrc_transfer,tg1 = step1,ie1_1 = cell_group,!1 = @sid]
+q_3 = q[!1 = @sid]
+sq_3 = sq[!1 = @sid]
+@occ45_1 = @occ45[!1 = @sid]
+go2_3 = go2[!1 = @sid]
+@occ43_1 = @occ43[!1 = @sid]
+@occ40_1 = @occ40[!1 = @sid]
+@occ77_1 = @occ77[!1 = @sid]
+@occ33_1 = @occ33[!1 = @sid]
+@occ22_1 = @occ22[!1 = @sid]
+@occ16_1 = @occ16[!1 = @sid]
+@occ11_1 = @occ11[!1 = @sid]
+@occ48_1 = @occ48[!1 = @sid]
+@occ61_1 = @occ61[!1 = @sid]
+@occ63_1 = @occ63[!1 = @sid]
+
+1. The attacker initially knows du_ue_id[].
+attacker(du_ue_id[]).
+
+2. The attacker initially knows cu_ue_id[].
+attacker(cu_ue_id[]).
+
+3. Using the function ue_ctx_mod_req the attacker may obtain ue_ctx_mod_req.
+attacker(ue_ctx_mod_req).
+
+4. By 3, the attacker may know ue_ctx_mod_req.
+By 2, the attacker may know cu_ue_id[].
+By 1, the attacker may know du_ue_id[].
+Using the function 3-tuple the attacker may obtain (ue_ctx_mod_req,cu_ue_id[],du_ue_id[]).
+attacker((ue_ctx_mod_req,cu_ue_id[],du_ue_id[])).
+
+5. The event @p_act(@occ11_1,(ue_ctx_mod_req,cu_ue_id[],du_ue_id[])) records how variables are instantiated at {11}.
+The message (ue_ctx_mod_req,cu_ue_id[],du_ue_id[]) that the attacker may have by 4 may be received at input {11}.
+So the message (ue_ctx_mod_resp,cu_ue_id[],du_ue_id[],cell_group,sq_3,n1,mac((ue_ctx_mod_resp,cu_ue_id[],du_ue_id[],cell_group,sq_3,n1),k_f1[])) may be sent to the attacker at output {15}.
+attacker((ue_ctx_mod_resp,cu_ue_id[],du_ue_id[],cell_group,sq_3,n1,mac((ue_ctx_mod_resp,cu_ue_id[],du_ue_id[],cell_group,sq_3,n1),k_f1[]))).
+
+6. By 5, the attacker may know (ue_ctx_mod_resp,cu_ue_id[],du_ue_id[],cell_group,sq_3,n1,mac((ue_ctx_mod_resp,cu_ue_id[],du_ue_id[],cell_group,sq_3,n1),k_f1[])).
+Using the function 7-proj-7-tuple the attacker may obtain mac((ue_ctx_mod_resp,cu_ue_id[],du_ue_id[],cell_group,sq_3,n1),k_f1[]).
+attacker(mac((ue_ctx_mod_resp,cu_ue_id[],du_ue_id[],cell_group,sq_3,n1),k_f1[])).
+
+7. Using the function n1 the attacker may obtain n1.
+attacker(n1).
+
+8. The message sq_3 may be sent to the attacker at output {8}.
+attacker(sq_3).
+
+9. Using the function cell_group the attacker may obtain cell_group.
+attacker(cell_group).
+
+10. Using the function ue_ctx_mod_resp the attacker may obtain ue_ctx_mod_resp.
+attacker(ue_ctx_mod_resp).
+
+11. By 10, the attacker may know ue_ctx_mod_resp.
+By 2, the attacker may know cu_ue_id[].
+By 1, the attacker may know du_ue_id[].
+By 9, the attacker may know cell_group.
+By 8, the attacker may know sq_3.
+By 7, the attacker may know n1.
+By 6, the attacker may know mac((ue_ctx_mod_resp,cu_ue_id[],du_ue_id[],cell_group,sq_3,n1),k_f1[]).
+Using the function 7-tuple the attacker may obtain (ue_ctx_mod_resp,cu_ue_id[],du_ue_id[],cell_group,sq_3,n1,mac((ue_ctx_mod_resp,cu_ue_id[],du_ue_id[],cell_group,sq_3,n1),k_f1[])).
+attacker((ue_ctx_mod_resp,cu_ue_id[],du_ue_id[],cell_group,sq_3,n1,mac((ue_ctx_mod_resp,cu_ue_id[],du_ue_id[],cell_group,sq_3,n1),k_f1[]))).
+
+12. The event @p_act(@occ40_1,(ue_ctx_mod_resp,cu_ue_id[],du_ue_id[],cell_group,sq_3,n1,mac((ue_ctx_mod_resp,cu_ue_id[],du_ue_id[],cell_group,sq_3,n1),k_f1[]))) records how variables are instantiated at {40}.
+The message (ue_ctx_mod_resp,cu_ue_id[],du_ue_id[],cell_group,sq_3,n1,mac((ue_ctx_mod_resp,cu_ue_id[],du_ue_id[],cell_group,sq_3,n1),k_f1[])) that the attacker may have by 11 may be received at input {40}.
+So the message (ue_ctx_mod_resp,cell_group,step1) may be sent on channel q_3 at output {42}.
+mess(q_3,(ue_ctx_mod_resp,cell_group,step1)).
+
+13. The event @p_act(@occ61_1,(ue_ctx_mod_resp,cell_group,step1)) records how variables are instantiated at {61}.
+The message (ue_ctx_mod_resp,cell_group,step1) that may be sent on channel q_3 by 12 may be received at input {61}.
+So the message cell_group may be sent on channel go2_3 at output {62}.
+mess(go2_3,cell_group).
+
+14. The event @p_act(@occ11_1,(ue_ctx_mod_req,cu_ue_id[],du_ue_id[])) records how variables are instantiated at {11}.
+The message (ue_ctx_mod_req,cu_ue_id[],du_ue_id[]) that the attacker may have by 4 may be received at input {11}.
+The event @p_act(@occ16_1,(ue_ctx_mod_req,cu_ue_id[],du_ue_id[])) records how variables are instantiated at {16}.
+The message (ue_ctx_mod_req,cu_ue_id[],du_ue_id[]) that the attacker may have by 4 may be received at input {16}.
+So the message (ue_ctx_mod_resp,cu_ue_id[],du_ue_id[],no_ie,sq_3,n2,mac((ue_ctx_mod_resp,cu_ue_id[],du_ue_id[],no_ie,sq_3,n2),k_f1[])) may be sent to the attacker at output {20}.
+attacker((ue_ctx_mod_resp,cu_ue_id[],du_ue_id[],no_ie,sq_3,n2,mac((ue_ctx_mod_resp,cu_ue_id[],du_ue_id[],no_ie,sq_3,n2),k_f1[]))).
+
+15. By 14, the attacker may know (ue_ctx_mod_resp,cu_ue_id[],du_ue_id[],no_ie,sq_3,n2,mac((ue_ctx_mod_resp,cu_ue_id[],du_ue_id[],no_ie,sq_3,n2),k_f1[])).
+Using the function 7-proj-7-tuple the attacker may obtain mac((ue_ctx_mod_resp,cu_ue_id[],du_ue_id[],no_ie,sq_3,n2),k_f1[]).
+attacker(mac((ue_ctx_mod_resp,cu_ue_id[],du_ue_id[],no_ie,sq_3,n2),k_f1[])).
+
+16. Using the function n2 the attacker may obtain n2.
+attacker(n2).
+
+17. Using the function no_ie the attacker may obtain no_ie.
+attacker(no_ie).
+
+18. By 10, the attacker may know ue_ctx_mod_resp.
+By 2, the attacker may know cu_ue_id[].
+By 1, the attacker may know du_ue_id[].
+By 17, the attacker may know no_ie.
+By 8, the attacker may know sq_3.
+By 16, the attacker may know n2.
+By 15, the attacker may know mac((ue_ctx_mod_resp,cu_ue_id[],du_ue_id[],no_ie,sq_3,n2),k_f1[]).
+Using the function 7-tuple the attacker may obtain (ue_ctx_mod_resp,cu_ue_id[],du_ue_id[],no_ie,sq_3,n2,mac((ue_ctx_mod_resp,cu_ue_id[],du_ue_id[],no_ie,sq_3,n2),k_f1[])).
+attacker((ue_ctx_mod_resp,cu_ue_id[],du_ue_id[],no_ie,sq_3,n2,mac((ue_ctx_mod_resp,cu_ue_id[],du_ue_id[],no_ie,sq_3,n2),k_f1[]))).
+
+19. Using the function rrc_reconf the attacker may obtain rrc_reconf.
+attacker(rrc_reconf).
+
+20. The event @p_act(@occ33_1,rrc_reconf) records how variables are instantiated at {33}.
+The message rrc_reconf that the attacker may have by 19 may be received at input {33}.
+So the message (rrc_complete,mac(rrc_complete,k_new_3)) may be sent to the attacker at output {34}.
+attacker((rrc_complete,mac(rrc_complete,k_new_3))).
+
+21. By 20, the attacker may know (rrc_complete,mac(rrc_complete,k_new_3)).
+Using the function 2-proj-2-tuple the attacker may obtain mac(rrc_complete,k_new_3).
+attacker(mac(rrc_complete,k_new_3)).
+
+22. Using the function rrc_complete the attacker may obtain rrc_complete.
+attacker(rrc_complete).
+
+23. By 22, the attacker may know rrc_complete.
+By 21, the attacker may know mac(rrc_complete,k_new_3).
+Using the function 2-tuple the attacker may obtain (rrc_complete,mac(rrc_complete,k_new_3)).
+attacker((rrc_complete,mac(rrc_complete,k_new_3))).
+
+24. The event @p_act(@occ11_1,(ue_ctx_mod_req,cu_ue_id[],du_ue_id[])) records how variables are instantiated at {11}.
+The message (ue_ctx_mod_req,cu_ue_id[],du_ue_id[]) that the attacker may have by 4 may be received at input {11}.
+The event @p_act(@occ16_1,(ue_ctx_mod_req,cu_ue_id[],du_ue_id[])) records how variables are instantiated at {16}.
+The message (ue_ctx_mod_req,cu_ue_id[],du_ue_id[]) that the attacker may have by 4 may be received at input {16}.
+The event @p_act(@occ22_1,(rrc_complete,mac(rrc_complete,k_new_3))) records how variables are instantiated at {22}.
+The message (rrc_complete,mac(rrc_complete,k_new_3)) that the attacker may have by 23 may be received at input {22}.
+So the message (ul_rrc_transfer,cu_ue_id[],du_ue_id[],(rrc_complete,mac(rrc_complete,k_new_3)),sq_3,n3,mac((ul_rrc_transfer,cu_ue_id[],du_ue_id[],(rrc_complete,mac(rrc_complete,k_new_3)),sq_3,n3),k_f1[])) may be sent to the attacker at output {25}.
+attacker((ul_rrc_transfer,cu_ue_id[],du_ue_id[],(rrc_complete,mac(rrc_complete,k_new_3)),sq_3,n3,mac((ul_rrc_transfer,cu_ue_id[],du_ue_id[],(rrc_complete,mac(rrc_complete,k_new_3)),sq_3,n3),k_f1[]))).
+
+25. By 24, the attacker may know (ul_rrc_transfer,cu_ue_id[],du_ue_id[],(rrc_complete,mac(rrc_complete,k_new_3)),sq_3,n3,mac((ul_rrc_transfer,cu_ue_id[],du_ue_id[],(rrc_complete,mac(rrc_complete,k_new_3)),sq_3,n3),k_f1[])).
+Using the function 7-proj-7-tuple the attacker may obtain mac((ul_rrc_transfer,cu_ue_id[],du_ue_id[],(rrc_complete,mac(rrc_complete,k_new_3)),sq_3,n3),k_f1[]).
+attacker(mac((ul_rrc_transfer,cu_ue_id[],du_ue_id[],(rrc_complete,mac(rrc_complete,k_new_3)),sq_3,n3),k_f1[])).
+
+26. Using the function n3 the attacker may obtain n3.
+attacker(n3).
+
+27. Using the function ul_rrc_transfer the attacker may obtain ul_rrc_transfer.
+attacker(ul_rrc_transfer).
+
+28. By 27, the attacker may know ul_rrc_transfer.
+By 2, the attacker may know cu_ue_id[].
+By 1, the attacker may know du_ue_id[].
+By 23, the attacker may know (rrc_complete,mac(rrc_complete,k_new_3)).
+By 8, the attacker may know sq_3.
+By 26, the attacker may know n3.
+By 25, the attacker may know mac((ul_rrc_transfer,cu_ue_id[],du_ue_id[],(rrc_complete,mac(rrc_complete,k_new_3)),sq_3,n3),k_f1[]).
+Using the function 7-tuple the attacker may obtain (ul_rrc_transfer,cu_ue_id[],du_ue_id[],(rrc_complete,mac(rrc_complete,k_new_3)),sq_3,n3,mac((ul_rrc_transfer,cu_ue_id[],du_ue_id[],(rrc_complete,mac(rrc_complete,k_new_3)),sq_3,n3),k_f1[])).
+attacker((ul_rrc_transfer,cu_ue_id[],du_ue_id[],(rrc_complete,mac(rrc_complete,k_new_3)),sq_3,n3,mac((ul_rrc_transfer,cu_ue_id[],du_ue_id[],(rrc_complete,mac(rrc_complete,k_new_3)),sq_3,n3),k_f1[]))).
+
+29. The event @p_act(@occ40_1,(ue_ctx_mod_resp,cu_ue_id[],du_ue_id[],cell_group,sq_3,n1,mac((ue_ctx_mod_resp,cu_ue_id[],du_ue_id[],cell_group,sq_3,n1),k_f1[]))) records how variables are instantiated at {40}.
+The message (ue_ctx_mod_resp,cu_ue_id[],du_ue_id[],cell_group,sq_3,n1,mac((ue_ctx_mod_resp,cu_ue_id[],du_ue_id[],cell_group,sq_3,n1),k_f1[])) that the attacker may have by 11 may be received at input {40}.
+The event @p_act(@occ43_1,cell_group) records how variables are instantiated at {43}.
+The message cell_group that may be sent on channel go2_3 by 13 may be received at input {43}.
+The event @p_act(@occ45_1,(ue_ctx_mod_resp,cu_ue_id[],du_ue_id[],no_ie,sq_3,n2,mac((ue_ctx_mod_resp,cu_ue_id[],du_ue_id[],no_ie,sq_3,n2),k_f1[]))) records how variables are instantiated at {45}.
+The message (ue_ctx_mod_resp,cu_ue_id[],du_ue_id[],no_ie,sq_3,n2,mac((ue_ctx_mod_resp,cu_ue_id[],du_ue_id[],no_ie,sq_3,n2),k_f1[])) that the attacker may have by 18 may be received at input {45}.
+The event @p_act(@occ48_1,(ul_rrc_transfer,cu_ue_id[],du_ue_id[],(rrc_complete,mac(rrc_complete,k_new_3)),sq_3,n3,mac((ul_rrc_transfer,cu_ue_id[],du_ue_id[],(rrc_complete,mac(rrc_complete,k_new_3)),sq_3,n3),k_f1[]))) records how variables are instantiated at {48}.
+The message (ul_rrc_transfer,cu_ue_id[],du_ue_id[],(rrc_complete,mac(rrc_complete,k_new_3)),sq_3,n3,mac((ul_rrc_transfer,cu_ue_id[],du_ue_id[],(rrc_complete,mac(rrc_complete,k_new_3)),sq_3,n3),k_f1[])) that the attacker may have by 28 may be received at input {48}.
+So the message (ul_rrc_transfer,(rrc_complete,mac(rrc_complete,k_new_3)),step2) may be sent on channel q_3 at output {50}.
+mess(q_3,(ul_rrc_transfer,(rrc_complete,mac(rrc_complete,k_new_3)),step2)).
+
+30. The event @p_act(@occ40_1,(ue_ctx_mod_resp,cu_ue_id[],du_ue_id[],cell_group,sq_3,n1,mac((ue_ctx_mod_resp,cu_ue_id[],du_ue_id[],cell_group,sq_3,n1),k_f1[]))) records how variables are instantiated at {40}.
+The message (ue_ctx_mod_resp,cu_ue_id[],du_ue_id[],cell_group,sq_3,n1,mac((ue_ctx_mod_resp,cu_ue_id[],du_ue_id[],cell_group,sq_3,n1),k_f1[])) that the attacker may have by 11 may be received at input {40}.
+The event @p_act(@occ43_1,cell_group) records how variables are instantiated at {43}.
+The message cell_group that may be sent on channel go2_3 by 13 may be received at input {43}.
+The event @p_act(@occ45_1,(ue_ctx_mod_resp,cu_ue_id[],du_ue_id[],no_ie,sq_3,n2,mac((ue_ctx_mod_resp,cu_ue_id[],du_ue_id[],no_ie,sq_3,n2),k_f1[]))) records how variables are instantiated at {45}.
+The message (ue_ctx_mod_resp,cu_ue_id[],du_ue_id[],no_ie,sq_3,n2,mac((ue_ctx_mod_resp,cu_ue_id[],du_ue_id[],no_ie,sq_3,n2),k_f1[])) that the attacker may have by 18 may be received at input {45}.
+So the message (ue_ctx_mod_resp,no_ie,step2) may be sent on channel q_3 at output {47}.
+mess(q_3,(ue_ctx_mod_resp,no_ie,step2)).
+
+31. The event @p_act(@occ61_1,(ue_ctx_mod_resp,cell_group,step1)) records how variables are instantiated at {61}.
+The message (ue_ctx_mod_resp,cell_group,step1) that may be sent on channel q_3 by 12 may be received at input {61}.
+The event @p_act(@occ63_1,(ul_rrc_transfer,(rrc_complete,mac(rrc_complete,k_new_3)),step2)) records how variables are instantiated at {63}.
+The message (ul_rrc_transfer,(rrc_complete,mac(rrc_complete,k_new_3)),step2) that may be sent on channel q_3 by 29 may be received at input {63}.
+The event @p_act(@occ77_1,(ue_ctx_mod_resp,no_ie,step2)) records how variables are instantiated at {77}.
+The message (ue_ctx_mod_resp,no_ie,step2) that may be sent on channel q_3 by 30 may be received at input {77}.
+So event CUsettles(proc_3) may be executed at {78} in session @sid.
+inj-event(CUsettles(proc_3),@occ78_1).
+
+32. By 31, inj-event(CUsettles(proc_3),@occ78_1).
+The goal is reached, represented in the following fact:
+inj-event(CUsettles(proc_3),@occ78_1).
+
+
+A more detailed output of the traces is available with
+  set traceDisplay = long.
+
+new proc: bitstring creating proc_4 at {2} in copy a
+
+new sq: bitstring creating sq_4 at {3} in copy a
+
+new k_new: key creating k_new_4 at {4} in copy a
+
+new q: channel creating q_4 at {5} in copy a
+
+new go2: channel creating go2_4 at {6} in copy a
+
+new go3: channel creating go3_3 at {7} in copy a
+
+out(c, ~M) with ~M = sq_4 at {8} in copy a
+
+out(c, (~M_1,~M_2,~M_3)) with ~M_1 = ue_ctx_mod_req, ~M_2 = cu_ue_id, ~M_3 = du_ue_id at {39} in copy a
+
+in(c, (ue_ctx_mod_req,cu_ue_id,du_ue_id)) at {11} in copy a
+
+out(c, (~M_4,~M_5,~M_6,~M_7,~M_8,~M_9,~M_10)) with ~M_4 = ue_ctx_mod_resp, ~M_5 = cu_ue_id, ~M_6 = du_ue_id, ~M_7 = cell_group, ~M_8 = sq_4, ~M_9 = n1, ~M_10 = mac((ue_ctx_mod_resp,cu_ue_id,du_ue_id,cell_group,sq_4,n1),k_f1) at {15} in copy a
+
+in(c, (ue_ctx_mod_req,cu_ue_id,du_ue_id)) at {16} in copy a
+
+out(c, (~M_11,~M_12,~M_13,~M_14,~M_15,~M_16,~M_17)) with ~M_11 = ue_ctx_mod_resp, ~M_12 = cu_ue_id, ~M_13 = du_ue_id, ~M_14 = no_ie, ~M_15 = sq_4, ~M_16 = n2, ~M_17 = mac((ue_ctx_mod_resp,cu_ue_id,du_ue_id,no_ie,sq_4,n2),k_f1) at {20} in copy a
+
+out(c, ~M_18) with ~M_18 = rrc_reconf at {21} in copy a
+
+in(c, rrc_reconf) at {33} in copy a
+
+out(c, (~M_19,~M_20)) with ~M_19 = rrc_complete, ~M_20 = mac(rrc_complete,k_new_4) at {34} in copy a
+
+in(c, (rrc_complete,~M_20)) with ~M_20 = mac(rrc_complete,k_new_4) at {22} in copy a
+
+out(c, (~M_21,~M_22,~M_23,(~M_24,~M_25),~M_26,~M_27,~M_28)) with ~M_21 = ul_rrc_transfer, ~M_22 = cu_ue_id, ~M_23 = du_ue_id, ~M_24 = rrc_complete, ~M_25 = mac(rrc_complete,k_new_4), ~M_26 = sq_4, ~M_27 = n3, ~M_28 = mac((ul_rrc_transfer,cu_ue_id,du_ue_id,(rrc_complete,mac(rrc_complete,k_new_4)),sq_4,n3),k_f1) at {25} in copy a
+
+in(c, (ue_ctx_mod_resp,cu_ue_id,du_ue_id,cell_group,~M,n1,~M_10)) with ~M = sq_4, ~M_10 = mac((ue_ctx_mod_resp,cu_ue_id,du_ue_id,cell_group,sq_4,n1),k_f1) at {40} in copy a
+
+out(q_4, (ue_ctx_mod_resp,cell_group,step1)) at {42} in copy a received at {61} in copy a
+
+out(go2_4, cell_group) at {62} in copy a received at {43} in copy a
+
+out(c, (~M_29,~M_30,~M_31)) with ~M_29 = ue_ctx_mod_req, ~M_30 = cu_ue_id, ~M_31 = du_ue_id at {44} in copy a
+
+in(c, (ue_ctx_mod_resp,cu_ue_id,du_ue_id,no_ie,~M,n2,~M_17)) with ~M = sq_4, ~M_17 = mac((ue_ctx_mod_resp,cu_ue_id,du_ue_id,no_ie,sq_4,n2),k_f1) at {45} in copy a
+
+in(c, (ul_rrc_transfer,cu_ue_id,du_ue_id,(rrc_complete,~M_20),~M,n3,~M_28)) with ~M_20 = mac(rrc_complete,k_new_4), ~M = sq_4, ~M_28 = mac((ul_rrc_transfer,cu_ue_id,du_ue_id,(rrc_complete,mac(rrc_complete,k_new_4)),sq_4,n3),k_f1) at {48} in copy a
+
+out(q_4, (ul_rrc_transfer,(rrc_complete,mac(rrc_complete,k_new_4)),step2)) at {50} in copy a received at {63} in copy a
+
+event CUconfirms(proc_4) at {75} in copy a
+
+out(q_4, (ue_ctx_mod_resp,no_ie,step2)) at {47} in copy a received at {77} in copy a
+
+event CUsettles(proc_4) at {78} in copy a (goal)
+
+The event CUsettles(proc_4) is executed at {78} in copy a.
+A trace has been found.
+RESULT inj-event(CUsettles(x)) ==> inj-event(DUreleased(x)) is false.
+RESULT (even event(CUsettles(x)) ==> event(DUreleased(x)) is false.)
+
+--------------------------------------------------------------
+Verification summary:
+
+Query inj-event(CUsettles(x)) ==> inj-event(DUreleased(x)) is false.
+
+--------------------------------------------------------------
+

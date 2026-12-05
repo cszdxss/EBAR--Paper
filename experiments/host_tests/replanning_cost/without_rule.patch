@@ -1,0 +1,246 @@
+--- a/nr_ebar_deadline_oai.c
++++ b/nr_ebar_deadline_oai.c
+@@ -2,11 +2,6 @@
+  * One CU, one RRC owner, controlled F1 mobility. No new crypto or on-air IE. */
+ #include "nr_ebar_deadline_oai.h"
+ #include "nr_ebar_deadline.h"
+-#include "nr_ebar_room.h"
+-/* The make-room module is compiled as part of this unit, so that every build of the adapter (the CU's and the
+- * host tests', which compile this file with the account core) carries it without a further source list entry.
+- * The simulation and the exploration compile the same file on its own next to the account core. */
+-#include "nr_ebar_room.c"
+ #include "nr_ebar_f1_lifecycle.h"
+ #include "nr_ebar_r_claims.h"
+ #include "nr_ebar_release_state.h"
+@@ -102,7 +97,6 @@
+ {return carrier==EBAR_DL_CARRIER_SAMECELL || carrier==EBAR_DL_CARRIER_SAMECELL_FALLBACK;}
+ static long local_timer=-1;
+ static ebar_dl_cell cell;
+-static bool g_no_make_room;   /* OAI_EBAR_T_NO_MAKE_ROOM=1: the reservation does not make room (test switch) */
+ /* Thread ownership: `cell`, `binds` and the two tickets below are owned by
+  * the RRC task thread.  `owner` is recorded once, before the task's message
+  * loop starts, and is only compared, never used to synchronise.  There is
+@@ -1383,8 +1377,6 @@
+     LOG_E(NR_RRC,"EBAR_DL event=ENABLED_REJECT_ROLLBACK t_ns=%"PRIu64" compiled_in=%d permitted_points=%u eligible_points=%u\n",
+           now_ns(),(int)EBAR_XN_ROLLBACK_COMPILED_IN,rb_permitted,rb_eligible);
+     event("ENABLED",NULL,DL_BAD_ID);return;}
+-  { const char *nm=getenv("OAI_EBAR_T_NO_MAKE_ROOM"); g_no_make_room = nm && !strcmp(nm,"1");
+-    if(g_no_make_room)LOG_I(NR_RRC,"EBAR_ROOM event=POLICY t_ns=%"PRIu64" enabled=0 switch=OAI_EBAR_T_NO_MAKE_ROOM\n",now_ns()); }
+   if(timer_setup(0,5000,TASK_RRC_GNB,0,TIMER_PERIODIC,NULL,&local_timer)!=0)return;
+   /* Called from rrc_gnb_task() before itti_mark_task_ready(), so this thread is the owner.
+    * `owner` first, then the release store that publishes it. */
+@@ -1453,73 +1445,6 @@
+ /* The in-flight ordinary booking of this UE object, if any (see ord_ctx_of). */
+ static const ebar_dl_ordinary *ord_live_of(const gNB_RRC_UE_t *ue)
+ { const uint64_t c=ord_ctx_of(ue); return c?ebar_dl_ordinary_live(&cell,c):NULL; }
+-/* The reservation makes room (nr_ebar_room.h).  Called only behind a DL_CAPACITY answer to the admission of an
+- * intra-CU handover request: the takeover of the UE's refresh, a move under "move first", an ordinary handover.
+- * Test switch OAI_EBAR_T_NO_MAKE_ROOM=1 (read at start, g_no_make_room) turns it off. */
+-static const ebar_room_params room_prm={.step=100*MS,.margin=800*MS,.envelope=EBAR_ORD_ENVELOPE,
+-                                        .min_after_exposure=40*MS,.ord_ctx_tag=EBAR_ORD_CTX_TAG};
+-/* A record is re-planned only if this CU would start it at its planned start: a binding of the same record,
+- * a dedicated refresh (local bit 0) and no move under "move first" pending. */
+-static bool room_movable(void *arg,const ebar_dl_cell *c,const ebar_dl_record *r)
+-{
+-  (void)arg;
+-  const size_t i=(size_t)(r-c->records);
+-  if(c!=&cell || i>=cell.count)return false;
+-  const binding *b=&binds[i];
+-  return id_equal(b->id,r->task.id) && b->local && !b->relocation_pending && !b->reestablish_pending;
+-}
+-/* The check at the commit instant, the same as for every other change of a planned start (the install command and
+- * the relocation advance): the time since the refused call is at most a guard; no re-planned record has its old or
+- * its new start inside commit + guard; the watchdog at the commit instant is DL_OK and leaves the version as the
+- * family was built on.  Then last_clock = commit.  Otherwise nothing is committed and the request keeps its
+- * original refusal; one EBAR_ROOM event=COMMIT_REFUSED line names the reason. */
+-static struct { uint64_t started, version; const char *procedure; uint32_t ue; uint64_t operation; } room_commit;
+-#ifdef EBAR_ROOM_TEST_SEAM
+-extern void ebar_room_test_before_commit(void);   /* host tests only: moves the clock or the account before the check */
+-#endif
+-static ebar_dl_result room_precommit(void *arg,ebar_dl_cell *c,ebar_dl_cell *family,const struct ebar_room_report_s *rep)
+-{
+-  (void)arg;
+-#ifdef EBAR_ROOM_TEST_SEAM
+-  ebar_room_test_before_commit();
+-#endif
+-  const uint64_t commit=now_ns(),started=room_commit.started;
+-  const char *reason=NULL;
+-  if(c!=&cell)reason="not_cu_cell";
+-  else if(commit<started || commit-started>cell.guard || UINT64_MAX-commit<cell.guard)reason="elapsed";
+-  for(size_t i=0;!reason && i<rep->nmoves;i++) {
+-    if(rep->moves[i].old_due<=commit+cell.guard)reason="old_start_in_guard";
+-    else if(rep->moves[i].new_due<=commit+cell.guard)reason="new_start_in_guard";
+-  }
+-  if(!reason && cell.version!=room_commit.version)reason="version";
+-  if(!reason && ebar_dl_watchdog(&cell,commit)!=DL_OK)reason="watchdog_broken";
+-  if(!reason && cell.version!=room_commit.version)reason="watchdog_changed";
+-  if(reason) {
+-    LOG_A(NR_RRC,"EBAR_ROOM event=COMMIT_REFUSED t_ns=%"PRIu64" session=%"PRIu64" reason=%s for_procedure=%s for_ue=%u for_operation=%"PRIu64" elapsed_ns=%"PRIu64" moves=%zu version=%"PRIu64"\n",
+-          commit,cell.session,reason,room_commit.procedure,room_commit.ue,room_commit.operation,commit>=started?commit-started:0,rep->nmoves,cell.version);
+-    return DL_BAD_TIME;
+-  }
+-  family->last_clock=commit;
+-  return DL_OK;
+-}
+-static const ebar_room_hooks room_hooks={.movable=room_movable,.precommit=room_precommit};
+-/* The commit call of both sites: the refused call's instant and the cell's version are recorded for the check. */
+-static ebar_dl_result room_commit_admit(ebar_room_proc proc,ebar_dl_id p,uint64_t ue_context,uint64_t started,ebar_dl_result rc,
+-                                        const char *procedure,uint32_t ue,ebar_room_report *rep)
+-{
+-  room_commit=(__typeof__(room_commit)){.started=started,.version=cell.version,.procedure=procedure,.ue=ue,.operation=p.operation};
+-  return ebar_room_admit(&cell,proc,p,ue_context,started,rc,&room_prm,true,&room_hooks,rep);
+-}
+-/* One line per re-planned reservation (planned starts in ns, as due_ns in the EBAR_DL lines). */
+-static void room_log(const ebar_room_report *rep,const char *procedure,uint32_t for_ue,uint64_t for_op)
+-{
+-  for(size_t i=0;i<rep->nmoves;i++) {
+-    const binding *v=for_operation(rep->moves[i].operation);
+-    LOG_A(NR_RRC,"EBAR_ROOM event=REPLANNED t_ns=%"PRIu64" session=%"PRIu64" ue=%u context=%"PRIu64" operation=%"PRIu64" old_due_ns=%"PRIu64" new_due_ns=%"PRIu64" for_procedure=%s for_ue=%u for_operation=%"PRIu64" set_size=%zu tries=%zu version=%"PRIu64"\n",
+-          now_ns(),cell.session,v?v->ue:0u,rep->moves[i].context,rep->moves[i].operation,rep->moves[i].old_due,
+-          rep->moves[i].new_due,procedure,for_ue,for_op,rep->set_size,rep->tries,cell.version);
+-  }
+-}
+ static const char *qualification_check(gNB_RRC_INST *rrc,const binding *b,
+                                        int32_t *assoc,uint32_t *du,int32_t *target,
+                                        uint64_t *source_epoch,uint64_t *target_epoch,
+@@ -1638,17 +1563,8 @@
+       event("CANDIDATE_ROUTE_REFUSED",b,DL_BAD_PLAN);return;
+     }
+   }
+-  const uint64_t t_authorize=now_ns();
+-  ebar_dl_result rc=ebar_dl_authorize(&cell,b->id,opportunity,t_authorize);
+-  if(rc!=DL_OK){
+-    /* A handover request that takes over this refresh and was refused for capacity: re-plan reservations of
+-     * other UEs and authorize in the same commit (at the same instant), or keep the refusal unchanged. */
+-    ebar_room_report room_rep;
+-    if(rc==DL_CAPACITY && opportunity && origin==EBAR_DL_RIDE_F1_ORDINARY && !g_no_make_room
+-       && room_commit_admit(EBAR_ROOM_TAKEOVER,b->id,b->id.context,t_authorize,rc,"takeover",b->ue,&room_rep)==DL_OK) {
+-      rc=DL_OK;room_log(&room_rep,"takeover",b->ue,b->id.operation);
+-    } else {event("AUTHORIZE_REJECTED",b,rc);return;}
+-  }
++  ebar_dl_result rc=ebar_dl_authorize(&cell,b->id,opportunity,now_ns());
++  if(rc!=DL_OK){event("AUTHORIZE_REJECTED",b,rc);return;}
+   /* The carrier is recorded before anything is dispatched.  Both issue()
+    * call sites then send a reconfigurationWithSync carrying
+    * masterKeyUpdate, so neither origin below can be rolled back; a
+@@ -1794,14 +1710,6 @@
+   }
+   const uint64_t checked_ns=now_ns();
+   const ebar_dl_result rc=ebar_dl_can_authorize(&cell,b->id,true,checked_ns);
+-  /* Refused for capacity: the ride is possible if re-planning reservations of other UEs makes room
+-   * (decided here without a change; issue_route() commits it at its authorization). */
+-  if(rc!=DL_OK && rc==DL_CAPACITY && !g_no_make_room
+-     && ebar_room_admit(&cell,EBAR_ROOM_TAKEOVER,b->id,b->id.context,checked_ns,rc,&room_prm,false,&room_hooks,NULL)==DL_OK) {
+-    LOG_I(NR_RRC,"EBAR_RIDE_CHECK ue=%u operation=%"PRIu64" stage=resource passed=1 code=%d t_ns=%"PRIu64" cap_k=%"PRIu64" cap_c=%"PRIu64" room=1\n",
+-          b->ue,b->id.operation,(int)rc,checked_ns,(uint64_t)cell.cap_k,(uint64_t)cell.cap_c);
+-    return true;
+-  }
+   LOG_I(NR_RRC,"EBAR_RIDE_CHECK ue=%u operation=%"PRIu64" stage=resource passed=%d code=%d t_ns=%"PRIu64" cap_k=%"PRIu64" cap_c=%"PRIu64"\n",
+         b->ue,b->id.operation,rc==DL_OK,(int)rc,checked_ns,(uint64_t)cell.cap_k,(uint64_t)cell.cap_c);
+   return rc==DL_OK;
+@@ -1825,7 +1733,7 @@
+  * blocking claim ends, so a mobility layer could retry, while REFUSED
+  * means no such time was found (a start-credit conflict, or a holder with
+  * no scheduled end). */
+-static bool ordinary_admit_checked(gNB_RRC_UE_t *ue,bool refused_downstream,bool relocating,bool make_room)
++static bool ordinary_admit_checked(gNB_RRC_UE_t *ue,bool refused_downstream,bool relocating)
+ {
+   if(!ebar_ue_lifecycle(ue)) {
+     LOG_A(NR_RRC,"EBAR_DL event=ORDINARY_REFUSED t_ns=%"PRIu64" ue=%u reason=lifecycle_identity_unavailable\n",
+@@ -1854,17 +1762,9 @@
+    * refusal, not a split between check and act. */
+   const ebar_dl_result pre=ebar_dl_ordinary_check(&cell,now,EBAR_ORD_ENVELOPE,&next_free);
+   if(pre!=DL_OK) {
+-    /* Refused for capacity on a request: go on only if the two read-only gates below would let it through and
+-     * re-planning reservations of other UEs makes room (decided without a change; the booking below commits it). */
+-    const binding *pin=for_ue(ue);
+-    const ebar_dl_record *pin_record=pin?ebar_dl_query(&cell,pin->id):NULL;
+-    if(!(pre==DL_CAPACITY && make_room && !g_no_make_room && !refused_downstream
+-         && !(pin && pin->qualified && pin_record && pin_record->phase==DL_ARMED && !relocating)
+-         && ebar_room_admit(&cell,EBAR_ROOM_BOOKING,id,ue->ebar_deadline_context,now,pre,&room_prm,false,&room_hooks,NULL)==DL_OK)) {
+-      ord_event(next_free?"ORDINARY_DEFERRED":"ORDINARY_REFUSED",ue->rrc_ue_id,&id,pre,
+-                ord_reason(pre),now,now+EBAR_ORD_ENVELOPE,next_free);
+-      return false;
+-    }
++    ord_event(next_free?"ORDINARY_DEFERRED":"ORDINARY_REFUSED",ue->rrc_ue_id,&id,pre,
++              ord_reason(pre),now,now+EBAR_ORD_ENVELOPE,next_free);
++    return false;
+   }
+   binding *own=for_ue(ue);
+   const ebar_dl_record *own_record=own?ebar_dl_query(&cell,own->id):NULL;
+@@ -1912,18 +1812,9 @@
+   next_free=0;
+   const ebar_dl_result rc=ebar_dl_ordinary_book(&cell,id,now,EBAR_ORD_ENVELOPE,&next_free);
+   if(rc!=DL_OK) {
+-    /* Refused for capacity on a request: re-plan reservations of other UEs and book in the same commit, at the
+-     * same instant.  The booking is then in the cell exactly as ebar_dl_ordinary_book() leaves it (its only
+-     * output argument, next_free, is not used on success). */
+-    ebar_room_report room_rep;
+-    if(rc==DL_CAPACITY && make_room && !g_no_make_room
+-       && room_commit_admit(EBAR_ROOM_BOOKING,id,ue->ebar_deadline_context,now,rc,relocating?"move_first":"ordinary",ue->rrc_ue_id,&room_rep)==DL_OK) {
+-      room_log(&room_rep,relocating?"move_first":"ordinary",ue->rrc_ue_id,id.operation);
+-    } else {
+     ord_event(next_free?"ORDINARY_DEFERRED":"ORDINARY_REFUSED",ue->rrc_ue_id,&id,rc,
+               ord_reason(rc),now,now+EBAR_ORD_ENVELOPE,next_free);
+     return false;
+-    }
+   }
+   ord_binding *ob=ord_bind_free();
+   if(!ob) {
+@@ -1941,10 +1832,7 @@
+   return true;
+ }
+ static bool ordinary_admit(gNB_RRC_UE_t *ue,bool refused_downstream)
+-{ return ordinary_admit_checked(ue,refused_downstream,false,false); }
+-/* The same, at the admission of an intra-CU handover request: the reservation makes room. */
+-static bool ordinary_admit_request(gNB_RRC_UE_t *ue,bool refused_downstream)
+-{ return ordinary_admit_checked(ue,refused_downstream,false,true); }
++{ return ordinary_admit_checked(ue,refused_downstream,false); }
+ 
+ /* Same owner-thread transaction as the common F1 entry.  The existing
+  * future claim stays installed; the ordinary process gets a separate actual
+@@ -1969,7 +1857,7 @@
+       || !ebar_f1_association_epoch(target->assoc_id)) {
+     event("RELOCATION_REFUSED",b,DL_BAD_PLAN);return false;
+   }
+-  if(!ordinary_admit_checked(ue,false,true,true))return false;
++  if(!ordinary_admit_checked(ue,false,true))return false;
+   /* Admission reads its own clock, so the committed envelope is checked
+    * again instead of using the time taken before the validation above. */
+   const ebar_dl_ordinary *booked=ebar_dl_ordinary_query(&cell,pending_ord);
+@@ -2119,7 +2007,7 @@
+     /* No obligation, so nr_ebar_dl_ho_allowed() lets this UE through: the
+      * ledger is the only gate and there is nothing downstream to disagree
+      * with. */
+-    return ordinary_admit_request(&ctx->ue_context,false)?EBAR_DL_HO_PASS:EBAR_DL_HO_REFUSED;
++    return ordinary_admit(&ctx->ue_context,false)?EBAR_DL_HO_PASS:EBAR_DL_HO_REFUSED;
+   }
+   const ebar_dl_record *r=ebar_dl_query(&cell,b->id);
+   /* Case 3: RUNNING, terminal, or still holding.  Left to
+@@ -2136,7 +2024,7 @@
+      * It does not book first when K >= 2 (see ordinary_admit()).
+      * `own_material_locked(b)` is the predicate that
+      * nr_ebar_dl_ho_allowed() would apply later in the same call. */
+-    return ordinary_admit_request(&ctx->ue_context,own_material_locked(b))?EBAR_DL_HO_PASS:EBAR_DL_HO_REFUSED;
++    return ordinary_admit(&ctx->ue_context,own_material_locked(b))?EBAR_DL_HO_PASS:EBAR_DL_HO_REFUSED;
+   }
+   if(b->ride_allowed && !t_no_ride(b) && ride_possible(b,&ctx->ue_context)) {
+     /* Case 1: carry the obligation on this mobility event.  issue() performs
+@@ -2214,7 +2102,7 @@
+        * The exit takes the same joint check as the others; on a broken
+        * cell ordinary_admit() answers DL_BROKEN and the move is refused.
+        */
+-      return ordinary_admit_request(&ctx->ue_context,own_material_locked(b))?EBAR_DL_HO_PASS:EBAR_DL_HO_REFUSED;
++      return ordinary_admit(&ctx->ue_context,own_material_locked(b))?EBAR_DL_HO_PASS:EBAR_DL_HO_REFUSED;
+     }
+   }
+   if(carrier==EBAR_DL_CARRIER_SAMECELL_FALLBACK) {
+@@ -2270,7 +2158,7 @@
+     /* Case 2 opens a one-shot ticket below, which nr_ebar_dl_ho_allowed()
+      * consumes before it tests material_locked, so the downstream guard
+      * does not refuse this crossing and is not applied here in advance. */
+-    if(!ordinary_admit_request(&ctx->ue_context,false))return EBAR_DL_HO_REFUSED;
++    if(!ordinary_admit(&ctx->ue_context,false))return EBAR_DL_HO_REFUSED;
+     uint64_t expiry=(UINT64_MAX-now>=2*cell.guard)?now+2*cell.guard:UINT64_MAX;
+     ordinary_ticket=(ebar_dl_ordinary_ticket){.active=true,.consumed=false,.ue=b->ue,.id=b->id,
+                                               .expires=expiry,.epoch=++ticket_epoch};

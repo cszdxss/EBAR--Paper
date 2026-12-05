@@ -1,0 +1,60 @@
+--- response_extract.inc (ORIGINAL, rrc_gNB.c:5244-5370 @ final)
++++ response_mutant_FULL.inc (E1+E2+E3a+E3b+E3c+E4)
+@@ -28,24 +28,6 @@
+   if(resp->ebar_exchange.exchange && resp->ebar_exchange.epoch!=ebar_f1_association_epoch(msg_p->ittiMsgHeader.originInstance)) {
+     LOG_E(NR_RRC,"EBAR_SC event=REPLY_REJECTED ue=%u reason=association_epoch\n",UE->rrc_ue_id);return;
+   }
+-  /* Ordinary completion notification closes only its original exchange. It
+-   * cannot advance a subsequently prepared handover, even on the same tuple. */
+-  if(resp->ebar_exchange.ordinary_purpose==1 && !resp->ebar_exchange.operation) {
+-    LOG_A(NR_RRC,"EBAR_MOD_PURPOSE event=NOTIFICATION_ACK ue=%u exchange=%"PRIu64" configuration_changed=0\n",
+-          UE->rrc_ue_id,resp->ebar_exchange.exchange);
+-    return;
+-  }
+-  if(resp->ebar_exchange.ordinary_purpose==2) {
+-    nr_ho_source_cu_t *source=UE->ho_context?UE->ho_context->source:NULL;
+-    const bool owned=source && source->cell && source->ebar_command_token
+-      && resp->ebar_exchange.ho_command_token==source->ebar_command_token
+-      && msg_p->ittiMsgHeader.originInstance==source->cell->assoc_id
+-      && resp->gNB_DU_ue_id==source->du_ue_id;
+-    if(!owned){LOG_W(NR_RRC,"EBAR_MOD_PURPOSE event=OLD_COMMAND_REJECTED ue=%u\n",UE->rrc_ue_id);return;}
+-    source->ebar_command_token=0;
+-    LOG_A(NR_RRC,"EBAR_MOD_PURPOSE event=COMMAND_ACK ue=%u token=%"PRIu64" exchange=%"PRIu64"\n",
+-          UE->rrc_ue_id,resp->ebar_exchange.ho_command_token,resp->ebar_exchange.exchange);
+-  }
+   if(resp->ebar_exchange.operation || UE->ebar_samecell.phase) {
+     const f1_ue_data_t id=cu_get_f1_ue_data(UE->rrc_ue_id);
+     const bool owned=msg_p->ittiMsgHeader.originInstance==UE->ebar_samecell.assoc
+@@ -53,12 +35,11 @@
+       && id.secondary_ue==UE->ebar_samecell.du && UE->test_path_switch.nonce==UE->ebar_samecell.nonce
+       && UE->test_path_switch.generation==UE->ebar_samecell.generation
+       && resp->ebar_exchange.epoch==UE->ebar_samecell.epoch
+-      && ebar_sc_accept(resp->ebar_exchange,UE->ebar_samecell.operation,UE->ebar_samecell.epoch,
+-                        UE->ebar_samecell.phase,&UE->ebar_samecell.responses_seen);
++      ; /* MUT_E3a: ebar_sc_accept() term dropped; the other owner terms stay */
+     if(!owned){LOG_E(NR_RRC,"EBAR_SC event=REPLY_REJECTED ue=%u reason=owner\n",UE->rrc_ue_id);return;}
+     LOG_A(NR_RRC,"EBAR_SC event=RESPONSE_CONSUMED ue=%u operation=%"PRIu64" exchange=%"PRIu64" step=%u phase=%u\n",
+           UE->rrc_ue_id,resp->ebar_exchange.operation,resp->ebar_exchange.exchange,resp->ebar_exchange.step,UE->ebar_samecell.phase);
+-    if(resp->ebar_exchange.step==1 && resp->du_to_cu_rrc_info) {
++    if(UE->ebar_samecell.phase==1 && resp->du_to_cu_rrc_info) {
+       byte_array_t *cg=&resp->du_to_cu_rrc_info->cell_group_config;
+       NR_CellGroupConfig_t *decoded=NULL;
+       asn_dec_rval_t d=uper_decode_complete(NULL,&asn_DEF_NR_CellGroupConfig,(void **)&decoded,cg->buf,cg->len);
+@@ -76,7 +57,7 @@
+         LOG_E(NR_RRC,"EBAR_SC event=DISPATCH_FAILED ue=%u\n",UE->rrc_ue_id);
+       return;
+     }
+-    if(resp->ebar_exchange.step==3 && !resp->du_to_cu_rrc_info) {
++    if(UE->ebar_samecell.phase==4 && !resp->du_to_cu_rrc_info) {
+       nr_ebar_dl_samecell_retired(UE);
+       LOG_A(NR_RRC,"EBAR_SC event=DU_RETIREMENT_RESPONSE ue=%u cell=%"PRIu64"\n",UE->rrc_ue_id,UE->ebar_samecell.cell);
+       UE->ebar_samecell.phase=0;return;
+@@ -115,7 +96,7 @@
+   // association, so we can receive the new UE from the target DU (in N2/Xn,
+   // nothing is to be done, we wait for confirmation to release the UE in the
+   // CU/DU)
+-  if (resp->ebar_exchange.ordinary_purpose==2 && UE->ho_context && UE->ho_context->target && UE->ho_context->source) {
++  if (UE->ho_context && UE->ho_context->target && UE->ho_context->source) {
+     nr_ho_source_cu_t *source_ctx = UE->ho_context->source;
+     DevAssert(source_ctx->old_rnti == UE->rnti);
+     nr_rrc_apply_target_context(UE);

@@ -1,0 +1,38 @@
+{
+  "purpose": "Step 1 (before any seeded MR-flex run): self-check of the MR-flex executor with the flex\nadmission DISABLED.\n\n(a) Reference: the MR study's run records, from a rerun of mr_holdout step 3\n    ($EBAR_HELDOUT_OUT/mr_holdout/study: ALL_RUNS.jsonl.gz and details/).\n(b) With the account code, run on the original held-out seeds (925001-\n    925020, both laws) every cell the MR study ran there: ED at 40 ms and WD / MR / WC at all\n    14 grid dues -- plus MRF with flex=False at all 14 grid dues.  MRF with flex=False uses\n    the envelope-by-due admission and a search capped at the old due, i.e. MR.  Every run is\n    compared with the MR study's saved run record (study/ALL_RUNS.jsonl.gz): summary,\n    extra, key/target delay lists, dedicated/consumed counts and refusal reasons.  For MRF\n    the summary's `mode` field ('MRF' vs 'MR') is the only field allowed to differ, and the\n    extra may only ADD the diagnostic keys listed in aggregate.NEW_EXTRA_KEYS.  Where the MR\n    study saved full details (keys, requests, processes, watchdog), they are compared too.\nNothing here runs the flex admission, and no training / test seed is used.\nOutput: OUT/selfcheck/SELFCHECK.json.",
+  "flex_off": {
+    "build": "flex_off",
+    "runs": 2280,
+    "runs_with_saved_details": 420,
+    "per_mode": {
+      "ED": {
+        "runs": 40,
+        "mismatching_runs": 0,
+        "detail_compared": 40
+      },
+      "MR": {
+        "runs": 560,
+        "mismatching_runs": 0,
+        "detail_compared": 100
+      },
+      "MRF": {
+        "runs": 560,
+        "mismatching_runs": 0,
+        "detail_compared": 100
+      },
+      "WC": {
+        "runs": 560,
+        "mismatching_runs": 0,
+        "detail_compared": 80
+      },
+      "WD": {
+        "runs": 560,
+        "mismatching_runs": 0,
+        "detail_compared": 100
+      }
+    },
+    "mismatches": [],
+    "identical": true
+  },
+  "self_check_passed": true
+}

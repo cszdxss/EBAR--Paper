@@ -1,0 +1,79 @@
+Part U: release table
+  ok    U1 first command is sent
+  ok    U2 same object, same context, command outstanding: not sent, names the outstanding command
+  ok    U3 another object while a command is outstanding: not sent
+  ok    U4 no object (unknown CU UE number) while a command is outstanding: not sent
+  ok    U5 Complete is matched to the command it answers
+  ok    U6 second Complete for the wire key (echo or duplicate) matches nothing
+  ok    U7 same object after its Complete: not sent, names the completed command
+  ok    U8 another object after the Complete (the DU gave the id to its context): sent
+  ok    U9 the earlier object asks again while the new holder's command is outstanding: not sent
+  ok    U10 the Complete is the new holder's
+  ok    U11 command for another context
+  ok    U12 transport refused: entry removed once
+  ok    U13 a Complete for a command that never left RRC matches nothing
+  ok    U14 the context can be commanded later; serials are not reused
+  ok    U15 one command outstanding before the association closes
+  ok    U16 association closed: nothing is sent
+  ok    U17 the outstanding command of the closed association is orphaned, not completed, and no longer holds a slot against eviction
+  ok    U18 instance recorded on an ended epoch: nothing is sent on the new epoch
+  ok    U19 same association id and DU UE id on a new epoch is a new context: sent
+  ok    U20 a Complete on the new epoch answers the new epoch's command only
+  ok    U20b lost connection: both outstanding commands of the association are orphaned
+  ok    X1 command recorded
+  ok    X2 within the age bound the context is not commanded again
+  ok    X3 past the bound a command may be sent again
+  ok    X4 the same object sends again under the same serial
+  ok    X5 and the bound starts again
+  ok    X6 the Complete is matched to that serial
+  ok    X7 another object within the bound: not sent
+  ok    X8 another object past the bound: a new command; the unanswered one is orphaned, never completed
+  ok    X9 the Complete answers the new command, not the orphaned one
+  ok    L1 without news of a new context, the released context is not commanded again
+  ok    L2 the CU learns a new context with the same id: the record of the old one is removed
+  ok    L3 the same UE object's new context with a reused DU UE id is commanded
+  ok    L4 an outstanding command is never removed by that call
+  ok    U21 the table takes EBAR_RS_MAX outstanding commands
+  ok    U22 full of outstanding commands: refused
+  ok    U23 one command completes
+  ok    U24 a completed entry is replaced; outstanding ones are kept
+  ok    U25 no outstanding command was evicted
+  ok    U26 a zero-initialised table never issues serial 0
+Part C: claim certification (no-table rule vs table rule on the same inputs)
+  ok    R5 no-table: A's claim is certified by B's Complete (defect reproduced)
+  ok    R5 table: B's Complete certifies nothing of A
+  ok    R6 no-table: B's retirement marks A's instance (defect reproduced)
+  ok    R6 table: only B's instance is marked
+  ok    R6 table: the Complete of B's command certifies B's instance only
+  ok    R6 table: repeated evidence certifies once
+  ok    R7 table: a dropped command does not mark the instance
+  ok    R7 table: a later real command of the same object marks it
+  ok    R7 table: its Complete certifies the instance
+  ok    C1 a Complete on another epoch certifies nothing
+  ok    C2 a Complete naming another DU UE id certifies nothing
+  ok    C3 a Complete answering another command certifies nothing
+  ok    C4 one instance certified, claim not ready
+  ok    C5 second instance certified from a recorded Complete
+  ok    C6 a certified instance is not changed again
+  ok    C7 serial 0 and bad index refused
+Part S: scenarios, senders modelled, no-table rule (no table)
+  ok    R1 no-table: commands to the context = 2 (two, defect reproduced)
+  ok    R2 no-table: second command sent, answered by an echo (defect reproduced)
+  ok    R3 no-table: the new UE's DU context is removed by the second command (defect reproduced)
+  ok    R4 no-table: commands = 2
+  ok    T6 no-table: second command removes the id's new holder (defect reproduced)
+  ok    K1 no-table: a single release is sent, removes its own context, and its Complete is matched
+  ok    K2 no-table: a new object holding a reused DU UE id is released by its own command
+Part S: scenarios, senders modelled, table rule (table)
+  ok    R1 table: commands to the context = 1 (one)
+  ok    R2 table: second command not sent, release finished from the recorded Complete
+  ok    R3 table: the new UE's DU context is untouched
+  ok    R4 table: commands = 1
+  ok    T6 table: no command for the crossed Release Request
+  ok    K1 table: a single release is sent, removes its own context, and its Complete is matched
+  ok    K2 table: a new object holding a reused DU UE id is released by its own command
+Part O: one UE object named by two senders
+  ok    O1 object named differently by the two senders: AMF release with the retirement command outstanding: refused as another object's, Complete not applied, UE never removed (defect reproduced)
+  ok    O1 one identity for both senders: AMF release with the retirement command outstanding: not sent again, the outstanding Complete removes the UE
+
+checks=72 failed=0

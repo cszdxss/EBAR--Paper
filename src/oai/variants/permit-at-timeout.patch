@@ -1,0 +1,39 @@
+diff --git a/openair2/RRC/NR/nr_ebar_deadline.c b/openair2/RRC/NR/nr_ebar_deadline.c
+index a34cc2b..5a7cce1 100644
+--- a/openair2/RRC/NR/nr_ebar_deadline.c
++++ b/openair2/RRC/NR/nr_ebar_deadline.c
+@@ -258,14 +258,13 @@ void ebar_dl_set_cap_mode(ebar_dl_cell *c,ebar_dl_cap_mode m)
+  * process never began.
+  * ---------------------------------------------------------------------- */
+ static bool ord_in_flight(const ebar_dl_ordinary *o)
+-{ return !o->carried && (o->state==DL_ORD_BOOKED || o->state==DL_ORD_TIMEOUT); }
++{ return !o->carried && o->state==DL_ORD_BOOKED; }  /* a timed-out booking returns its permit */
+ static bool ord_claim_of(const ebar_dl_cell *c,const ebar_dl_ordinary *o,bool cand,ebar_dl_claim *out)
+ {
+   if (o->state==DL_ORD_FREE || o->state==DL_ORD_CANCELLED || o->carried) return false;
+   out->lo=o->start;
+   out->hi=ord_in_flight(o) ? o->end : o->start;   /* released => empty */
+-  if(c->isolate_ordinary_overrun && o->state==DL_ORD_TIMEOUT)
+-    out->hi=UINT64_MAX;  /* unknown release: never reuse its promised end */
++  /* no UINT64_MAX claim for a timed-out booking */
+   out->sf=out->sl=o->start/c->slot;
+   out->cand=cand;
+   return true;
+diff --git a/openair2/RRC/NR/nr_ebar_deadline_oai.c b/openair2/RRC/NR/nr_ebar_deadline_oai.c
+index e61c6d1..20b57d9 100644
+--- a/openair2/RRC/NR/nr_ebar_deadline_oai.c
++++ b/openair2/RRC/NR/nr_ebar_deadline_oai.c
+@@ -2743,10 +2743,9 @@ bool nr_ebar_dl_timer(long id)
+       ob->timed_out_reported=true;
+       ord_event("ORDINARY_TIMEOUT",ob->ue,&o->id,cell.broken?DL_BROKEN:DL_BAD_TIME,"no_release_evidence",
+                 o->start,o->end,0);
+-      if(cell.isolate_ordinary_overrun)
+-        ord_event(cell.broken?"ORDINARY_QUARANTINE_UNSAFE":"ORDINARY_QUARANTINED",
+-                  ob->ue,&o->id,cell.broken?DL_BROKEN:DL_OK,"unknown_release_retained",
+-                  o->start,UINT64_MAX,0);
++      /* the permit is returned at the time-out */
++      LOG_A(NR_RRC,"EBAR_ABL event=ORD_TIMEOUT_PERMIT_RETURNED ue=%u operation=%"PRIu64" t_ns=%"PRIu64"\n",
++            ob->ue,o->id.operation,now_ns());
+       /* An ordinary handover booking reached the end of its envelope
+        * without release evidence (a UE that did not execute the handover
+        * it was given).  The retirement used for obligations is applied to

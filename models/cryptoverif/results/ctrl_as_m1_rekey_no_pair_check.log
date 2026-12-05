@@ -1,0 +1,3037 @@
+Doing expand get, insert and prove unique annotations... No change.
+Doing simplify (non-expanded game)... No change.
+Doing expand... No change.
+Doing remove assignments of findcond... No change.
+Doing simplify... Run simplify 1 time(s). Fixpoint reached.
+No change.
+Doing move all binders... No change.
+Doing SA rename new without array accesses and remove assignments of findcond... No change.
+Doing merge branches... No change.
+Proof of (one-session) secrecy of k_rrcenc failed:
+  k_rrcenc is not defined only by restrictions or assignments.
+Proof of (one-session) secrecy of k_upenc failed:
+  k_upenc is not defined only by restrictions or assignments.
+Proof of (one-session) secrecy of k_upint failed:
+  k_upint is not defined only by restrictions or assignments.
+Trying equivalence prf(kdf)... Transf. OK Proba. computed Transf. done Succeeded.
+Doing simplify (non-expanded game)... Done.
+Doing expand... Eliminated collisions between r_1 and r Probability: N * N / |key|
+Done.
+Doing remove assignments of findcond... Done.
+Doing simplify... Run simplify 2 time(s). Fixpoint reached.
+Done.
+Doing move all binders... Done.
+Doing SA rename new without array accesses and remove assignments of findcond... Done.
+Doing merge branches... No change.
+Proof of (one-session) secrecy of k_rrcenc failed:
+  k_rrcenc is not defined only by restrictions or assignments.
+Proof of (one-session) secrecy of k_upenc failed:
+  k_upenc is not defined only by restrictions or assignments.
+Proof of (one-session) secrecy of k_upint failed:
+  k_upint is not defined only by restrictions or assignments.
+Trying equivalence prf(kdf)... Transf. OK Proba. computed Transf. done Succeeded.
+Doing simplify (non-expanded game)... Done.
+Doing expand... Done.
+Doing remove assignments of findcond... Done.
+Doing simplify... Run simplify 1 time(s). Fixpoint reached.
+No change.
+Doing move all binders... No change.
+Doing SA rename new without array accesses and remove assignments of findcond... No change.
+Doing merge branches... No change.
+Proof of (one-session) secrecy of k_rrcenc failed:
+  k_rrcenc is not defined only by restrictions or assignments.
+Proof of (one-session) secrecy of k_upenc failed:
+  k_upenc is not defined only by restrictions or assignments.
+Proof of (one-session) secrecy of k_upint failed:
+  k_upint is not defined only by restrictions or assignments.
+Trying equivalence prf(kdf)... Transf. OK Proba. computed Transf. done Succeeded.
+Doing simplify (non-expanded game)... Done.
+Doing expand... Done.
+Doing remove assignments of findcond... Done.
+Doing simplify... Run simplify 1 time(s). Fixpoint reached.
+No change.
+Doing move all binders... No change.
+Doing SA rename new without array accesses and remove assignments of findcond... No change.
+Doing merge branches... No change.
+Proof of (one-session) secrecy of k_rrcenc failed:
+  k_rrcenc is not defined only by restrictions or assignments.
+Proof of (one-session) secrecy of k_upenc failed:
+  k_upenc is not defined only by restrictions or assignments.
+Proof of (one-session) secrecy of k_upint failed:
+  k_upint is not defined only by restrictions or assignments.
+Trying equivalence prf(kdf)... Transf. OK Proba. computed Transf. done Succeeded.
+Doing simplify (non-expanded game)... Done.
+Doing expand... Done.
+Doing remove assignments of findcond... Done.
+Doing simplify... Run simplify 2 time(s). Maximum reached.
+Done.
+Doing move all binders... Done.
+Doing SA rename new without array accesses and remove assignments of findcond... Done.
+Doing merge branches... No change.
+Proof of (one-session) secrecy of k_rrcenc failed:
+  k_rrcenc is not defined only by restrictions or assignments.
+Proof of (one-session) secrecy of k_upenc failed:
+  k_upenc is not defined only by restrictions or assignments.
+Proof of (one-session) secrecy of k_upint failed:
+  k_upint is not defined only by restrictions or assignments.
+Trying equivalence prf(kdf)... Transf. OK Proba. computed Transf. done Succeeded.
+Doing simplify (non-expanded game)... Done.
+Doing expand... Done.
+Doing remove assignments of findcond... Done.
+Doing simplify... Run simplify 2 time(s). Maximum reached.
+Done.
+Doing SA rename u_2... Done.
+Doing SA rename new without array accesses and remove assignments of findcond... Done.
+Doing simplify... Run simplify 2 time(s). Fixpoint reached.
+Done.
+Doing SA rename u... Done.
+Doing SA rename new without array accesses and remove assignments of findcond... Done.
+Doing simplify... Run simplify 2 time(s). Fixpoint reached.
+Done.
+Doing simplify... Run simplify 1 time(s). Fixpoint reached.
+No change.
+Doing move all binders... No change.
+Doing SA rename new without array accesses and remove assignments of findcond... No change.
+Doing merge branches... Done.
+Proof of (one-session) secrecy of k_rrcenc failed:
+  k_rrcenc is not defined only by restrictions or assignments.
+Proof of (one-session) secrecy of k_upenc failed:
+  k_upenc is not defined only by restrictions or assignments.
+Proof of (one-session) secrecy of k_upint failed:
+  k_upint is not defined only by restrictions or assignments.
+Trying equivalence prf(kdf)... Failed.
+Doing SA rename k_upint... No change.
+Doing SA rename k_upenc... No change.
+Doing SA rename k_rrcenc... No change.
+===================== Proof starts =======================
+Initial state
+Game 1 is
+     foreach i <= N do
+     Ostart(nas_count: count, pci_T: pci, arfcn_T: arfcn) :=
+     k_amf <-R key;
+     k_gnb0: key <- kdf(k_amf, in_kgnb(nas_count));
+     nh_prev: key <- kdf(k_amf, in_nh(k_gnb0));
+     k_target: key <- kdf(nh_prev, in_star(pci_T, arfcn_T));
+     return(k_gnb0, nh_prev, k_target);
+     ((
+       foreach j <= Nk do
+       Okgnb(c: count) :=
+       k_other: key <- kdf(k_amf, in_kgnb(c));
+       return(k_other)
+     ) | (
+       foreach kp <= Np do
+       Oprep(pci_P: pci, arfcn_P: arfcn) :=
+       if defined(k_star) then
+         yield
+       else
+         nh_fresh_p: key <- kdf(k_amf, in_nh(nh_prev));
+         k_ref: key <- kdf(nh_fresh_p, in_star(pci_P, arfcn_P));
+         return(k_ref)
+     ) | (
+       Orefresh(pci_C: pci, arfcn_C: arfcn, a_rrcenc: algid, a_rrcint: algid, a_upenc: algid, a_upint: algid) :=
+       nh_fresh: key <- kdf(k_amf, in_nh(nh_prev));
+       k_star: key <- kdf(nh_fresh, in_star(pci_C, arfcn_C));
+       k_rrcenc: key <- kdf(k_star, in_alg(n_rrc_enc, a_rrcenc));
+       k_rrcint: key <- kdf(k_star, in_alg(n_rrc_int, a_rrcint));
+       k_upenc: key <- kdf(k_star, in_alg(n_up_enc, a_upenc));
+       k_upint: key <- kdf(k_star, in_alg(n_up_int, a_upint));
+       return();
+       foreach jc <= Nc do
+       Oconfirm(m: bitstring) :=
+       return(nia(m, k_rrcint))
+     ))
+
+
+Applying equivalence prf(kdf) [probability N * Pprf(time_1, Nk + 3, max(length(in_nh), length(in_kgnb)))]
+  - Equivalence prf(kdf) with variables: k_amf -> k
+yields
+
+Game 2 is
+     foreach i <= N do
+     Ostart(nas_count: count, pci_T: pci, arfcn_T: arfcn) :=
+     k_gnb0: key <- (x_O: bitstring <- in_kgnb(nas_count); {8}find [unique]  else r <-R key; r);
+     nh_prev: key <- (x_O_1: bitstring <- in_nh(k_gnb0); {17}if defined(x_O, r) && {20}(x_O_1 = x_O) then r else r_1 <-R key; r_1);
+     k_target: key <- kdf(nh_prev, in_star(pci_T, arfcn_T));
+     return(k_gnb0, nh_prev, k_target);
+     ((
+       foreach j <= Nk do
+       Okgnb(c: count) :=
+       k_other: key <- (x_O_2: bitstring <- in_kgnb(c); {55}find [unique]  suchthat defined(x_O, r) && (x_O_2 = x_O) then r orfind  suchthat defined(x_O_1, r_1) && {68}(x_O_2 = x_O_1) then r_1 orfind u_5 = ri_17 <= Nk suchthat defined(x_O_2[ri_17], r_2[ri_17]) && (x_O_2 = x_O_2[ri_17]) then r_2[u_5] orfind u_4 = ri_15 <= Np suchthat defined(x_O_3[ri_15], r_3[ri_15]) && {96}(x_O_2 = x_O_3[ri_15]) then r_3[u_4] orfind  suchthat defined(x_O_4, r_4) && {110}(x_O_2 = x_O_4) then r_4 else r_2 <-R key; r_2);
+       return(k_other)
+     ) | (
+       foreach kp <= Np do
+       Oprep(pci_P: pci, arfcn_P: arfcn) :=
+       if defined(k_star) then
+         yield
+       else
+         nh_fresh_p: key <- (x_O_3: bitstring <- in_nh(nh_prev); {140}find [unique]  suchthat defined(x_O, r) && {143}(x_O_3 = x_O) then r orfind  suchthat defined(x_O_1, r_1) && (x_O_3 = x_O_1) then r_1 orfind u_3 = ri_10 <= Nk suchthat defined(x_O_2[ri_10], r_2[ri_10]) && {165}(x_O_3 = x_O_2[ri_10]) then r_2[u_3] orfind u_2 = ri_8 <= Np suchthat defined(x_O_3[ri_8], r_3[ri_8]) && {181}(x_O_3 = x_O_3[ri_8]) then r_3[u_2] orfind  suchthat defined(x_O_4, r_4) && {195}(x_O_3 = x_O_4) then r_4 else r_3 <-R key; r_3);
+         k_ref: key <- kdf(nh_fresh_p, in_star(pci_P, arfcn_P));
+         return(k_ref)
+     ) | (
+       Orefresh(pci_C: pci, arfcn_C: arfcn, a_rrcenc: algid, a_rrcint: algid, a_upenc: algid, a_upint: algid) :=
+       nh_fresh: key <- (x_O_4: bitstring <- in_nh(nh_prev); {232}find [unique]  suchthat defined(x_O, r) && {235}(x_O_4 = x_O) then r orfind  suchthat defined(x_O_1, r_1) && (x_O_4 = x_O_1) then r_1 orfind u_1 = ri_3 <= Nk suchthat defined(x_O_2[ri_3], r_2[ri_3]) && {255}(x_O_4 = x_O_2[ri_3]) then r_2[u_1] orfind u = ri_1 <= Np suchthat defined(x_O_3[ri_1], r_3[ri_1]) && {269}(x_O_4 = x_O_3[ri_1]) then r_3[u] else r_4 <-R key; r_4);
+       k_star: key <- kdf(nh_fresh, in_star(pci_C, arfcn_C));
+       k_rrcenc: key <- kdf(k_star, in_alg(n_rrc_enc, a_rrcenc));
+       k_rrcint: key <- kdf(k_star, in_alg(n_rrc_int, a_rrcint));
+       k_upenc: key <- kdf(k_star, in_alg(n_up_enc, a_upenc));
+       k_upint: key <- kdf(k_star, in_alg(n_up_int, a_upint));
+       return();
+       foreach jc <= Nc do
+       Oconfirm(m: bitstring) :=
+       return(nia(m, k_rrcint))
+     ))
+
+
+Applying simplify (non-expanded game)
+  - Simplification pass
+    - Find at 8 removed (else branch kept if any)
+    - Replaced (x_O_1 = x_O) with false at 20
+    - Remove branch 1 in find at 17
+    - Find at 17 removed (else branch kept if any)
+    - Replaced (x_O_2 = x_O_4) with false at 110
+    - Remove branch 5 in find at 55
+    - Replaced (x_O_2 = x_O_3[ri_15]) with false at 96
+    - Remove branch 4 in find at 55
+    - Replaced (x_O_2 = x_O_1) with false at 68
+    - Remove branch 2 in find at 55
+    - Replaced (x_O_3 = x_O_4) with true at 195
+    - Replaced (x_O_3 = x_O_3[ri_8]) with true at 181
+    - Replaced (x_O_3 = x_O_2[ri_10]) with false at 165
+    - Remove branch 3 in find at 140
+    - Replaced (x_O_3 = x_O) with false at 143
+    - Remove branch 1 in find at 140
+    - Replaced (x_O_4 = x_O_3[ri_1]) with true at 269
+    - Replaced (x_O_4 = x_O_2[ri_3]) with false at 255
+    - Remove branch 3 in find at 232
+    - Replaced (x_O_4 = x_O) with false at 235
+    - Remove branch 1 in find at 232
+yields
+
+Game 3 is
+     foreach i <= N do
+     Ostart(nas_count: count, pci_T: pci, arfcn_T: arfcn) :=
+     k_gnb0: key <- (x_O: bitstring <- in_kgnb(nas_count); r <-R key; r);
+     nh_prev: key <- (x_O_1: bitstring <- in_nh(k_gnb0); r_1 <-R key; r_1);
+     k_target: key <- kdf(nh_prev, in_star(pci_T, arfcn_T));
+     return(k_gnb0, nh_prev, k_target);
+     ((
+       foreach j <= Nk do
+       Okgnb(c: count) :=
+       k_other: key <- (x_O_2: bitstring <- in_kgnb(c); find [unique]  suchthat defined(x_O, r) && (x_O_2 = x_O) then r orfind u_5 = ri_17 <= Nk suchthat defined(x_O_2[ri_17], r_2[ri_17]) && (x_O_2 = x_O_2[ri_17]) then r_2[u_5] else r_2 <-R key; r_2);
+       return(k_other)
+     ) | (
+       foreach kp <= Np do
+       Oprep(pci_P: pci, arfcn_P: arfcn) :=
+       if defined(k_star) then
+         yield
+       else
+         nh_fresh_p: key <- (x_O_3: bitstring <- in_nh(nh_prev); {93}find [unique]  suchthat defined(x_O_1, r_1) && (x_O_3 = x_O_1) then r_1 orfind u_2 = ri_8 <= Np suchthat defined(x_O_3[ri_8], r_3[ri_8]) then r_3[u_2] orfind  suchthat defined(x_O_4, r_4) then r_4 else r_3 <-R key; r_3);
+         k_ref: key <- kdf(nh_fresh_p, in_star(pci_P, arfcn_P));
+         return(k_ref)
+     ) | (
+       Orefresh(pci_C: pci, arfcn_C: arfcn, a_rrcenc: algid, a_rrcint: algid, a_upenc: algid, a_upint: algid) :=
+       nh_fresh: key <- (x_O_4: bitstring <- in_nh(nh_prev); {148}find [unique]  suchthat defined(x_O_1, r_1) && (x_O_4 = x_O_1) then r_1 orfind u = ri_1 <= Np suchthat defined(x_O_3[ri_1], r_3[ri_1]) then r_3[u] else r_4 <-R key; r_4);
+       k_star: key <- kdf(nh_fresh, in_star(pci_C, arfcn_C));
+       k_rrcenc: key <- kdf(k_star, in_alg(n_rrc_enc, a_rrcenc));
+       k_rrcint: key <- kdf(k_star, in_alg(n_rrc_int, a_rrcint));
+       k_upenc: key <- kdf(k_star, in_alg(n_up_enc, a_upenc));
+       k_upint: key <- kdf(k_star, in_alg(n_up_int, a_upint));
+       return();
+       foreach jc <= Nc do
+       Oconfirm(m: bitstring) :=
+       return(nia(m, k_rrcint))
+     ))
+
+
+Applying expand [probability N^2 / |key|]
+  - Expand if/find/let
+    - Replaced defined condition x_O_3[ri_1], r_3[ri_1] with r_3[ri_1] in find at 148
+    - Remove branch 1 in find at 148
+    - Replaced defined condition x_O_4, r_4 with r_4 in find at 93
+    - Replaced defined condition x_O_3[ri_8], r_3[ri_8] with r_3[ri_8] in find at 93
+    - Remove branch 1 in find at 93
+yields
+
+Game 4 is
+     foreach i <= N do
+     Ostart(nas_count: count, pci_T: pci, arfcn_T: arfcn) :=
+     x_O: bitstring <- in_kgnb(nas_count);
+     r <-R key;
+     k_gnb0: key <- r;
+     x_O_1: bitstring <- in_nh(k_gnb0);
+     r_1 <-R key;
+     nh_prev: key <- r_1;
+     k_target: key <- kdf(nh_prev, in_star(pci_T, arfcn_T));
+     return(k_gnb0, nh_prev, k_target);
+     ((
+       foreach j <= Nk do
+       Okgnb(c: count) :=
+       x_O_2: bitstring <- in_kgnb(c);
+       find [unique]  suchthat defined(x_O, r) && (x_O_2 = x_O) then
+         k_other: key <- r;
+         return(k_other)
+       orfind u_5 = ri_17 <= Nk suchthat defined(x_O_2[ri_17], r_2[ri_17]) && (x_O_2 = x_O_2[ri_17]) then
+         k_other: key <- r_2[u_5];
+         return(k_other)
+       else
+         r_2 <-R key;
+         k_other: key <- r_2;
+         return(k_other)
+     ) | (
+       foreach kp <= Np do
+       Oprep(pci_P: pci, arfcn_P: arfcn) :=
+       if defined(k_star) then
+         yield
+       else
+         x_O_3: bitstring <- in_nh(nh_prev);
+         find [unique] u_2 = ri_8 <= Np suchthat defined(r_3[ri_8]) then
+           nh_fresh_p: key <- r_3[u_2];
+           k_ref: key <- kdf(nh_fresh_p, in_star(pci_P, arfcn_P));
+           return(k_ref)
+         orfind  suchthat defined(r_4) then
+           nh_fresh_p: key <- r_4;
+           k_ref: key <- kdf(nh_fresh_p, in_star(pci_P, arfcn_P));
+           return(k_ref)
+         else
+           r_3 <-R key;
+           nh_fresh_p: key <- r_3;
+           k_ref: key <- kdf(nh_fresh_p, in_star(pci_P, arfcn_P));
+           return(k_ref)
+     ) | (
+       Orefresh(pci_C: pci, arfcn_C: arfcn, a_rrcenc: algid, a_rrcint: algid, a_upenc: algid, a_upint: algid) :=
+       x_O_4: bitstring <- in_nh(nh_prev);
+       find [unique] u = ri_1 <= Np suchthat defined(r_3[ri_1]) then
+         nh_fresh: key <- r_3[u];
+         k_star: key <- kdf(nh_fresh, in_star(pci_C, arfcn_C));
+         k_rrcenc: key <- kdf(k_star, in_alg(n_rrc_enc, a_rrcenc));
+         k_rrcint: key <- kdf(k_star, in_alg(n_rrc_int, a_rrcint));
+         k_upenc: key <- kdf(k_star, in_alg(n_up_enc, a_upenc));
+         k_upint: key <- kdf(k_star, in_alg(n_up_int, a_upint));
+         return();
+         foreach jc <= Nc do
+         Oconfirm(m: bitstring) :=
+         return(nia(m, k_rrcint))
+       else
+         r_4 <-R key;
+         nh_fresh: key <- r_4;
+         k_star: key <- kdf(nh_fresh, in_star(pci_C, arfcn_C));
+         k_rrcenc: key <- kdf(k_star, in_alg(n_rrc_enc, a_rrcenc));
+         k_rrcint: key <- kdf(k_star, in_alg(n_rrc_int, a_rrcint));
+         k_upenc: key <- kdf(k_star, in_alg(n_up_enc, a_upenc));
+         k_upint: key <- kdf(k_star, in_alg(n_up_int, a_upint));
+         return();
+         foreach jc <= Nc do
+         Oconfirm(m: bitstring) :=
+         return(nia(m, k_rrcint))
+     ))
+
+
+Applying remove assignments of findcond
+  - Remove assignments on k_gnb0 (definition removed, all usages removed)
+  - Remove assignments on x_O_1 (definition removed, all usages removed)
+  - Remove assignments on nh_prev (definition removed, all usages removed)
+  - Remove assignments on x_O_4 (definition removed, all usages removed)
+  - Remove assignments on nh_fresh (definition removed, all usages removed)
+  - Remove assignments on nh_fresh (definition removed, all usages removed)
+  - Remove assignments on x_O_3 (definition removed, all usages removed)
+  - Remove assignments on nh_fresh_p (definition removed, all usages removed)
+  - Remove assignments on nh_fresh_p (definition removed, all usages removed)
+  - Remove assignments on nh_fresh_p (definition removed, all usages removed)
+  - Remove assignments on k_other (definition removed, all usages removed)
+  - Remove assignments on k_other (definition removed, all usages removed)
+  - Remove assignments on k_other (definition removed, all usages removed)
+yields
+
+Game 5 is
+     foreach i <= N do
+     Ostart(nas_count: count, pci_T: pci, arfcn_T: arfcn) :=
+     x_O: bitstring <- in_kgnb(nas_count);
+     r <-R key;
+     r_1 <-R key;
+     k_target: key <- kdf(r_1, in_star(pci_T, arfcn_T));
+     return(r, r_1, k_target);
+     ((
+       foreach j <= Nk do
+       Okgnb(c: count) :=
+       x_O_2: bitstring <- in_kgnb(c);
+ {33}  find [unique]  suchthat defined(x_O, r) && {36}(x_O_2 = x_O) then
+         return(r)
+       orfind u_5 = ri_17 <= Nk suchthat defined(x_O_2[ri_17], r_2[ri_17]) && {50}(x_O_2 = x_O_2[ri_17]) then
+         return(r_2[u_5])
+       else
+         r_2 <-R key;
+         return(r_2)
+     ) | (
+       foreach kp <= Np do
+       Oprep(pci_P: pci, arfcn_P: arfcn) :=
+       if defined(k_star) then
+         yield
+       else
+ {78}    find [unique] u_2 = ri_8 <= Np suchthat defined(r_3[ri_8]) then
+           k_ref: key <- kdf(r_3[u_2], in_star(pci_P, arfcn_P));
+           return(k_ref)
+         orfind  suchthat defined(r_4) then
+           k_ref: key <- kdf(r_4, in_star(pci_P, arfcn_P));
+           return(k_ref)
+         else
+           r_3 <-R key;
+           k_ref: key <- kdf(r_3, in_star(pci_P, arfcn_P));
+           return(k_ref)
+     ) | (
+       Orefresh(pci_C: pci, arfcn_C: arfcn, a_rrcenc: algid, a_rrcint: algid, a_upenc: algid, a_upint: algid) :=
+       find [unique] u = ri_1 <= Np suchthat defined(r_3[ri_1]) then
+         k_star: key <- kdf(r_3[u], in_star(pci_C, arfcn_C));
+         k_rrcenc: key <- kdf(k_star, in_alg(n_rrc_enc, a_rrcenc));
+         k_rrcint: key <- kdf(k_star, in_alg(n_rrc_int, a_rrcint));
+         k_upenc: key <- kdf(k_star, in_alg(n_up_enc, a_upenc));
+         k_upint: key <- kdf(k_star, in_alg(n_up_int, a_upint));
+         return();
+         foreach jc <= Nc do
+         Oconfirm(m: bitstring) :=
+         return(nia(m, k_rrcint))
+       else
+         r_4 <-R key;
+         k_star: key <- kdf(r_4, in_star(pci_C, arfcn_C));
+         k_rrcenc: key <- kdf(k_star, in_alg(n_rrc_enc, a_rrcenc));
+         k_rrcint: key <- kdf(k_star, in_alg(n_rrc_int, a_rrcint));
+         k_upenc: key <- kdf(k_star, in_alg(n_up_enc, a_upenc));
+         k_upint: key <- kdf(k_star, in_alg(n_up_int, a_upint));
+         return();
+         foreach jc <= Nc do
+         Oconfirm(m: bitstring) :=
+         return(nia(m, k_rrcint))
+     ))
+
+
+Applying simplify
+  - Simplification pass
+    - Remove branch 2 in find at 78
+    - Replaced (x_O_2 = x_O_2[ri_17]) with (c = c[ri_17]) at 50
+    - Replaced defined condition x_O_2[ri_17], r_2[ri_17] with r_2[ri_17], c[ri_17] in find at 33
+    - Replaced (x_O_2 = x_O) with (c = nas_count) at 36
+    - Replaced defined condition x_O, r with an empty condition in find at 33
+yields
+
+Game 6 is
+     foreach i <= N do
+     Ostart(nas_count: count, pci_T: pci, arfcn_T: arfcn) :=
+     x_O: bitstring <- in_kgnb(nas_count);
+     r <-R key;
+     r_1 <-R key;
+     k_target: key <- kdf(r_1, in_star(pci_T, arfcn_T));
+     return(r, r_1, k_target);
+     ((
+       foreach j <= Nk do
+       Okgnb(c: count) :=
+       x_O_2: bitstring <- in_kgnb(c);
+       find [unique]  suchthat c = nas_count then
+         return(r)
+       orfind u_5 = ri_17 <= Nk suchthat defined(r_2[ri_17], c[ri_17]) && (c = c[ri_17]) then
+         return(r_2[u_5])
+       else
+         r_2 <-R key;
+         return(r_2)
+     ) | (
+       foreach kp <= Np do
+       Oprep(pci_P: pci, arfcn_P: arfcn) :=
+       if defined(k_star) then
+         yield
+       else
+         find [unique] u_2 = ri_8 <= Np suchthat defined(r_3[ri_8]) then
+           k_ref: key <- kdf(r_3[u_2], in_star(pci_P, arfcn_P));
+           return(k_ref)
+         else
+           r_3 <-R key;
+           k_ref: key <- kdf(r_3, in_star(pci_P, arfcn_P));
+           return(k_ref)
+     ) | (
+       Orefresh(pci_C: pci, arfcn_C: arfcn, a_rrcenc: algid, a_rrcint: algid, a_upenc: algid, a_upint: algid) :=
+       find [unique] u = ri_1 <= Np suchthat defined(r_3[ri_1]) then
+         k_star: key <- kdf(r_3[u], in_star(pci_C, arfcn_C));
+         k_rrcenc: key <- kdf(k_star, in_alg(n_rrc_enc, a_rrcenc));
+         k_rrcint: key <- kdf(k_star, in_alg(n_rrc_int, a_rrcint));
+         k_upenc: key <- kdf(k_star, in_alg(n_up_enc, a_upenc));
+         k_upint: key <- kdf(k_star, in_alg(n_up_int, a_upint));
+         return();
+         foreach jc <= Nc do
+         Oconfirm(m: bitstring) :=
+         return(nia(m, k_rrcint))
+       else
+         r_4 <-R key;
+         k_star: key <- kdf(r_4, in_star(pci_C, arfcn_C));
+         k_rrcenc: key <- kdf(k_star, in_alg(n_rrc_enc, a_rrcenc));
+         k_rrcint: key <- kdf(k_star, in_alg(n_rrc_int, a_rrcint));
+         k_upenc: key <- kdf(k_star, in_alg(n_up_enc, a_upenc));
+         k_upint: key <- kdf(k_star, in_alg(n_up_int, a_upint));
+         return();
+         foreach jc <= Nc do
+         Oconfirm(m: bitstring) :=
+         return(nia(m, k_rrcint))
+     ))
+
+
+Applying move all binders
+  - Move assignment to x_O_2
+yields
+
+Game 7 is
+     foreach i <= N do
+     Ostart(nas_count: count, pci_T: pci, arfcn_T: arfcn) :=
+     x_O: bitstring <- in_kgnb(nas_count);
+     r <-R key;
+     r_1 <-R key;
+     k_target: key <- kdf(r_1, in_star(pci_T, arfcn_T));
+     return(r, r_1, k_target);
+     ((
+       foreach j <= Nk do
+       Okgnb(c: count) :=
+       find [unique]  suchthat c = nas_count then
+         return(r)
+       orfind u_5 = ri_17 <= Nk suchthat defined(r_2[ri_17], c[ri_17]) && (c = c[ri_17]) then
+         return(r_2[u_5])
+       else
+         r_2 <-R key;
+         return(r_2)
+     ) | (
+       foreach kp <= Np do
+       Oprep(pci_P: pci, arfcn_P: arfcn) :=
+       if defined(k_star) then
+         yield
+       else
+         find [unique] u_2 = ri_8 <= Np suchthat defined(r_3[ri_8]) then
+           k_ref: key <- kdf(r_3[u_2], in_star(pci_P, arfcn_P));
+           return(k_ref)
+         else
+           r_3 <-R key;
+           k_ref: key <- kdf(r_3, in_star(pci_P, arfcn_P));
+           return(k_ref)
+     ) | (
+       Orefresh(pci_C: pci, arfcn_C: arfcn, a_rrcenc: algid, a_rrcint: algid, a_upenc: algid, a_upint: algid) :=
+       find [unique] u = ri_1 <= Np suchthat defined(r_3[ri_1]) then
+         k_star: key <- kdf(r_3[u], in_star(pci_C, arfcn_C));
+         k_rrcenc: key <- kdf(k_star, in_alg(n_rrc_enc, a_rrcenc));
+         k_rrcint: key <- kdf(k_star, in_alg(n_rrc_int, a_rrcint));
+         k_upenc: key <- kdf(k_star, in_alg(n_up_enc, a_upenc));
+         k_upint: key <- kdf(k_star, in_alg(n_up_int, a_upint));
+         return();
+         foreach jc <= Nc do
+         Oconfirm(m: bitstring) :=
+         return(nia(m, k_rrcint))
+       else
+         r_4 <-R key;
+         k_star: key <- kdf(r_4, in_star(pci_C, arfcn_C));
+         k_rrcenc: key <- kdf(k_star, in_alg(n_rrc_enc, a_rrcenc));
+         k_rrcint: key <- kdf(k_star, in_alg(n_rrc_int, a_rrcint));
+         k_upenc: key <- kdf(k_star, in_alg(n_up_enc, a_upenc));
+         k_upint: key <- kdf(k_star, in_alg(n_up_int, a_upint));
+         return();
+         foreach jc <= Nc do
+         Oconfirm(m: bitstring) :=
+         return(nia(m, k_rrcint))
+     ))
+
+
+Applying SA rename new without array accesses and remove assignments of findcond
+  - Remove assignments on x_O (definition removed, all usages removed)
+yields
+
+Game 8 is
+     foreach i <= N do
+     Ostart(nas_count: count, pci_T: pci, arfcn_T: arfcn) :=
+     r <-R key;
+     r_1 <-R key;
+     k_target: key <- kdf(r_1, in_star(pci_T, arfcn_T));
+     return(r, r_1, k_target);
+     ((
+       foreach j <= Nk do
+       Okgnb(c: count) :=
+       find [unique]  suchthat c = nas_count then
+         return(r)
+       orfind u_5 = ri_17 <= Nk suchthat defined(r_2[ri_17], c[ri_17]) && (c = c[ri_17]) then
+         return(r_2[u_5])
+       else
+         r_2 <-R key;
+         return(r_2)
+     ) | (
+       foreach kp <= Np do
+       Oprep(pci_P: pci, arfcn_P: arfcn) :=
+       if defined(k_star) then
+         yield
+       else
+         find [unique] u_2 = ri_8 <= Np suchthat defined(r_3[ri_8]) then
+           k_ref: key <- kdf(r_3[u_2], in_star(pci_P, arfcn_P));
+           return(k_ref)
+         else
+           r_3 <-R key;
+           k_ref: key <- kdf(r_3, in_star(pci_P, arfcn_P));
+           return(k_ref)
+     ) | (
+       Orefresh(pci_C: pci, arfcn_C: arfcn, a_rrcenc: algid, a_rrcint: algid, a_upenc: algid, a_upint: algid) :=
+       find [unique] u = ri_1 <= Np suchthat defined(r_3[ri_1]) then
+         k_star: key <- kdf(r_3[u], in_star(pci_C, arfcn_C));
+         k_rrcenc: key <- kdf(k_star, in_alg(n_rrc_enc, a_rrcenc));
+         k_rrcint: key <- kdf(k_star, in_alg(n_rrc_int, a_rrcint));
+         k_upenc: key <- kdf(k_star, in_alg(n_up_enc, a_upenc));
+         k_upint: key <- kdf(k_star, in_alg(n_up_int, a_upint));
+         return();
+         foreach jc <= Nc do
+         Oconfirm(m: bitstring) :=
+         return(nia(m, k_rrcint))
+       else
+         r_4 <-R key;
+         k_star: key <- kdf(r_4, in_star(pci_C, arfcn_C));
+         k_rrcenc: key <- kdf(k_star, in_alg(n_rrc_enc, a_rrcenc));
+         k_rrcint: key <- kdf(k_star, in_alg(n_rrc_int, a_rrcint));
+         k_upenc: key <- kdf(k_star, in_alg(n_up_enc, a_upenc));
+         k_upint: key <- kdf(k_star, in_alg(n_up_int, a_upint));
+         return();
+         foreach jc <= Nc do
+         Oconfirm(m: bitstring) :=
+         return(nia(m, k_rrcint))
+     ))
+
+
+Applying equivalence prf(kdf) [probability N * Pprf(time_2, 1, length(in_star))]
+  - Equivalence prf(kdf) with variables: r_4 -> k
+yields
+
+Game 9 is
+     foreach i <= N do
+     Ostart(nas_count: count, pci_T: pci, arfcn_T: arfcn) :=
+     r <-R key;
+     r_1 <-R key;
+     k_target: key <- kdf(r_1, in_star(pci_T, arfcn_T));
+     return(r, r_1, k_target);
+     ((
+       foreach j <= Nk do
+       Okgnb(c: count) :=
+       find [unique]  suchthat c = nas_count then
+         return(r)
+       orfind u_5 = ri_17 <= Nk suchthat defined(r_2[ri_17], c[ri_17]) && (c = c[ri_17]) then
+         return(r_2[u_5])
+       else
+         r_2 <-R key;
+         return(r_2)
+     ) | (
+       foreach kp <= Np do
+       Oprep(pci_P: pci, arfcn_P: arfcn) :=
+       if defined(k_star) then
+         yield
+       else
+         find [unique] u_2 = ri_8 <= Np suchthat defined(r_3[ri_8]) then
+           k_ref: key <- kdf(r_3[u_2], in_star(pci_P, arfcn_P));
+           return(k_ref)
+         else
+           r_3 <-R key;
+           k_ref: key <- kdf(r_3, in_star(pci_P, arfcn_P));
+           return(k_ref)
+     ) | (
+       Orefresh(pci_C: pci, arfcn_C: arfcn, a_rrcenc: algid, a_rrcint: algid, a_upenc: algid, a_upint: algid) :=
+       find [unique] u = ri_1 <= Np suchthat defined(r_3[ri_1]) then
+         k_star: key <- kdf(r_3[u], in_star(pci_C, arfcn_C));
+         k_rrcenc: key <- kdf(k_star, in_alg(n_rrc_enc, a_rrcenc));
+         k_rrcint: key <- kdf(k_star, in_alg(n_rrc_int, a_rrcint));
+         k_upenc: key <- kdf(k_star, in_alg(n_up_enc, a_upenc));
+         k_upint: key <- kdf(k_star, in_alg(n_up_int, a_upint));
+         return();
+         foreach jc <= Nc do
+         Oconfirm(m: bitstring) :=
+         return(nia(m, k_rrcint))
+       else
+         k_star: key <- (x_O_5: bitstring <- in_star(pci_C, arfcn_C); {180}find [unique]  else r_5 <-R key; r_5);
+         k_rrcenc: key <- kdf(k_star, in_alg(n_rrc_enc, a_rrcenc));
+         k_rrcint: key <- kdf(k_star, in_alg(n_rrc_int, a_rrcint));
+         k_upenc: key <- kdf(k_star, in_alg(n_up_enc, a_upenc));
+         k_upint: key <- kdf(k_star, in_alg(n_up_int, a_upint));
+         return();
+         foreach jc <= Nc do
+         Oconfirm(m: bitstring) :=
+         return(nia(m, k_rrcint))
+     ))
+
+
+Applying simplify (non-expanded game)
+  - Simplification pass
+    - Find at 180 removed (else branch kept if any)
+yields
+
+Game 10 is
+     foreach i <= N do
+     Ostart(nas_count: count, pci_T: pci, arfcn_T: arfcn) :=
+     r <-R key;
+     r_1 <-R key;
+     k_target: key <- kdf(r_1, in_star(pci_T, arfcn_T));
+     return(r, r_1, k_target);
+     ((
+       foreach j <= Nk do
+       Okgnb(c: count) :=
+       find [unique]  suchthat c = nas_count then
+         return(r)
+       orfind u_5 = ri_17 <= Nk suchthat defined(r_2[ri_17], c[ri_17]) && (c = c[ri_17]) then
+         return(r_2[u_5])
+       else
+         r_2 <-R key;
+         return(r_2)
+     ) | (
+       foreach kp <= Np do
+       Oprep(pci_P: pci, arfcn_P: arfcn) :=
+       if defined(k_star) then
+         yield
+       else
+         find [unique] u_2 = ri_8 <= Np suchthat defined(r_3[ri_8]) then
+           k_ref: key <- kdf(r_3[u_2], in_star(pci_P, arfcn_P));
+           return(k_ref)
+         else
+           r_3 <-R key;
+           k_ref: key <- kdf(r_3, in_star(pci_P, arfcn_P));
+           return(k_ref)
+     ) | (
+       Orefresh(pci_C: pci, arfcn_C: arfcn, a_rrcenc: algid, a_rrcint: algid, a_upenc: algid, a_upint: algid) :=
+       find [unique] u = ri_1 <= Np suchthat defined(r_3[ri_1]) then
+         k_star: key <- kdf(r_3[u], in_star(pci_C, arfcn_C));
+         k_rrcenc: key <- kdf(k_star, in_alg(n_rrc_enc, a_rrcenc));
+         k_rrcint: key <- kdf(k_star, in_alg(n_rrc_int, a_rrcint));
+         k_upenc: key <- kdf(k_star, in_alg(n_up_enc, a_upenc));
+         k_upint: key <- kdf(k_star, in_alg(n_up_int, a_upint));
+         return();
+         foreach jc <= Nc do
+         Oconfirm(m: bitstring) :=
+         return(nia(m, k_rrcint))
+       else
+         k_star: key <- (x_O_5: bitstring <- in_star(pci_C, arfcn_C); r_5 <-R key; r_5);
+         k_rrcenc: key <- kdf(k_star, in_alg(n_rrc_enc, a_rrcenc));
+         k_rrcint: key <- kdf(k_star, in_alg(n_rrc_int, a_rrcint));
+         k_upenc: key <- kdf(k_star, in_alg(n_up_enc, a_upenc));
+         k_upint: key <- kdf(k_star, in_alg(n_up_int, a_upint));
+         return();
+         foreach jc <= Nc do
+         Oconfirm(m: bitstring) :=
+         return(nia(m, k_rrcint))
+     ))
+
+
+Applying expand
+  - Expand if/find/let
+yields
+
+Game 11 is
+     foreach i <= N do
+     Ostart(nas_count: count, pci_T: pci, arfcn_T: arfcn) :=
+     r <-R key;
+     r_1 <-R key;
+     k_target: key <- kdf(r_1, in_star(pci_T, arfcn_T));
+     return(r, r_1, k_target);
+     ((
+       foreach j <= Nk do
+       Okgnb(c: count) :=
+       find [unique]  suchthat c = nas_count then
+         return(r)
+       orfind u_5 = ri_17 <= Nk suchthat defined(r_2[ri_17], c[ri_17]) && (c = c[ri_17]) then
+         return(r_2[u_5])
+       else
+         r_2 <-R key;
+         return(r_2)
+     ) | (
+       foreach kp <= Np do
+       Oprep(pci_P: pci, arfcn_P: arfcn) :=
+       if defined(k_star) then
+         yield
+       else
+         find [unique] u_2 = ri_8 <= Np suchthat defined(r_3[ri_8]) then
+           k_ref: key <- kdf(r_3[u_2], in_star(pci_P, arfcn_P));
+           return(k_ref)
+         else
+           r_3 <-R key;
+           k_ref: key <- kdf(r_3, in_star(pci_P, arfcn_P));
+           return(k_ref)
+     ) | (
+       Orefresh(pci_C: pci, arfcn_C: arfcn, a_rrcenc: algid, a_rrcint: algid, a_upenc: algid, a_upint: algid) :=
+       find [unique] u = ri_1 <= Np suchthat defined(r_3[ri_1]) then
+         k_star: key <- kdf(r_3[u], in_star(pci_C, arfcn_C));
+         k_rrcenc: key <- kdf(k_star, in_alg(n_rrc_enc, a_rrcenc));
+         k_rrcint: key <- kdf(k_star, in_alg(n_rrc_int, a_rrcint));
+         k_upenc: key <- kdf(k_star, in_alg(n_up_enc, a_upenc));
+         k_upint: key <- kdf(k_star, in_alg(n_up_int, a_upint));
+         return();
+         foreach jc <= Nc do
+         Oconfirm(m: bitstring) :=
+         return(nia(m, k_rrcint))
+       else
+         x_O_5: bitstring <- in_star(pci_C, arfcn_C);
+         r_5 <-R key;
+         k_star: key <- r_5;
+         k_rrcenc: key <- kdf(k_star, in_alg(n_rrc_enc, a_rrcenc));
+         k_rrcint: key <- kdf(k_star, in_alg(n_rrc_int, a_rrcint));
+         k_upenc: key <- kdf(k_star, in_alg(n_up_enc, a_upenc));
+         k_upint: key <- kdf(k_star, in_alg(n_up_int, a_upint));
+         return();
+         foreach jc <= Nc do
+         Oconfirm(m: bitstring) :=
+         return(nia(m, k_rrcint))
+     ))
+
+
+Applying remove assignments of findcond
+  - Remove assignments on x_O_5 (definition removed, all usages removed)
+  - Remove assignments on k_star (definition point kept, all usages removed)
+yields
+
+Game 12 is
+     foreach i <= N do
+     Ostart(nas_count: count, pci_T: pci, arfcn_T: arfcn) :=
+     r <-R key;
+     r_1 <-R key;
+     k_target: key <- kdf(r_1, in_star(pci_T, arfcn_T));
+     return(r, r_1, k_target);
+     ((
+       foreach j <= Nk do
+       Okgnb(c: count) :=
+       find [unique]  suchthat c = nas_count then
+         return(r)
+       orfind u_5 = ri_17 <= Nk suchthat defined(r_2[ri_17], c[ri_17]) && (c = c[ri_17]) then
+         return(r_2[u_5])
+       else
+         r_2 <-R key;
+         return(r_2)
+     ) | (
+       foreach kp <= Np do
+       Oprep(pci_P: pci, arfcn_P: arfcn) :=
+       if defined(k_star) then
+         yield
+       else
+         find [unique] u_2 = ri_8 <= Np suchthat defined(r_3[ri_8]) then
+           k_ref: key <- kdf(r_3[u_2], in_star(pci_P, arfcn_P));
+           return(k_ref)
+         else
+           r_3 <-R key;
+           k_ref: key <- kdf(r_3, in_star(pci_P, arfcn_P));
+           return(k_ref)
+     ) | (
+       Orefresh(pci_C: pci, arfcn_C: arfcn, a_rrcenc: algid, a_rrcint: algid, a_upenc: algid, a_upint: algid) :=
+       find [unique] u = ri_1 <= Np suchthat defined(r_3[ri_1]) then
+         k_star: key <- kdf(r_3[u], in_star(pci_C, arfcn_C));
+         k_rrcenc: key <- kdf(k_star, in_alg(n_rrc_enc, a_rrcenc));
+         k_rrcint: key <- kdf(k_star, in_alg(n_rrc_int, a_rrcint));
+         k_upenc: key <- kdf(k_star, in_alg(n_up_enc, a_upenc));
+         k_upint: key <- kdf(k_star, in_alg(n_up_int, a_upint));
+         return();
+         foreach jc <= Nc do
+         Oconfirm(m: bitstring) :=
+         return(nia(m, k_rrcint))
+       else
+         r_5 <-R key;
+         k_star: key <- cst_key;
+         k_rrcenc: key <- kdf(r_5, in_alg(n_rrc_enc, a_rrcenc));
+         k_rrcint: key <- kdf(r_5, in_alg(n_rrc_int, a_rrcint));
+         k_upenc: key <- kdf(r_5, in_alg(n_up_enc, a_upenc));
+         k_upint: key <- kdf(r_5, in_alg(n_up_int, a_upint));
+         return();
+         foreach jc <= Nc do
+         Oconfirm(m: bitstring) :=
+         return(nia(m, k_rrcint))
+     ))
+
+
+Applying equivalence prf(kdf) [probability N * Pprf(time_3, 4, length(in_alg))]
+  - Equivalence prf(kdf) with variables: r_5 -> k
+yields
+
+Game 13 is
+     foreach i <= N do
+     Ostart(nas_count: count, pci_T: pci, arfcn_T: arfcn) :=
+     r <-R key;
+     r_1 <-R key;
+     k_target: key <- kdf(r_1, in_star(pci_T, arfcn_T));
+     return(r, r_1, k_target);
+     ((
+       foreach j <= Nk do
+       Okgnb(c: count) :=
+       find [unique]  suchthat c = nas_count then
+         return(r)
+       orfind u_5 = ri_17 <= Nk suchthat defined(r_2[ri_17], c[ri_17]) && (c = c[ri_17]) then
+         return(r_2[u_5])
+       else
+         r_2 <-R key;
+         return(r_2)
+     ) | (
+       foreach kp <= Np do
+       Oprep(pci_P: pci, arfcn_P: arfcn) :=
+       if defined(k_star) then
+         yield
+       else
+         find [unique] u_2 = ri_8 <= Np suchthat defined(r_3[ri_8]) then
+           k_ref: key <- kdf(r_3[u_2], in_star(pci_P, arfcn_P));
+           return(k_ref)
+         else
+           r_3 <-R key;
+           k_ref: key <- kdf(r_3, in_star(pci_P, arfcn_P));
+           return(k_ref)
+     ) | (
+       Orefresh(pci_C: pci, arfcn_C: arfcn, a_rrcenc: algid, a_rrcint: algid, a_upenc: algid, a_upint: algid) :=
+       find [unique] u = ri_1 <= Np suchthat defined(r_3[ri_1]) then
+         k_star: key <- kdf(r_3[u], in_star(pci_C, arfcn_C));
+         k_rrcenc: key <- kdf(k_star, in_alg(n_rrc_enc, a_rrcenc));
+         k_rrcint: key <- kdf(k_star, in_alg(n_rrc_int, a_rrcint));
+         k_upenc: key <- kdf(k_star, in_alg(n_up_enc, a_upenc));
+         k_upint: key <- kdf(k_star, in_alg(n_up_int, a_upint));
+         return();
+         foreach jc <= Nc do
+         Oconfirm(m: bitstring) :=
+         return(nia(m, k_rrcint))
+       else
+         k_star: key <- cst_key;
+         k_rrcenc: key <- (x_O_6: bitstring <- in_alg(n_rrc_enc, a_rrcenc); {181}find [unique]  else r_6 <-R key; r_6);
+         k_rrcint: key <- (x_O_7: bitstring <- in_alg(n_rrc_int, a_rrcint); {191}if defined(x_O_6, r_6) && {194}(x_O_7 = x_O_6) then r_6 else r_7 <-R key; r_7);
+         k_upenc: key <- (x_O_8: bitstring <- in_alg(n_up_enc, a_upenc); {210}find [unique]  suchthat defined(x_O_6, r_6) && {213}(x_O_8 = x_O_6) then r_6 orfind  suchthat defined(x_O_7, r_7) && {222}(x_O_8 = x_O_7) then r_7 else r_8 <-R key; r_8);
+         k_upint: key <- (x_O_9: bitstring <- in_alg(n_up_int, a_upint); {238}find [unique]  suchthat defined(x_O_6, r_6) && {241}(x_O_9 = x_O_6) then r_6 orfind  suchthat defined(x_O_7, r_7) && {250}(x_O_9 = x_O_7) then r_7 orfind  suchthat defined(x_O_8, r_8) && {259}(x_O_9 = x_O_8) then r_8 else r_9 <-R key; r_9);
+         return();
+         foreach jc <= Nc do
+         Oconfirm(m: bitstring) :=
+         return(nia(m, k_rrcint))
+     ))
+
+
+Applying simplify (non-expanded game)
+  - Simplification pass
+    - Find at 181 removed (else branch kept if any)
+    - Replaced (x_O_7 = x_O_6) with false at 194
+    - Remove branch 1 in find at 191
+    - Find at 191 removed (else branch kept if any)
+    - Replaced (x_O_8 = x_O_7) with false at 222
+    - Remove branch 2 in find at 210
+    - Replaced (x_O_8 = x_O_6) with false at 213
+    - Remove branch 1 in find at 210
+    - Find at 210 removed (else branch kept if any)
+    - Replaced (x_O_9 = x_O_8) with false at 259
+    - Remove branch 3 in find at 238
+    - Replaced (x_O_9 = x_O_7) with false at 250
+    - Remove branch 2 in find at 238
+    - Replaced (x_O_9 = x_O_6) with false at 241
+    - Remove branch 1 in find at 238
+    - Find at 238 removed (else branch kept if any)
+yields
+
+Game 14 is
+     foreach i <= N do
+     Ostart(nas_count: count, pci_T: pci, arfcn_T: arfcn) :=
+     r <-R key;
+     r_1 <-R key;
+     k_target: key <- kdf(r_1, in_star(pci_T, arfcn_T));
+     return(r, r_1, k_target);
+     ((
+       foreach j <= Nk do
+       Okgnb(c: count) :=
+       find [unique]  suchthat c = nas_count then
+         return(r)
+       orfind u_5 = ri_17 <= Nk suchthat defined(r_2[ri_17], c[ri_17]) && (c = c[ri_17]) then
+         return(r_2[u_5])
+       else
+         r_2 <-R key;
+         return(r_2)
+     ) | (
+       foreach kp <= Np do
+       Oprep(pci_P: pci, arfcn_P: arfcn) :=
+       if defined(k_star) then
+         yield
+       else
+         find [unique] u_2 = ri_8 <= Np suchthat defined(r_3[ri_8]) then
+           k_ref: key <- kdf(r_3[u_2], in_star(pci_P, arfcn_P));
+           return(k_ref)
+         else
+           r_3 <-R key;
+           k_ref: key <- kdf(r_3, in_star(pci_P, arfcn_P));
+           return(k_ref)
+     ) | (
+       Orefresh(pci_C: pci, arfcn_C: arfcn, a_rrcenc: algid, a_rrcint: algid, a_upenc: algid, a_upint: algid) :=
+       find [unique] u = ri_1 <= Np suchthat defined(r_3[ri_1]) then
+         k_star: key <- kdf(r_3[u], in_star(pci_C, arfcn_C));
+         k_rrcenc: key <- kdf(k_star, in_alg(n_rrc_enc, a_rrcenc));
+         k_rrcint: key <- kdf(k_star, in_alg(n_rrc_int, a_rrcint));
+         k_upenc: key <- kdf(k_star, in_alg(n_up_enc, a_upenc));
+         k_upint: key <- kdf(k_star, in_alg(n_up_int, a_upint));
+         return();
+         foreach jc <= Nc do
+         Oconfirm(m: bitstring) :=
+         return(nia(m, k_rrcint))
+       else
+         k_star: key <- cst_key;
+         k_rrcenc: key <- (x_O_6: bitstring <- in_alg(n_rrc_enc, a_rrcenc); r_6 <-R key; r_6);
+         k_rrcint: key <- (x_O_7: bitstring <- in_alg(n_rrc_int, a_rrcint); r_7 <-R key; r_7);
+         k_upenc: key <- (x_O_8: bitstring <- in_alg(n_up_enc, a_upenc); r_8 <-R key; r_8);
+         k_upint: key <- (x_O_9: bitstring <- in_alg(n_up_int, a_upint); r_9 <-R key; r_9);
+         return();
+         foreach jc <= Nc do
+         Oconfirm(m: bitstring) :=
+         return(nia(m, k_rrcint))
+     ))
+
+
+Applying expand
+  - Expand if/find/let
+yields
+
+Game 15 is
+     foreach i <= N do
+     Ostart(nas_count: count, pci_T: pci, arfcn_T: arfcn) :=
+     r <-R key;
+     r_1 <-R key;
+     k_target: key <- kdf(r_1, in_star(pci_T, arfcn_T));
+     return(r, r_1, k_target);
+     ((
+       foreach j <= Nk do
+       Okgnb(c: count) :=
+       find [unique]  suchthat c = nas_count then
+         return(r)
+       orfind u_5 = ri_17 <= Nk suchthat defined(r_2[ri_17], c[ri_17]) && (c = c[ri_17]) then
+         return(r_2[u_5])
+       else
+         r_2 <-R key;
+         return(r_2)
+     ) | (
+       foreach kp <= Np do
+       Oprep(pci_P: pci, arfcn_P: arfcn) :=
+       if defined(k_star) then
+         yield
+       else
+         find [unique] u_2 = ri_8 <= Np suchthat defined(r_3[ri_8]) then
+           k_ref: key <- kdf(r_3[u_2], in_star(pci_P, arfcn_P));
+           return(k_ref)
+         else
+           r_3 <-R key;
+           k_ref: key <- kdf(r_3, in_star(pci_P, arfcn_P));
+           return(k_ref)
+     ) | (
+       Orefresh(pci_C: pci, arfcn_C: arfcn, a_rrcenc: algid, a_rrcint: algid, a_upenc: algid, a_upint: algid) :=
+       find [unique] u = ri_1 <= Np suchthat defined(r_3[ri_1]) then
+         k_star: key <- kdf(r_3[u], in_star(pci_C, arfcn_C));
+         k_rrcenc: key <- kdf(k_star, in_alg(n_rrc_enc, a_rrcenc));
+         k_rrcint: key <- kdf(k_star, in_alg(n_rrc_int, a_rrcint));
+         k_upenc: key <- kdf(k_star, in_alg(n_up_enc, a_upenc));
+         k_upint: key <- kdf(k_star, in_alg(n_up_int, a_upint));
+         return();
+         foreach jc <= Nc do
+         Oconfirm(m: bitstring) :=
+         return(nia(m, k_rrcint))
+       else
+         k_star: key <- cst_key;
+         x_O_6: bitstring <- in_alg(n_rrc_enc, a_rrcenc);
+         r_6 <-R key;
+         k_rrcenc: key <- r_6;
+         x_O_7: bitstring <- in_alg(n_rrc_int, a_rrcint);
+         r_7 <-R key;
+         k_rrcint: key <- r_7;
+         x_O_8: bitstring <- in_alg(n_up_enc, a_upenc);
+         r_8 <-R key;
+         k_upenc: key <- r_8;
+         x_O_9: bitstring <- in_alg(n_up_int, a_upint);
+         r_9 <-R key;
+         k_upint: key <- r_9;
+         return();
+         foreach jc <= Nc do
+         Oconfirm(m: bitstring) :=
+         return(nia(m, k_rrcint))
+     ))
+
+
+Applying remove assignments of findcond
+  - Remove assignments on x_O_6 (definition removed, all usages removed)
+  - Remove assignments on x_O_7 (definition removed, all usages removed)
+  - Remove assignments on x_O_8 (definition removed, all usages removed)
+  - Remove assignments on x_O_9 (definition removed, all usages removed)
+  - Remove assignments on k_rrcint (definition kept, all usages removed)
+yields
+
+Game 16 is
+     foreach i <= N do
+     Ostart(nas_count: count, pci_T: pci, arfcn_T: arfcn) :=
+     r <-R key;
+     r_1 <-R key;
+     k_target: key <- kdf(r_1, in_star(pci_T, arfcn_T));
+     return(r, r_1, k_target);
+     ((
+       foreach j <= Nk do
+       Okgnb(c: count) :=
+       find [unique]  suchthat c = nas_count then
+         return(r)
+       orfind u_5 = ri_17 <= Nk suchthat defined(r_2[ri_17], c[ri_17]) && (c = c[ri_17]) then
+         return(r_2[u_5])
+       else
+         r_2 <-R key;
+         return(r_2)
+     ) | (
+       foreach kp <= Np do
+       Oprep(pci_P: pci, arfcn_P: arfcn) :=
+       if defined(k_star) then
+         yield
+       else
+         find [unique] u_2 = ri_8 <= Np suchthat defined(r_3[ri_8]) then
+           k_ref: key <- kdf(r_3[u_2], in_star(pci_P, arfcn_P));
+           return(k_ref)
+         else
+           r_3 <-R key;
+           k_ref: key <- kdf(r_3, in_star(pci_P, arfcn_P));
+           return(k_ref)
+     ) | (
+       Orefresh(pci_C: pci, arfcn_C: arfcn, a_rrcenc: algid, a_rrcint: algid, a_upenc: algid, a_upint: algid) :=
+       find [unique] u = ri_1 <= Np suchthat defined(r_3[ri_1]) then
+         k_star: key <- kdf(r_3[u], in_star(pci_C, arfcn_C));
+         k_rrcenc: key <- kdf(k_star, in_alg(n_rrc_enc, a_rrcenc));
+         k_rrcint: key <- kdf(k_star, in_alg(n_rrc_int, a_rrcint));
+         k_upenc: key <- kdf(k_star, in_alg(n_up_enc, a_upenc));
+         k_upint: key <- kdf(k_star, in_alg(n_up_int, a_upint));
+         return();
+         foreach jc <= Nc do
+         Oconfirm(m: bitstring) :=
+         return(nia(m, k_rrcint))
+       else
+         k_star: key <- cst_key;
+         r_6 <-R key;
+         k_rrcenc: key <- r_6;
+         r_7 <-R key;
+         k_rrcint: key <- r_7;
+         r_8 <-R key;
+         k_upenc: key <- r_8;
+         r_9 <-R key;
+         k_upint: key <- r_9;
+         return();
+         foreach jc <= Nc do
+         Oconfirm(m: bitstring) :=
+         return(nia(m, r_7))
+     ))
+
+
+Applying equivalence prf(kdf) [probability #Oprep * Pprf(time_4, 2 + Np, length(in_star))]
+  - Equivalence prf(kdf) with variables: r_3 -> k
+yields
+
+Game 17 is
+     foreach i <= N do
+     Ostart(nas_count: count, pci_T: pci, arfcn_T: arfcn) :=
+     r <-R key;
+     r_1 <-R key;
+     k_target: key <- kdf(r_1, in_star(pci_T, arfcn_T));
+     return(r, r_1, k_target);
+     ((
+       foreach j <= Nk do
+       Okgnb(c: count) :=
+       find [unique]  suchthat c = nas_count then
+         return(r)
+       orfind u_5 = ri_17 <= Nk suchthat defined(r_2[ri_17], c[ri_17]) && (c = c[ri_17]) then
+         return(r_2[u_5])
+       else
+         r_2 <-R key;
+         return(r_2)
+     ) | (
+       foreach kp <= Np do
+       Oprep(pci_P: pci, arfcn_P: arfcn) :=
+       if defined(k_star) then
+         yield
+       else
+         find [unique] u_2 = ri_8 <= Np suchthat defined(r_3[ri_8]) then
+           k_ref: key <- (x_O_11: bitstring <- in_star(pci_P, arfcn_P); find [unique]  suchthat defined(x_O_10[u_2], r_10[u_2]) && (x_O_11 = x_O_10[u_2]) then r_10[u_2] orfind u_17 = ri_63 <= Np, u_18 = ri_64 <= N suchthat defined(r_11[ri_63, ri_64], x_O_11[ri_63, ri_64], u_2[ri_63, ri_64]) && (u_2[ri_63, ri_64] = u_2) && (ri_64 = i) && (x_O_11 = x_O_11[ri_63, ri_64]) then r_11[u_17, u_18] orfind u_16 = ri_62 <= N suchthat defined(r_12[ri_62], x_O_12[ri_62], u[ri_62]) && (u[ri_62] = u_2) && (ri_62 = i) && (x_O_11 = x_O_12[ri_62]) then r_12[u_16] else r_11 <-R key; r_11);
+           return(k_ref)
+         else
+           r_3: key <- cst_key;
+           k_ref: key <- (x_O_10: bitstring <- in_star(pci_P, arfcn_P); {179}find [unique] u_14 = ri_58 <= Np, u_15 = ri_59 <= N suchthat defined(u_2[ri_58, ri_59], x_O_11[ri_58, ri_59], r_11[ri_58, ri_59]) && {186}((u_2[ri_58, ri_59] = kp) && (ri_59 = i) && (x_O_10 = x_O_11[ri_58, ri_59])) then r_11[u_14, u_15] orfind u_13 = ri_57 <= N suchthat defined(u[ri_57], x_O_12[ri_57], r_12[ri_57]) && {213}((u[ri_57] = kp) && (ri_57 = i) && (x_O_10 = x_O_12[ri_57])) then r_12[u_13] else r_10 <-R key; r_10);
+           return(k_ref)
+     ) | (
+       Orefresh(pci_C: pci, arfcn_C: arfcn, a_rrcenc: algid, a_rrcint: algid, a_upenc: algid, a_upint: algid) :=
+       find [unique] u = ri_1 <= Np suchthat defined(r_3[ri_1]) then
+         k_star: key <- (x_O_12: bitstring <- in_star(pci_C, arfcn_C); {255}find [unique]  suchthat defined(x_O_10[u], r_10[u]) && (x_O_12 = x_O_10[u]) then r_10[u] orfind u_11 = ri_53 <= Np, u_12 = ri_54 <= N suchthat defined(r_11[ri_53, ri_54], x_O_11[ri_53, ri_54], u_2[ri_53, ri_54]) && (u_2[ri_53, ri_54] = u) && (ri_54 = i) && (x_O_12 = x_O_11[ri_53, ri_54]) then r_11[u_11, u_12] orfind u_10 = ri_52 <= N suchthat defined(r_12[ri_52], x_O_12[ri_52], u[ri_52]) && {304}((u[ri_52] = u) && (ri_52 = i) && (x_O_12 = x_O_12[ri_52])) then r_12[u_10] else r_12 <-R key; r_12);
+         k_rrcenc: key <- kdf(k_star, in_alg(n_rrc_enc, a_rrcenc));
+         k_rrcint: key <- kdf(k_star, in_alg(n_rrc_int, a_rrcint));
+         k_upenc: key <- kdf(k_star, in_alg(n_up_enc, a_upenc));
+         k_upint: key <- kdf(k_star, in_alg(n_up_int, a_upint));
+         return();
+         foreach jc <= Nc do
+         Oconfirm(m: bitstring) :=
+         return(nia(m, k_rrcint))
+       else
+         k_star: key <- cst_key;
+         r_6 <-R key;
+         k_rrcenc: key <- r_6;
+         r_7 <-R key;
+         k_rrcint: key <- r_7;
+         r_8 <-R key;
+         k_upenc: key <- r_8;
+         r_9 <-R key;
+         k_upint: key <- r_9;
+         return();
+         foreach jc <= Nc do
+         Oconfirm(m: bitstring) :=
+         return(nia(m, r_7))
+     ))
+
+
+Applying simplify (non-expanded game)
+  - Simplification pass
+    - Replaced ((u[ri_57] = kp) && (ri_57 = i) && (x_O_10 = x_O_12[ri_57])) with false at 213
+    - Remove branch 2 in find at 179
+    - Replaced ((u_2[ri_58, ri_59] = kp) && (ri_59 = i) && (x_O_10 = x_O_11[ri_58, ri_59])) with false at 186
+    - Remove branch 1 in find at 179
+    - Find at 179 removed (else branch kept if any)
+    - Replaced ((u[ri_52] = u) && (ri_52 = i) && (x_O_12 = x_O_12[ri_52])) with false at 304
+    - Remove branch 3 in find at 255
+yields
+
+Game 18 is
+     foreach i <= N do
+     Ostart(nas_count: count, pci_T: pci, arfcn_T: arfcn) :=
+     r <-R key;
+     r_1 <-R key;
+     k_target: key <- kdf(r_1, in_star(pci_T, arfcn_T));
+     return(r, r_1, k_target);
+     ((
+       foreach j <= Nk do
+       Okgnb(c: count) :=
+       find [unique]  suchthat c = nas_count then
+         return(r)
+       orfind u_5 = ri_17 <= Nk suchthat defined(r_2[ri_17], c[ri_17]) && (c = c[ri_17]) then
+         return(r_2[u_5])
+       else
+         r_2 <-R key;
+         return(r_2)
+     ) | (
+       foreach kp <= Np do
+       Oprep(pci_P: pci, arfcn_P: arfcn) :=
+       if defined(k_star) then
+         yield
+       else
+         find [unique] u_2 = ri_8 <= Np suchthat defined(r_3[ri_8]) then
+           k_ref: key <- (x_O_11: bitstring <- in_star(pci_P, arfcn_P); {79}find [unique]  suchthat defined(x_O_10[u_2], r_10[u_2]) && (x_O_11 = x_O_10[u_2]) then r_10[u_2] orfind u_17 = ri_63 <= Np, u_18 = ri_64 <= N suchthat defined(r_11[ri_63, ri_64], x_O_11[ri_63, ri_64], u_2[ri_63, ri_64]) && (u_2[ri_63, ri_64] = u_2) && (ri_64 = i) && (x_O_11 = x_O_11[ri_63, ri_64]) then r_11[u_17, u_18] orfind u_16 = ri_62 <= N suchthat defined(r_12[ri_62], x_O_12[ri_62], u[ri_62]) && (u[ri_62] = u_2) && (ri_62 = i) && (x_O_11 = x_O_12[ri_62]) then r_12[u_16] else r_11 <-R key; r_11);
+           return(k_ref)
+         else
+           r_3: key <- cst_key;
+           k_ref: key <- (x_O_10: bitstring <- in_star(pci_P, arfcn_P); r_10 <-R key; r_10);
+           return(k_ref)
+     ) | (
+       Orefresh(pci_C: pci, arfcn_C: arfcn, a_rrcenc: algid, a_rrcint: algid, a_upenc: algid, a_upint: algid) :=
+       find [unique] u = ri_1 <= Np suchthat defined(r_3[ri_1]) then
+         k_star: key <- (x_O_12: bitstring <- in_star(pci_C, arfcn_C); find [unique]  suchthat defined(x_O_10[u], r_10[u]) && (x_O_12 = x_O_10[u]) then r_10[u] orfind u_11 = ri_53 <= Np, u_12 = ri_54 <= N suchthat defined(r_11[ri_53, ri_54], x_O_11[ri_53, ri_54], u_2[ri_53, ri_54]) && (u_2[ri_53, ri_54] = u) && (ri_54 = i) && (x_O_12 = x_O_11[ri_53, ri_54]) then r_11[u_11, u_12] else r_12 <-R key; r_12);
+         k_rrcenc: key <- kdf(k_star, in_alg(n_rrc_enc, a_rrcenc));
+         k_rrcint: key <- kdf(k_star, in_alg(n_rrc_int, a_rrcint));
+         k_upenc: key <- kdf(k_star, in_alg(n_up_enc, a_upenc));
+         k_upint: key <- kdf(k_star, in_alg(n_up_int, a_upint));
+         return();
+         foreach jc <= Nc do
+         Oconfirm(m: bitstring) :=
+         return(nia(m, k_rrcint))
+       else
+         k_star: key <- cst_key;
+         r_6 <-R key;
+         k_rrcenc: key <- r_6;
+         r_7 <-R key;
+         k_rrcint: key <- r_7;
+         r_8 <-R key;
+         k_upenc: key <- r_8;
+         r_9 <-R key;
+         k_upint: key <- r_9;
+         return();
+         foreach jc <= Nc do
+         Oconfirm(m: bitstring) :=
+         return(nia(m, r_7))
+     ))
+
+
+Applying expand
+  - Expand if/find/let
+    - Remove branch 3 in find at 79
+yields
+
+Game 19 is
+     foreach i <= N do
+     Ostart(nas_count: count, pci_T: pci, arfcn_T: arfcn) :=
+     r <-R key;
+     r_1 <-R key;
+     k_target: key <- kdf(r_1, in_star(pci_T, arfcn_T));
+     return(r, r_1, k_target);
+     ((
+       foreach j <= Nk do
+       Okgnb(c: count) :=
+       find [unique]  suchthat c = nas_count then
+         return(r)
+       orfind u_5 = ri_17 <= Nk suchthat defined(r_2[ri_17], c[ri_17]) && (c = c[ri_17]) then
+         return(r_2[u_5])
+       else
+         r_2 <-R key;
+         return(r_2)
+     ) | (
+       foreach kp <= Np do
+       Oprep(pci_P: pci, arfcn_P: arfcn) :=
+       if defined(k_star) then
+         yield
+       else
+         find [unique] u_2 = ri_8 <= Np suchthat defined(r_3[ri_8]) then
+           x_O_11: bitstring <- in_star(pci_P, arfcn_P);
+           find [unique]  suchthat defined(x_O_10[u_2], r_10[u_2]) && (x_O_11 = x_O_10[u_2]) then
+             k_ref: key <- r_10[u_2];
+             return(k_ref)
+           orfind u_17 = ri_63 <= Np, u_18 = ri_64 <= N suchthat defined(r_11[ri_63, ri_64], x_O_11[ri_63, ri_64], u_2[ri_63, ri_64]) && (u_2[ri_63, ri_64] = u_2) && (ri_64 = i) && (x_O_11 = x_O_11[ri_63, ri_64]) then
+             k_ref: key <- r_11[u_17, u_18];
+             return(k_ref)
+           else
+             r_11 <-R key;
+             k_ref: key <- r_11;
+             return(k_ref)
+         else
+           r_3: key <- cst_key;
+           x_O_10: bitstring <- in_star(pci_P, arfcn_P);
+           r_10 <-R key;
+           k_ref: key <- r_10;
+           return(k_ref)
+     ) | (
+       Orefresh(pci_C: pci, arfcn_C: arfcn, a_rrcenc: algid, a_rrcint: algid, a_upenc: algid, a_upint: algid) :=
+       find [unique] u = ri_1 <= Np suchthat defined(r_3[ri_1]) then
+         x_O_12: bitstring <- in_star(pci_C, arfcn_C);
+         find [unique]  suchthat defined(x_O_10[u], r_10[u]) && (x_O_12 = x_O_10[u]) then
+           k_star: key <- r_10[u];
+           k_rrcenc: key <- kdf(k_star, in_alg(n_rrc_enc, a_rrcenc));
+           k_rrcint: key <- kdf(k_star, in_alg(n_rrc_int, a_rrcint));
+           k_upenc: key <- kdf(k_star, in_alg(n_up_enc, a_upenc));
+           k_upint: key <- kdf(k_star, in_alg(n_up_int, a_upint));
+           return();
+           foreach jc <= Nc do
+           Oconfirm(m: bitstring) :=
+           return(nia(m, k_rrcint))
+         orfind u_11 = ri_53 <= Np, u_12 = ri_54 <= N suchthat defined(r_11[ri_53, ri_54], x_O_11[ri_53, ri_54], u_2[ri_53, ri_54]) && (u_2[ri_53, ri_54] = u) && (ri_54 = i) && (x_O_12 = x_O_11[ri_53, ri_54]) then
+           k_star: key <- r_11[u_11, u_12];
+           k_rrcenc: key <- kdf(k_star, in_alg(n_rrc_enc, a_rrcenc));
+           k_rrcint: key <- kdf(k_star, in_alg(n_rrc_int, a_rrcint));
+           k_upenc: key <- kdf(k_star, in_alg(n_up_enc, a_upenc));
+           k_upint: key <- kdf(k_star, in_alg(n_up_int, a_upint));
+           return();
+           foreach jc <= Nc do
+           Oconfirm(m: bitstring) :=
+           return(nia(m, k_rrcint))
+         else
+           r_12 <-R key;
+           k_star: key <- r_12;
+           k_rrcenc: key <- kdf(k_star, in_alg(n_rrc_enc, a_rrcenc));
+           k_rrcint: key <- kdf(k_star, in_alg(n_rrc_int, a_rrcint));
+           k_upenc: key <- kdf(k_star, in_alg(n_up_enc, a_upenc));
+           k_upint: key <- kdf(k_star, in_alg(n_up_int, a_upint));
+           return();
+           foreach jc <= Nc do
+           Oconfirm(m: bitstring) :=
+           return(nia(m, k_rrcint))
+       else
+         k_star: key <- cst_key;
+         r_6 <-R key;
+         k_rrcenc: key <- r_6;
+         r_7 <-R key;
+         k_rrcint: key <- r_7;
+         r_8 <-R key;
+         k_upenc: key <- r_8;
+         r_9 <-R key;
+         k_upint: key <- r_9;
+         return();
+         foreach jc <= Nc do
+         Oconfirm(m: bitstring) :=
+         return(nia(m, r_7))
+     ))
+
+
+Applying remove assignments of findcond
+  - Remove assignments on k_star (definition point kept, all usages removed)
+  - Remove assignments on k_star (definition point kept, all usages removed)
+  - Remove assignments on k_star (definition point kept, all usages removed)
+  - Remove assignments on r_3 (definition removed, all usages removed)
+  - Remove assignments on k_ref (definition removed, all usages removed)
+  - Remove assignments on k_ref (definition removed, all usages removed)
+  - Remove assignments on k_ref (definition removed, all usages removed)
+  - Remove assignments on k_ref (definition removed, all usages removed)
+yields
+
+Game 20 is
+     foreach i <= N do
+     Ostart(nas_count: count, pci_T: pci, arfcn_T: arfcn) :=
+     r <-R key;
+     r_1 <-R key;
+     k_target: key <- kdf(r_1, in_star(pci_T, arfcn_T));
+     return(r, r_1, k_target);
+     ((
+       foreach j <= Nk do
+       Okgnb(c: count) :=
+       find [unique]  suchthat c = nas_count then
+         return(r)
+       orfind u_5 = ri_17 <= Nk suchthat defined(r_2[ri_17], c[ri_17]) && (c = c[ri_17]) then
+         return(r_2[u_5])
+       else
+         r_2 <-R key;
+         return(r_2)
+     ) | (
+       foreach kp <= Np do
+       Oprep(pci_P: pci, arfcn_P: arfcn) :=
+       if defined(k_star) then
+         yield
+       else
+ {66}    find [unique] u_2 = ri_8 <= Np suchthat defined(x_O_10[ri_8]) then
+           x_O_11: bitstring <- in_star(pci_P, arfcn_P);
+ {78}      find [unique]  suchthat defined(x_O_10[u_2], r_10[u_2]) && {87}(x_O_11 = x_O_10[u_2]) then
+             return(r_10[u_2])
+           orfind u_17 = ri_63 <= Np, u_18 = ri_64 <= N suchthat defined(r_11[ri_63, ri_64], x_O_11[ri_63, ri_64], u_2[ri_63, ri_64]) && {109}((u_2[ri_63, ri_64] = u_2) && (ri_64 = i) && (x_O_11 = x_O_11[ri_63, ri_64])) then
+             return(r_11[u_17, u_18])
+           else
+             r_11 <-R key;
+             return(r_11)
+         else
+           x_O_10: bitstring <- in_star(pci_P, arfcn_P);
+           r_10 <-R key;
+           return(r_10)
+     ) | (
+       Orefresh(pci_C: pci, arfcn_C: arfcn, a_rrcenc: algid, a_rrcint: algid, a_upenc: algid, a_upint: algid) :=
+{160}  find [unique] u = ri_1 <= Np suchthat defined(x_O_10[ri_1]) then
+         x_O_12: bitstring <- in_star(pci_C, arfcn_C);
+{170}    find [unique]  suchthat defined(x_O_10[u], r_10[u]) && {177}(x_O_12 = x_O_10[u]) then
+           k_star: key <- cst_key;
+           k_rrcenc: key <- kdf(r_10[u], in_alg(n_rrc_enc, a_rrcenc));
+           k_rrcint: key <- kdf(r_10[u], in_alg(n_rrc_int, a_rrcint));
+           k_upenc: key <- kdf(r_10[u], in_alg(n_up_enc, a_upenc));
+           k_upint: key <- kdf(r_10[u], in_alg(n_up_int, a_upint));
+           return();
+           foreach jc <= Nc do
+           Oconfirm(m: bitstring) :=
+           return(nia(m, k_rrcint))
+         orfind u_11 = ri_53 <= Np, u_12 = ri_54 <= N suchthat defined(r_11[ri_53, ri_54], x_O_11[ri_53, ri_54], u_2[ri_53, ri_54]) && {248}((u_2[ri_53, ri_54] = u) && (ri_54 = i) && (x_O_12 = x_O_11[ri_53, ri_54])) then
+           k_star: key <- cst_key;
+           k_rrcenc: key <- kdf(r_11[u_11, u_12], in_alg(n_rrc_enc, a_rrcenc));
+           k_rrcint: key <- kdf(r_11[u_11, u_12], in_alg(n_rrc_int, a_rrcint));
+           k_upenc: key <- kdf(r_11[u_11, u_12], in_alg(n_up_enc, a_upenc));
+           k_upint: key <- kdf(r_11[u_11, u_12], in_alg(n_up_int, a_upint));
+           return();
+           foreach jc <= Nc do
+           Oconfirm(m: bitstring) :=
+           return(nia(m, k_rrcint))
+         else
+           r_12 <-R key;
+           k_star: key <- cst_key;
+           k_rrcenc: key <- kdf(r_12, in_alg(n_rrc_enc, a_rrcenc));
+           k_rrcint: key <- kdf(r_12, in_alg(n_rrc_int, a_rrcint));
+           k_upenc: key <- kdf(r_12, in_alg(n_up_enc, a_upenc));
+           k_upint: key <- kdf(r_12, in_alg(n_up_int, a_upint));
+           return();
+           foreach jc <= Nc do
+           Oconfirm(m: bitstring) :=
+           return(nia(m, k_rrcint))
+       else
+         k_star: key <- cst_key;
+         r_6 <-R key;
+         k_rrcenc: key <- r_6;
+         r_7 <-R key;
+         k_rrcint: key <- r_7;
+         r_8 <-R key;
+         k_upenc: key <- r_8;
+         r_9 <-R key;
+         k_upint: key <- r_9;
+         return();
+         foreach jc <= Nc do
+         Oconfirm(m: bitstring) :=
+         return(nia(m, r_7))
+     ))
+
+
+Applying simplify
+  - Simplification pass
+    - Replaced ((u_2[ri_53, ri_54] = u) && (ri_54 = i) && (x_O_12 = x_O_11[ri_53, ri_54])) with ((u_2[ri_53, ri_54] = u) && (ri_54 = i) && (pci_C = pci_P[ri_53, ri_54]) && (arfcn_C = arfcn_P[ri_53, ri_54])) at 248
+    - In branch 2 of find at 170, substituting u_12 with i
+    - Replaced defined condition r_11[ri_53, ri_54], x_O_11[ri_53, ri_54], u_2[ri_53, ri_54] with r_11[ri_53], arfcn_P[ri_53], pci_P[ri_53], u_2[ri_53] in find at 170
+    - Replaced (x_O_12 = x_O_10[u]) with ((pci_C = pci_P[u]) && (arfcn_C = arfcn_P[u])) at 177
+    - Replaced defined condition x_O_10[u], r_10[u] with an empty condition in find at 170
+    - Replaced defined condition x_O_10[ri_1] with r_10[ri_1], arfcn_P[ri_1], pci_P[ri_1] in find at 160
+    - Replaced ((u_2[ri_63, ri_64] = u_2) && (ri_64 = i) && (x_O_11 = x_O_11[ri_63, ri_64])) with ((u_2[ri_63, ri_64] = u_2) && (ri_64 = i) && (pci_P = pci_P[ri_63, ri_64]) && (arfcn_P = arfcn_P[ri_63, ri_64])) at 109
+    - In branch 2 of find at 78, substituting u_18 with i
+    - Replaced defined condition r_11[ri_63, ri_64], x_O_11[ri_63, ri_64], u_2[ri_63, ri_64] with r_11[ri_63], arfcn_P[ri_63], pci_P[ri_63], u_2[ri_63] in find at 78
+    - Replaced (x_O_11 = x_O_10[u_2]) with ((pci_P = pci_P[u_2]) && (arfcn_P = arfcn_P[u_2])) at 87
+    - Replaced defined condition x_O_10[u_2], r_10[u_2] with an empty condition in find at 78
+    - Replaced defined condition x_O_10[ri_8] with r_10[ri_8], arfcn_P[ri_8], pci_P[ri_8] in find at 66
+yields
+
+Game 21 is
+     foreach i <= N do
+     Ostart(nas_count: count, pci_T: pci, arfcn_T: arfcn) :=
+     r <-R key;
+     r_1 <-R key;
+     k_target: key <- kdf(r_1, in_star(pci_T, arfcn_T));
+     return(r, r_1, k_target);
+     ((
+       foreach j <= Nk do
+       Okgnb(c: count) :=
+       find [unique]  suchthat c = nas_count then
+         return(r)
+       orfind u_5 = ri_17 <= Nk suchthat defined(r_2[ri_17], c[ri_17]) && (c = c[ri_17]) then
+         return(r_2[u_5])
+       else
+         r_2 <-R key;
+         return(r_2)
+     ) | (
+       foreach kp <= Np do
+       Oprep(pci_P: pci, arfcn_P: arfcn) :=
+       if defined(k_star) then
+         yield
+       else
+         find [unique] u_2 = ri_8 <= Np suchthat defined(r_10[ri_8], arfcn_P[ri_8], pci_P[ri_8]) then
+           x_O_11: bitstring <- in_star(pci_P, arfcn_P);
+ {82}      find [unique]  suchthat (pci_P = pci_P[u_2]) && (arfcn_P = arfcn_P[u_2]) then
+             return(r_10[u_2])
+           orfind u_17 = ri_63 <= Np suchthat defined(r_11[ri_63], arfcn_P[ri_63], pci_P[ri_63], u_2[ri_63]) && {117}((u_2[ri_63] = u_2) && (i = i) && (pci_P = pci_P[ri_63]) && (arfcn_P = arfcn_P[ri_63])) then
+             u_18 <= N <- i;
+             return(r_11[u_17])
+           else
+             r_11 <-R key;
+             return(r_11)
+         else
+           x_O_10: bitstring <- in_star(pci_P, arfcn_P);
+           r_10 <-R key;
+           return(r_10)
+     ) | (
+       Orefresh(pci_C: pci, arfcn_C: arfcn, a_rrcenc: algid, a_rrcint: algid, a_upenc: algid, a_upint: algid) :=
+       find [unique] u = ri_1 <= Np suchthat defined(r_10[ri_1], arfcn_P[ri_1], pci_P[ri_1]) then
+         x_O_12: bitstring <- in_star(pci_C, arfcn_C);
+{191}    find [unique]  suchthat (pci_C = pci_P[u]) && (arfcn_C = arfcn_P[u]) then
+           k_star: key <- cst_key;
+           k_rrcenc: key <- kdf(r_10[u], in_alg(n_rrc_enc, a_rrcenc));
+           k_rrcint: key <- kdf(r_10[u], in_alg(n_rrc_int, a_rrcint));
+           k_upenc: key <- kdf(r_10[u], in_alg(n_up_enc, a_upenc));
+           k_upint: key <- kdf(r_10[u], in_alg(n_up_int, a_upint));
+           return();
+           foreach jc <= Nc do
+           Oconfirm(m: bitstring) :=
+           return(nia(m, k_rrcint))
+         orfind u_11 = ri_53 <= Np suchthat defined(r_11[ri_53], arfcn_P[ri_53], pci_P[ri_53], u_2[ri_53]) && {273}((u_2[ri_53] = u) && (i = i) && (pci_C = pci_P[ri_53]) && (arfcn_C = arfcn_P[ri_53])) then
+           u_12 <= N <- i;
+           k_star: key <- cst_key;
+           k_rrcenc: key <- kdf(r_11[u_11], in_alg(n_rrc_enc, a_rrcenc));
+           k_rrcint: key <- kdf(r_11[u_11], in_alg(n_rrc_int, a_rrcint));
+           k_upenc: key <- kdf(r_11[u_11], in_alg(n_up_enc, a_upenc));
+           k_upint: key <- kdf(r_11[u_11], in_alg(n_up_int, a_upint));
+           return();
+           foreach jc <= Nc do
+           Oconfirm(m: bitstring) :=
+           return(nia(m, k_rrcint))
+         else
+           r_12 <-R key;
+           k_star: key <- cst_key;
+           k_rrcenc: key <- kdf(r_12, in_alg(n_rrc_enc, a_rrcenc));
+           k_rrcint: key <- kdf(r_12, in_alg(n_rrc_int, a_rrcint));
+           k_upenc: key <- kdf(r_12, in_alg(n_up_enc, a_upenc));
+           k_upint: key <- kdf(r_12, in_alg(n_up_int, a_upint));
+           return();
+           foreach jc <= Nc do
+           Oconfirm(m: bitstring) :=
+           return(nia(m, k_rrcint))
+       else
+         k_star: key <- cst_key;
+         r_6 <-R key;
+         k_rrcenc: key <- r_6;
+         r_7 <-R key;
+         k_rrcint: key <- r_7;
+         r_8 <-R key;
+         k_upenc: key <- r_8;
+         r_9 <-R key;
+         k_upint: key <- r_9;
+         return();
+         foreach jc <= Nc do
+         Oconfirm(m: bitstring) :=
+         return(nia(m, r_7))
+     ))
+
+
+Applying simplify
+  - Simplification pass
+    - Replaced ((u_2[ri_53] = u) && (i = i) && (pci_C = pci_P[ri_53]) && (arfcn_C = arfcn_P[ri_53])) with ((pci_C = pci_P[ri_53]) && (arfcn_C = arfcn_P[ri_53])) at 273
+    - Replaced defined condition r_11[ri_53], arfcn_P[ri_53], pci_P[ri_53], u_2[ri_53] with r_11[ri_53], arfcn_P[ri_53], pci_P[ri_53] in find at 191
+    - Replaced ((u_2[ri_63] = u_2) && (i = i) && (pci_P = pci_P[ri_63]) && (arfcn_P = arfcn_P[ri_63])) with ((pci_P = pci_P[ri_63]) && (arfcn_P = arfcn_P[ri_63])) at 117
+    - Replaced defined condition r_11[ri_63], arfcn_P[ri_63], pci_P[ri_63], u_2[ri_63] with r_11[ri_63], arfcn_P[ri_63], pci_P[ri_63] in find at 82
+yields
+
+Game 22 is
+     foreach i <= N do
+     Ostart(nas_count: count, pci_T: pci, arfcn_T: arfcn) :=
+     r <-R key;
+     r_1 <-R key;
+     k_target: key <- kdf(r_1, in_star(pci_T, arfcn_T));
+     return(r, r_1, k_target);
+     ((
+       foreach j <= Nk do
+       Okgnb(c: count) :=
+       find [unique]  suchthat c = nas_count then
+         return(r)
+       orfind u_5 = ri_17 <= Nk suchthat defined(r_2[ri_17], c[ri_17]) && (c = c[ri_17]) then
+         return(r_2[u_5])
+       else
+         r_2 <-R key;
+         return(r_2)
+     ) | (
+       foreach kp <= Np do
+       Oprep(pci_P: pci, arfcn_P: arfcn) :=
+       if defined(k_star) then
+         yield
+       else
+         find [unique] u_2 = ri_8 <= Np suchthat defined(r_10[ri_8], arfcn_P[ri_8], pci_P[ri_8]) then
+           x_O_11: bitstring <- in_star(pci_P, arfcn_P);
+           find [unique]  suchthat (pci_P = pci_P[u_2]) && (arfcn_P = arfcn_P[u_2]) then
+             return(r_10[u_2])
+           orfind u_17 = ri_63 <= Np suchthat defined(r_11[ri_63], arfcn_P[ri_63], pci_P[ri_63]) && (pci_P = pci_P[ri_63]) && (arfcn_P = arfcn_P[ri_63]) then
+             u_18 <= N <- i;
+             return(r_11[u_17])
+           else
+             r_11 <-R key;
+             return(r_11)
+         else
+           x_O_10: bitstring <- in_star(pci_P, arfcn_P);
+           r_10 <-R key;
+           return(r_10)
+     ) | (
+       Orefresh(pci_C: pci, arfcn_C: arfcn, a_rrcenc: algid, a_rrcint: algid, a_upenc: algid, a_upint: algid) :=
+       find [unique] u = ri_1 <= Np suchthat defined(r_10[ri_1], arfcn_P[ri_1], pci_P[ri_1]) then
+         x_O_12: bitstring <- in_star(pci_C, arfcn_C);
+         find [unique]  suchthat (pci_C = pci_P[u]) && (arfcn_C = arfcn_P[u]) then
+           k_star: key <- cst_key;
+           k_rrcenc: key <- kdf(r_10[u], in_alg(n_rrc_enc, a_rrcenc));
+           k_rrcint: key <- kdf(r_10[u], in_alg(n_rrc_int, a_rrcint));
+           k_upenc: key <- kdf(r_10[u], in_alg(n_up_enc, a_upenc));
+           k_upint: key <- kdf(r_10[u], in_alg(n_up_int, a_upint));
+           return();
+           foreach jc <= Nc do
+           Oconfirm(m: bitstring) :=
+           return(nia(m, k_rrcint))
+         orfind u_11 = ri_53 <= Np suchthat defined(r_11[ri_53], arfcn_P[ri_53], pci_P[ri_53]) && (pci_C = pci_P[ri_53]) && (arfcn_C = arfcn_P[ri_53]) then
+           u_12 <= N <- i;
+           k_star: key <- cst_key;
+           k_rrcenc: key <- kdf(r_11[u_11], in_alg(n_rrc_enc, a_rrcenc));
+           k_rrcint: key <- kdf(r_11[u_11], in_alg(n_rrc_int, a_rrcint));
+           k_upenc: key <- kdf(r_11[u_11], in_alg(n_up_enc, a_upenc));
+           k_upint: key <- kdf(r_11[u_11], in_alg(n_up_int, a_upint));
+           return();
+           foreach jc <= Nc do
+           Oconfirm(m: bitstring) :=
+           return(nia(m, k_rrcint))
+         else
+           r_12 <-R key;
+           k_star: key <- cst_key;
+           k_rrcenc: key <- kdf(r_12, in_alg(n_rrc_enc, a_rrcenc));
+           k_rrcint: key <- kdf(r_12, in_alg(n_rrc_int, a_rrcint));
+           k_upenc: key <- kdf(r_12, in_alg(n_up_enc, a_upenc));
+           k_upint: key <- kdf(r_12, in_alg(n_up_int, a_upint));
+           return();
+           foreach jc <= Nc do
+           Oconfirm(m: bitstring) :=
+           return(nia(m, k_rrcint))
+       else
+         k_star: key <- cst_key;
+         r_6 <-R key;
+         k_rrcenc: key <- r_6;
+         r_7 <-R key;
+         k_rrcint: key <- r_7;
+         r_8 <-R key;
+         k_upenc: key <- r_8;
+         r_9 <-R key;
+         k_upint: key <- r_9;
+         return();
+         foreach jc <= Nc do
+         Oconfirm(m: bitstring) :=
+         return(nia(m, r_7))
+     ))
+
+
+Applying move all binders
+  - Move assignment to x_O_12
+  - Move assignment to x_O_11
+yields
+
+Game 23 is
+     foreach i <= N do
+     Ostart(nas_count: count, pci_T: pci, arfcn_T: arfcn) :=
+     r <-R key;
+     r_1 <-R key;
+     k_target: key <- kdf(r_1, in_star(pci_T, arfcn_T));
+     return(r, r_1, k_target);
+     ((
+       foreach j <= Nk do
+       Okgnb(c: count) :=
+       find [unique]  suchthat c = nas_count then
+         return(r)
+       orfind u_5 = ri_17 <= Nk suchthat defined(r_2[ri_17], c[ri_17]) && (c = c[ri_17]) then
+         return(r_2[u_5])
+       else
+         r_2 <-R key;
+         return(r_2)
+     ) | (
+       foreach kp <= Np do
+       Oprep(pci_P: pci, arfcn_P: arfcn) :=
+       if defined(k_star) then
+         yield
+       else
+         find [unique] u_2 = ri_8 <= Np suchthat defined(r_10[ri_8], arfcn_P[ri_8], pci_P[ri_8]) then
+           find [unique]  suchthat (pci_P = pci_P[u_2]) && (arfcn_P = arfcn_P[u_2]) then
+             return(r_10[u_2])
+           orfind u_17 = ri_63 <= Np suchthat defined(r_11[ri_63], arfcn_P[ri_63], pci_P[ri_63]) && (pci_P = pci_P[ri_63]) && (arfcn_P = arfcn_P[ri_63]) then
+             u_18 <= N <- i;
+             return(r_11[u_17])
+           else
+             r_11 <-R key;
+             return(r_11)
+         else
+           x_O_10: bitstring <- in_star(pci_P, arfcn_P);
+           r_10 <-R key;
+           return(r_10)
+     ) | (
+       Orefresh(pci_C: pci, arfcn_C: arfcn, a_rrcenc: algid, a_rrcint: algid, a_upenc: algid, a_upint: algid) :=
+       find [unique] u = ri_1 <= Np suchthat defined(r_10[ri_1], arfcn_P[ri_1], pci_P[ri_1]) then
+         find [unique]  suchthat (pci_C = pci_P[u]) && (arfcn_C = arfcn_P[u]) then
+           k_star: key <- cst_key;
+           k_rrcenc: key <- kdf(r_10[u], in_alg(n_rrc_enc, a_rrcenc));
+           k_rrcint: key <- kdf(r_10[u], in_alg(n_rrc_int, a_rrcint));
+           k_upenc: key <- kdf(r_10[u], in_alg(n_up_enc, a_upenc));
+           k_upint: key <- kdf(r_10[u], in_alg(n_up_int, a_upint));
+           return();
+           foreach jc <= Nc do
+           Oconfirm(m: bitstring) :=
+           return(nia(m, k_rrcint))
+         orfind u_11 = ri_53 <= Np suchthat defined(r_11[ri_53], arfcn_P[ri_53], pci_P[ri_53]) && (pci_C = pci_P[ri_53]) && (arfcn_C = arfcn_P[ri_53]) then
+           u_12 <= N <- i;
+           k_star: key <- cst_key;
+           k_rrcenc: key <- kdf(r_11[u_11], in_alg(n_rrc_enc, a_rrcenc));
+           k_rrcint: key <- kdf(r_11[u_11], in_alg(n_rrc_int, a_rrcint));
+           k_upenc: key <- kdf(r_11[u_11], in_alg(n_up_enc, a_upenc));
+           k_upint: key <- kdf(r_11[u_11], in_alg(n_up_int, a_upint));
+           return();
+           foreach jc <= Nc do
+           Oconfirm(m: bitstring) :=
+           return(nia(m, k_rrcint))
+         else
+           r_12 <-R key;
+           k_star: key <- cst_key;
+           k_rrcenc: key <- kdf(r_12, in_alg(n_rrc_enc, a_rrcenc));
+           k_rrcint: key <- kdf(r_12, in_alg(n_rrc_int, a_rrcint));
+           k_upenc: key <- kdf(r_12, in_alg(n_up_enc, a_upenc));
+           k_upint: key <- kdf(r_12, in_alg(n_up_int, a_upint));
+           return();
+           foreach jc <= Nc do
+           Oconfirm(m: bitstring) :=
+           return(nia(m, k_rrcint))
+       else
+         k_star: key <- cst_key;
+         r_6 <-R key;
+         k_rrcenc: key <- r_6;
+         r_7 <-R key;
+         k_rrcint: key <- r_7;
+         r_8 <-R key;
+         k_upenc: key <- r_8;
+         r_9 <-R key;
+         k_upint: key <- r_9;
+         return();
+         foreach jc <= Nc do
+         Oconfirm(m: bitstring) :=
+         return(nia(m, r_7))
+     ))
+
+
+Applying SA rename new without array accesses and remove assignments of findcond
+  - Remove assignments on u_12 (definition removed, all usages removed)
+  - Remove assignments on x_O_10 (definition removed, all usages removed)
+  - Remove assignments on u_18 (definition removed, all usages removed)
+yields
+
+Game 24 is
+     foreach i <= N do
+     Ostart(nas_count: count, pci_T: pci, arfcn_T: arfcn) :=
+     r <-R key;
+     r_1 <-R key;
+     k_target: key <- kdf(r_1, in_star(pci_T, arfcn_T));
+     return(r, r_1, k_target);
+     ((
+       foreach j <= Nk do
+       Okgnb(c: count) :=
+       find [unique]  suchthat c = nas_count then
+         return(r)
+       orfind u_5 = ri_17 <= Nk suchthat defined(r_2[ri_17], c[ri_17]) && (c = c[ri_17]) then
+         return(r_2[u_5])
+       else
+         r_2 <-R key;
+         return(r_2)
+     ) | (
+       foreach kp <= Np do
+       Oprep(pci_P: pci, arfcn_P: arfcn) :=
+       if defined(k_star) then
+         yield
+       else
+         find [unique] u_2 = ri_8 <= Np suchthat defined(r_10[ri_8], arfcn_P[ri_8], pci_P[ri_8]) then
+           find [unique]  suchthat (pci_P = pci_P[u_2]) && (arfcn_P = arfcn_P[u_2]) then
+             return(r_10[u_2])
+           orfind u_17 = ri_63 <= Np suchthat defined(r_11[ri_63], arfcn_P[ri_63], pci_P[ri_63]) && (pci_P = pci_P[ri_63]) && (arfcn_P = arfcn_P[ri_63]) then
+             return(r_11[u_17])
+           else
+             r_11 <-R key;
+             return(r_11)
+         else
+           r_10 <-R key;
+           return(r_10)
+     ) | (
+       Orefresh(pci_C: pci, arfcn_C: arfcn, a_rrcenc: algid, a_rrcint: algid, a_upenc: algid, a_upint: algid) :=
+       find [unique] u = ri_1 <= Np suchthat defined(r_10[ri_1], arfcn_P[ri_1], pci_P[ri_1]) then
+         find [unique]  suchthat (pci_C = pci_P[u]) && (arfcn_C = arfcn_P[u]) then
+           k_star: key <- cst_key;
+           k_rrcenc: key <- kdf(r_10[u], in_alg(n_rrc_enc, a_rrcenc));
+           k_rrcint: key <- kdf(r_10[u], in_alg(n_rrc_int, a_rrcint));
+           k_upenc: key <- kdf(r_10[u], in_alg(n_up_enc, a_upenc));
+           k_upint: key <- kdf(r_10[u], in_alg(n_up_int, a_upint));
+           return();
+           foreach jc <= Nc do
+           Oconfirm(m: bitstring) :=
+           return(nia(m, k_rrcint))
+         orfind u_11 = ri_53 <= Np suchthat defined(r_11[ri_53], arfcn_P[ri_53], pci_P[ri_53]) && (pci_C = pci_P[ri_53]) && (arfcn_C = arfcn_P[ri_53]) then
+           k_star: key <- cst_key;
+           k_rrcenc: key <- kdf(r_11[u_11], in_alg(n_rrc_enc, a_rrcenc));
+           k_rrcint: key <- kdf(r_11[u_11], in_alg(n_rrc_int, a_rrcint));
+           k_upenc: key <- kdf(r_11[u_11], in_alg(n_up_enc, a_upenc));
+           k_upint: key <- kdf(r_11[u_11], in_alg(n_up_int, a_upint));
+           return();
+           foreach jc <= Nc do
+           Oconfirm(m: bitstring) :=
+           return(nia(m, k_rrcint))
+         else
+           r_12 <-R key;
+           k_star: key <- cst_key;
+           k_rrcenc: key <- kdf(r_12, in_alg(n_rrc_enc, a_rrcenc));
+           k_rrcint: key <- kdf(r_12, in_alg(n_rrc_int, a_rrcint));
+           k_upenc: key <- kdf(r_12, in_alg(n_up_enc, a_upenc));
+           k_upint: key <- kdf(r_12, in_alg(n_up_int, a_upint));
+           return();
+           foreach jc <= Nc do
+           Oconfirm(m: bitstring) :=
+           return(nia(m, k_rrcint))
+       else
+         k_star: key <- cst_key;
+         r_6 <-R key;
+         k_rrcenc: key <- r_6;
+         r_7 <-R key;
+         k_rrcint: key <- r_7;
+         r_8 <-R key;
+         k_upenc: key <- r_8;
+         r_9 <-R key;
+         k_upint: key <- r_9;
+         return();
+         foreach jc <= Nc do
+         Oconfirm(m: bitstring) :=
+         return(nia(m, r_7))
+     ))
+
+
+Applying equivalence prf(kdf) [probability N * Pprf(time_5, 4, length(in_alg))]
+  - Equivalence prf(kdf) with variables: r_12 -> k
+yields
+
+Game 25 is
+     foreach i <= N do
+     Ostart(nas_count: count, pci_T: pci, arfcn_T: arfcn) :=
+     r <-R key;
+     r_1 <-R key;
+     k_target: key <- kdf(r_1, in_star(pci_T, arfcn_T));
+     return(r, r_1, k_target);
+     ((
+       foreach j <= Nk do
+       Okgnb(c: count) :=
+       find [unique]  suchthat c = nas_count then
+         return(r)
+       orfind u_5 = ri_17 <= Nk suchthat defined(r_2[ri_17], c[ri_17]) && (c = c[ri_17]) then
+         return(r_2[u_5])
+       else
+         r_2 <-R key;
+         return(r_2)
+     ) | (
+       foreach kp <= Np do
+       Oprep(pci_P: pci, arfcn_P: arfcn) :=
+       if defined(k_star) then
+         yield
+       else
+         find [unique] u_2 = ri_8 <= Np suchthat defined(r_10[ri_8], arfcn_P[ri_8], pci_P[ri_8]) then
+           find [unique]  suchthat (pci_P = pci_P[u_2]) && (arfcn_P = arfcn_P[u_2]) then
+             return(r_10[u_2])
+           orfind u_17 = ri_63 <= Np suchthat defined(r_11[ri_63], arfcn_P[ri_63], pci_P[ri_63]) && (pci_P = pci_P[ri_63]) && (arfcn_P = arfcn_P[ri_63]) then
+             return(r_11[u_17])
+           else
+             r_11 <-R key;
+             return(r_11)
+         else
+           r_10 <-R key;
+           return(r_10)
+     ) | (
+       Orefresh(pci_C: pci, arfcn_C: arfcn, a_rrcenc: algid, a_rrcint: algid, a_upenc: algid, a_upint: algid) :=
+       find [unique] u = ri_1 <= Np suchthat defined(r_10[ri_1], arfcn_P[ri_1], pci_P[ri_1]) then
+         find [unique]  suchthat (pci_C = pci_P[u]) && (arfcn_C = arfcn_P[u]) then
+           k_star: key <- cst_key;
+           k_rrcenc: key <- kdf(r_10[u], in_alg(n_rrc_enc, a_rrcenc));
+           k_rrcint: key <- kdf(r_10[u], in_alg(n_rrc_int, a_rrcint));
+           k_upenc: key <- kdf(r_10[u], in_alg(n_up_enc, a_upenc));
+           k_upint: key <- kdf(r_10[u], in_alg(n_up_int, a_upint));
+           return();
+           foreach jc <= Nc do
+           Oconfirm(m: bitstring) :=
+           return(nia(m, k_rrcint))
+         orfind u_11 = ri_53 <= Np suchthat defined(r_11[ri_53], arfcn_P[ri_53], pci_P[ri_53]) && (pci_C = pci_P[ri_53]) && (arfcn_C = arfcn_P[ri_53]) then
+           k_star: key <- cst_key;
+           k_rrcenc: key <- kdf(r_11[u_11], in_alg(n_rrc_enc, a_rrcenc));
+           k_rrcint: key <- kdf(r_11[u_11], in_alg(n_rrc_int, a_rrcint));
+           k_upenc: key <- kdf(r_11[u_11], in_alg(n_up_enc, a_upenc));
+           k_upint: key <- kdf(r_11[u_11], in_alg(n_up_int, a_upint));
+           return();
+           foreach jc <= Nc do
+           Oconfirm(m: bitstring) :=
+           return(nia(m, k_rrcint))
+         else
+           k_star: key <- cst_key;
+           k_rrcenc: key <- (x_O_13: bitstring <- in_alg(n_rrc_enc, a_rrcenc); {309}find [unique]  else r_13 <-R key; r_13);
+           k_rrcint: key <- (x_O_14: bitstring <- in_alg(n_rrc_int, a_rrcint); {319}if defined(x_O_13, r_13) && {322}(x_O_14 = x_O_13) then r_13 else r_14 <-R key; r_14);
+           k_upenc: key <- (x_O_15: bitstring <- in_alg(n_up_enc, a_upenc); {338}find [unique]  suchthat defined(x_O_13, r_13) && {341}(x_O_15 = x_O_13) then r_13 orfind  suchthat defined(x_O_14, r_14) && {350}(x_O_15 = x_O_14) then r_14 else r_15 <-R key; r_15);
+           k_upint: key <- (x_O_16: bitstring <- in_alg(n_up_int, a_upint); {366}find [unique]  suchthat defined(x_O_13, r_13) && {369}(x_O_16 = x_O_13) then r_13 orfind  suchthat defined(x_O_14, r_14) && {378}(x_O_16 = x_O_14) then r_14 orfind  suchthat defined(x_O_15, r_15) && {387}(x_O_16 = x_O_15) then r_15 else r_16 <-R key; r_16);
+           return();
+           foreach jc <= Nc do
+           Oconfirm(m: bitstring) :=
+           return(nia(m, k_rrcint))
+       else
+         k_star: key <- cst_key;
+         r_6 <-R key;
+         k_rrcenc: key <- r_6;
+         r_7 <-R key;
+         k_rrcint: key <- r_7;
+         r_8 <-R key;
+         k_upenc: key <- r_8;
+         r_9 <-R key;
+         k_upint: key <- r_9;
+         return();
+         foreach jc <= Nc do
+         Oconfirm(m: bitstring) :=
+         return(nia(m, r_7))
+     ))
+
+
+Applying simplify (non-expanded game)
+  - Simplification pass
+    - Find at 309 removed (else branch kept if any)
+    - Replaced (x_O_14 = x_O_13) with false at 322
+    - Remove branch 1 in find at 319
+    - Find at 319 removed (else branch kept if any)
+    - Replaced (x_O_15 = x_O_14) with false at 350
+    - Remove branch 2 in find at 338
+    - Replaced (x_O_15 = x_O_13) with false at 341
+    - Remove branch 1 in find at 338
+    - Find at 338 removed (else branch kept if any)
+    - Replaced (x_O_16 = x_O_15) with false at 387
+    - Remove branch 3 in find at 366
+    - Replaced (x_O_16 = x_O_14) with false at 378
+    - Remove branch 2 in find at 366
+    - Replaced (x_O_16 = x_O_13) with false at 369
+    - Remove branch 1 in find at 366
+    - Find at 366 removed (else branch kept if any)
+yields
+
+Game 26 is
+     foreach i <= N do
+     Ostart(nas_count: count, pci_T: pci, arfcn_T: arfcn) :=
+     r <-R key;
+     r_1 <-R key;
+     k_target: key <- kdf(r_1, in_star(pci_T, arfcn_T));
+     return(r, r_1, k_target);
+     ((
+       foreach j <= Nk do
+       Okgnb(c: count) :=
+       find [unique]  suchthat c = nas_count then
+         return(r)
+       orfind u_5 = ri_17 <= Nk suchthat defined(r_2[ri_17], c[ri_17]) && (c = c[ri_17]) then
+         return(r_2[u_5])
+       else
+         r_2 <-R key;
+         return(r_2)
+     ) | (
+       foreach kp <= Np do
+       Oprep(pci_P: pci, arfcn_P: arfcn) :=
+       if defined(k_star) then
+         yield
+       else
+         find [unique] u_2 = ri_8 <= Np suchthat defined(r_10[ri_8], arfcn_P[ri_8], pci_P[ri_8]) then
+           find [unique]  suchthat (pci_P = pci_P[u_2]) && (arfcn_P = arfcn_P[u_2]) then
+             return(r_10[u_2])
+           orfind u_17 = ri_63 <= Np suchthat defined(r_11[ri_63], arfcn_P[ri_63], pci_P[ri_63]) && (pci_P = pci_P[ri_63]) && (arfcn_P = arfcn_P[ri_63]) then
+             return(r_11[u_17])
+           else
+             r_11 <-R key;
+             return(r_11)
+         else
+           r_10 <-R key;
+           return(r_10)
+     ) | (
+       Orefresh(pci_C: pci, arfcn_C: arfcn, a_rrcenc: algid, a_rrcint: algid, a_upenc: algid, a_upint: algid) :=
+       find [unique] u = ri_1 <= Np suchthat defined(r_10[ri_1], arfcn_P[ri_1], pci_P[ri_1]) then
+         find [unique]  suchthat (pci_C = pci_P[u]) && (arfcn_C = arfcn_P[u]) then
+           k_star: key <- cst_key;
+           k_rrcenc: key <- kdf(r_10[u], in_alg(n_rrc_enc, a_rrcenc));
+           k_rrcint: key <- kdf(r_10[u], in_alg(n_rrc_int, a_rrcint));
+           k_upenc: key <- kdf(r_10[u], in_alg(n_up_enc, a_upenc));
+           k_upint: key <- kdf(r_10[u], in_alg(n_up_int, a_upint));
+           return();
+           foreach jc <= Nc do
+           Oconfirm(m: bitstring) :=
+           return(nia(m, k_rrcint))
+         orfind u_11 = ri_53 <= Np suchthat defined(r_11[ri_53], arfcn_P[ri_53], pci_P[ri_53]) && (pci_C = pci_P[ri_53]) && (arfcn_C = arfcn_P[ri_53]) then
+           k_star: key <- cst_key;
+           k_rrcenc: key <- kdf(r_11[u_11], in_alg(n_rrc_enc, a_rrcenc));
+           k_rrcint: key <- kdf(r_11[u_11], in_alg(n_rrc_int, a_rrcint));
+           k_upenc: key <- kdf(r_11[u_11], in_alg(n_up_enc, a_upenc));
+           k_upint: key <- kdf(r_11[u_11], in_alg(n_up_int, a_upint));
+           return();
+           foreach jc <= Nc do
+           Oconfirm(m: bitstring) :=
+           return(nia(m, k_rrcint))
+         else
+           k_star: key <- cst_key;
+           k_rrcenc: key <- (x_O_13: bitstring <- in_alg(n_rrc_enc, a_rrcenc); r_13 <-R key; r_13);
+           k_rrcint: key <- (x_O_14: bitstring <- in_alg(n_rrc_int, a_rrcint); r_14 <-R key; r_14);
+           k_upenc: key <- (x_O_15: bitstring <- in_alg(n_up_enc, a_upenc); r_15 <-R key; r_15);
+           k_upint: key <- (x_O_16: bitstring <- in_alg(n_up_int, a_upint); r_16 <-R key; r_16);
+           return();
+           foreach jc <= Nc do
+           Oconfirm(m: bitstring) :=
+           return(nia(m, k_rrcint))
+       else
+         k_star: key <- cst_key;
+         r_6 <-R key;
+         k_rrcenc: key <- r_6;
+         r_7 <-R key;
+         k_rrcint: key <- r_7;
+         r_8 <-R key;
+         k_upenc: key <- r_8;
+         r_9 <-R key;
+         k_upint: key <- r_9;
+         return();
+         foreach jc <= Nc do
+         Oconfirm(m: bitstring) :=
+         return(nia(m, r_7))
+     ))
+
+
+Applying expand
+  - Expand if/find/let
+yields
+
+Game 27 is
+     foreach i <= N do
+     Ostart(nas_count: count, pci_T: pci, arfcn_T: arfcn) :=
+     r <-R key;
+     r_1 <-R key;
+     k_target: key <- kdf(r_1, in_star(pci_T, arfcn_T));
+     return(r, r_1, k_target);
+     ((
+       foreach j <= Nk do
+       Okgnb(c: count) :=
+       find [unique]  suchthat c = nas_count then
+         return(r)
+       orfind u_5 = ri_17 <= Nk suchthat defined(r_2[ri_17], c[ri_17]) && (c = c[ri_17]) then
+         return(r_2[u_5])
+       else
+         r_2 <-R key;
+         return(r_2)
+     ) | (
+       foreach kp <= Np do
+       Oprep(pci_P: pci, arfcn_P: arfcn) :=
+       if defined(k_star) then
+         yield
+       else
+         find [unique] u_2 = ri_8 <= Np suchthat defined(r_10[ri_8], arfcn_P[ri_8], pci_P[ri_8]) then
+           find [unique]  suchthat (pci_P = pci_P[u_2]) && (arfcn_P = arfcn_P[u_2]) then
+             return(r_10[u_2])
+           orfind u_17 = ri_63 <= Np suchthat defined(r_11[ri_63], arfcn_P[ri_63], pci_P[ri_63]) && (pci_P = pci_P[ri_63]) && (arfcn_P = arfcn_P[ri_63]) then
+             return(r_11[u_17])
+           else
+             r_11 <-R key;
+             return(r_11)
+         else
+           r_10 <-R key;
+           return(r_10)
+     ) | (
+       Orefresh(pci_C: pci, arfcn_C: arfcn, a_rrcenc: algid, a_rrcint: algid, a_upenc: algid, a_upint: algid) :=
+       find [unique] u = ri_1 <= Np suchthat defined(r_10[ri_1], arfcn_P[ri_1], pci_P[ri_1]) then
+         find [unique]  suchthat (pci_C = pci_P[u]) && (arfcn_C = arfcn_P[u]) then
+           k_star: key <- cst_key;
+           k_rrcenc: key <- kdf(r_10[u], in_alg(n_rrc_enc, a_rrcenc));
+           k_rrcint: key <- kdf(r_10[u], in_alg(n_rrc_int, a_rrcint));
+           k_upenc: key <- kdf(r_10[u], in_alg(n_up_enc, a_upenc));
+           k_upint: key <- kdf(r_10[u], in_alg(n_up_int, a_upint));
+           return();
+           foreach jc <= Nc do
+           Oconfirm(m: bitstring) :=
+           return(nia(m, k_rrcint))
+         orfind u_11 = ri_53 <= Np suchthat defined(r_11[ri_53], arfcn_P[ri_53], pci_P[ri_53]) && (pci_C = pci_P[ri_53]) && (arfcn_C = arfcn_P[ri_53]) then
+           k_star: key <- cst_key;
+           k_rrcenc: key <- kdf(r_11[u_11], in_alg(n_rrc_enc, a_rrcenc));
+           k_rrcint: key <- kdf(r_11[u_11], in_alg(n_rrc_int, a_rrcint));
+           k_upenc: key <- kdf(r_11[u_11], in_alg(n_up_enc, a_upenc));
+           k_upint: key <- kdf(r_11[u_11], in_alg(n_up_int, a_upint));
+           return();
+           foreach jc <= Nc do
+           Oconfirm(m: bitstring) :=
+           return(nia(m, k_rrcint))
+         else
+           k_star: key <- cst_key;
+           x_O_13: bitstring <- in_alg(n_rrc_enc, a_rrcenc);
+           r_13 <-R key;
+           k_rrcenc: key <- r_13;
+           x_O_14: bitstring <- in_alg(n_rrc_int, a_rrcint);
+           r_14 <-R key;
+           k_rrcint: key <- r_14;
+           x_O_15: bitstring <- in_alg(n_up_enc, a_upenc);
+           r_15 <-R key;
+           k_upenc: key <- r_15;
+           x_O_16: bitstring <- in_alg(n_up_int, a_upint);
+           r_16 <-R key;
+           k_upint: key <- r_16;
+           return();
+           foreach jc <= Nc do
+           Oconfirm(m: bitstring) :=
+           return(nia(m, k_rrcint))
+       else
+         k_star: key <- cst_key;
+         r_6 <-R key;
+         k_rrcenc: key <- r_6;
+         r_7 <-R key;
+         k_rrcint: key <- r_7;
+         r_8 <-R key;
+         k_upenc: key <- r_8;
+         r_9 <-R key;
+         k_upint: key <- r_9;
+         return();
+         foreach jc <= Nc do
+         Oconfirm(m: bitstring) :=
+         return(nia(m, r_7))
+     ))
+
+
+Applying remove assignments of findcond
+  - Remove assignments on x_O_13 (definition removed, all usages removed)
+  - Remove assignments on x_O_14 (definition removed, all usages removed)
+  - Remove assignments on x_O_15 (definition removed, all usages removed)
+  - Remove assignments on x_O_16 (definition removed, all usages removed)
+  - Remove assignments on k_rrcint (definition kept, all usages removed)
+yields
+
+Game 28 is
+     foreach i <= N do
+     Ostart(nas_count: count, pci_T: pci, arfcn_T: arfcn) :=
+     r <-R key;
+     r_1 <-R key;
+     k_target: key <- kdf(r_1, in_star(pci_T, arfcn_T));
+     return(r, r_1, k_target);
+     ((
+       foreach j <= Nk do
+       Okgnb(c: count) :=
+       find [unique]  suchthat c = nas_count then
+         return(r)
+       orfind u_5 = ri_17 <= Nk suchthat defined(r_2[ri_17], c[ri_17]) && (c = c[ri_17]) then
+         return(r_2[u_5])
+       else
+         r_2 <-R key;
+         return(r_2)
+     ) | (
+       foreach kp <= Np do
+       Oprep(pci_P: pci, arfcn_P: arfcn) :=
+       if defined(k_star) then
+         yield
+       else
+ {66}    find [unique] u_2 = ri_8 <= Np suchthat defined(r_10[ri_8], arfcn_P[ri_8], pci_P[ri_8]) then
+ {74}      find [unique]  suchthat (pci_P = pci_P[u_2]) && (arfcn_P = arfcn_P[u_2]) then
+             return(r_10[u_2])
+           orfind u_17 = ri_63 <= Np suchthat defined(r_11[ri_63], arfcn_P[ri_63], pci_P[ri_63]) && (pci_P = pci_P[ri_63]) && (arfcn_P = arfcn_P[ri_63]) then
+             return(r_11[u_17])
+           else
+             r_11 <-R key;
+             return(r_11)
+         else
+           r_10 <-R key;
+           return(r_10)
+     ) | (
+       Orefresh(pci_C: pci, arfcn_C: arfcn, a_rrcenc: algid, a_rrcint: algid, a_upenc: algid, a_upint: algid) :=
+{142}  find [unique] u = ri_1 <= Np suchthat defined(r_10[ri_1], arfcn_P[ri_1], pci_P[ri_1]) then
+{150}    find [unique]  suchthat (pci_C = pci_P[u]) && (arfcn_C = arfcn_P[u]) then
+           k_star: key <- cst_key;
+           k_rrcenc: key <- kdf(r_10[u], in_alg(n_rrc_enc, a_rrcenc));
+           k_rrcint: key <- kdf(r_10[u], in_alg(n_rrc_int, a_rrcint));
+           k_upenc: key <- kdf(r_10[u], in_alg(n_up_enc, a_upenc));
+           k_upint: key <- kdf(r_10[u], in_alg(n_up_int, a_upint));
+           return();
+           foreach jc <= Nc do
+           Oconfirm(m: bitstring) :=
+           return(nia(m, k_rrcint))
+         orfind u_11 = ri_53 <= Np suchthat defined(r_11[ri_53], arfcn_P[ri_53], pci_P[ri_53]) && (pci_C = pci_P[ri_53]) && (arfcn_C = arfcn_P[ri_53]) then
+           k_star: key <- cst_key;
+           k_rrcenc: key <- kdf(r_11[u_11], in_alg(n_rrc_enc, a_rrcenc));
+           k_rrcint: key <- kdf(r_11[u_11], in_alg(n_rrc_int, a_rrcint));
+           k_upenc: key <- kdf(r_11[u_11], in_alg(n_up_enc, a_upenc));
+           k_upint: key <- kdf(r_11[u_11], in_alg(n_up_int, a_upint));
+           return();
+           foreach jc <= Nc do
+           Oconfirm(m: bitstring) :=
+           return(nia(m, k_rrcint))
+         else
+           k_star: key <- cst_key;
+           r_13 <-R key;
+           k_rrcenc: key <- r_13;
+           r_14 <-R key;
+           k_rrcint: key <- r_14;
+           r_15 <-R key;
+           k_upenc: key <- r_15;
+           r_16 <-R key;
+           k_upint: key <- r_16;
+           return();
+           foreach jc <= Nc do
+           Oconfirm(m: bitstring) :=
+           return(nia(m, r_14))
+       else
+         k_star: key <- cst_key;
+         r_6 <-R key;
+         k_rrcenc: key <- r_6;
+         r_7 <-R key;
+         k_rrcint: key <- r_7;
+         r_8 <-R key;
+         k_upenc: key <- r_8;
+         r_9 <-R key;
+         k_upint: key <- r_9;
+         return();
+         foreach jc <= Nc do
+         Oconfirm(m: bitstring) :=
+         return(nia(m, r_7))
+     ))
+
+
+Applying simplify
+  - Simplification pass
+    - Simplified find at 150 in branch of find at 142
+    - Simplified find at 74 in branch of find at 66
+yields
+
+Game 29 is
+     foreach i <= N do
+     Ostart(nas_count: count, pci_T: pci, arfcn_T: arfcn) :=
+     r <-R key;
+     r_1 <-R key;
+     k_target: key <- kdf(r_1, in_star(pci_T, arfcn_T));
+     return(r, r_1, k_target);
+     ((
+       foreach j <= Nk do
+       Okgnb(c: count) :=
+       find [unique]  suchthat c = nas_count then
+         return(r)
+       orfind u_5 = ri_17 <= Nk suchthat defined(r_2[ri_17], c[ri_17]) && (c = c[ri_17]) then
+         return(r_2[u_5])
+       else
+         r_2 <-R key;
+         return(r_2)
+     ) | (
+       foreach kp <= Np do
+       Oprep(pci_P: pci, arfcn_P: arfcn) :=
+       if defined(k_star) then
+         yield
+       else
+ {66}    find [unique] u_2 = ri_8 <= Np suchthat defined(r_10[ri_8], arfcn_P[ri_8], pci_P[ri_8]) && (pci_P = pci_P[ri_8]) && (arfcn_P = arfcn_P[ri_8]) then
+           return(r_10[u_2])
+         orfind u_2 = ri_8 <= Np, u_17 = ri_63 <= Np suchthat defined(r_10[ri_8], arfcn_P[ri_8], pci_P[ri_8], r_11[ri_63], arfcn_P[ri_63], pci_P[ri_63]) && (pci_P = pci_P[ri_63]) && (arfcn_P = arfcn_P[ri_63]) then
+           return(r_11[u_17])
+         else
+{129}      find [unique] u_2 = ri_8 <= Np suchthat defined(r_10[ri_8], arfcn_P[ri_8], pci_P[ri_8]) then
+             r_11 <-R key;
+             return(r_11)
+           else
+             r_10 <-R key;
+             return(r_10)
+     ) | (
+       Orefresh(pci_C: pci, arfcn_C: arfcn, a_rrcenc: algid, a_rrcint: algid, a_upenc: algid, a_upint: algid) :=
+{150}  find [unique] u = ri_1 <= Np suchthat defined(r_10[ri_1], arfcn_P[ri_1], pci_P[ri_1]) && (pci_C = pci_P[ri_1]) && (arfcn_C = arfcn_P[ri_1]) then
+         k_star: key <- cst_key;
+         k_rrcenc: key <- kdf(r_10[u], in_alg(n_rrc_enc, a_rrcenc));
+         k_rrcint: key <- kdf(r_10[u], in_alg(n_rrc_int, a_rrcint));
+         k_upenc: key <- kdf(r_10[u], in_alg(n_up_enc, a_upenc));
+         k_upint: key <- kdf(r_10[u], in_alg(n_up_int, a_upint));
+         return();
+         foreach jc <= Nc do
+         Oconfirm(m: bitstring) :=
+         return(nia(m, k_rrcint))
+       orfind u = ri_1 <= Np, u_11 = ri_53 <= Np suchthat defined(r_10[ri_1], arfcn_P[ri_1], pci_P[ri_1], r_11[ri_53], arfcn_P[ri_53], pci_P[ri_53]) && (pci_C = pci_P[ri_53]) && (arfcn_C = arfcn_P[ri_53]) then
+         k_star: key <- cst_key;
+         k_rrcenc: key <- kdf(r_11[u_11], in_alg(n_rrc_enc, a_rrcenc));
+         k_rrcint: key <- kdf(r_11[u_11], in_alg(n_rrc_int, a_rrcint));
+         k_upenc: key <- kdf(r_11[u_11], in_alg(n_up_enc, a_upenc));
+         k_upint: key <- kdf(r_11[u_11], in_alg(n_up_int, a_upint));
+         return();
+         foreach jc <= Nc do
+         Oconfirm(m: bitstring) :=
+         return(nia(m, k_rrcint))
+       else
+{311}    find [unique] u = ri_1 <= Np suchthat defined(r_10[ri_1], arfcn_P[ri_1], pci_P[ri_1]) then
+           k_star: key <- cst_key;
+           r_13 <-R key;
+           k_rrcenc: key <- r_13;
+           r_14 <-R key;
+           k_rrcint: key <- r_14;
+           r_15 <-R key;
+           k_upenc: key <- r_15;
+           r_16 <-R key;
+           k_upint: key <- r_16;
+           return();
+           foreach jc <= Nc do
+           Oconfirm(m: bitstring) :=
+           return(nia(m, r_14))
+         else
+           k_star: key <- cst_key;
+           r_6 <-R key;
+           k_rrcenc: key <- r_6;
+           r_7 <-R key;
+           k_rrcint: key <- r_7;
+           r_8 <-R key;
+           k_upenc: key <- r_8;
+           r_9 <-R key;
+           k_upint: key <- r_9;
+           return();
+           foreach jc <= Nc do
+           Oconfirm(m: bitstring) :=
+           return(nia(m, r_7))
+     ))
+
+
+Applying simplify
+  - Simplification pass
+    - Replaced defined condition r_10[ri_1], arfcn_P[ri_1], pci_P[ri_1] with r_10[ri_1] in find at 311
+    - In branch 2 of find at 150, substituting u with u_2[u_11]
+    - Replaced defined condition r_10[ri_1], arfcn_P[ri_1], pci_P[ri_1], r_11[ri_53], arfcn_P[ri_53], pci_P[ri_53] with r_11[ri_53], u_2[ri_53], arfcn_P[ri_53], pci_P[ri_53] in find at 150
+    - Replaced defined condition r_10[ri_8], arfcn_P[ri_8], pci_P[ri_8] with r_10[ri_8] in find at 129
+    - Replaced defined condition r_10[ri_8], arfcn_P[ri_8], pci_P[ri_8], r_11[ri_63], arfcn_P[ri_63], pci_P[ri_63] with r_10[ri_8], r_11[ri_63], arfcn_P[ri_63], pci_P[ri_63] in find at 66
+yields
+
+Game 30 is
+     foreach i <= N do
+     Ostart(nas_count: count, pci_T: pci, arfcn_T: arfcn) :=
+     r <-R key;
+     r_1 <-R key;
+     k_target: key <- kdf(r_1, in_star(pci_T, arfcn_T));
+     return(r, r_1, k_target);
+     ((
+       foreach j <= Nk do
+       Okgnb(c: count) :=
+       find [unique]  suchthat c = nas_count then
+         return(r)
+       orfind u_5 = ri_17 <= Nk suchthat defined(r_2[ri_17], c[ri_17]) && (c = c[ri_17]) then
+         return(r_2[u_5])
+       else
+         r_2 <-R key;
+         return(r_2)
+     ) | (
+       foreach kp <= Np do
+       Oprep(pci_P: pci, arfcn_P: arfcn) :=
+       if defined(k_star) then
+         yield
+       else
+         find [unique] u_2 = ri_8 <= Np suchthat defined(r_10[ri_8], arfcn_P[ri_8], pci_P[ri_8]) && (pci_P = pci_P[ri_8]) && (arfcn_P = arfcn_P[ri_8]) then
+           return(r_10[u_2])
+         orfind u_2 = ri_8 <= Np, u_17 = ri_63 <= Np suchthat defined(r_10[ri_8], r_11[ri_63], arfcn_P[ri_63], pci_P[ri_63]) && (pci_P = pci_P[ri_63]) && (arfcn_P = arfcn_P[ri_63]) then
+           return(r_11[u_17])
+         else
+           find [unique] u_2 = ri_8 <= Np suchthat defined(r_10[ri_8]) then
+             r_11 <-R key;
+             return(r_11)
+           else
+             r_10 <-R key;
+             return(r_10)
+     ) | (
+       Orefresh(pci_C: pci, arfcn_C: arfcn, a_rrcenc: algid, a_rrcint: algid, a_upenc: algid, a_upint: algid) :=
+       find [unique] u = ri_1 <= Np suchthat defined(r_10[ri_1], arfcn_P[ri_1], pci_P[ri_1]) && (pci_C = pci_P[ri_1]) && (arfcn_C = arfcn_P[ri_1]) then
+         k_star: key <- cst_key;
+         k_rrcenc: key <- kdf(r_10[u], in_alg(n_rrc_enc, a_rrcenc));
+         k_rrcint: key <- kdf(r_10[u], in_alg(n_rrc_int, a_rrcint));
+         k_upenc: key <- kdf(r_10[u], in_alg(n_up_enc, a_upenc));
+         k_upint: key <- kdf(r_10[u], in_alg(n_up_int, a_upint));
+         return();
+         foreach jc <= Nc do
+         Oconfirm(m: bitstring) :=
+         return(nia(m, k_rrcint))
+       orfind u_11 = ri_53 <= Np suchthat defined(r_11[ri_53], u_2[ri_53], arfcn_P[ri_53], pci_P[ri_53]) && (pci_C = pci_P[ri_53]) && (arfcn_C = arfcn_P[ri_53]) then
+         u <= Np <- u_2[u_11];
+         k_star: key <- cst_key;
+         k_rrcenc: key <- kdf(r_11[u_11], in_alg(n_rrc_enc, a_rrcenc));
+         k_rrcint: key <- kdf(r_11[u_11], in_alg(n_rrc_int, a_rrcint));
+         k_upenc: key <- kdf(r_11[u_11], in_alg(n_up_enc, a_upenc));
+         k_upint: key <- kdf(r_11[u_11], in_alg(n_up_int, a_upint));
+         return();
+         foreach jc <= Nc do
+         Oconfirm(m: bitstring) :=
+         return(nia(m, k_rrcint))
+       else
+         find [unique] u = ri_1 <= Np suchthat defined(r_10[ri_1]) then
+           k_star: key <- cst_key;
+           r_13 <-R key;
+           k_rrcenc: key <- r_13;
+           r_14 <-R key;
+           k_rrcint: key <- r_14;
+           r_15 <-R key;
+           k_upenc: key <- r_15;
+           r_16 <-R key;
+           k_upint: key <- r_16;
+           return();
+           foreach jc <= Nc do
+           Oconfirm(m: bitstring) :=
+           return(nia(m, r_14))
+         else
+           k_star: key <- cst_key;
+           r_6 <-R key;
+           k_rrcenc: key <- r_6;
+           r_7 <-R key;
+           k_rrcint: key <- r_7;
+           r_8 <-R key;
+           k_upenc: key <- r_8;
+           r_9 <-R key;
+           k_upint: key <- r_9;
+           return();
+           foreach jc <= Nc do
+           Oconfirm(m: bitstring) :=
+           return(nia(m, r_7))
+     ))
+
+
+Applying SA rename u_2
+  - Rename variable u_2 into u_21, u_20, u_19
+yields
+
+Game 31 is
+     foreach i <= N do
+     Ostart(nas_count: count, pci_T: pci, arfcn_T: arfcn) :=
+     r <-R key;
+     r_1 <-R key;
+     k_target: key <- kdf(r_1, in_star(pci_T, arfcn_T));
+     return(r, r_1, k_target);
+     ((
+       foreach j <= Nk do
+       Okgnb(c: count) :=
+       find [unique]  suchthat c = nas_count then
+         return(r)
+       orfind u_5 = ri_17 <= Nk suchthat defined(r_2[ri_17], c[ri_17]) && (c = c[ri_17]) then
+         return(r_2[u_5])
+       else
+         r_2 <-R key;
+         return(r_2)
+     ) | (
+       foreach kp <= Np do
+       Oprep(pci_P: pci, arfcn_P: arfcn) :=
+       if defined(k_star) then
+         yield
+       else
+         find [unique] u_19 = ri_8 <= Np suchthat defined(r_10[ri_8], arfcn_P[ri_8], pci_P[ri_8]) && (pci_P = pci_P[ri_8]) && (arfcn_P = arfcn_P[ri_8]) then
+           return(r_10[u_19])
+         orfind u_20 = ri_8 <= Np, u_17 = ri_63 <= Np suchthat defined(r_10[ri_8], r_11[ri_63], arfcn_P[ri_63], pci_P[ri_63]) && (pci_P = pci_P[ri_63]) && (arfcn_P = arfcn_P[ri_63]) then
+           return(r_11[u_17])
+         else
+           find [unique] u_21 = ri_8 <= Np suchthat defined(r_10[ri_8]) then
+             r_11 <-R key;
+             return(r_11)
+           else
+             r_10 <-R key;
+             return(r_10)
+     ) | (
+       Orefresh(pci_C: pci, arfcn_C: arfcn, a_rrcenc: algid, a_rrcint: algid, a_upenc: algid, a_upint: algid) :=
+       find [unique] u = ri_1 <= Np suchthat defined(r_10[ri_1], arfcn_P[ri_1], pci_P[ri_1]) && (pci_C = pci_P[ri_1]) && (arfcn_C = arfcn_P[ri_1]) then
+         k_star: key <- cst_key;
+         k_rrcenc: key <- kdf(r_10[u], in_alg(n_rrc_enc, a_rrcenc));
+         k_rrcint: key <- kdf(r_10[u], in_alg(n_rrc_int, a_rrcint));
+         k_upenc: key <- kdf(r_10[u], in_alg(n_up_enc, a_upenc));
+         k_upint: key <- kdf(r_10[u], in_alg(n_up_int, a_upint));
+         return();
+         foreach jc <= Nc do
+         Oconfirm(m: bitstring) :=
+         return(nia(m, k_rrcint))
+       orfind u_11 = ri_53 <= Np suchthat defined(r_11[ri_53], u_21[ri_53], arfcn_P[ri_53], pci_P[ri_53]) && (pci_C = pci_P[ri_53]) && (arfcn_C = arfcn_P[ri_53]) then
+         u <= Np <- u_21[u_11];
+         k_star: key <- cst_key;
+         k_rrcenc: key <- kdf(r_11[u_11], in_alg(n_rrc_enc, a_rrcenc));
+         k_rrcint: key <- kdf(r_11[u_11], in_alg(n_rrc_int, a_rrcint));
+         k_upenc: key <- kdf(r_11[u_11], in_alg(n_up_enc, a_upenc));
+         k_upint: key <- kdf(r_11[u_11], in_alg(n_up_int, a_upint));
+         return();
+         foreach jc <= Nc do
+         Oconfirm(m: bitstring) :=
+         return(nia(m, k_rrcint))
+       else
+         find [unique] u = ri_1 <= Np suchthat defined(r_10[ri_1]) then
+           k_star: key <- cst_key;
+           r_13 <-R key;
+           k_rrcenc: key <- r_13;
+           r_14 <-R key;
+           k_rrcint: key <- r_14;
+           r_15 <-R key;
+           k_upenc: key <- r_15;
+           r_16 <-R key;
+           k_upint: key <- r_16;
+           return();
+           foreach jc <= Nc do
+           Oconfirm(m: bitstring) :=
+           return(nia(m, r_14))
+         else
+           k_star: key <- cst_key;
+           r_6 <-R key;
+           k_rrcenc: key <- r_6;
+           r_7 <-R key;
+           k_rrcint: key <- r_7;
+           r_8 <-R key;
+           k_upenc: key <- r_8;
+           r_9 <-R key;
+           k_upint: key <- r_9;
+           return();
+           foreach jc <= Nc do
+           Oconfirm(m: bitstring) :=
+           return(nia(m, r_7))
+     ))
+
+
+Applying SA rename new without array accesses and remove assignments of findcond
+  - Remove assignments on u (definition removed, all usages removed)
+yields
+
+Game 32 is
+     foreach i <= N do
+     Ostart(nas_count: count, pci_T: pci, arfcn_T: arfcn) :=
+     r <-R key;
+     r_1 <-R key;
+     k_target: key <- kdf(r_1, in_star(pci_T, arfcn_T));
+     return(r, r_1, k_target);
+     ((
+       foreach j <= Nk do
+       Okgnb(c: count) :=
+       find [unique]  suchthat c = nas_count then
+         return(r)
+       orfind u_5 = ri_17 <= Nk suchthat defined(r_2[ri_17], c[ri_17]) && (c = c[ri_17]) then
+         return(r_2[u_5])
+       else
+         r_2 <-R key;
+         return(r_2)
+     ) | (
+       foreach kp <= Np do
+       Oprep(pci_P: pci, arfcn_P: arfcn) :=
+       if defined(k_star) then
+         yield
+       else
+ {66}    find [unique] u_19 = ri_8 <= Np suchthat defined(r_10[ri_8], arfcn_P[ri_8], pci_P[ri_8]) && (pci_P = pci_P[ri_8]) && (arfcn_P = arfcn_P[ri_8]) then
+           return(r_10[u_19])
+         orfind u_20 = ri_8 <= Np, u_17 = ri_63 <= Np suchthat defined(r_10[ri_8], r_11[ri_63], arfcn_P[ri_63], pci_P[ri_63]) && (pci_P = pci_P[ri_63]) && (arfcn_P = arfcn_P[ri_63]) then
+           return(r_11[u_17])
+         else
+           find [unique] u_21 = ri_8 <= Np suchthat defined(r_10[ri_8]) then
+             r_11 <-R key;
+             return(r_11)
+           else
+             r_10 <-R key;
+             return(r_10)
+     ) | (
+       Orefresh(pci_C: pci, arfcn_C: arfcn, a_rrcenc: algid, a_rrcint: algid, a_upenc: algid, a_upint: algid) :=
+{142}  find [unique] u = ri_1 <= Np suchthat defined(r_10[ri_1], arfcn_P[ri_1], pci_P[ri_1]) && (pci_C = pci_P[ri_1]) && (arfcn_C = arfcn_P[ri_1]) then
+         k_star: key <- cst_key;
+         k_rrcenc: key <- kdf(r_10[u], in_alg(n_rrc_enc, a_rrcenc));
+         k_rrcint: key <- kdf(r_10[u], in_alg(n_rrc_int, a_rrcint));
+         k_upenc: key <- kdf(r_10[u], in_alg(n_up_enc, a_upenc));
+         k_upint: key <- kdf(r_10[u], in_alg(n_up_int, a_upint));
+         return();
+         foreach jc <= Nc do
+         Oconfirm(m: bitstring) :=
+         return(nia(m, k_rrcint))
+       orfind u_11 = ri_53 <= Np suchthat defined(r_11[ri_53], u_21[ri_53], arfcn_P[ri_53], pci_P[ri_53]) && (pci_C = pci_P[ri_53]) && (arfcn_C = arfcn_P[ri_53]) then
+         k_star: key <- cst_key;
+         k_rrcenc: key <- kdf(r_11[u_11], in_alg(n_rrc_enc, a_rrcenc));
+         k_rrcint: key <- kdf(r_11[u_11], in_alg(n_rrc_int, a_rrcint));
+         k_upenc: key <- kdf(r_11[u_11], in_alg(n_up_enc, a_upenc));
+         k_upint: key <- kdf(r_11[u_11], in_alg(n_up_int, a_upint));
+         return();
+         foreach jc <= Nc do
+         Oconfirm(m: bitstring) :=
+         return(nia(m, k_rrcint))
+       else
+         find [unique] u = ri_1 <= Np suchthat defined(r_10[ri_1]) then
+           k_star: key <- cst_key;
+           r_13 <-R key;
+           k_rrcenc: key <- r_13;
+           r_14 <-R key;
+           k_rrcint: key <- r_14;
+           r_15 <-R key;
+           k_upenc: key <- r_15;
+           r_16 <-R key;
+           k_upint: key <- r_16;
+           return();
+           foreach jc <= Nc do
+           Oconfirm(m: bitstring) :=
+           return(nia(m, r_14))
+         else
+           k_star: key <- cst_key;
+           r_6 <-R key;
+           k_rrcenc: key <- r_6;
+           r_7 <-R key;
+           k_rrcint: key <- r_7;
+           r_8 <-R key;
+           k_upenc: key <- r_8;
+           r_9 <-R key;
+           k_upint: key <- r_9;
+           return();
+           foreach jc <= Nc do
+           Oconfirm(m: bitstring) :=
+           return(nia(m, r_7))
+     ))
+
+
+Applying simplify
+  - Simplification pass
+    - Replaced defined condition r_11[ri_53], u_21[ri_53], arfcn_P[ri_53], pci_P[ri_53] with r_11[ri_53], arfcn_P[ri_53], pci_P[ri_53] in find at 142
+    - In branch 2 of find at 66, substituting u_20 with u_21[u_17]
+    - Replaced defined condition r_10[ri_8], r_11[ri_63], arfcn_P[ri_63], pci_P[ri_63] with r_11[ri_63], u_21[ri_63], arfcn_P[ri_63], pci_P[ri_63] in find at 66
+yields
+
+Game 33 is
+     foreach i <= N do
+     Ostart(nas_count: count, pci_T: pci, arfcn_T: arfcn) :=
+     r <-R key;
+     r_1 <-R key;
+     k_target: key <- kdf(r_1, in_star(pci_T, arfcn_T));
+     return(r, r_1, k_target);
+     ((
+       foreach j <= Nk do
+       Okgnb(c: count) :=
+       find [unique]  suchthat c = nas_count then
+         return(r)
+       orfind u_5 = ri_17 <= Nk suchthat defined(r_2[ri_17], c[ri_17]) && (c = c[ri_17]) then
+         return(r_2[u_5])
+       else
+         r_2 <-R key;
+         return(r_2)
+     ) | (
+       foreach kp <= Np do
+       Oprep(pci_P: pci, arfcn_P: arfcn) :=
+       if defined(k_star) then
+         yield
+       else
+         find [unique] u_19 = ri_8 <= Np suchthat defined(r_10[ri_8], arfcn_P[ri_8], pci_P[ri_8]) && (pci_P = pci_P[ri_8]) && (arfcn_P = arfcn_P[ri_8]) then
+           return(r_10[u_19])
+         orfind u_17 = ri_63 <= Np suchthat defined(r_11[ri_63], u_21[ri_63], arfcn_P[ri_63], pci_P[ri_63]) && (pci_P = pci_P[ri_63]) && (arfcn_P = arfcn_P[ri_63]) then
+           u_20 <= Np <- u_21[u_17];
+           return(r_11[u_17])
+         else
+           find [unique] u_21 = ri_8 <= Np suchthat defined(r_10[ri_8]) then
+             r_11 <-R key;
+             return(r_11)
+           else
+             r_10 <-R key;
+             return(r_10)
+     ) | (
+       Orefresh(pci_C: pci, arfcn_C: arfcn, a_rrcenc: algid, a_rrcint: algid, a_upenc: algid, a_upint: algid) :=
+       find [unique] u = ri_1 <= Np suchthat defined(r_10[ri_1], arfcn_P[ri_1], pci_P[ri_1]) && (pci_C = pci_P[ri_1]) && (arfcn_C = arfcn_P[ri_1]) then
+         k_star: key <- cst_key;
+         k_rrcenc: key <- kdf(r_10[u], in_alg(n_rrc_enc, a_rrcenc));
+         k_rrcint: key <- kdf(r_10[u], in_alg(n_rrc_int, a_rrcint));
+         k_upenc: key <- kdf(r_10[u], in_alg(n_up_enc, a_upenc));
+         k_upint: key <- kdf(r_10[u], in_alg(n_up_int, a_upint));
+         return();
+         foreach jc <= Nc do
+         Oconfirm(m: bitstring) :=
+         return(nia(m, k_rrcint))
+       orfind u_11 = ri_53 <= Np suchthat defined(r_11[ri_53], arfcn_P[ri_53], pci_P[ri_53]) && (pci_C = pci_P[ri_53]) && (arfcn_C = arfcn_P[ri_53]) then
+         k_star: key <- cst_key;
+         k_rrcenc: key <- kdf(r_11[u_11], in_alg(n_rrc_enc, a_rrcenc));
+         k_rrcint: key <- kdf(r_11[u_11], in_alg(n_rrc_int, a_rrcint));
+         k_upenc: key <- kdf(r_11[u_11], in_alg(n_up_enc, a_upenc));
+         k_upint: key <- kdf(r_11[u_11], in_alg(n_up_int, a_upint));
+         return();
+         foreach jc <= Nc do
+         Oconfirm(m: bitstring) :=
+         return(nia(m, k_rrcint))
+       else
+         find [unique] u = ri_1 <= Np suchthat defined(r_10[ri_1]) then
+           k_star: key <- cst_key;
+           r_13 <-R key;
+           k_rrcenc: key <- r_13;
+           r_14 <-R key;
+           k_rrcint: key <- r_14;
+           r_15 <-R key;
+           k_upenc: key <- r_15;
+           r_16 <-R key;
+           k_upint: key <- r_16;
+           return();
+           foreach jc <= Nc do
+           Oconfirm(m: bitstring) :=
+           return(nia(m, r_14))
+         else
+           k_star: key <- cst_key;
+           r_6 <-R key;
+           k_rrcenc: key <- r_6;
+           r_7 <-R key;
+           k_rrcint: key <- r_7;
+           r_8 <-R key;
+           k_upenc: key <- r_8;
+           r_9 <-R key;
+           k_upint: key <- r_9;
+           return();
+           foreach jc <= Nc do
+           Oconfirm(m: bitstring) :=
+           return(nia(m, r_7))
+     ))
+
+
+Applying SA rename u
+  - Rename variable u into u_23, u_22
+yields
+
+Game 34 is
+     foreach i <= N do
+     Ostart(nas_count: count, pci_T: pci, arfcn_T: arfcn) :=
+     r <-R key;
+     r_1 <-R key;
+     k_target: key <- kdf(r_1, in_star(pci_T, arfcn_T));
+     return(r, r_1, k_target);
+     ((
+       foreach j <= Nk do
+       Okgnb(c: count) :=
+       find [unique]  suchthat c = nas_count then
+         return(r)
+       orfind u_5 = ri_17 <= Nk suchthat defined(r_2[ri_17], c[ri_17]) && (c = c[ri_17]) then
+         return(r_2[u_5])
+       else
+         r_2 <-R key;
+         return(r_2)
+     ) | (
+       foreach kp <= Np do
+       Oprep(pci_P: pci, arfcn_P: arfcn) :=
+       if defined(k_star) then
+         yield
+       else
+         find [unique] u_19 = ri_8 <= Np suchthat defined(r_10[ri_8], arfcn_P[ri_8], pci_P[ri_8]) && (pci_P = pci_P[ri_8]) && (arfcn_P = arfcn_P[ri_8]) then
+           return(r_10[u_19])
+         orfind u_17 = ri_63 <= Np suchthat defined(r_11[ri_63], u_21[ri_63], arfcn_P[ri_63], pci_P[ri_63]) && (pci_P = pci_P[ri_63]) && (arfcn_P = arfcn_P[ri_63]) then
+           u_20 <= Np <- u_21[u_17];
+           return(r_11[u_17])
+         else
+           find [unique] u_21 = ri_8 <= Np suchthat defined(r_10[ri_8]) then
+             r_11 <-R key;
+             return(r_11)
+           else
+             r_10 <-R key;
+             return(r_10)
+     ) | (
+       Orefresh(pci_C: pci, arfcn_C: arfcn, a_rrcenc: algid, a_rrcint: algid, a_upenc: algid, a_upint: algid) :=
+       find [unique] u_22 = ri_1 <= Np suchthat defined(r_10[ri_1], arfcn_P[ri_1], pci_P[ri_1]) && (pci_C = pci_P[ri_1]) && (arfcn_C = arfcn_P[ri_1]) then
+         k_star: key <- cst_key;
+         k_rrcenc: key <- kdf(r_10[u_22], in_alg(n_rrc_enc, a_rrcenc));
+         k_rrcint: key <- kdf(r_10[u_22], in_alg(n_rrc_int, a_rrcint));
+         k_upenc: key <- kdf(r_10[u_22], in_alg(n_up_enc, a_upenc));
+         k_upint: key <- kdf(r_10[u_22], in_alg(n_up_int, a_upint));
+         return();
+         foreach jc <= Nc do
+         Oconfirm(m: bitstring) :=
+         return(nia(m, k_rrcint))
+       orfind u_11 = ri_53 <= Np suchthat defined(r_11[ri_53], arfcn_P[ri_53], pci_P[ri_53]) && (pci_C = pci_P[ri_53]) && (arfcn_C = arfcn_P[ri_53]) then
+         k_star: key <- cst_key;
+         k_rrcenc: key <- kdf(r_11[u_11], in_alg(n_rrc_enc, a_rrcenc));
+         k_rrcint: key <- kdf(r_11[u_11], in_alg(n_rrc_int, a_rrcint));
+         k_upenc: key <- kdf(r_11[u_11], in_alg(n_up_enc, a_upenc));
+         k_upint: key <- kdf(r_11[u_11], in_alg(n_up_int, a_upint));
+         return();
+         foreach jc <= Nc do
+         Oconfirm(m: bitstring) :=
+         return(nia(m, k_rrcint))
+       else
+         find [unique] u_23 = ri_1 <= Np suchthat defined(r_10[ri_1]) then
+           k_star: key <- cst_key;
+           r_13 <-R key;
+           k_rrcenc: key <- r_13;
+           r_14 <-R key;
+           k_rrcint: key <- r_14;
+           r_15 <-R key;
+           k_upenc: key <- r_15;
+           r_16 <-R key;
+           k_upint: key <- r_16;
+           return();
+           foreach jc <= Nc do
+           Oconfirm(m: bitstring) :=
+           return(nia(m, r_14))
+         else
+           k_star: key <- cst_key;
+           r_6 <-R key;
+           k_rrcenc: key <- r_6;
+           r_7 <-R key;
+           k_rrcint: key <- r_7;
+           r_8 <-R key;
+           k_upenc: key <- r_8;
+           r_9 <-R key;
+           k_upint: key <- r_9;
+           return();
+           foreach jc <= Nc do
+           Oconfirm(m: bitstring) :=
+           return(nia(m, r_7))
+     ))
+
+
+Applying SA rename new without array accesses and remove assignments of findcond
+  - Remove assignments on u_20 (definition removed, all usages removed)
+yields
+
+Game 35 is
+     foreach i <= N do
+     Ostart(nas_count: count, pci_T: pci, arfcn_T: arfcn) :=
+     r <-R key;
+     r_1 <-R key;
+     k_target: key <- kdf(r_1, in_star(pci_T, arfcn_T));
+     return(r, r_1, k_target);
+     ((
+       foreach j <= Nk do
+       Okgnb(c: count) :=
+       find [unique]  suchthat c = nas_count then
+         return(r)
+       orfind u_5 = ri_17 <= Nk suchthat defined(r_2[ri_17], c[ri_17]) && (c = c[ri_17]) then
+         return(r_2[u_5])
+       else
+         r_2 <-R key;
+         return(r_2)
+     ) | (
+       foreach kp <= Np do
+       Oprep(pci_P: pci, arfcn_P: arfcn) :=
+       if defined(k_star) then
+         yield
+       else
+ {66}    find [unique] u_19 = ri_8 <= Np suchthat defined(r_10[ri_8], arfcn_P[ri_8], pci_P[ri_8]) && (pci_P = pci_P[ri_8]) && (arfcn_P = arfcn_P[ri_8]) then
+           return(r_10[u_19])
+         orfind u_17 = ri_63 <= Np suchthat defined(r_11[ri_63], u_21[ri_63], arfcn_P[ri_63], pci_P[ri_63]) && (pci_P = pci_P[ri_63]) && (arfcn_P = arfcn_P[ri_63]) then
+           return(r_11[u_17])
+         else
+           find [unique] u_21 = ri_8 <= Np suchthat defined(r_10[ri_8]) then
+             r_11 <-R key;
+             return(r_11)
+           else
+             r_10 <-R key;
+             return(r_10)
+     ) | (
+       Orefresh(pci_C: pci, arfcn_C: arfcn, a_rrcenc: algid, a_rrcint: algid, a_upenc: algid, a_upint: algid) :=
+       find [unique] u_22 = ri_1 <= Np suchthat defined(r_10[ri_1], arfcn_P[ri_1], pci_P[ri_1]) && (pci_C = pci_P[ri_1]) && (arfcn_C = arfcn_P[ri_1]) then
+         k_star: key <- cst_key;
+         k_rrcenc: key <- kdf(r_10[u_22], in_alg(n_rrc_enc, a_rrcenc));
+         k_rrcint: key <- kdf(r_10[u_22], in_alg(n_rrc_int, a_rrcint));
+         k_upenc: key <- kdf(r_10[u_22], in_alg(n_up_enc, a_upenc));
+         k_upint: key <- kdf(r_10[u_22], in_alg(n_up_int, a_upint));
+         return();
+         foreach jc <= Nc do
+         Oconfirm(m: bitstring) :=
+         return(nia(m, k_rrcint))
+       orfind u_11 = ri_53 <= Np suchthat defined(r_11[ri_53], arfcn_P[ri_53], pci_P[ri_53]) && (pci_C = pci_P[ri_53]) && (arfcn_C = arfcn_P[ri_53]) then
+         k_star: key <- cst_key;
+         k_rrcenc: key <- kdf(r_11[u_11], in_alg(n_rrc_enc, a_rrcenc));
+         k_rrcint: key <- kdf(r_11[u_11], in_alg(n_rrc_int, a_rrcint));
+         k_upenc: key <- kdf(r_11[u_11], in_alg(n_up_enc, a_upenc));
+         k_upint: key <- kdf(r_11[u_11], in_alg(n_up_int, a_upint));
+         return();
+         foreach jc <= Nc do
+         Oconfirm(m: bitstring) :=
+         return(nia(m, k_rrcint))
+       else
+         find [unique] u_23 = ri_1 <= Np suchthat defined(r_10[ri_1]) then
+           k_star: key <- cst_key;
+           r_13 <-R key;
+           k_rrcenc: key <- r_13;
+           r_14 <-R key;
+           k_rrcint: key <- r_14;
+           r_15 <-R key;
+           k_upenc: key <- r_15;
+           r_16 <-R key;
+           k_upint: key <- r_16;
+           return();
+           foreach jc <= Nc do
+           Oconfirm(m: bitstring) :=
+           return(nia(m, r_14))
+         else
+           k_star: key <- cst_key;
+           r_6 <-R key;
+           k_rrcenc: key <- r_6;
+           r_7 <-R key;
+           k_rrcint: key <- r_7;
+           r_8 <-R key;
+           k_upenc: key <- r_8;
+           r_9 <-R key;
+           k_upint: key <- r_9;
+           return();
+           foreach jc <= Nc do
+           Oconfirm(m: bitstring) :=
+           return(nia(m, r_7))
+     ))
+
+
+Applying simplify
+  - Simplification pass
+    - Replaced defined condition r_11[ri_63], u_21[ri_63], arfcn_P[ri_63], pci_P[ri_63] with r_11[ri_63], arfcn_P[ri_63], pci_P[ri_63] in find at 66
+yields
+
+Game 36 is
+     foreach i <= N do
+     Ostart(nas_count: count, pci_T: pci, arfcn_T: arfcn) :=
+     r <-R key;
+     r_1 <-R key;
+     k_target: key <- kdf(r_1, in_star(pci_T, arfcn_T));
+     return(r, r_1, k_target);
+     ((
+       foreach j <= Nk do
+       Okgnb(c: count) :=
+       find [unique]  suchthat c = nas_count then
+         return(r)
+       orfind u_5 = ri_17 <= Nk suchthat defined(r_2[ri_17], c[ri_17]) && (c = c[ri_17]) then
+         return(r_2[u_5])
+       else
+         r_2 <-R key;
+         return(r_2)
+     ) | (
+       foreach kp <= Np do
+       Oprep(pci_P: pci, arfcn_P: arfcn) :=
+       if defined(k_star) then
+         yield
+       else
+         find [unique] u_19 = ri_8 <= Np suchthat defined(r_10[ri_8], arfcn_P[ri_8], pci_P[ri_8]) && (pci_P = pci_P[ri_8]) && (arfcn_P = arfcn_P[ri_8]) then
+           return(r_10[u_19])
+         orfind u_17 = ri_63 <= Np suchthat defined(r_11[ri_63], arfcn_P[ri_63], pci_P[ri_63]) && (pci_P = pci_P[ri_63]) && (arfcn_P = arfcn_P[ri_63]) then
+           return(r_11[u_17])
+         else
+           find [unique] u_21 = ri_8 <= Np suchthat defined(r_10[ri_8]) then
+             r_11 <-R key;
+             return(r_11)
+           else
+             r_10 <-R key;
+             return(r_10)
+     ) | (
+       Orefresh(pci_C: pci, arfcn_C: arfcn, a_rrcenc: algid, a_rrcint: algid, a_upenc: algid, a_upint: algid) :=
+       find [unique] u_22 = ri_1 <= Np suchthat defined(r_10[ri_1], arfcn_P[ri_1], pci_P[ri_1]) && (pci_C = pci_P[ri_1]) && (arfcn_C = arfcn_P[ri_1]) then
+         k_star: key <- cst_key;
+         k_rrcenc: key <- kdf(r_10[u_22], in_alg(n_rrc_enc, a_rrcenc));
+         k_rrcint: key <- kdf(r_10[u_22], in_alg(n_rrc_int, a_rrcint));
+         k_upenc: key <- kdf(r_10[u_22], in_alg(n_up_enc, a_upenc));
+         k_upint: key <- kdf(r_10[u_22], in_alg(n_up_int, a_upint));
+         return();
+         foreach jc <= Nc do
+         Oconfirm(m: bitstring) :=
+         return(nia(m, k_rrcint))
+       orfind u_11 = ri_53 <= Np suchthat defined(r_11[ri_53], arfcn_P[ri_53], pci_P[ri_53]) && (pci_C = pci_P[ri_53]) && (arfcn_C = arfcn_P[ri_53]) then
+         k_star: key <- cst_key;
+         k_rrcenc: key <- kdf(r_11[u_11], in_alg(n_rrc_enc, a_rrcenc));
+         k_rrcint: key <- kdf(r_11[u_11], in_alg(n_rrc_int, a_rrcint));
+         k_upenc: key <- kdf(r_11[u_11], in_alg(n_up_enc, a_upenc));
+         k_upint: key <- kdf(r_11[u_11], in_alg(n_up_int, a_upint));
+         return();
+         foreach jc <= Nc do
+         Oconfirm(m: bitstring) :=
+         return(nia(m, k_rrcint))
+       else
+{295}    find [unique] u_23 = ri_1 <= Np suchthat defined(r_10[ri_1]) then
+           k_star: key <- cst_key;
+           r_13 <-R key;
+           k_rrcenc: key <- r_13;
+           r_14 <-R key;
+           k_rrcint: key <- r_14;
+           r_15 <-R key;
+           k_upenc: key <- r_15;
+           r_16 <-R key;
+           k_upint: key <- r_16;
+           return();
+           foreach jc <= Nc do
+           Oconfirm(m: bitstring) :=
+           return(nia(m, r_14))
+         else
+           k_star: key <- cst_key;
+           r_6 <-R key;
+           k_rrcenc: key <- r_6;
+           r_7 <-R key;
+           k_rrcint: key <- r_7;
+           r_8 <-R key;
+           k_upenc: key <- r_8;
+           r_9 <-R key;
+           k_upint: key <- r_9;
+           return();
+           foreach jc <= Nc do
+           Oconfirm(m: bitstring) :=
+           return(nia(m, r_7))
+     ))
+
+
+Applying merge branches
+  - Merge all branches of find at 295
+yields
+
+Game 37 is
+     foreach i <= N do
+     Ostart(nas_count: count, pci_T: pci, arfcn_T: arfcn) :=
+     r <-R key;
+     r_1 <-R key;
+     k_target: key <- kdf(r_1, in_star(pci_T, arfcn_T));
+     return(r, r_1, k_target);
+     ((
+       foreach j <= Nk do
+       Okgnb(c: count) :=
+       find [unique]  suchthat c = nas_count then
+         return(r)
+       orfind u_5 = ri_17 <= Nk suchthat defined(r_2[ri_17], c[ri_17]) && (c = c[ri_17]) then
+         return(r_2[u_5])
+       else
+         r_2 <-R key;
+         return(r_2)
+     ) | (
+       foreach kp <= Np do
+       Oprep(pci_P: pci, arfcn_P: arfcn) :=
+       if defined(k_star) then
+         yield
+       else
+         find [unique] u_19 = ri_8 <= Np suchthat defined(r_10[ri_8], arfcn_P[ri_8], pci_P[ri_8]) && (pci_P = pci_P[ri_8]) && (arfcn_P = arfcn_P[ri_8]) then
+           return(r_10[u_19])
+         orfind u_17 = ri_63 <= Np suchthat defined(r_11[ri_63], arfcn_P[ri_63], pci_P[ri_63]) && (pci_P = pci_P[ri_63]) && (arfcn_P = arfcn_P[ri_63]) then
+           return(r_11[u_17])
+         else
+           find [unique] u_21 = ri_8 <= Np suchthat defined(r_10[ri_8]) then
+             r_11 <-R key;
+             return(r_11)
+           else
+             r_10 <-R key;
+             return(r_10)
+     ) | (
+       Orefresh(pci_C: pci, arfcn_C: arfcn, a_rrcenc: algid, a_rrcint: algid, a_upenc: algid, a_upint: algid) :=
+       find [unique] u_22 = ri_1 <= Np suchthat defined(r_10[ri_1], arfcn_P[ri_1], pci_P[ri_1]) && (pci_C = pci_P[ri_1]) && (arfcn_C = arfcn_P[ri_1]) then
+         k_star: key <- cst_key;
+         k_rrcenc: key <- kdf(r_10[u_22], in_alg(n_rrc_enc, a_rrcenc));
+         k_rrcint: key <- kdf(r_10[u_22], in_alg(n_rrc_int, a_rrcint));
+         k_upenc: key <- kdf(r_10[u_22], in_alg(n_up_enc, a_upenc));
+         k_upint: key <- kdf(r_10[u_22], in_alg(n_up_int, a_upint));
+         return();
+         foreach jc <= Nc do
+         Oconfirm(m: bitstring) :=
+         return(nia(m, k_rrcint))
+       orfind u_11 = ri_53 <= Np suchthat defined(r_11[ri_53], arfcn_P[ri_53], pci_P[ri_53]) && (pci_C = pci_P[ri_53]) && (arfcn_C = arfcn_P[ri_53]) then
+         k_star: key <- cst_key;
+         k_rrcenc: key <- kdf(r_11[u_11], in_alg(n_rrc_enc, a_rrcenc));
+         k_rrcint: key <- kdf(r_11[u_11], in_alg(n_rrc_int, a_rrcint));
+         k_upenc: key <- kdf(r_11[u_11], in_alg(n_up_enc, a_upenc));
+         k_upint: key <- kdf(r_11[u_11], in_alg(n_up_int, a_upint));
+         return();
+         foreach jc <= Nc do
+         Oconfirm(m: bitstring) :=
+         return(nia(m, k_rrcint))
+       else
+         k_star: key <- cst_key;
+         r_6 <-R key;
+         k_rrcenc: key <- r_6;
+         r_7 <-R key;
+         k_rrcint: key <- r_7;
+         r_8 <-R key;
+         k_upenc: key <- r_8;
+         r_9 <-R key;
+         k_upint: key <- r_9;
+         return();
+         foreach jc <= Nc do
+         Oconfirm(m: bitstring) :=
+         return(nia(m, r_7))
+     ))
+
+RESULT time_1 = (N + #Okgnb) * time(in_kgnb) + (#Oprep + 2 * N) * time(in_nh) + (#Oprep + 2 * N) * time(kdf, length(in_star)) + (#Oprep + 2 * N) * time(in_star) + 4 * N * time(kdf, length(in_alg)) + 4 * N * time(in_alg) + #Oconfirm * time(nia, maxlength(game 1: m)) + time + (3 * N + #Okgnb) * max(time(kdf, max(length(in_nh), length(in_kgnb))), (3 + Nk) * time(= bitstring, max(maxlength(game 2: x_O_4), maxlength(game 2: x_O_3), maxlength(game 2: x_O_2), maxlength(game 2: x_O_1), maxlength(game 2: x_O)), max(maxlength(game 2: x_O_4), maxlength(game 2: x_O_3), maxlength(game 2: x_O_2), maxlength(game 2: x_O_1), maxlength(game 2: x_O))))
+RESULT time_2 = (#Oprep + 2 * N) * time(kdf, length(in_star)) + (#Oprep + 2 * N) * time(in_star) + 4 * N * time(kdf, length(in_alg)) + 4 * N * time(in_alg) + #Oconfirm * time(nia, maxlength(game 8: m)) + time + (N - 1) * max(time(kdf, length(in_star)), time(= bitstring, maxlength(game 9: x_O_5), maxlength(game 9: x_O_5)))
+RESULT time_3 = (#Oprep + 2 * N) * time(kdf, length(in_star)) + (#Oprep + 2 * N) * time(in_star) + 4 * N * time(kdf, length(in_alg)) + 4 * N * time(in_alg) + #Oconfirm * time(nia, maxlength(game 12: m)) + time + (4 * N - 4) * max(time(kdf, length(in_alg)), 4 * time(= bitstring, max(maxlength(game 13: x_O_9), maxlength(game 13: x_O_8), maxlength(game 13: x_O_7), maxlength(game 13: x_O_6)), max(maxlength(game 13: x_O_9), maxlength(game 13: x_O_8), maxlength(game 13: x_O_7), maxlength(game 13: x_O_6))))
+RESULT time_4 = N * time(kdf, length(in_star)) + (#Oprep + 2 * N) * time(in_star) + 4 * N * time(kdf, length(in_alg)) + 4 * N * time(in_alg) + #Oconfirm * time(nia, maxlength(game 16: m)) + time + (#Oprep + N) * max(time(kdf, length(in_star)), (Np + 2) * time(= bitstring, max(maxlength(game 17: x_O_12), maxlength(game 17: x_O_11), maxlength(game 17: x_O_10)), max(maxlength(game 17: x_O_12), maxlength(game 17: x_O_11), maxlength(game 17: x_O_10))))
+RESULT time_5 = N * time(kdf, length(in_star)) + N * time(in_star) + 4 * N * time(kdf, length(in_alg)) + 4 * N * time(in_alg) + #Oconfirm * time(nia, maxlength(game 24: m)) + time + (4 * N - 4) * max(time(kdf, length(in_alg)), 4 * time(= bitstring, max(maxlength(game 25: x_O_16), maxlength(game 25: x_O_15), maxlength(game 25: x_O_14), maxlength(game 25: x_O_13)), max(maxlength(game 25: x_O_16), maxlength(game 25: x_O_15), maxlength(game 25: x_O_14), maxlength(game 25: x_O_13))))
+RESULT Could not prove secrecy of k_upint with public variables k_rrcint, k_rrcenc, k_upenc; secrecy of k_upenc with public variables k_rrcint, k_rrcenc, k_upint; secrecy of k_rrcenc with public variables k_rrcint, k_upenc, k_upint.

@@ -1,0 +1,69 @@
+(* Refused preparations. In parallel with the refresh oracle, the oracle Oprep is called up to Np
+   times per UE context, Np being any number of Xn preparations that end before the handover command
+   is dispatched. Each call derives K_ref = KDF(NH_fresh, 0x70 || PCI_P || ARFCN_P) from the fresh NH
+   of the refresh, toward cell parameters chosen by the adversary, and gives K_ref to the adversary.
+   Oprep is refused once the key of the refresh has been derived. The refresh oracle is refused when
+   its pair (PCI, ARFCN) equals the pair of an earlier Oprep call, as the CU refuses a derivation
+   toward a pair that it keeps with the NH. With Np = 0 the model is the one described below. *)
+(* EBAR, computational key secrecy, key-hierarchy variant (CryptoVerif 2.13, oracle front-end).
+
+   Closer to the specification than keysec_prf.ocv in two ways:
+   (1) One KDF for all derivations, as in TS 33.220 Annex B.2 (HMAC-SHA-256 over FC || P0 || L0 || ...),
+       modelled as a single PRF family keyed by its first argument. The FC byte separates the
+       input strings: 0x6E (K_gNB from K_AMF, TS 33.501 A.9), 0x6F (NH, A.10), 0x70 (K_gNB*, A.11).
+   (2) NH_prev is not an independent value: it is the second link of the NH chain under the same K_AMF.
+         K_gNB0   = KDF(K_AMF, 0x6E || NAS COUNT)        initial AS key
+         NH_1     = KDF(K_AMF, 0x6F || K_gNB0)
+         NH_prev  = KDF(K_AMF, 0x6F || NH_1)             NH the previous source held
+         K_target = KDF(NH_prev, 0x70 || PCI_T || ARFCN_T)  key the previous source computed (vertical)
+         NH_fresh = KDF(K_AMF, 0x6F || NH_prev)          fresh {NH, NCC} from the AMF
+         K_new    = KDF(NH_fresh, 0x70 || PCI_C || ARFCN_C) key taken into use
+   The adversary chooses NAS COUNT and all cell parameters and receives K_gNB0, NH_1, NH_prev and K_target,
+   i.e. every value on the chain except K_AMF and NH_fresh.
+
+   Query: k_new is indistinguishable from random (all N sessions).
+   Expected: proved, with a bound in Pprf plus collision terms in |key|. *)
+
+param N, Np.
+
+type key [large, fixed].   (* 256-bit K_AMF, K_gNB, NH *)
+type count [bounded].      (* uplink NAS COUNT *)
+type pci [bounded].
+type arfcn [bounded].
+
+proba Pprf.
+
+expand PRF(key, bitstring, key, kdf, Pprf).   (* KDF of TS 33.220 Annex B.2 *)
+
+(* Input strings S = FC || P0 || L0 || P1 || L1; injective, and different FC values never collide *)
+fun in_kgnb(count): bitstring [data].        (* FC = 0x6E *)
+fun in_nh(key): bitstring [data].            (* FC = 0x6F *)
+fun in_star(pci, arfcn): bitstring [data].   (* FC = 0x70 *)
+
+equation forall c: count, x: key; in_kgnb(c) <> in_nh(x).
+equation forall c: count, p: pci, a: arfcn; in_kgnb(c) <> in_star(p, a).
+equation forall x: key, p: pci, a: arfcn; in_nh(x) <> in_star(p, a).
+
+query secret k_new.
+
+process
+  foreach i <= N do
+  Ostart(nas_count: count, pci_T: pci, arfcn_T: arfcn) :=
+    k_amf <-R key;                                    (* held by the AMF and the UE only *)
+    k_gnb0: key <- kdf(k_amf, in_kgnb(nas_count));
+    nh_1: key <- kdf(k_amf, in_nh(k_gnb0));
+    nh_prev: key <- kdf(k_amf, in_nh(nh_1));
+    k_target: key <- kdf(nh_prev, in_star(pci_T, arfcn_T));
+    return(k_gnb0, nh_1, nh_prev, k_target);
+  ((foreach kp <= Np do
+    Oprep(pci_P: pci, arfcn_P: arfcn) :=
+      find suchthat defined(k_new) then yield else      (* no derivation after the final one *)
+      nh_fresh_p: key <- kdf(k_amf, in_nh(nh_prev));
+      k_ref: key <- kdf(nh_fresh_p, in_star(pci_P, arfcn_P));   (* key of a refused preparation *)
+      return(k_ref))                                 (* given to the adversary *)
+   |
+   Orefresh(pci_C: pci, arfcn_C: arfcn) :=
+     find up <= Np suchthat defined(pci_P[up], arfcn_P[up]) && pci_P[up] = pci_C && arfcn_P[up] = arfcn_C then yield else   (* refused: an earlier preparation used this pair *)
+    nh_fresh: key <- kdf(k_amf, in_nh(nh_prev));
+    k_new: key <- kdf(nh_fresh, in_star(pci_C, arfcn_C));
+    return())

@@ -1,0 +1,1586 @@
+{
+  "probe_secs": 9,
+  "scenario": "HELD2",
+  "cfg": {
+    "local": 7,
+    "move": "retry",
+    "pre": "pin",
+    "ignore": 1,
+    "env": {
+      "R6_RETIRE_RETURN": "0",
+      "R6_CAP_K": "2",
+      "E1X_REQUIRE_UP": "1"
+    },
+    "fix": true
+  },
+  "tag": "HELD2_s02_20261125T005133Z",
+  "fixed_env": {
+    "R6_CAP_K": "1",
+    "R6_ISOLATE": "1",
+    "R6_RESUME": "1",
+    "R6_RETIRE": "1",
+    "R6_RETIRE_ORD": "1",
+    "R6_RETIRE_RETURN": "1",
+    "RF_DROP_CONFIRM": "0",
+    "RF_TRET_MS": "2000",
+    "RF_SUPPRESS": "0",
+    "RF_MODE": "L3"
+  },
+  "env_changed_by_this_condition": {
+    "R6_RETIRE_RETURN": "0",
+    "R6_CAP_K": "2",
+    "E1X_REQUIRE_UP": "1"
+  },
+  "ue1_ignore_ho": 1,
+  "status": "OK",
+  "e1_gate_campaign": true,
+  "timing_ms": {
+    "due_offset": 1700,
+    "move_offset": 850,
+    "move_retry": 100,
+    "move_last": 4350,
+    "contend_ue1": 780,
+    "observation": 5000
+  },
+  "obligation_local": 7,
+  "started_utc": "2026-11-25T00:51:34.157018+00:00",
+  "steps": [
+    {
+      "name": "bringup_done",
+      "mono_ns": 3106278102830
+    },
+    {
+      "booked_line": "3118.408116 [NR_RRC] A EBAR_DL event=ORDINARY_BOOKED t_ns=3118408115701 session=11223411637860474073 ue=1 context=9223372036854775809 handle=2 operation=1 versi",
+      "timeout_line": "3119.209062 [NR_RRC] A EBAR_DL event=ORDINARY_TIMEOUT t_ns=3119209060477 session=11223411637860474073 ue=1 context=9223372036854775809 handle=2 operation=1 vers",
+      "released_line": null,
+      "ignore_ho_line": "3118.421467 [NR_RRC] W [UE 0] RNTI 0x9772 EBAR_UE event=IGNORE_HO reconfigurationWithSync dropped by test switch OAI_EBAR_UE_IGNORE_HO: UE stays on source cell,",
+      "ue1_completed_at_cu": false,
+      "verified_booked_not_completed_timed_out": true,
+      "verified_completed_released": false,
+      "name": "ue1_pin",
+      "mono_ns": 3119269798022
+    },
+    {
+      "armed": true,
+      "event": "ARMED",
+      "code": "0",
+      "ms": 11.5,
+      "name": "reservation",
+      "mono_ns": 3119727347321
+    },
+    {
+      "where": "arrival",
+      "name": "set_up",
+      "mono_ns": 3119727598623
+    },
+    {
+      "requests_sent": 1,
+      "taken_up_line": "3120.564067 [NR_RRC] A EBAR_DL event=ORDINARY_HO_RIDE t_ns=3120564067018 session=11223411637860474073 ue=1 context=6 handle=5 operation=8 version=3 code=0 phase",
+      "taken_up_ms": 851.0,
+      "name": "movement",
+      "mono_ns": 3120661226788
+    },
+    {
+      "all_running": true,
+      "not_running": {},
+      "exempt": [],
+      "name": "ran_processes_end",
+      "mono_ns": 3125200543358
+    },
+    {
+      "confirmed": true,
+      "ue2_removed": false,
+      "name": "observed",
+      "mono_ns": 3125200766460
+    }
+  ],
+  "bringup": {
+    "segments": [
+      {
+        "index": 1,
+        "desc": "mongo",
+        "seconds": 0.95
+      },
+      {
+        "index": 2,
+        "desc": "provision",
+        "seconds": 1.45
+      },
+      {
+        "index": 3,
+        "desc": "core",
+        "seconds": 11.86
+      },
+      {
+        "index": 4,
+        "desc": "target CU-CP",
+        "seconds": 0.38
+      },
+      {
+        "index": 5,
+        "desc": "source CU-CP",
+        "seconds": 0.4
+      },
+      {
+        "index": 6,
+        "desc": "CU-UPs, NG + Xn",
+        "seconds": 2.38
+      },
+      {
+        "index": 7,
+        "desc": "UEs",
+        "seconds": 0.63
+      },
+      {
+        "index": 8,
+        "desc": "source-du + UE2 attach",
+        "seconds": 10.49
+      },
+      {
+        "index": 9,
+        "desc": "target-du + UE1 attach",
+        "seconds": 8.06
+      },
+      {
+        "index": 10,
+        "desc": "target-du2",
+        "seconds": 2.61
+      },
+      {
+        "index": 11,
+        "desc": "target-du3",
+        "seconds": 2.72
+      }
+    ],
+    "started_utc": 1795567894.322724,
+    "radio_advancing_after_bringup": true,
+    "finished_utc": 1795567938.63979
+  },
+  "target_cucp_env": {
+    "OAI_EBAR_ARMED_FAILURE_FREE": "1",
+    "OAI_EBAR_DEADLINE_BG": "0",
+    "OAI_EBAR_DEADLINE_CAP_C": "2",
+    "OAI_EBAR_DEADLINE_CAP_K": "2",
+    "OAI_EBAR_DEADLINE_CARRIER": "samecell-fallback",
+    "OAI_EBAR_DEADLINE_ENABLE": "1",
+    "OAI_EBAR_DL_ISOLATE_ORDINARY_OVERRUN": "1",
+    "OAI_EBAR_DL_ISOLATE_TASK_FAILURE": "1",
+    "OAI_EBAR_DL_RESUME_AFTER_RELEASE": "1",
+    "OAI_EBAR_E1X_DELAY_MS": "1500",
+    "OAI_EBAR_E1X_MODE": "",
+    "OAI_EBAR_E1X_NTH": "1",
+    "OAI_EBAR_E1X_REQUIRE_UP": "1",
+    "OAI_EBAR_E1X_T_E1_MS": "",
+    "OAI_EBAR_E1X_UE": "2",
+    "OAI_EBAR_E1_SINGLE": "1",
+    "OAI_EBAR_F1_COST_TRACE": "1",
+    "OAI_EBAR_PHASE_A0_CAMPAIGN": "0",
+    "OAI_EBAR_PHASE_A0_ENABLE": "1",
+    "OAI_EBAR_PHASE_A0_MULTIUE": "1",
+    "OAI_EBAR_PHASE_A0_RUN_ID": "c0b276ed47e57af1d93c5172a317ecb8",
+    "OAI_EBAR_QUERY_BIND_AT_DISPATCH": "1",
+    "OAI_EBAR_QUERY_PENDING": "16",
+    "OAI_EBAR_R_MODE": "L3",
+    "OAI_EBAR_R_RELEASE_STATE": "1",
+    "OAI_EBAR_R_RETIRE": "1",
+    "OAI_EBAR_R_RETIRE_ORDINARY": "1",
+    "OAI_EBAR_R_RETIRE_ORDINARY_RETURN": "0",
+    "OAI_EBAR_R_RS_AGE_FLOOR": "1",
+    "OAI_EBAR_R_SC_INSTANCE": "1",
+    "OAI_EBAR_R_SUPPRESS_RELEASE": "0",
+    "OAI_EBAR_R_T7_FIX": "1",
+    "OAI_EBAR_R_TRET_MS": "2000",
+    "OAI_EBAR_SAMECELL_SYNC": "1",
+    "OAI_EBAR_SC_RESPONSE_GATE": "off",
+    "OAI_EBAR_V728_MEASURE": "1",
+    "OAI_EBAR_V76C_DROP_UL_SN7": "0",
+    "OAI_EBAR_V76F_SKIP_FIRST_CFRA_RAR": "0",
+    "OAI_EBAR_V76_RELEASE_AT_FILE": "/opt/ebar-v720/target_ns",
+    "OAI_EBAR_V76_RELEASE_GATE": "off",
+    "OAI_EBAR_V76_TRACE": "1",
+    "OAI_EBAR_V8_DISPOSAL": "1",
+    "OAI_EBAR_V8_DROP_CONFIRM": "0",
+    "OAI_EBAR_XN_TAKEOVER": "1",
+    "OAI_EBAR_XN_VERTICAL_NH": "1"
+  },
+  "containers": {
+    "ebarp-h-target-du3-1": {
+      "oai_ebar_env": {}
+    },
+    "ebarxn-target-du3": {
+      "oai_ebar_env": {
+        "OAI_EBAR_E1_SINGLE": "1",
+        "OAI_EBAR_F1_COST_TRACE": "1",
+        "OAI_EBAR_QUERY_BIND_AT_DISPATCH": "1",
+        "OAI_EBAR_QUERY_PENDING": "16",
+        "OAI_EBAR_R_RELEASE_STATE": "1",
+        "OAI_EBAR_R_RS_AGE_FLOOR": "1",
+        "OAI_EBAR_R_SC_INSTANCE": "1",
+        "OAI_EBAR_R_T7_FIX": "1",
+        "OAI_EBAR_SAMECELL_SYNC": "1",
+        "OAI_EBAR_SC_RESPONSE_GATE": "off",
+        "OAI_EBAR_V728_MEASURE": "1",
+        "OAI_EBAR_V76_TRACE": "1"
+      }
+    },
+    "ebarp-h-target-du2-1": {
+      "oai_ebar_env": {}
+    },
+    "ebarxn-target-du2": {
+      "oai_ebar_env": {
+        "OAI_EBAR_E1_SINGLE": "1",
+        "OAI_EBAR_F1_COST_TRACE": "1",
+        "OAI_EBAR_QUERY_BIND_AT_DISPATCH": "1",
+        "OAI_EBAR_QUERY_PENDING": "16",
+        "OAI_EBAR_R_RELEASE_STATE": "1",
+        "OAI_EBAR_R_RS_AGE_FLOOR": "1",
+        "OAI_EBAR_R_SC_INSTANCE": "1",
+        "OAI_EBAR_R_T7_FIX": "1",
+        "OAI_EBAR_SAMECELL_SYNC": "1",
+        "OAI_EBAR_SC_RESPONSE_GATE": "off",
+        "OAI_EBAR_V728_MEASURE": "1",
+        "OAI_EBAR_V76_TRACE": "1"
+      }
+    },
+    "ebarp-h-target-du-1": {
+      "oai_ebar_env": {}
+    },
+    "ebarxn-target-du": {
+      "oai_ebar_env": {
+        "OAI_EBAR_E1_SINGLE": "1",
+        "OAI_EBAR_F1_COST_TRACE": "1",
+        "OAI_EBAR_QUERY_BIND_AT_DISPATCH": "1",
+        "OAI_EBAR_QUERY_PENDING": "16",
+        "OAI_EBAR_R_RELEASE_STATE": "1",
+        "OAI_EBAR_R_RS_AGE_FLOOR": "1",
+        "OAI_EBAR_R_SC_INSTANCE": "1",
+        "OAI_EBAR_R_T7_FIX": "1",
+        "OAI_EBAR_SAMECELL_SYNC": "1",
+        "OAI_EBAR_SC_RESPONSE_GATE": "off",
+        "OAI_EBAR_TEST_MOD_FAIL_STEP": "off",
+        "OAI_EBAR_V728_MEASURE": "1",
+        "OAI_EBAR_V76_TRACE": "1"
+      }
+    },
+    "ebarp-h-source-du-1": {
+      "oai_ebar_env": {}
+    },
+    "ebarxn-source-du": {
+      "oai_ebar_env": {
+        "OAI_EBAR_E1_SINGLE": "1",
+        "OAI_EBAR_F1_COST_TRACE": "1",
+        "OAI_EBAR_QUERY_BIND_AT_DISPATCH": "1",
+        "OAI_EBAR_QUERY_PENDING": "16",
+        "OAI_EBAR_R_RELEASE_STATE": "1",
+        "OAI_EBAR_R_RS_AGE_FLOOR": "1",
+        "OAI_EBAR_R_SC_INSTANCE": "1",
+        "OAI_EBAR_R_T7_FIX": "1",
+        "OAI_EBAR_SAMECELL_SYNC": "1",
+        "OAI_EBAR_SC_RESPONSE_GATE": "off",
+        "OAI_EBAR_V728_MEASURE": "1",
+        "OAI_EBAR_V76_TRACE": "1"
+      }
+    },
+    "ebarxn-ue": {
+      "oai_ebar_env": {
+        "OAI_EBAR_E1_SINGLE": "1",
+        "OAI_EBAR_F1_COST_TRACE": "1",
+        "OAI_EBAR_QUERY_BIND_AT_DISPATCH": "1",
+        "OAI_EBAR_QUERY_PENDING": "16",
+        "OAI_EBAR_R_RELEASE_STATE": "1",
+        "OAI_EBAR_R_RS_AGE_FLOOR": "1",
+        "OAI_EBAR_R_SC_INSTANCE": "1",
+        "OAI_EBAR_R_T7_FIX": "1",
+        "OAI_EBAR_SAMECELL_SYNC": "1",
+        "OAI_EBAR_SC_RESPONSE_GATE": "off",
+        "OAI_EBAR_UE_IGNORE_HO": "1",
+        "OAI_EBAR_V728_MEASURE": "1",
+        "OAI_EBAR_V76_TRACE": "1"
+      }
+    },
+    "ebarxn-ue2": {
+      "oai_ebar_env": {
+        "OAI_EBAR_E1X_UE_PDU_LOG": "1",
+        "OAI_EBAR_E1_SINGLE": "1",
+        "OAI_EBAR_F1_COST_TRACE": "1",
+        "OAI_EBAR_QUERY_BIND_AT_DISPATCH": "1",
+        "OAI_EBAR_QUERY_PENDING": "16",
+        "OAI_EBAR_R_RELEASE_STATE": "1",
+        "OAI_EBAR_R_RS_AGE_FLOOR": "1",
+        "OAI_EBAR_R_SC_INSTANCE": "1",
+        "OAI_EBAR_R_T7_FIX": "1",
+        "OAI_EBAR_SAMECELL_SYNC": "1",
+        "OAI_EBAR_SC_RESPONSE_GATE": "off",
+        "OAI_EBAR_V728_MEASURE": "1",
+        "OAI_EBAR_V76_TRACE": "1"
+      }
+    },
+    "ebarp-h-source-cuup-1": {
+      "oai_ebar_env": {}
+    },
+    "ebarp-h-target-cuup-1": {
+      "oai_ebar_env": {}
+    },
+    "ebarp-h-source-cucp-1": {
+      "oai_ebar_env": {}
+    },
+    "ebarxn-source-cuup": {
+      "oai_ebar_env": {
+        "OAI_EBAR_E1_SINGLE": "1",
+        "OAI_EBAR_F1_COST_TRACE": "1",
+        "OAI_EBAR_QUERY_BIND_AT_DISPATCH": "1",
+        "OAI_EBAR_QUERY_PENDING": "16",
+        "OAI_EBAR_R_RELEASE_STATE": "1",
+        "OAI_EBAR_R_RS_AGE_FLOOR": "1",
+        "OAI_EBAR_R_SC_INSTANCE": "1",
+        "OAI_EBAR_R_T7_FIX": "1",
+        "OAI_EBAR_SAMECELL_SYNC": "1",
+        "OAI_EBAR_SC_RESPONSE_GATE": "off",
+        "OAI_EBAR_V728_MEASURE": "1",
+        "OAI_EBAR_V76_TRACE": "1"
+      }
+    },
+    "ebarxn-target-cuup": {
+      "oai_ebar_env": {
+        "OAI_EBAR_E1X_DELAY_MS": "1500",
+        "OAI_EBAR_E1X_MODE": "",
+        "OAI_EBAR_E1X_NTH": "1",
+        "OAI_EBAR_E1X_UE": "2",
+        "OAI_EBAR_E1_SINGLE": "1",
+        "OAI_EBAR_F1_COST_TRACE": "1",
+        "OAI_EBAR_QUERY_BIND_AT_DISPATCH": "1",
+        "OAI_EBAR_QUERY_PENDING": "16",
+        "OAI_EBAR_R_RELEASE_STATE": "1",
+        "OAI_EBAR_R_RS_AGE_FLOOR": "1",
+        "OAI_EBAR_R_SC_INSTANCE": "1",
+        "OAI_EBAR_R_T7_FIX": "1",
+        "OAI_EBAR_SAMECELL_SYNC": "1",
+        "OAI_EBAR_SC_RESPONSE_GATE": "off",
+        "OAI_EBAR_V728_MEASURE": "1",
+        "OAI_EBAR_V76_TRACE": "1"
+      }
+    },
+    "ebarxn-source-cucp": {
+      "oai_ebar_env": {
+        "OAI_EBAR_ARMED_FAILURE_FREE": "1",
+        "OAI_EBAR_E1_SINGLE": "1",
+        "OAI_EBAR_F1_COST_TRACE": "1",
+        "OAI_EBAR_QUERY_BIND_AT_DISPATCH": "1",
+        "OAI_EBAR_QUERY_PENDING": "16",
+        "OAI_EBAR_R_RELEASE_STATE": "1",
+        "OAI_EBAR_R_RS_AGE_FLOOR": "1",
+        "OAI_EBAR_R_SC_INSTANCE": "1",
+        "OAI_EBAR_R_T7_FIX": "1",
+        "OAI_EBAR_SAMECELL_SYNC": "1",
+        "OAI_EBAR_SC_RESPONSE_GATE": "off",
+        "OAI_EBAR_V728_MEASURE": "1",
+        "OAI_EBAR_V76_TRACE": "1",
+        "OAI_EBAR_XN_TAKEOVER": "1"
+      }
+    },
+    "ebarp-h-target-cucp-1": {
+      "oai_ebar_env": {}
+    },
+    "ebarxn-target-cucp": {
+      "oai_ebar_env": {
+        "OAI_EBAR_ARMED_FAILURE_FREE": "1",
+        "OAI_EBAR_DEADLINE_BG": "0",
+        "OAI_EBAR_DEADLINE_CAP_C": "2",
+        "OAI_EBAR_DEADLINE_CAP_K": "2",
+        "OAI_EBAR_DEADLINE_CARRIER": "samecell-fallback",
+        "OAI_EBAR_DEADLINE_ENABLE": "1",
+        "OAI_EBAR_DL_ISOLATE_ORDINARY_OVERRUN": "1",
+        "OAI_EBAR_DL_ISOLATE_TASK_FAILURE": "1",
+        "OAI_EBAR_DL_RESUME_AFTER_RELEASE": "1",
+        "OAI_EBAR_E1X_DELAY_MS": "1500",
+        "OAI_EBAR_E1X_MODE": "",
+        "OAI_EBAR_E1X_NTH": "1",
+        "OAI_EBAR_E1X_REQUIRE_UP": "1",
+        "OAI_EBAR_E1X_T_E1_MS": "",
+        "OAI_EBAR_E1X_UE": "2",
+        "OAI_EBAR_E1_SINGLE": "1",
+        "OAI_EBAR_F1_COST_TRACE": "1",
+        "OAI_EBAR_PHASE_A0_CAMPAIGN": "0",
+        "OAI_EBAR_PHASE_A0_ENABLE": "1",
+        "OAI_EBAR_PHASE_A0_MULTIUE": "1",
+        "OAI_EBAR_PHASE_A0_RUN_ID": "c0b276ed47e57af1d93c5172a317ecb8",
+        "OAI_EBAR_QUERY_BIND_AT_DISPATCH": "1",
+        "OAI_EBAR_QUERY_PENDING": "16",
+        "OAI_EBAR_R_MODE": "L3",
+        "OAI_EBAR_R_RELEASE_STATE": "1",
+        "OAI_EBAR_R_RETIRE": "1",
+        "OAI_EBAR_R_RETIRE_ORDINARY": "1",
+        "OAI_EBAR_R_RETIRE_ORDINARY_RETURN": "0",
+        "OAI_EBAR_R_RS_AGE_FLOOR": "1",
+        "OAI_EBAR_R_SC_INSTANCE": "1",
+        "OAI_EBAR_R_SUPPRESS_RELEASE": "0",
+        "OAI_EBAR_R_T7_FIX": "1",
+        "OAI_EBAR_R_TRET_MS": "2000",
+        "OAI_EBAR_SAMECELL_SYNC": "1",
+        "OAI_EBAR_SC_RESPONSE_GATE": "off",
+        "OAI_EBAR_V728_MEASURE": "1",
+        "OAI_EBAR_V76C_DROP_UL_SN7": "0",
+        "OAI_EBAR_V76F_SKIP_FIRST_CFRA_RAR": "0",
+        "OAI_EBAR_V76_RELEASE_AT_FILE": "/opt/ebar-v720/target_ns",
+        "OAI_EBAR_V76_RELEASE_GATE": "off",
+        "OAI_EBAR_V76_TRACE": "1",
+        "OAI_EBAR_V8_DISPOSAL": "1",
+        "OAI_EBAR_V8_DROP_CONFIRM": "0",
+        "OAI_EBAR_XN_TAKEOVER": "1",
+        "OAI_EBAR_XN_VERTICAL_NH": "1"
+      }
+    },
+    "ebarp-h-amf-1": {
+      "oai_ebar_env": {}
+    },
+    "ebarxn-amf": {
+      "oai_ebar_env": {}
+    },
+    "ebarxn-udr": {
+      "oai_ebar_env": {}
+    },
+    "ebarxn-ausf": {
+      "oai_ebar_env": {}
+    },
+    "ebarxn-pcf": {
+      "oai_ebar_env": {}
+    },
+    "ebarxn-nssf": {
+      "oai_ebar_env": {}
+    },
+    "ebarxn-smf": {
+      "oai_ebar_env": {}
+    },
+    "ebarxn-udm": {
+      "oai_ebar_env": {}
+    },
+    "ebarxn-scp": {
+      "oai_ebar_env": {}
+    },
+    "ebarxn-extdn": {
+      "oai_ebar_env": {}
+    },
+    "ebarxn-nrf": {
+      "oai_ebar_env": {}
+    },
+    "ebarxn-upf": {
+      "oai_ebar_env": {}
+    },
+    "ebarxn-mongo": {
+      "oai_ebar_env": {}
+    }
+  },
+  "source_cucp_env": {
+    "OAI_EBAR_ARMED_FAILURE_FREE": "1",
+    "OAI_EBAR_E1_SINGLE": "1",
+    "OAI_EBAR_F1_COST_TRACE": "1",
+    "OAI_EBAR_QUERY_BIND_AT_DISPATCH": "1",
+    "OAI_EBAR_QUERY_PENDING": "16",
+    "OAI_EBAR_R_RELEASE_STATE": "1",
+    "OAI_EBAR_R_RS_AGE_FLOOR": "1",
+    "OAI_EBAR_R_SC_INSTANCE": "1",
+    "OAI_EBAR_R_T7_FIX": "1",
+    "OAI_EBAR_SAMECELL_SYNC": "1",
+    "OAI_EBAR_SC_RESPONSE_GATE": "off",
+    "OAI_EBAR_V728_MEASURE": "1",
+    "OAI_EBAR_V76_TRACE": "1",
+    "OAI_EBAR_XN_TAKEOVER": "1"
+  },
+  "part_b_switches": {
+    "target": {
+      "OAI_EBAR_XN_TAKEOVER": "1",
+      "OAI_EBAR_ARMED_FAILURE_FREE": "1",
+      "OAI_EBAR_T_HOLD_DISPATCH_UE": null,
+      "OAI_EBAR_XN_VERTICAL_NH": "1"
+    },
+    "source": {
+      "OAI_EBAR_XN_TAKEOVER": "1",
+      "OAI_EBAR_ARMED_FAILURE_FREE": "1",
+      "OAI_EBAR_T_XN_REFUSE_HO_N": null,
+      "OAI_EBAR_T_XN_REFUSE_HO_DELAY_MS": null
+    }
+  },
+  "part_b_policy_lines": [
+    "3078.453742 [NR_RRC] I EBAR_DL event=XN_TAKEOVER_POLICY t_ns=3078453741921 enabled=1 vertical_switch=1 preparation_hold_ms=775 rollback=runtime settlement=source_du_release_complete pairs=kept_with_material",
+    "3078.453755 [NR_RRC] I EBAR_DL event=ARMED_FAILURE_POLICY t_ns=3078453755422 enabled=1 collect=unauthorized_failed nh_outside_account=refused_from_first_offer source_release=at_arrival"
+  ],
+  "ue1_env_ignore_ho": "1",
+  "fixture": "RFX",
+  "ue_image_identity_checked": true,
+  "target_cuup_env": {
+    "OAI_EBAR_E1X_DELAY_MS": "1500",
+    "OAI_EBAR_E1X_MODE": "",
+    "OAI_EBAR_E1X_NTH": "1",
+    "OAI_EBAR_E1X_UE": "2",
+    "OAI_EBAR_E1_SINGLE": "1",
+    "OAI_EBAR_F1_COST_TRACE": "1",
+    "OAI_EBAR_QUERY_BIND_AT_DISPATCH": "1",
+    "OAI_EBAR_QUERY_PENDING": "16",
+    "OAI_EBAR_R_RELEASE_STATE": "1",
+    "OAI_EBAR_R_RS_AGE_FLOOR": "1",
+    "OAI_EBAR_R_SC_INSTANCE": "1",
+    "OAI_EBAR_R_T7_FIX": "1",
+    "OAI_EBAR_SAMECELL_SYNC": "1",
+    "OAI_EBAR_SC_RESPONSE_GATE": "off",
+    "OAI_EBAR_V728_MEASURE": "1",
+    "OAI_EBAR_V76_TRACE": "1"
+  },
+  "e1_readback": {
+    "source": "docker inspect Config.Env of the running containers, after bring-up",
+    "target_cucp": {
+      "OAI_EBAR_E1X_REQUIRE_UP": "1",
+      "OAI_EBAR_E1X_T_E1_MS": "",
+      "OAI_EBAR_R_RETIRE": "1",
+      "OAI_EBAR_DEADLINE_ENABLE": "1",
+      "OAI_EBAR_DL_ISOLATE_TASK_FAILURE": "1"
+    },
+    "target_cuup": {
+      "OAI_EBAR_E1X_MODE": "",
+      "OAI_EBAR_E1X_UE": "2",
+      "OAI_EBAR_E1X_NTH": "1",
+      "OAI_EBAR_E1X_DELAY_MS": "1500"
+    },
+    "requested": {
+      "E1X_REQUIRE_UP": "1",
+      "E1X_T_E1_MS": "",
+      "E1X_MODE": "",
+      "E1X_DELAY_MS": "1500"
+    }
+  },
+  "e1x_env": {
+    "E1X_MODE": "",
+    "E1X_UE": "2",
+    "E1X_NTH": "1",
+    "E1X_DELAY_MS": "1500",
+    "E1X_UE_PDU_LOG": "1",
+    "E1X_REQUIRE_UP": "1",
+    "E1X_T_E1_MS": ""
+  },
+  "e1_gate_option": false,
+  "e1_t_ms_option": null,
+  "ue_ids": {
+    "UE1_target": 1,
+    "UE2_source": 1,
+    "UE2_target": 1
+  },
+  "ping_before": {
+    "UE1": {
+      "returncode": 0
+    },
+    "UE2": {
+      "returncode": 0
+    }
+  },
+  "policy": {
+    "RETIRE_POLICY": "3078.453759 [NR_RRC] I EBAR_R event=RETIRE_POLICY t_ns=3078453759322 enabled=1 requires_task_isolation=1 t_ret_ms=2000 settlement=certificate",
+    "RETIRE_MODE": "3078.453762 [NR_RRC] I EBAR_R event=RETIRE_MODE t_ns=3078453762922 mode=L3 cross_association_settlement=reset_ack",
+    "RETIRE_ORDINARY_POLICY": "3078.453764 [NR_RRC] I EBAR_R event=RETIRE_ORDINARY_POLICY t_ns=3078453764422 enabled=1 requires_retire=1 trigger=ordinary_timeout action=core_release_plus_du_release",
+    "RETIRE_ORDINARY_RETURN_POLICY": "3078.453766 [NR_RRC] I EBAR_R event=RETIRE_ORDINARY_RETURN_POLICY t_ns=3078453766622 enabled=0 requires_retire_ordinary=1 action=route_booking_release_on_live_cookie evidence=du_release_complete",
+    "T7_FIX_POLICY": "3078.453768 [NR_RRC] I EBAR_R event=T7_FIX_POLICY t_ns=3078453767922 enabled=1 never_dispatched=execution_failed_no_claim qualification_instance=off",
+    "SC_INSTANCE_POLICY": "3078.453770 [NR_RRC] I EBAR_R event=SC_INSTANCE_POLICY t_ns=3078453770322 enabled=1 instance=samecell_exchange_context gnb_du_id=recorded_at_query requires=release_table",
+    "RS_AGE_FLOOR_POLICY": "3078.453771 [NR_RRC] I EBAR_R event=RS_AGE_FLOOR_POLICY t_ns=3078453771722 enabled=1 floor_ms=2000",
+    "RELEASE_STATE_POLICY": "3078.453778 [NR_RRC] I EBAR_R event=RELEASE_STATE_POLICY t_ns=3078453778122 enabled=1 key=ue_object+association_epoch+du_ue_id evidence=release_complete_of_recorded_command",
+    "TASK_ISOLATION_POLICY": "3078.453718 [NR_RRC] I EBAR_DL event=TASK_ISOLATION_POLICY t_ns=3078453718621 enabled=1 unknown_release=infinite_claim validation=all_commitments failed_context=fenced recovery=none",
+    "RELEASE_RESUME_POLICY": "3078.453780 [NR_RRC] I EBAR_DL event=RELEASE_RESUME_POLICY t_ns=3078453780122 enabled=1 trigger=attributed_release check=all_claims hard_stop=sticky failed_record=retained",
+    "ORDINARY_ISOLATION_POLICY": "3078.453781 [NR_RRC] I EBAR_DL event=ORDINARY_ISOLATION_POLICY t_ns=3078453781122 enabled=1 unknown_release=infinite_claim validation=all_commitments",
+    "ENABLED": "3078.453786 [NR_RRC] A EBAR_DL event=ENABLED t_ns=3078453785922 session=11223411637860474073 ue=0 context=0 handle=0 operation=0 version=0 code=0 phase=-1 due_ns=0 exposure_ns=0 endpoint_deadline_ns=0 local=0 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=2 bg=0 carrier=3 generation=0 ncc=-1"
+  },
+  "e1x4_policy": {
+    "POLICY": "3078.453811 [NR_RRC] A EBAR_E1X4 event=POLICY t_ns=3078453810222 enabled=1 t_e1_ms=500 release_hold_max_ms=10000",
+    "REQUIRE_UP_POLICY": "3078.453801 [NR_RRC] A EBAR_E1X event=REQUIRE_UP_POLICY t_ns=3078453800822 enabled=1"
+  },
+  "log_cursor_before_procedure": {
+    "ebarxn-target-cucp": 16270,
+    "ebarxn-target-du": 508,
+    "ebarxn-target-du2": 413,
+    "ebarxn-target-du3": 413,
+    "ebarxn-target-cuup": 106,
+    "ebarxn-ue": 697,
+    "ebarxn-ue2": 316
+  },
+  "probe": {
+    "target_ip_is_ue2": true,
+    "interval_s": 0.2,
+    "secs": 9,
+    "start_monotonic_ns": 3118407060392,
+    "mono_minus_wall_ns_start": -1795564832361705400,
+    "mono_minus_wall_ns_end": -1795564832361704000,
+    "raw_file": "probe_raw.txt",
+    "conversion": "reply_ms = (wall_stamp_ns + (offset_start + offset_end)//2 - t_h_ns)/1e6; send_ms = reply_ms - rtt_ms; offsets are monotonic minus wall clock"
+  },
+  "UE1_pin": {
+    "booked_line": "3118.408116 [NR_RRC] A EBAR_DL event=ORDINARY_BOOKED t_ns=3118408115701 session=11223411637860474073 ue=1 context=9223372036854775809 handle=2 operation=1 version=1 code=0 reason=admitted ord_start_ns=3118408107701 ord_end_ns=3119208107701 next_free_ns=0 ord_inflight=1 cap_c=2 cap_k=2 bg=0",
+    "timeout_line": "3119.209062 [NR_RRC] A EBAR_DL event=ORDINARY_TIMEOUT t_ns=3119209060477 session=11223411637860474073 ue=1 context=9223372036854775809 handle=2 operation=1 version=2 code=3 reason=no_release_evidence ord_start_ns=3118408107701 ord_end_ns=3119208107701 next_free_ns=0 ord_inflight=1 cap_c=2 cap_k=2 bg=0",
+    "released_line": null,
+    "ignore_ho_line": "3118.421467 [NR_RRC] W [UE 0] RNTI 0x9772 EBAR_UE event=IGNORE_HO reconfigurationWithSync dropped by test switch OAI_EBAR_UE_IGNORE_HO: UE stays on source cell, no sync/RACH, no RRCReconfigurationComplete",
+    "ue1_completed_at_cu": false,
+    "verified_booked_not_completed_timed_out": true,
+    "verified_completed_released": false
+  },
+  "xn_trigger": {
+    "reply_tail": "Xn handover queued for RRC UE ID 1 and neighbour PCI 1; the CU gate decides on the RRC thread, inspect EBAR_DL and XNAP_STAGE logs\n",
+    "accepted": true,
+    "mono_ns": 3120404777391
+  },
+  "install_command_ms": 7.6,
+  "material": {
+    "target_ue2": 1,
+    "generation": "1",
+    "ncc": "2",
+    "nonce_match": "true",
+    "t_ns": 4237738
+  },
+  "obligation": {
+    "session": "11223411637860474073",
+    "operation": "8",
+    "version_at_prepared": "2",
+    "carrier": "3",
+    "key_generation": "1",
+    "ncc": "2",
+    "exposure_ns_t_h": 3119713022893,
+    "prepared_t_ns": 3119717968837,
+    "due_ns": 3121413022893,
+    "requested_due_ns": 3121413022893,
+    "endpoint_deadline_ns": 3122813022893,
+    "trigger_to_ack_ms": 4.238
+  },
+  "prepared_line": "3119.717969 [NR_RRC] A EBAR_DL event=PREPARED t_ns=3119717968837 session=11223411637860474073 ue=1 context=6 handle=5 operation=8 version=2 code=0 phase=0 due_ns=0 exposure_ns=3119713022893 endpoint_deadline_ns=3122813022893 local=0 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=2 bg=0 carrier=3 generation=1 ncc=2",
+  "reservation": {
+    "line": "3119.724558 [NR_RRC] A EBAR_DL event=ARMED t_ns=3119724558596 session=11223411637860474073 ue=1 context=6 handle=5 operation=8 version=3 code=0 phase=1 due_ns=3121413022893 exposure_ns=3119713022893 endpoint_deadline_ns=3122813022893 local=1 ride=1 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=2 bg=0 carrier=3 generation=1 ncc=2",
+    "event": "ARMED",
+    "code": "0",
+    "armed": true,
+    "armed_due_ns": "3121413022893",
+    "local_echo": "1",
+    "ride_echo": "1",
+    "move_first_echo": "1",
+    "mode_echo_matches": true,
+    "due_not_reset_by_install": true,
+    "ms_from_t_h": 11.5,
+    "late_install": false
+  },
+  "set_up": true,
+  "set_up_at": {
+    "where": "arrival",
+    "mono_ns": 3119727582123,
+    "radio_required": [
+      "ebarxn-target-du",
+      "ebarxn-target-du2",
+      "ebarxn-target-du3"
+    ],
+    "radio_last_frame_slot_ms_before": {
+      "ebarxn-target-du": 1283.0,
+      "ebarxn-target-du2": 1283.2,
+      "ebarxn-target-du3": 1283.1
+    }
+  },
+  "outcome_checks": {
+    "mode_echo_matches": true,
+    "armed": true
+  },
+  "schedule": [
+    {
+      "what": "ue2_movement_request",
+      "scheduled_ms": 850,
+      "sent_ms": 850.1
+    }
+  ],
+  "movement": {
+    "requests_sent": 1,
+    "taken_up_line": "3120.564067 [NR_RRC] A EBAR_DL event=ORDINARY_HO_RIDE t_ns=3120564067018 session=11223411637860474073 ue=1 context=6 handle=5 operation=8 version=3 code=0 phase=2 due_ns=3121413022893 exposure_ns=3119713022893 endpoint_deadline_ns=3122813022893 local=1 ride=1 held=1 confirmed=0 ticket=0 cap_c=2 cap_",
+    "taken_up_ms": 851.0
+  },
+  "ran_processes_at_end": {
+    "checked_at_ms": 5487.5,
+    "all_running": true,
+    "containers": {
+      "ebarxn-source-cucp": {
+        "status": "running",
+        "running": true,
+        "exit_code": 0,
+        "finished_at": "0001-01-01T00:00:00Z",
+        "started_at": "2026-11-25T00:51:49.260540897Z",
+        "oom_killed": false
+      },
+      "ebarxn-source-cuup": {
+        "status": "running",
+        "running": true,
+        "exit_code": 0,
+        "finished_at": "0001-01-01T00:00:00Z",
+        "started_at": "2026-11-25T00:51:49.955613697Z",
+        "oom_killed": false
+      },
+      "ebarxn-target-cucp": {
+        "status": "running",
+        "running": true,
+        "exit_code": 0,
+        "finished_at": "0001-01-01T00:00:00Z",
+        "started_at": "2026-11-25T00:51:48.867211678Z",
+        "oom_killed": false
+      },
+      "ebarxn-target-cuup": {
+        "status": "running",
+        "running": true,
+        "exit_code": 0,
+        "finished_at": "0001-01-01T00:00:00Z",
+        "started_at": "2026-11-25T00:51:49.757601172Z",
+        "oom_killed": false
+      },
+      "ebarxn-source-du": {
+        "status": "running",
+        "running": true,
+        "exit_code": 0,
+        "finished_at": "0001-01-01T00:00:00Z",
+        "started_at": "2026-11-25T00:51:52.656494489Z",
+        "oom_killed": false
+      },
+      "ebarxn-target-du": {
+        "status": "running",
+        "running": true,
+        "exit_code": 0,
+        "finished_at": "0001-01-01T00:00:00Z",
+        "started_at": "2026-11-25T00:52:03.152009595Z",
+        "oom_killed": false
+      },
+      "ebarxn-target-du2": {
+        "status": "running",
+        "running": true,
+        "exit_code": 0,
+        "finished_at": "0001-01-01T00:00:00Z",
+        "started_at": "2026-11-25T00:52:11.223541851Z",
+        "oom_killed": false
+      },
+      "ebarxn-target-du3": {
+        "status": "running",
+        "running": true,
+        "exit_code": 0,
+        "finished_at": "0001-01-01T00:00:00Z",
+        "started_at": "2026-11-25T00:52:13.864080972Z",
+        "oom_killed": false
+      },
+      "ebarxn-ue": {
+        "status": "running",
+        "running": true,
+        "exit_code": 0,
+        "finished_at": "0001-01-01T00:00:00Z",
+        "started_at": "2026-11-25T00:51:52.268441412Z",
+        "oom_killed": false
+      },
+      "ebarxn-ue2": {
+        "status": "running",
+        "running": true,
+        "exit_code": 0,
+        "finished_at": "0001-01-01T00:00:00Z",
+        "started_at": "2026-11-25T00:51:52.116428811Z",
+        "oom_killed": false
+      }
+    },
+    "not_running": {},
+    "exempt_by_scenario": []
+  },
+  "key_confirmed": {
+    "line": "3120.859107 [NR_RRC] A EBAR_DL event=KEY_CONFIRMED t_ns=3120859107561 session=11223411637860474073 ue=1 context=6 handle=5 operation=8 version=3 code=0 phase=2 due_ns=3121413022893 exposure_ns=3119713022893 endpoint_deadline_ns=3122813022893 local=1 ride=1 held=1 confirmed=1 ticket=0 cap_c=2 cap_k=2 bg=0 carrier=3 generation=1 ncc=2",
+    "t_ns": 3120859107561,
+    "phase": "2",
+    "key_generation": "1",
+    "ncc": "2",
+    "ms_from_t_h": 1146.1,
+    "ms_before_endpoint": 1953.915,
+    "confirmed_by_endpoint": true,
+    "key_generation_matches_material": true
+  },
+  "ue2_removed": false,
+  "snapshots": {
+    "after_refresh": [
+      "3125.701553 [NR_RRC] I EBAR_V76_SNAPSHOT t_ns=3125701552841 broken=0 records=1 ordinary=1 active_identity=1 reserved_identity=0",
+      "3125.701556 [NR_RRC] I EBAR_V76_RECORD t_ns=3125701552841 operation=8 phase=3 due=3121413022893 authorized=3120563879016 end=3121363879016 confirmed=1 holding=0 released=1",
+      "3125.701557 [NR_RRC] I EBAR_V76_ORDINARY t_ns=3125701552841 operation=1 state=4 start=3118408107701 end=3119208107701 released=0 carried=0 late=0"
+    ],
+    "final": [
+      "3126.804543 [NR_RRC] I EBAR_V76_SNAPSHOT t_ns=3126804541554 broken=0 records=1 ordinary=1 active_identity=1 reserved_identity=0",
+      "3126.804768 [NR_RRC] I EBAR_V76_RECORD t_ns=3126804541554 operation=8 phase=3 due=3121413022893 authorized=3120563879016 end=3121363879016 confirmed=1 holding=0 released=1",
+      "3126.804775 [NR_RRC] I EBAR_V76_ORDINARY t_ns=3126804541554 operation=1 state=4 start=3118408107701 end=3119208107701 released=0 carried=0 late=0"
+    ]
+  },
+  "obligation_events": [
+    {
+      "event": "PREPARED",
+      "code": "0",
+      "phase": "0",
+      "reason": null,
+      "ms_from_t_h": 4.9
+    },
+    {
+      "event": "F1_IDENTITY_RESERVE_TAKEN",
+      "code": "0",
+      "phase": null,
+      "reason": "qualified_admission",
+      "ms_from_t_h": 11.5
+    },
+    {
+      "event": "ARMED",
+      "code": "0",
+      "phase": "1",
+      "reason": null,
+      "ms_from_t_h": 11.5
+    },
+    {
+      "event": "MOVE_FIRST_POLICY",
+      "code": "1",
+      "phase": "1",
+      "reason": null,
+      "ms_from_t_h": 11.5
+    },
+    {
+      "event": "OPPORTUNITY_AUTHORIZED",
+      "code": "0",
+      "phase": "2",
+      "reason": null,
+      "ms_from_t_h": 850.9
+    },
+    {
+      "event": "F1_IDENTITY_RESERVED",
+      "code": "0",
+      "phase": null,
+      "reason": "obligation_reserved",
+      "ms_from_t_h": 850.9
+    },
+    {
+      "event": "ORDINARY_HO_RIDE",
+      "code": "0",
+      "phase": "2",
+      "reason": null,
+      "ms_from_t_h": 851.0
+    },
+    {
+      "event": "RRC_SENT_BOUND",
+      "code": "0",
+      "phase": "2",
+      "reason": null,
+      "ms_from_t_h": 855.9
+    },
+    {
+      "event": "KEY_CONFIRMED",
+      "code": "0",
+      "phase": "2",
+      "reason": null,
+      "ms_from_t_h": 1146.1
+    },
+    {
+      "event": "RELEASE_REQUESTED",
+      "code": "0",
+      "phase": "2",
+      "reason": null,
+      "ms_from_t_h": 1146.1
+    },
+    {
+      "event": "RESOURCE_RELEASED",
+      "code": "0",
+      "phase": "3",
+      "reason": null,
+      "ms_from_t_h": 1147.3
+    }
+  ],
+  "endpoints": {
+    "extraction_version": 2,
+    "t_h_ns": 3119713022893,
+    "ue2_cu_ue": "1",
+    "reservation": "ARMED",
+    "reservation_code": "0",
+    "E1_cu_key_confirmed": {
+      "ms": 1146.1,
+      "generation": "1",
+      "ncc": "2"
+    },
+    "E1_ue_key_updates": [
+      {
+        "ms": -299.5,
+        "ncc": "0"
+      },
+      {
+        "ms": 863.6,
+        "ncc": "2"
+      }
+    ],
+    "E5_ue": {
+      "rrc_release_ms": [],
+      "idle_ms": [],
+      "last_stats_ms": 7726.0,
+      "stats_after_t_h": [
+        {
+          "ms": 557.2,
+          "rnti": "acb1"
+        },
+        {
+          "ms": 2330.9,
+          "rnti": "854e"
+        },
+        {
+          "ms": 4086.6,
+          "rnti": "854e"
+        },
+        {
+          "ms": 5976.2,
+          "rnti": "854e"
+        }
+      ],
+      "rnti_changes_after_t_h": [
+        [
+          -299.5,
+          "acb1"
+        ],
+        [
+          863.6,
+          "854e"
+        ]
+      ]
+    },
+    "E4_cuup": {
+      "ue2_cu_up_ue": "1",
+      "mapping_found": true,
+      "mapping_ms": -318.3,
+      "number_reused_at_ms": null,
+      "bearer_updates": [
+        {
+          "ms": -303.4,
+          "pdcp_reestablished": true
+        },
+        {
+          "ms": -298.1,
+          "pdcp_reestablished": false
+        },
+        {
+          "ms": 865.0,
+          "pdcp_reestablished": true
+        }
+      ],
+      "security_updates_after_t_h_ms": [
+        865.0
+      ]
+    },
+    "E2_stop": {
+      "cuup_bearer_release_complete": [],
+      "cu_f1_release_commands": [
+        {
+          "ms": 1146.2,
+          "gnb_du_id": "1234",
+          "du_ue": "acb1",
+          "assoc": "649"
+        }
+      ],
+      "du_removals_of_this_number": [
+        {
+          "du": "du",
+          "gnb_du_id": "1234",
+          "du_ue": "acb1",
+          "cause": "release_cmd_ue_in_ul_failure",
+          "ms": 1147.1,
+          "ue2_rnti_at_that_time": "854e",
+          "is_serving_instance": false,
+          "cu_f1_release_cmd_ms": 1146.2
+        }
+      ],
+      "t_exec_ms": null,
+      "chain": null,
+      "execution_not_verified": null
+    },
+    "aux": {
+      "rel_req_ignored": [],
+      "stop_decisions": [
+        {
+          "ms": -503.9,
+          "cause": "ordinary_timeout_retire",
+          "ue": "1"
+        }
+      ],
+      "ordinary_retire_requested": 1
+    },
+    "E3_probe": {
+      "ran": true,
+      "timestamped": true,
+      "transmitted": 45,
+      "received": 43,
+      "replies": [
+        {
+          "seq": 1,
+          "send_ms": -1215.7,
+          "reply_ms": -1166.3,
+          "rtt_ms": 49.4
+        },
+        {
+          "seq": 2,
+          "send_ms": -1015.1,
+          "reply_ms": -971.2,
+          "rtt_ms": 43.9
+        },
+        {
+          "seq": 3,
+          "send_ms": -813.5,
+          "reply_ms": -759.8,
+          "rtt_ms": 53.7
+        },
+        {
+          "seq": 4,
+          "send_ms": -613.5,
+          "reply_ms": -564.5,
+          "rtt_ms": 49.0
+        },
+        {
+          "seq": 5,
+          "send_ms": -413.3,
+          "reply_ms": -358.4,
+          "rtt_ms": 54.9
+        },
+        {
+          "seq": 8,
+          "send_ms": 199.1,
+          "reply_ms": 246.9,
+          "rtt_ms": 47.8
+        },
+        {
+          "seq": 9,
+          "send_ms": 400.2,
+          "reply_ms": 443.2,
+          "rtt_ms": 43.0
+        },
+        {
+          "seq": 10,
+          "send_ms": 599.5,
+          "reply_ms": 646.8,
+          "rtt_ms": 47.3
+        },
+        {
+          "seq": 11,
+          "send_ms": 800.2,
+          "reply_ms": 847.8,
+          "rtt_ms": 47.6
+        },
+        {
+          "seq": 12,
+          "send_ms": 1000.4,
+          "reply_ms": 1060.8,
+          "rtt_ms": 60.4
+        },
+        {
+          "seq": 13,
+          "send_ms": 1201.3,
+          "reply_ms": 1274.7,
+          "rtt_ms": 73.4
+        },
+        {
+          "seq": 14,
+          "send_ms": 1402.0,
+          "reply_ms": 1429.6,
+          "rtt_ms": 27.6
+        },
+        {
+          "seq": 15,
+          "send_ms": 1603.4,
+          "reply_ms": 1646.6,
+          "rtt_ms": 43.2
+        },
+        {
+          "seq": 16,
+          "send_ms": 1803.9,
+          "reply_ms": 1851.3,
+          "rtt_ms": 47.4
+        },
+        {
+          "seq": 17,
+          "send_ms": 2004.7,
+          "reply_ms": 2049.7,
+          "rtt_ms": 45.0
+        },
+        {
+          "seq": 18,
+          "send_ms": 2204.9,
+          "reply_ms": 2253.6,
+          "rtt_ms": 48.7
+        },
+        {
+          "seq": 19,
+          "send_ms": 2405.9,
+          "reply_ms": 2448.5,
+          "rtt_ms": 42.6
+        },
+        {
+          "seq": 20,
+          "send_ms": 2606.2,
+          "reply_ms": 2648.5,
+          "rtt_ms": 42.3
+        },
+        {
+          "seq": 21,
+          "send_ms": 2807.1,
+          "reply_ms": 2848.2,
+          "rtt_ms": 41.1
+        },
+        {
+          "seq": 22,
+          "send_ms": 3007.5,
+          "reply_ms": 3055.0,
+          "rtt_ms": 47.5
+        },
+        {
+          "seq": 23,
+          "send_ms": 3208.7,
+          "reply_ms": 3250.8,
+          "rtt_ms": 42.1
+        },
+        {
+          "seq": 24,
+          "send_ms": 3409.2,
+          "reply_ms": 3455.9,
+          "rtt_ms": 46.7
+        },
+        {
+          "seq": 25,
+          "send_ms": 3609.2,
+          "reply_ms": 3652.7,
+          "rtt_ms": 43.5
+        },
+        {
+          "seq": 26,
+          "send_ms": 3810.0,
+          "reply_ms": 3854.1,
+          "rtt_ms": 44.1
+        },
+        {
+          "seq": 27,
+          "send_ms": 4010.4,
+          "reply_ms": 4055.4,
+          "rtt_ms": 45.0
+        },
+        {
+          "seq": 28,
+          "send_ms": 4210.7,
+          "reply_ms": 4254.0,
+          "rtt_ms": 43.3
+        },
+        {
+          "seq": 29,
+          "send_ms": 4411.7,
+          "reply_ms": 4457.9,
+          "rtt_ms": 46.2
+        },
+        {
+          "seq": 30,
+          "send_ms": 4611.1,
+          "reply_ms": 4655.8,
+          "rtt_ms": 44.7
+        },
+        {
+          "seq": 31,
+          "send_ms": 4812.2,
+          "reply_ms": 4862.1,
+          "rtt_ms": 49.9
+        },
+        {
+          "seq": 32,
+          "send_ms": 5013.6,
+          "reply_ms": 5067.3,
+          "rtt_ms": 53.7
+        },
+        {
+          "seq": 33,
+          "send_ms": 5214.7,
+          "reply_ms": 5266.0,
+          "rtt_ms": 51.3
+        },
+        {
+          "seq": 34,
+          "send_ms": 5415.4,
+          "reply_ms": 5479.5,
+          "rtt_ms": 64.1
+        },
+        {
+          "seq": 35,
+          "send_ms": 5614.8,
+          "reply_ms": 5659.7,
+          "rtt_ms": 44.9
+        },
+        {
+          "seq": 36,
+          "send_ms": 5815.0,
+          "reply_ms": 5859.1,
+          "rtt_ms": 44.1
+        },
+        {
+          "seq": 37,
+          "send_ms": 6015.5,
+          "reply_ms": 6052.3,
+          "rtt_ms": 36.8
+        },
+        {
+          "seq": 38,
+          "send_ms": 6216.6,
+          "reply_ms": 6250.9,
+          "rtt_ms": 34.3
+        },
+        {
+          "seq": 39,
+          "send_ms": 6417.2,
+          "reply_ms": 6449.2,
+          "rtt_ms": 32.0
+        },
+        {
+          "seq": 40,
+          "send_ms": 6616.5,
+          "reply_ms": 6653.8,
+          "rtt_ms": 37.3
+        },
+        {
+          "seq": 41,
+          "send_ms": 6817.0,
+          "reply_ms": 6838.2,
+          "rtt_ms": 21.2
+        },
+        {
+          "seq": 42,
+          "send_ms": 7017.6,
+          "reply_ms": 7058.0,
+          "rtt_ms": 40.4
+        },
+        {
+          "seq": 43,
+          "send_ms": 7218.3,
+          "reply_ms": 7258.5,
+          "rtt_ms": 40.2
+        },
+        {
+          "seq": 44,
+          "send_ms": 7418.8,
+          "reply_ms": 7455.5,
+          "rtt_ms": 36.7
+        },
+        {
+          "seq": 45,
+          "send_ms": 7618.7,
+          "reply_ms": 7656.9,
+          "rtt_ms": 38.2
+        }
+      ],
+      "lost": [
+        {
+          "seq": 6,
+          "est_send_ms": -215.7
+        },
+        {
+          "seq": 7,
+          "est_send_ms": -15.7
+        }
+      ],
+      "first_send_ms": -1215.7,
+      "last_send_ms": 7618.7
+    },
+    "E4_security_events_after_t_h_ms": [
+      863.6,
+      865.0
+    ],
+    "deadline_ms": 3100.0,
+    "state_at_deadline": {
+      "state": "REFRESHED",
+      "why": [],
+      "pairs": null,
+      "confirmed_later": false
+    },
+    "state_at_ms": {
+      "2500": {
+        "state": "REFRESHED",
+        "why": [],
+        "pairs": null,
+        "confirmed_later": false
+      },
+      "3000": {
+        "state": "REFRESHED",
+        "why": [],
+        "pairs": null,
+        "confirmed_later": false
+      }
+    },
+    "window_ms": 4100.0
+  },
+  "ended_utc": "2026-11-25T00:52:40.334403+00:00",
+  "timeline": [
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 4237738,
+      "line": "3119.717917 [NR_RRC] W EBAR_A0_META event=pending outcome=ACKED_PENDING_XN generation=1 nonce_match=true ran_ue_id=1 amf_ue_id=1 request_assoc=636 tx_stream=1 expected_rx_stream=1 actual_rx_stream=1 pdu_count=1 pdu_id=1 sst=1 sd=ffffff nh_len=32 ncc=2 nsci=false t_req_ns=3119713022893 t_pending_ns=3119717260631 T_ps_rtt_ns=4237738 handler_did_not_activate=true clock=CLOCK_MONOTONIC timing_scope=queue_handoff_proxy"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 3118408100401,
+      "line": "3118.408101 [NR_RRC] A EBAR_DL event=ORDINARY_HO_NO_OBLIGATION t_ns=3118408100401 session=11223411637860474073 ue=1 context=0 handle=0 operation=0 version=0 code=0 phase=-1 due_ns=0 exposure_ns=0 endpoint_deadline_ns=0 local=0 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=2 bg=0 carrier=3 generation=0 ncc=-1"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 3118408115701,
+      "line": "3118.408116 [NR_RRC] A EBAR_DL event=ORDINARY_BOOKED t_ns=3118408115701 session=11223411637860474073 ue=1 context=9223372036854775809 handle=2 operation=1 version=1 code=0 reason=admitted ord_start_ns=3118408107701 ord_end_ns=3119208107701 next_free_ns=0 ord_inflight=1 cap_c=2 cap_k=2 bg=0"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 3118408154202,
+      "line": "3118.408154 [NR_RRC] A EBAR_DL event=F1_IDENTITY_RESERVED t_ns=3118408154202 session=11223411637860474073 ue=1 assoc=649 du=38770 operation=1 version=1 code=0 reason=ordinary identity_used=1 identity_reserved=0 identity_max=40"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 3119209060477,
+      "line": "3119.209062 [NR_RRC] A EBAR_DL event=ORDINARY_TIMEOUT t_ns=3119209060477 session=11223411637860474073 ue=1 context=9223372036854775809 handle=2 operation=1 version=2 code=3 reason=no_release_evidence ord_start_ns=3118408107701 ord_end_ns=3119208107701 next_free_ns=0 ord_inflight=1 cap_c=2 cap_k=2 bg=0"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 3119209068678,
+      "line": "3119.209068 [NR_RRC] A EBAR_DL event=ORDINARY_QUARANTINED t_ns=3119209068678 session=11223411637860474073 ue=1 context=9223372036854775809 handle=2 operation=1 version=2 code=0 reason=unknown_release_retained ord_start_ns=3118408107701 ord_end_ns=18446744073709551615 next_free_ns=0 ord_inflight=1 cap_c=2 cap_k=2 bg=0"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 3119209081478,
+      "line": "3119.209082 [NR_RRC] A EBAR_R event=ORDINARY_RETIRE_REQUESTED t_ns=3119209081478 session=11223411637860474073 ue=1 context=9223372036854775809 operation=1 claim_instances=1 table=1"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 3119209090778,
+      "line": "3119.209091 [NR_RRC] A EBAR_R5_CU event=STOP_DECISION t_ns=3119209090778 ue=1 cause=ordinary_timeout_retire operation=1 ue_context=1 cuup_bearer=1 ho_context=1"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 3119209098078,
+      "line": "3119.209099 [NR_RRC] A EBAR_R5_CU event=STOP_SCOPE t_ns=3119209098078 ue=1 role=f1_current assoc=651 assoc_epoch=4 gnb_du_id=1235 du_ue=47052"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 3119209103678,
+      "line": "3119.209103 [NR_RRC] A EBAR_R5_CU event=STOP_SCOPE t_ns=3119209103678 ue=1 role=ho_source assoc=649 assoc_epoch=2 gnb_du_id=1234 du_ue=38770"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 3119209104878,
+      "line": "3119.209104 [NR_RRC] A EBAR_R5_CU event=STOP_SCOPE t_ns=3119209104878 ue=1 role=ho_target assoc=651 assoc_epoch=4 gnb_du_id=1235 du_ue=47052"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 3119209123278,
+      "line": "3119.209124 [NR_RRC] A EBAR_R5_CU event=REL_CMD_RECORDED t_ns=3119209123278 cu_ue=1 du_ue=38770 assoc=649 assoc_epoch=2 sender=S4 reason=send serial=1 object=1 note=-"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 3119209127878,
+      "line": "3119.209128 [NR_RRC] A EBAR_R5_CU event=F1_REL_CMD_DROPPED t_ns=3119209127878 cu_ue=1 du_ue=38770 assoc=649 assoc_epoch=2 gnb_du_id_registry=1234 cookie=0 tracked=0 cause_value=10 rrc_container=0 reason=stage_queue_cookieless_tuple_tracked_by_registry"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 3119209131478,
+      "line": "3119.209131 [NR_RRC] A EBAR_R5_CU event=REL_CMD_UNSENT t_ns=3119209131478 serial=1 reason=transport_refused"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 3119209133178,
+      "line": "3119.209133 [NR_RRC] A EBAR_R event=ORDINARY_RELEASE_COMMAND_DROPPED t_ns=3119209133178 session=11223411637860474073 ue=1 assoc=649 assoc_epoch=2 du_ue=38770 gnb_du_id=1234 claim_release_sent_flag=0 cookie=0 serial=0 verdict=send"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 3119209138178,
+      "line": "3119.209138 [NR_RRC] A EBAR_R5_CU event=REL_CMD_RECORDED t_ns=3119209138178 cu_ue=1 du_ue=47052 assoc=651 assoc_epoch=4 sender=S4 reason=send serial=2 object=1 note=-"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 3119209156678,
+      "line": "3119.209156 [NR_RRC] A EBAR_R5_CU event=F1_REL_CMD_QUEUED t_ns=3119209156678 cu_ue=1 du_ue=47052 assoc=651 assoc_epoch=4 gnb_du_id_registry=1235 cookie=0 tracked=0 cause_value=10 rrc_container=0 reason=handed_to_f1_task"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 3119209158578,
+      "line": "3119.209158 [NR_RRC] A EBAR_R event=ORDINARY_RELEASE_COMMAND_QUEUED t_ns=3119209158578 session=11223411637860474073 ue=1 assoc=651 assoc_epoch=4 du_ue=47052 gnb_du_id=1235 claim_release_sent_flag=1 cookie=0 serial=2 verdict=send"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 3119209174178,
+      "line": "3119.209174 [NR_RRC] A EBAR_R5_CU event=CORE_RELEASE_REQUESTED t_ns=3119209174178 ue=1 ngap=ue_context_release_request"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 3119209325280,
+      "line": "3119.209326 [F1AP]   A EBAR_R5_CU event=F1_REL_CMD_TRANSMITTED t_ns=3119209325280 cu_ue=1 du_ue=47052 assoc=651 assoc_epoch=4 gnb_du_id_registry=1235 cookie=0 tracked=0 accepted=0 stop_evidence=0"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 3119212627009,
+      "line": "3119.212629 [NR_RRC] A EBAR_R5_CU event=NGAP_RELEASE_COMMAND_RECEIVED t_ns=3119212627009 ue=1 cuup_bearer=1 ho_context=1"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 3119212641410,
+      "line": "3119.212652 [F1AP]   A EBAR_R5_CU event=F1_REL_COMPLETE_RECEIVED t_ns=3119212641410 cu_ue=1 du_ue=47052 assoc=651 assoc_epoch=4 gnb_du_id_registry=1235 cookie=0 tracked=0 accepted=0 disposition=forwarded_untracked du_removal_proven=0"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 3119212654110,
+      "line": "3119.212654 [NR_RRC] A EBAR_R5_CU event=E1_BEARER_RELEASE_CMD_SENT t_ns=3119212654110 ue=1 cu_up_ue=1 e1_assoc=639 cause=ngap_ue_context_release_command stop_evidence=0"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 3119212658010,
+      "line": "3119.212658 [NR_RRC] A EBAR_R5_CU event=REL_CMD_SUPPRESSED t_ns=3119212658010 cu_ue=1 du_ue=47052 assoc=651 sender=S6 reason=already_commanded action=wait_for_outstanding_complete"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 3119212676310,
+      "line": "3119.212676 [NR_RRC] A EBAR_R5_CU event=REL_COMPLETE_MATCHED t_ns=3119212676310 cu_ue=1 du_ue=47052 assoc=651 assoc_epoch=4 serial=2 sender=S4 object=1"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 3119212698710,
+      "line": "3119.212698 [NR_RRC] A EBAR_R5_CU event=REL_EVIDENCE_ROUTED t_ns=3119212698710 ue=1 assoc=651 assoc_epoch=4 du_ue=47052 tracked=0 cookie=0 claim_certified=1 branch=untracked_no_booking_effect rc=0"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 3119212785511,
+      "line": "3119.212786 [NR_RRC] A EBAR_DL event=ORDINARY_CONTEXT_CLEARED t_ns=3119212785511 session=11223411637860474073 ue=1 context=9223372036854775809 handle=2 operation=1 version=2 code=0 reason=context_cleared_booking_kept ord_start_ns=3118408107701 ord_end_ns=3119208107701 next_free_ns=0 ord_inflight=1 cap_c=2 cap_k=2 bg=0"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 3119213141114,
+      "line": "3119.213141 [NR_RRC] A EBAR_R5_CU event=E1_BEARER_RELEASE_COMPLETE_RECEIVED t_ns=3119213141114 ue=1 cu_cp_ue=1 cu_up_ue=1"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 3119213142614,
+      "line": "3119.213142 [NR_RRC] A EBAR_V8 ue=1 DISPOSAL_EFFECTED t_ns=3119213142614 scope=network_side_cuup"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 3119717965637,
+      "line": "3119.717965 [NR_RRC] A EBAR_DL event=MATERIAL_REGISTERED t_ns=3119717965637 session=11223411637860474073 ue=1 context=6 handle=5 pairs=0 last_authorize_ns=3122313022893 note=first_offer"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 3119717968837,
+      "line": "3119.717969 [NR_RRC] A EBAR_DL event=PREPARED t_ns=3119717968837 session=11223411637860474073 ue=1 context=6 handle=5 operation=8 version=2 code=0 phase=0 due_ns=0 exposure_ns=3119713022893 endpoint_deadline_ns=3122813022893 local=0 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=2 bg=0 carrier=3 generation=1 ncc=2"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 3119724554396,
+      "line": "3119.724555 [NR_RRC] A EBAR_DL event=F1_IDENTITY_RESERVE_TAKEN t_ns=3119724554396 session=11223411637860474073 ue=1 assoc=649 du=44209 operation=8 version=2 code=0 reason=qualified_admission identity_used=1 identity_reserved=1 identity_max=40"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 3119724558596,
+      "line": "3119.724558 [NR_RRC] A EBAR_DL event=ARMED t_ns=3119724558596 session=11223411637860474073 ue=1 context=6 handle=5 operation=8 version=3 code=0 phase=1 due_ns=3121413022893 exposure_ns=3119713022893 endpoint_deadline_ns=3122813022893 local=1 ride=1 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=2 bg=0 carrier=3 generation=1 ncc=2"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 3119724561896,
+      "line": "3119.724561 [NR_RRC] A EBAR_DL event=MOVE_FIRST_POLICY t_ns=3119724561896 session=11223411637860474073 ue=1 context=6 handle=5 operation=8 version=3 code=1 phase=1 due_ns=3121413022893 exposure_ns=3119713022893 endpoint_deadline_ns=3122813022893 local=1 ride=1 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=2 bg=0 carrier=3 generation=1 ncc=2"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 3120563870516,
+      "line": "3120.563872 [NR_RRC] I EBAR_RIDE_CHECK ue=1 operation=8 stage=resource passed=1 code=0 t_ns=3120563870516 cap_k=2 cap_c=2"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 3120563881316,
+      "line": "3120.563881 [NR_RRC] A EBAR_DL event=OPPORTUNITY_AUTHORIZED t_ns=3120563881316 session=11223411637860474073 ue=1 context=6 handle=5 operation=8 version=3 code=0 phase=2 due_ns=3121413022893 exposure_ns=3119713022893 endpoint_deadline_ns=3122813022893 local=1 ride=1 held=1 confirmed=0 ticket=0 cap_c=2 cap_k=2 bg=0 carrier=3 generation=1 ncc=2"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 3120563912016,
+      "line": "3120.563912 [NR_RRC] A EBAR_DL event=F1_IDENTITY_RESERVED t_ns=3120563912016 session=11223411637860474073 ue=1 assoc=649 du=44209 operation=8 version=3 code=0 reason=obligation_reserved identity_used=2 identity_reserved=0 identity_max=40"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 3120564067018,
+      "line": "3120.564067 [NR_RRC] A EBAR_DL event=ORDINARY_HO_RIDE t_ns=3120564067018 session=11223411637860474073 ue=1 context=6 handle=5 operation=8 version=3 code=0 phase=2 due_ns=3121413022893 exposure_ns=3119713022893 endpoint_deadline_ns=3122813022893 local=1 ride=1 held=1 confirmed=0 ticket=0 cap_c=2 cap_k=2 bg=0 carrier=3 generation=1 ncc=2"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 3120567313647,
+      "line": "3120.567314 [NR_RRC] A EBAR_DL event=DERIVATION_PAIR_STORED t_ns=3120567313647 ue=1 context=6 handle=5 pci=3 arfcn_ssb=645312 pairs=1"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 3120568927961,
+      "line": "3120.568928 [NR_RRC] A EBAR_DL event=RRC_SENT_BOUND t_ns=3120568927961 session=11223411637860474073 ue=1 context=6 handle=5 operation=8 version=3 code=0 phase=2 due_ns=3121413022893 exposure_ns=3119713022893 endpoint_deadline_ns=3122813022893 local=1 ride=1 held=1 confirmed=0 ticket=0 cap_c=2 cap_k=2 bg=0 carrier=3 generation=1 ncc=2"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 3120859107561,
+      "line": "3120.859107 [NR_RRC] A EBAR_DL event=KEY_CONFIRMED t_ns=3120859107561 session=11223411637860474073 ue=1 context=6 handle=5 operation=8 version=3 code=0 phase=2 due_ns=3121413022893 exposure_ns=3119713022893 endpoint_deadline_ns=3122813022893 local=1 ride=1 held=1 confirmed=1 ticket=0 cap_c=2 cap_k=2 bg=0 carrier=3 generation=1 ncc=2"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 3120859120861,
+      "line": "3120.859121 [NR_RRC] A EBAR_DL event=RELEASE_REQUESTED t_ns=3120859120861 session=11223411637860474073 ue=1 context=6 handle=5 operation=8 version=3 code=0 phase=2 due_ns=3121413022893 exposure_ns=3119713022893 endpoint_deadline_ns=3122813022893 local=1 ride=1 held=1 confirmed=1 ticket=0 cap_c=2 cap_k=2 bg=0 carrier=3 generation=1 ncc=2"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 3120859126061,
+      "line": "3120.859126 [NR_RRC] A EBAR_R5_CU event=REL_CMD_RECORDED t_ns=3120859126061 cu_ue=1 du_ue=44209 assoc=649 assoc_epoch=2 sender=S7 reason=send serial=3 object=2 note=-"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 3120859141261,
+      "line": "3120.859141 [NR_RRC] A EBAR_R5_CU event=F1_REL_CMD_QUEUED t_ns=3120859141261 cu_ue=1 du_ue=44209 assoc=649 assoc_epoch=2 gnb_du_id_registry=1234 cookie=2 tracked=1 cause_value=5 rrc_container=0 reason=handed_to_f1_task"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 3120859192662,
+      "line": "3120.859193 [F1AP]   A EBAR_R5_CU event=F1_REL_CMD_TRANSMITTED t_ns=3120859192662 cu_ue=1 du_ue=44209 assoc=649 assoc_epoch=2 gnb_du_id_registry=1234 cookie=2 tracked=1 accepted=0 stop_evidence=0"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 3120860337472,
+      "line": "3120.860338 [F1AP]   A EBAR_R5_CU event=F1_REL_COMPLETE_RECEIVED t_ns=3120860337472 cu_ue=1 du_ue=44209 assoc=649 assoc_epoch=2 gnb_du_id_registry=1234 cookie=2 tracked=1 accepted=1 disposition=forwarded_tracked du_removal_proven=0"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 3120860361572,
+      "line": "3120.860361 [NR_RRC] A EBAR_R5_CU event=REL_COMPLETE_MATCHED t_ns=3120860361572 cu_ue=1 du_ue=44209 assoc=649 assoc_epoch=2 serial=3 sender=S7 object=2"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 3120860369972,
+      "line": "3120.860370 [NR_RRC] A EBAR_DL event=RESOURCE_RELEASED t_ns=3120860369972 session=11223411637860474073 ue=1 context=6 handle=5 operation=8 version=3 code=0 phase=3 due_ns=3121413022893 exposure_ns=3119713022893 endpoint_deadline_ns=3122813022893 local=1 ride=1 held=0 confirmed=1 ticket=0 cap_c=2 cap_k=2 bg=0 carrier=3 generation=1 ncc=2"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 3120860388273,
+      "line": "3120.860388 [NR_RRC] A EBAR_R5_CU event=REL_EVIDENCE_ROUTED t_ns=3120860388273 ue=1 assoc=649 assoc_epoch=2 du_ue=44209 tracked=1 cookie=2 claim_certified=0 branch=obligation_release rc=0"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 3125701558141,
+      "line": "3125.701558 [NR_RRC] A EBAR_DL event=COMMAND_BAD_ID t_ns=3125701558141 session=11223411637860474073 ue=0 context=0 handle=0 operation=0 version=3 code=2 phase=-1 due_ns=0 exposure_ns=0 endpoint_deadline_ns=0 local=0 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=2 bg=0 carrier=3 generation=0 ncc=-1"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 3125701560841,
+      "line": "3125.701560 [NR_RRC] A EBAR_DL event=COMMAND_BAD_ID_DETAIL t_ns=3125701560841 kind=2 ue=1 operation=0 session_match=0 reason=no_such_operation"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 3126804778256,
+      "line": "3126.804779 [NR_RRC] A EBAR_DL event=COMMAND_BAD_ID t_ns=3126804778256 session=11223411637860474073 ue=0 context=0 handle=0 operation=0 version=3 code=2 phase=-1 due_ns=0 exposure_ns=0 endpoint_deadline_ns=0 local=0 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=2 bg=0 carrier=3 generation=0 ncc=-1"
+    },
+    {
+      "phase": "procedure_cucp",
+      "t_ns": 3126804783056,
+      "line": "3126.804783 [NR_RRC] A EBAR_DL event=COMMAND_BAD_ID_DETAIL t_ns=3126804783056 kind=2 ue=1 operation=0 session_match=0 reason=no_such_operation"
+    }
+  ],
+  "fast_down_seconds": 6.3,
+  "teardown": {
+    "attempts": [
+      {
+        "attempt": 1,
+        "returncode": 0,
+        "stderr_tail": ""
+      }
+    ],
+    "cleanup_success": true,
+    "volumes_requested": true,
+    "compose_project": "ebarxn-abc",
+    "down_returncode": 0,
+    "down_attempted": true
+  }
+}

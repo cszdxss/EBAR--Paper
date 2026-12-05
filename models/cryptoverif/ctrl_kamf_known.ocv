@@ -1,0 +1,32 @@
+(* This control has no refused preparations (no oracle Oprep): the model it names is taken with
+   Np = 0, and one thing is changed. *)
+(* Must-fail control for keysec_prf.ocv: the adversary also learns K_AMF.
+   Identical to keysec_prf.ocv except that Ostart returns k_amf as well.
+   With K_AMF the adversary computes NH_fresh = KDF(K_AMF, NH_prev) and then K_new itself,
+   so k_new is not secret.  Expected: CryptoVerif cannot prove secrecy of k_new. *)
+
+param N.
+
+type key [large, fixed].
+type pci [bounded].
+type arfcn [bounded].
+
+proba Pprf_nh.
+proba Pprf_gnb.
+
+expand PRF(key, key, key, kdf_nh, Pprf_nh).
+expand PRF_2(key, pci, arfcn, key, kdf_gnb, Pprf_gnb).
+
+query secret k_new.
+
+process
+  foreach i <= N do
+  Ostart() :=
+    k_amf <-R key;
+    nh_prev <-R key;
+    k_target <-R key;
+    return(nh_prev, k_target, k_amf);          (* control: K_AMF leaked *)
+  Orefresh(pci_C: pci, arfcn_C: arfcn) :=
+    nh_fresh: key <- kdf_nh(k_amf, nh_prev);
+    k_new: key <- kdf_gnb(nh_fresh, pci_C, arfcn_C);
+    return()

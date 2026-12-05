@@ -1,0 +1,321 @@
+(* table_holders3.  Release table without expiry, N = 3 successive holders per DU UE id, unbounded associations and DU ids, per-UE order only.
+   Output of gen_table_holders.py; see its docstring. *)
+
+set preciseActions = true.
+
+type key.
+fun mac(bitstring, key): bitstring.
+
+free c: channel.
+const relcmd, relcmpl, setupreq, setupresp, ok, nobody, pick_echo, pick_age: bitstring.
+
+event Dispatched(bitstring, bitstring).
+event Commanded(bitstring, bitstring, bitstring, bitstring, bitstring).
+event DuAlloc(bitstring, bitstring, bitstring, bitstring).
+event DuFreed(bitstring, bitstring, bitstring).
+event DuReleased(bitstring, bitstring, bitstring, bitstring).
+event Settled(bitstring, bitstring).
+event SettledOn(bitstring, bitstring, bitstring).
+event SettledLast(bitstring).
+event CuAccept(bitstring, bitstring).
+event DuAccept(bitstring, bitstring).
+
+restriction m, x, y: bitstring; event(CuAccept(m, x)) && event(CuAccept(m, y)) ==> x = y.
+restriction m, x, y: bitstring; event(DuAccept(m, x)) && event(DuAccept(m, y)) ==> x = y.
+
+query cc, p: bitstring; event(Settled(cc, p)).
+query e, d, x, y, cc, p: bitstring;
+  event(DuFreed(e, d, x)) && event(DuAlloc(e, d, y, cc)) && event(Settled(cc, p)) ==> x = y.
+query p: bitstring; event(SettledLast(p)).
+query cc, p, e, u, d: bitstring;
+  inj-event(Settled(cc, p)) ==> (inj-event(Commanded(cc, p, e, u, d)) && inj-event(DuReleased(e, u, d, cc))).
+query cc, p, e, u, d: bitstring;
+  event(Settled(cc, p)) ==> (event(Commanded(cc, p, e, u, d)) && event(DuReleased(e, u, d, cc))).
+query cc, p, g: bitstring; event(SettledOn(cc, p, g)) ==> cc = g.
+const pos1, pos2, pos3: bitstring.
+
+let CUslot(e: bitstring, k: key) =
+  new free1: channel; new free2: channel; new free3: channel;
+  new tag: bitstring; out(c, tag);
+(
+  new u1: bitstring; out(c, u1);
+  new C1: bitstring; new P1: bitstring;
+  new ma1: bitstring;
+  out(c, (setupreq, e, u1, C1, tag, pos1, ma1, mac((setupreq, e, u1, C1, tag, pos1, ma1), k)));
+  in(c, (=setupresp, =e, =u1, d1: bitstring, g1: bitstring, na1: bitstring, ta1: bitstring));
+  if ta1 = mac((setupresp, e, u1, d1, g1, na1), k) then
+  event CuAccept(na1, C1);
+  event Dispatched(C1, P1);
+  event Commanded(C1, P1, e, u1, d1);
+  new mb1: bitstring;
+  out(c, (relcmd, e, u1, d1, mb1, mac((relcmd, e, u1, d1, mb1), k)));
+  in(c, (=relcmpl, =e, uc1: bitstring, =d1, h1: bitstring, nb1: bitstring, tb1: bitstring));
+  if tb1 = mac((relcmpl, e, uc1, d1, h1, nb1), k) then
+  event CuAccept(nb1, C1);
+  event Settled(C1, P1);
+  event SettledOn(C1, P1, h1);
+  (! out(free1, ok))   (* the signal can be read by every later holder *)
+)
+|
+(
+  new u2: bitstring; out(c, u2);
+  new C2: bitstring; new P2: bitstring;
+  new ma2: bitstring;
+  out(c, (setupreq, e, u2, C2, tag, pos2, ma2, mac((setupreq, e, u2, C2, tag, pos2, ma2), k)));
+  in(c, (=setupresp, =e, =u2, d2: bitstring, g2: bitstring, na2: bitstring, ta2: bitstring));
+  if ta2 = mac((setupresp, e, u2, d2, g2, na2), k) then
+  event CuAccept(na2, C2);
+  event Dispatched(C2, P2);
+  in(free1, w2_1: bitstring);
+  event Commanded(C2, P2, e, u2, d2);
+  new mb2: bitstring;
+  out(c, (relcmd, e, u2, d2, mb2, mac((relcmd, e, u2, d2, mb2), k)));
+  in(c, (=relcmpl, =e, uc2: bitstring, =d2, h2: bitstring, nb2: bitstring, tb2: bitstring));
+  if tb2 = mac((relcmpl, e, uc2, d2, h2, nb2), k) then
+  event CuAccept(nb2, C2);
+  event Settled(C2, P2);
+  event SettledOn(C2, P2, h2);
+  (! out(free2, ok))   (* the signal can be read by every later holder *)
+)
+|
+(
+  new u3: bitstring; out(c, u3);
+  new C3: bitstring; new P3: bitstring;
+  new ma3: bitstring;
+  out(c, (setupreq, e, u3, C3, tag, pos3, ma3, mac((setupreq, e, u3, C3, tag, pos3, ma3), k)));
+  in(c, (=setupresp, =e, =u3, d3: bitstring, g3: bitstring, na3: bitstring, ta3: bitstring));
+  if ta3 = mac((setupresp, e, u3, d3, g3, na3), k) then
+  event CuAccept(na3, C3);
+  event Dispatched(C3, P3);
+  in(free1, w3_1: bitstring);
+  in(free2, w3_2: bitstring);
+  event Commanded(C3, P3, e, u3, d3);
+  new mb3: bitstring;
+  out(c, (relcmd, e, u3, d3, mb3, mac((relcmd, e, u3, d3, mb3), k)));
+  in(c, (=relcmpl, =e, uc3: bitstring, =d3, h3: bitstring, nb3: bitstring, tb3: bitstring));
+  if tb3 = mac((relcmpl, e, uc3, d3, h3, nb3), k) then
+  event CuAccept(nb3, C3);
+  event Settled(C3, P3);
+  event SettledOn(C3, P3, h3);
+  event SettledLast(P3);
+  (! out(free3, ok))   (* the signal can be read by every later holder *)
+).
+
+let DUslot(e: bitstring, k: key) =
+  new d: bitstring; out(c, d);
+  in(c, (=setupreq, =e, u1: bitstring, g1: bitstring, tag: bitstring, =pos1, ma1: bitstring, ta1: bitstring));
+  if ta1 = mac((setupreq, e, u1, g1, tag, pos1, ma1), k) then
+  new I1: bitstring;
+  event DuAccept(ma1, I1);
+  event DuAlloc(e, d, I1, g1);
+  new na1: bitstring;
+  out(c, (setupresp, e, u1, d, g1, na1, mac((setupresp, e, u1, d, g1, na1), k)));
+  in(c, (=relcmd, =e, uc1: bitstring, =d, mb1: bitstring, tb1: bitstring));
+  if tb1 = mac((relcmd, e, uc1, d, mb1), k) then
+  event DuAccept(mb1, I1);
+  event DuReleased(e, u1, d, g1);
+  event DuFreed(e, d, I1);
+  new nb1: bitstring;
+  out(c, (relcmpl, e, u1, d, g1, nb1, mac((relcmpl, e, u1, d, g1, nb1), k)));
+  in(c, x1: bitstring);
+  if x1 = pick_echo then
+  (
+  in(c, (=relcmd, =e, ue1: bitstring, =d, me1: bitstring, te1: bitstring));
+  if te1 = mac((relcmd, e, ue1, d, me1), k) then
+  new J1: bitstring;
+  event DuAccept(me1, J1);
+  new ne1: bitstring;
+  out(c, (relcmpl, e, ue1, d, nobody, ne1, mac((relcmpl, e, ue1, d, nobody, ne1), k)));
+  in(c, (=setupreq, =e, u2: bitstring, g2: bitstring, =tag, =pos2, ma2: bitstring, ta2: bitstring));
+  if ta2 = mac((setupreq, e, u2, g2, tag, pos2, ma2), k) then
+  new I2: bitstring;
+  event DuAccept(ma2, I2);
+  event DuAlloc(e, d, I2, g2);
+  new na2: bitstring;
+  out(c, (setupresp, e, u2, d, g2, na2, mac((setupresp, e, u2, d, g2, na2), k)));
+  in(c, (=relcmd, =e, uc2: bitstring, =d, mb2: bitstring, tb2: bitstring));
+  if tb2 = mac((relcmd, e, uc2, d, mb2), k) then
+  event DuAccept(mb2, I2);
+  event DuReleased(e, u2, d, g2);
+  event DuFreed(e, d, I2);
+  new nb2: bitstring;
+  out(c, (relcmpl, e, u2, d, g2, nb2, mac((relcmpl, e, u2, d, g2, nb2), k)));
+  in(c, x2: bitstring);
+  if x2 = pick_echo then
+  (
+  in(c, (=relcmd, =e, ue2: bitstring, =d, me2: bitstring, te2: bitstring));
+  if te2 = mac((relcmd, e, ue2, d, me2), k) then
+  new J2: bitstring;
+  event DuAccept(me2, J2);
+  new ne2: bitstring;
+  out(c, (relcmpl, e, ue2, d, nobody, ne2, mac((relcmpl, e, ue2, d, nobody, ne2), k)));
+  in(c, (=setupreq, =e, u3: bitstring, g3: bitstring, =tag, =pos3, ma3: bitstring, ta3: bitstring));
+  if ta3 = mac((setupreq, e, u3, g3, tag, pos3, ma3), k) then
+  new I3: bitstring;
+  event DuAccept(ma3, I3);
+  event DuAlloc(e, d, I3, g3);
+  new na3: bitstring;
+  out(c, (setupresp, e, u3, d, g3, na3, mac((setupresp, e, u3, d, g3, na3), k)));
+  in(c, (=relcmd, =e, uc3: bitstring, =d, mb3: bitstring, tb3: bitstring));
+  if tb3 = mac((relcmd, e, uc3, d, mb3), k) then
+  event DuAccept(mb3, I3);
+  event DuReleased(e, u3, d, g3);
+  event DuFreed(e, d, I3);
+  new nb3: bitstring;
+  out(c, (relcmpl, e, u3, d, g3, nb3, mac((relcmpl, e, u3, d, g3, nb3), k)));
+  in(c, x3: bitstring);
+  if x3 = pick_echo then
+  (
+  in(c, (=relcmd, =e, ue3: bitstring, =d, me3: bitstring, te3: bitstring));
+  if te3 = mac((relcmd, e, ue3, d, me3), k) then
+  new J3: bitstring;
+  event DuAccept(me3, J3);
+  new ne3: bitstring;
+  out(c, (relcmpl, e, ue3, d, nobody, ne3, mac((relcmpl, e, ue3, d, nobody, ne3), k)));
+  0
+
+  )
+  else
+  (
+  0
+
+  )
+
+  )
+  else
+  (
+  in(c, (=setupreq, =e, u3: bitstring, g3: bitstring, =tag, =pos3, ma3: bitstring, ta3: bitstring));
+  if ta3 = mac((setupreq, e, u3, g3, tag, pos3, ma3), k) then
+  new I3: bitstring;
+  event DuAccept(ma3, I3);
+  event DuAlloc(e, d, I3, g3);
+  new na3: bitstring;
+  out(c, (setupresp, e, u3, d, g3, na3, mac((setupresp, e, u3, d, g3, na3), k)));
+  in(c, (=relcmd, =e, uc3: bitstring, =d, mb3: bitstring, tb3: bitstring));
+  if tb3 = mac((relcmd, e, uc3, d, mb3), k) then
+  event DuAccept(mb3, I3);
+  event DuReleased(e, u3, d, g3);
+  event DuFreed(e, d, I3);
+  new nb3: bitstring;
+  out(c, (relcmpl, e, u3, d, g3, nb3, mac((relcmpl, e, u3, d, g3, nb3), k)));
+  in(c, x3: bitstring);
+  if x3 = pick_echo then
+  (
+  in(c, (=relcmd, =e, ue3: bitstring, =d, me3: bitstring, te3: bitstring));
+  if te3 = mac((relcmd, e, ue3, d, me3), k) then
+  new J3: bitstring;
+  event DuAccept(me3, J3);
+  new ne3: bitstring;
+  out(c, (relcmpl, e, ue3, d, nobody, ne3, mac((relcmpl, e, ue3, d, nobody, ne3), k)));
+  0
+
+  )
+  else
+  (
+  0
+
+  )
+
+  )
+
+  )
+  else
+  (
+  in(c, (=setupreq, =e, u2: bitstring, g2: bitstring, =tag, =pos2, ma2: bitstring, ta2: bitstring));
+  if ta2 = mac((setupreq, e, u2, g2, tag, pos2, ma2), k) then
+  new I2: bitstring;
+  event DuAccept(ma2, I2);
+  event DuAlloc(e, d, I2, g2);
+  new na2: bitstring;
+  out(c, (setupresp, e, u2, d, g2, na2, mac((setupresp, e, u2, d, g2, na2), k)));
+  in(c, (=relcmd, =e, uc2: bitstring, =d, mb2: bitstring, tb2: bitstring));
+  if tb2 = mac((relcmd, e, uc2, d, mb2), k) then
+  event DuAccept(mb2, I2);
+  event DuReleased(e, u2, d, g2);
+  event DuFreed(e, d, I2);
+  new nb2: bitstring;
+  out(c, (relcmpl, e, u2, d, g2, nb2, mac((relcmpl, e, u2, d, g2, nb2), k)));
+  in(c, x2: bitstring);
+  if x2 = pick_echo then
+  (
+  in(c, (=relcmd, =e, ue2: bitstring, =d, me2: bitstring, te2: bitstring));
+  if te2 = mac((relcmd, e, ue2, d, me2), k) then
+  new J2: bitstring;
+  event DuAccept(me2, J2);
+  new ne2: bitstring;
+  out(c, (relcmpl, e, ue2, d, nobody, ne2, mac((relcmpl, e, ue2, d, nobody, ne2), k)));
+  in(c, (=setupreq, =e, u3: bitstring, g3: bitstring, =tag, =pos3, ma3: bitstring, ta3: bitstring));
+  if ta3 = mac((setupreq, e, u3, g3, tag, pos3, ma3), k) then
+  new I3: bitstring;
+  event DuAccept(ma3, I3);
+  event DuAlloc(e, d, I3, g3);
+  new na3: bitstring;
+  out(c, (setupresp, e, u3, d, g3, na3, mac((setupresp, e, u3, d, g3, na3), k)));
+  in(c, (=relcmd, =e, uc3: bitstring, =d, mb3: bitstring, tb3: bitstring));
+  if tb3 = mac((relcmd, e, uc3, d, mb3), k) then
+  event DuAccept(mb3, I3);
+  event DuReleased(e, u3, d, g3);
+  event DuFreed(e, d, I3);
+  new nb3: bitstring;
+  out(c, (relcmpl, e, u3, d, g3, nb3, mac((relcmpl, e, u3, d, g3, nb3), k)));
+  in(c, x3: bitstring);
+  if x3 = pick_echo then
+  (
+  in(c, (=relcmd, =e, ue3: bitstring, =d, me3: bitstring, te3: bitstring));
+  if te3 = mac((relcmd, e, ue3, d, me3), k) then
+  new J3: bitstring;
+  event DuAccept(me3, J3);
+  new ne3: bitstring;
+  out(c, (relcmpl, e, ue3, d, nobody, ne3, mac((relcmpl, e, ue3, d, nobody, ne3), k)));
+  0
+
+  )
+  else
+  (
+  0
+
+  )
+
+  )
+  else
+  (
+  in(c, (=setupreq, =e, u3: bitstring, g3: bitstring, =tag, =pos3, ma3: bitstring, ta3: bitstring));
+  if ta3 = mac((setupreq, e, u3, g3, tag, pos3, ma3), k) then
+  new I3: bitstring;
+  event DuAccept(ma3, I3);
+  event DuAlloc(e, d, I3, g3);
+  new na3: bitstring;
+  out(c, (setupresp, e, u3, d, g3, na3, mac((setupresp, e, u3, d, g3, na3), k)));
+  in(c, (=relcmd, =e, uc3: bitstring, =d, mb3: bitstring, tb3: bitstring));
+  if tb3 = mac((relcmd, e, uc3, d, mb3), k) then
+  event DuAccept(mb3, I3);
+  event DuReleased(e, u3, d, g3);
+  event DuFreed(e, d, I3);
+  new nb3: bitstring;
+  out(c, (relcmpl, e, u3, d, g3, nb3, mac((relcmpl, e, u3, d, g3, nb3), k)));
+  in(c, x3: bitstring);
+  if x3 = pick_echo then
+  (
+  in(c, (=relcmd, =e, ue3: bitstring, =d, me3: bitstring, te3: bitstring));
+  if te3 = mac((relcmd, e, ue3, d, me3), k) then
+  new J3: bitstring;
+  event DuAccept(me3, J3);
+  new ne3: bitstring;
+  out(c, (relcmpl, e, ue3, d, nobody, ne3, mac((relcmpl, e, ue3, d, nobody, ne3), k)));
+  0
+
+  )
+  else
+  (
+  0
+
+  )
+
+  )
+
+  )
+.
+
+process
+  ! ( new e: bitstring; new k: key; out(c, e);
+      ( (! CUslot(e, k)) | (! DUslot(e, k)) ) )

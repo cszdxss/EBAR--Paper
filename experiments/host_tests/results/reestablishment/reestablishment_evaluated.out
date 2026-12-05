@@ -1,0 +1,120 @@
+################ reest_dedicated  [image switches]
+== reest_dedicated (the same DU): UE A re-establishes before its planned start
+  build=with_release_state release_table=ON t7_fix=1 carrier=samecell-fallback K=1 C=2 retire=1
+  ok   build: with requalification (collection of failures before authorization off)
+    | HOST UE_OBJECT_CREATED cu_ue=1 object=1 assoc=5 du_ue=17921
+    | EBAR_DL event=PREPARED t_ns=1005000000 session=4479221576767430093 ue=1 context=4098 handle=4097 operation=4099 version=0 code=0 phase=0 due_ns=0 exposure_ns=1005000000 endpoint_deadline_ns=4105000000 local=0 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=1 ncc=0
+    | EBAR_DL event=F1_IDENTITY_RESERVE_TAKEN t_ns=1005000000 session=4479221576767430093 ue=1 assoc=5 du=17921 operation=4099 version=0 code=0 reason=qualified_admission identity_used=0 identity_reserved=1 identity_max=40
+    | EBAR_DL event=ARMED t_ns=1005000000 session=4479221576767430093 ue=1 context=4098 handle=4097 operation=4099 version=1 code=0 phase=1 due_ns=1905000000 exposure_ns=1005000000 endpoint_deadline_ns=4105000000 local=1 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=1 ncc=0
+    | EBAR_DL event=MOVE_FIRST_POLICY t_ns=1005000000 session=4479221576767430093 ue=1 context=4098 handle=4097 operation=4099 version=1 code=0 phase=1 due_ns=1905000000 exposure_ns=1005000000 endpoint_deadline_ns=4105000000 local=1 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=1 ncc=0
+  ok   A ARMED, qualified for DU-A ue 0x4601, planned start T+900
+    | HOST RRC_REESTABLISHMENT_ACCEPTED cu_ue=1 new assoc=5 du_ue=17922
+    | EBAR_DL event=REESTABLISH_REQUALIFY_PENDING t_ns=1205000000 session=4479221576767430093 ue=1 context=4098 handle=4097 operation=4099 version=1 code=0 phase=1 due_ns=1905000000 exposure_ns=1005000000 endpoint_deadline_ns=4105000000 local=1 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=1 ncc=0
+    | EBAR_DL event=REESTABLISH_REQUALIFIED t_ns=1210000000 session=4479221576767430093 ue=1 context=4098 handle=4097 operation=4099 version=1 code=0 phase=1 due_ns=1905000000 exposure_ns=1005000000 endpoint_deadline_ns=4105000000 local=1 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=1 ncc=0
+  ok   requalified (REESTABLISH_REQUALIFY_PENDING, REESTABLISH_REQUALIFIED)
+  ## line: event=REESTABLISH_REQUALIFIED t_ns=1210000000 session=4479221576767430093 ue=1 context=4098 handle=4097 operation=4099 version=1 code=0 phase=1 due_ns=1905000000 exposure_ns=1005000000 endpoint_deadline_ns=4105000000 local=1 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=1 ncc=0
+  ok   same record, planned start and deadline; qualified for the new DU context
+    | EBAR_DL event=FALLBACK_AUTHORIZED t_ns=1905000000 session=4479221576767430093 ue=1 context=4098 handle=4097 operation=4099 version=1 code=0 phase=2 due_ns=1905000000 exposure_ns=1005000000 endpoint_deadline_ns=4105000000 local=1 ride=0 held=1 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=1 ncc=0
+    | EBAR_DL event=F1_IDENTITY_RESERVE_RELEASED t_ns=1905000000 session=4479221576767430093 ue=1 assoc=5 du=17922 operation=4099 version=1 code=0 reason=samecell_dispatch identity_used=0 identity_reserved=0 identity_max=40
+    | HOST EBAR_SC QUERY_SENT (UE Context Modification) ue=1 assoc=5 du=17922 (left the CU)
+  ok   dedicated refresh starts at its planned start T+900 ms
+    | EBAR_DL event=RRC_SENT_BOUND t_ns=1925000000 session=4479221576767430093 ue=1 context=4098 handle=4097 operation=4099 version=1 code=0 phase=2 due_ns=1905000000 exposure_ns=1005000000 endpoint_deadline_ns=4105000000 local=1 ride=0 held=1 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=1 ncc=0
+    | EBAR_DL event=KEY_CONFIRMED t_ns=1925000000 session=4479221576767430093 ue=1 context=4098 handle=4097 operation=4099 version=1 code=0 phase=2 due_ns=1905000000 exposure_ns=1005000000 endpoint_deadline_ns=4105000000 local=1 ride=0 held=1 confirmed=1 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=1 ncc=0
+    | EBAR_DL event=SAMECELL_RESOURCES_RETIRED t_ns=1925000000 session=4479221576767430093 ue=1 context=4098 handle=4097 operation=4099 version=1 code=0 phase=3 due_ns=1905000000 exposure_ns=1005000000 endpoint_deadline_ns=4105000000 local=1 ride=0 held=0 confirmed=1 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=1 ncc=0
+  ok   key confirmed before d, holding returned
+  records end: count=1 holders=0 broken=0
+    rec[0] ue=1 op=4099 phase=3 authorized_set=1 held=0 released=1 quarantined=0 confirmed=1 ctx_released=0 | binding: qualified=0 q_assoc=5 q_du=17922 q_target=5 identity_reserved=0 retiring=0
+RESULT scenario=reest_dedicated build=with_release_state table=on t7=1 checks=6 failed=0
+exit=0
+################ reest_dedicated_other_du  [image switches]
+== reest_dedicated (another DU): UE A re-establishes before its planned start
+  build=with_release_state release_table=ON t7_fix=1 carrier=samecell-fallback K=1 C=2 retire=1
+  ok   build: with requalification (collection of failures before authorization off)
+    | HOST UE_OBJECT_CREATED cu_ue=1 object=1 assoc=5 du_ue=17921
+    | EBAR_DL event=PREPARED t_ns=1005000000 session=9772148214358118728 ue=1 context=4098 handle=4097 operation=4099 version=0 code=0 phase=0 due_ns=0 exposure_ns=1005000000 endpoint_deadline_ns=4105000000 local=0 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=1 ncc=0
+    | EBAR_DL event=F1_IDENTITY_RESERVE_TAKEN t_ns=1005000000 session=9772148214358118728 ue=1 assoc=5 du=17921 operation=4099 version=0 code=0 reason=qualified_admission identity_used=0 identity_reserved=1 identity_max=40
+    | EBAR_DL event=ARMED t_ns=1005000000 session=9772148214358118728 ue=1 context=4098 handle=4097 operation=4099 version=1 code=0 phase=1 due_ns=1905000000 exposure_ns=1005000000 endpoint_deadline_ns=4105000000 local=1 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=1 ncc=0
+    | EBAR_DL event=MOVE_FIRST_POLICY t_ns=1005000000 session=9772148214358118728 ue=1 context=4098 handle=4097 operation=4099 version=1 code=0 phase=1 due_ns=1905000000 exposure_ns=1005000000 endpoint_deadline_ns=4105000000 local=1 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=1 ncc=0
+  ok   A ARMED, qualified for DU-A ue 0x4601, planned start T+900
+    | HOST RRC_REESTABLISHMENT_ACCEPTED cu_ue=1 new assoc=6 du_ue=20737
+    | EBAR_DL event=REESTABLISH_REQUALIFY_PENDING t_ns=1205000000 session=9772148214358118728 ue=1 context=4098 handle=4097 operation=4099 version=1 code=0 phase=1 due_ns=1905000000 exposure_ns=1005000000 endpoint_deadline_ns=4105000000 local=1 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=1 ncc=0
+    | EBAR_DL event=REESTABLISH_REQUALIFIED t_ns=1210000000 session=9772148214358118728 ue=1 context=4098 handle=4097 operation=4099 version=1 code=0 phase=1 due_ns=1905000000 exposure_ns=1005000000 endpoint_deadline_ns=4105000000 local=1 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=1 ncc=0
+  ok   requalified (REESTABLISH_REQUALIFY_PENDING, REESTABLISH_REQUALIFIED)
+  ## line: event=REESTABLISH_REQUALIFIED t_ns=1210000000 session=9772148214358118728 ue=1 context=4098 handle=4097 operation=4099 version=1 code=0 phase=1 due_ns=1905000000 exposure_ns=1005000000 endpoint_deadline_ns=4105000000 local=1 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=1 ncc=0
+  ok   same record, planned start and deadline; qualified for the new DU context
+    | EBAR_DL event=FALLBACK_AUTHORIZED t_ns=1905000000 session=9772148214358118728 ue=1 context=4098 handle=4097 operation=4099 version=1 code=0 phase=2 due_ns=1905000000 exposure_ns=1005000000 endpoint_deadline_ns=4105000000 local=1 ride=0 held=1 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=1 ncc=0
+    | EBAR_DL event=F1_IDENTITY_RESERVE_RELEASED t_ns=1905000000 session=9772148214358118728 ue=1 assoc=6 du=20737 operation=4099 version=1 code=0 reason=samecell_dispatch identity_used=0 identity_reserved=0 identity_max=40
+    | HOST EBAR_SC QUERY_SENT (UE Context Modification) ue=1 assoc=6 du=20737 (left the CU)
+  ok   dedicated refresh starts at its planned start T+900 ms
+    | EBAR_DL event=RRC_SENT_BOUND t_ns=1925000000 session=9772148214358118728 ue=1 context=4098 handle=4097 operation=4099 version=1 code=0 phase=2 due_ns=1905000000 exposure_ns=1005000000 endpoint_deadline_ns=4105000000 local=1 ride=0 held=1 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=1 ncc=0
+    | EBAR_DL event=KEY_CONFIRMED t_ns=1925000000 session=9772148214358118728 ue=1 context=4098 handle=4097 operation=4099 version=1 code=0 phase=2 due_ns=1905000000 exposure_ns=1005000000 endpoint_deadline_ns=4105000000 local=1 ride=0 held=1 confirmed=1 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=1 ncc=0
+    | EBAR_DL event=SAMECELL_RESOURCES_RETIRED t_ns=1925000000 session=9772148214358118728 ue=1 context=4098 handle=4097 operation=4099 version=1 code=0 phase=3 due_ns=1905000000 exposure_ns=1005000000 endpoint_deadline_ns=4105000000 local=1 ride=0 held=0 confirmed=1 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=1 ncc=0
+  ok   key confirmed before d, holding returned
+  records end: count=1 holders=0 broken=0
+    rec[0] ue=1 op=4099 phase=3 authorized_set=1 held=0 released=1 quarantined=0 confirmed=1 ctx_released=0 | binding: qualified=0 q_assoc=6 q_du=20737 q_target=6 identity_reserved=0 retiring=0
+RESULT scenario=reest_dedicated_other_du build=with_release_state table=on t7=1 checks=6 failed=0
+exit=0
+################ reest_unqualified_fenced  [image switches]
+== reest_unqualified_fenced: the new DU context has no route; the failed record stays
+  build=with_release_state release_table=ON t7_fix=1 carrier=samecell-fallback K=1 C=2 retire=1
+  ok   build: with requalification (collection of failures before authorization off)
+    | HOST UE_OBJECT_CREATED cu_ue=1 object=1 assoc=5 du_ue=17921
+    | EBAR_DL event=PREPARED t_ns=1005000000 session=2426258376531423091 ue=1 context=4098 handle=4097 operation=4099 version=0 code=0 phase=0 due_ns=0 exposure_ns=1005000000 endpoint_deadline_ns=4105000000 local=0 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=1 ncc=0
+    | EBAR_DL event=F1_IDENTITY_RESERVE_TAKEN t_ns=1005000000 session=2426258376531423091 ue=1 assoc=5 du=17921 operation=4099 version=0 code=0 reason=qualified_admission identity_used=0 identity_reserved=1 identity_max=40
+    | EBAR_DL event=ARMED t_ns=1005000000 session=2426258376531423091 ue=1 context=4098 handle=4097 operation=4099 version=1 code=0 phase=1 due_ns=1905000000 exposure_ns=1005000000 endpoint_deadline_ns=4105000000 local=1 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=1 ncc=0
+    | EBAR_DL event=MOVE_FIRST_POLICY t_ns=1005000000 session=2426258376531423091 ue=1 context=4098 handle=4097 operation=4099 version=1 code=0 phase=1 due_ns=1905000000 exposure_ns=1005000000 endpoint_deadline_ns=4105000000 local=1 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=1 ncc=0
+    | HOST RRC_REESTABLISHMENT_ACCEPTED cu_ue=1 new assoc=9 du_ue=17922
+    | EBAR_DL event=REESTABLISH_REQUALIFY_PENDING t_ns=1205000000 session=2426258376531423091 ue=1 context=4098 handle=4097 operation=4099 version=1 code=0 phase=1 due_ns=1905000000 exposure_ns=1005000000 endpoint_deadline_ns=4105000000 local=1 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=1 ncc=0
+    | EBAR_DL event=REESTABLISH_QUALIFICATION_FAILED t_ns=1210000000 session=2426258376531423091 ue=1 assoc=9 du=17922 operation=4099 version=1 code=6 reason=route_unavailable identity_used=0 identity_reserved=1 identity_max=40
+    | EBAR_DL event=OBLIGATION_FAILED t_ns=1210000000 session=2426258376531423091 ue=1 context=4098 handle=4097 operation=4099 version=2 code=6 phase=4 due_ns=1905000000 exposure_ns=1005000000 endpoint_deadline_ns=4105000000 local=1 ride=0 obligation_held=0 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=1 ncc=0 reported_on_break_edge=0 condition_at_report=armed_invalidated source_release=checked_now ledger_broken=0 failure_scope=task holding_unknown=0
+    | EBAR_DL event=SOURCE_RELEASE_SKIPPED_OWNER_MISMATCH t_ns=1210000000 session=2426258376531423091 ue=1 context=4098 handle=4097 operation=4099 version=2 code=2 phase=4 due_ns=1905000000 exposure_ns=1005000000 endpoint_deadline_ns=4105000000 local=1 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=1 ncc=0
+    | EBAR_DL event=F1_IDENTITY_RESERVE_RELEASED t_ns=1215000000 session=2426258376531423091 ue=1 assoc=-1 du=0 operation=4099 version=2 code=0 reason=obligation_failed identity_used=0 identity_reserved=0 identity_max=40
+  ok   REESTABLISH_QUALIFICATION_FAILED reason=route_unavailable
+  ok   failed before authorization and reported; the record stays (FAILED, never authorized)
+  ok   no collection (switched off) and no held-back source release
+    | EBAR_DL event=FAILED_CONTEXT_HO_REFUSED t_ns=1215000000 session=2426258376531423091 ue=1 context=4098 handle=4097 operation=4099 version=2 code=8 phase=4 due_ns=1905000000 exposure_ns=1005000000 endpoint_deadline_ns=4105000000 local=1 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=1 ncc=0
+    | EBAR_DL event=FAILED_CONTEXT_XN_REFUSED t_ns=1215000000 session=2426258376531423091 ue=1 context=4098 handle=4097 operation=4099 version=2 code=8 phase=4 due_ns=1905000000 exposure_ns=1005000000 endpoint_deadline_ns=4105000000 local=1 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=1 ncc=0
+  ok   A fenced: F1 gate refuses (FAILED_CONTEXT_HO_REFUSED), NH not released, material locked, Xn refused (FAILED_CONTEXT_XN_REFUSED)
+  records end: count=1 holders=0 broken=0
+    rec[0] ue=1 op=4099 phase=4 authorized_set=0 held=0 released=0 quarantined=0 confirmed=0 ctx_released=0 | binding: qualified=0 q_assoc=5 q_du=17921 q_target=5 identity_reserved=0 retiring=0
+RESULT scenario=reest_unqualified_fenced build=with_release_state table=on t7=1 checks=5 failed=0
+exit=0
+################ reest_takeover  [image switches]
+== reest_takeover: UE A (local=3) re-establishes, then requests a handover that can carry its refresh
+  build=with_release_state release_table=ON t7_fix=1 carrier=samecell-fallback K=1 C=2 retire=1
+  ok   build: with requalification (collection of failures before authorization off)
+    | HOST UE_OBJECT_CREATED cu_ue=1 object=1 assoc=5 du_ue=17921
+    | EBAR_DL event=PREPARED t_ns=1005000000 session=15034291889573376819 ue=1 context=4098 handle=4097 operation=4099 version=0 code=0 phase=0 due_ns=0 exposure_ns=1005000000 endpoint_deadline_ns=4105000000 local=0 ride=0 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=1 ncc=0
+    | EBAR_DL event=F1_IDENTITY_RESERVE_TAKEN t_ns=1005000000 session=15034291889573376819 ue=1 assoc=5 du=17921 operation=4099 version=0 code=0 reason=qualified_admission identity_used=0 identity_reserved=1 identity_max=40
+    | EBAR_DL event=ARMED t_ns=1005000000 session=15034291889573376819 ue=1 context=4098 handle=4097 operation=4099 version=1 code=0 phase=1 due_ns=2705000000 exposure_ns=1005000000 endpoint_deadline_ns=4105000000 local=1 ride=1 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=1 ncc=0
+    | EBAR_DL event=MOVE_FIRST_POLICY t_ns=1005000000 session=15034291889573376819 ue=1 context=4098 handle=4097 operation=4099 version=1 code=0 phase=1 due_ns=2705000000 exposure_ns=1005000000 endpoint_deadline_ns=4105000000 local=1 ride=1 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=1 ncc=0
+    | HOST RRC_REESTABLISHMENT_ACCEPTED cu_ue=1 new assoc=5 du_ue=17922
+    | EBAR_DL event=REESTABLISH_REQUALIFY_PENDING t_ns=1105000000 session=15034291889573376819 ue=1 context=4098 handle=4097 operation=4099 version=1 code=0 phase=1 due_ns=2705000000 exposure_ns=1005000000 endpoint_deadline_ns=4105000000 local=1 ride=1 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=1 ncc=0
+    | EBAR_DL event=REESTABLISH_REQUALIFIED t_ns=1110000000 session=15034291889573376819 ue=1 context=4098 handle=4097 operation=4099 version=1 code=0 phase=1 due_ns=2705000000 exposure_ns=1005000000 endpoint_deadline_ns=4105000000 local=1 ride=1 held=0 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=1 ncc=0
+    | EBAR_RIDE_CHECK ue=1 operation=4099 stage=resource passed=1 code=0 t_ns=1210000000 cap_k=1 cap_c=2
+    | EBAR_DL event=OPPORTUNITY_AUTHORIZED t_ns=1210000000 session=15034291889573376819 ue=1 context=4098 handle=4097 operation=4099 version=1 code=0 phase=2 due_ns=2705000000 exposure_ns=1005000000 endpoint_deadline_ns=4105000000 local=1 ride=1 held=1 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=1 ncc=0
+    | EBAR_DL event=F1_ROUTE_DISPATCH ue=1 source_cell=100 target_cell=200 ride=1
+    | EBAR_DL event=F1_IDENTITY_RESERVED t_ns=1210000000 session=15034291889573376819 ue=1 assoc=5 du=17922 operation=4099 version=1 code=0 reason=obligation_reserved identity_used=1 identity_reserved=0 identity_max=40
+    | HOST F1 UE_CONTEXT_SETUP_REQUEST -> target assoc=6 cu_ue=1 (left the CU)
+    | EBAR_DL event=ORDINARY_HO_RIDE t_ns=1210000000 session=15034291889573376819 ue=1 context=4098 handle=4097 operation=4099 version=1 code=0 phase=2 due_ns=2705000000 exposure_ns=1005000000 endpoint_deadline_ns=4105000000 local=1 ride=1 held=1 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=1 ncc=0
+  ok   the request carries A's refresh (ORDINARY_HO_RIDE)
+    | EBAR_PT event=TARGET_SETUP_PENDING t_ns=1210000000 ue=1 operation=4099 ordinary=0 assoc=6 assoc_epoch=5 du_ue=0 object=1 note=-
+    | EBAR_PT event=TARGET_CONTEXT_RECORDED t_ns=1210000000 ue=1 operation=4099 ordinary=0 assoc=6 assoc_epoch=5 du_ue=28673 object=1 note=-
+  ok   target answers
+    | EBAR_DL event=RRC_SENT_BOUND t_ns=1210000000 session=15034291889573376819 ue=1 context=4098 handle=4097 operation=4099 version=1 code=0 phase=2 due_ns=2705000000 exposure_ns=1005000000 endpoint_deadline_ns=4105000000 local=1 ride=1 held=1 confirmed=0 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=1 ncc=0
+    | EBAR_DL event=KEY_CONFIRMED t_ns=1210000000 session=15034291889573376819 ue=1 context=4098 handle=4097 operation=4099 version=1 code=0 phase=2 due_ns=2705000000 exposure_ns=1005000000 endpoint_deadline_ns=4105000000 local=1 ride=1 held=1 confirmed=1 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=1 ncc=0
+    | EBAR_PT event=TARGET_CONTEXT_KEPT t_ns=1210000000 ue=1 operation=4099 ordinary=0 assoc=6 assoc_epoch=5 du_ue=28673 object=1 note=handover_completed
+    | EBAR_DL event=RELEASE_REQUESTED t_ns=1210000000 session=15034291889573376819 ue=1 context=4098 handle=4097 operation=4099 version=1 code=0 phase=2 due_ns=2705000000 exposure_ns=1005000000 endpoint_deadline_ns=4105000000 local=1 ride=1 held=1 confirmed=1 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=1 ncc=0
+    | EBAR_R5_CU event=REL_CMD_RECORDED t_ns=1210000000 cu_ue=1 du_ue=17922 assoc=5 assoc_epoch=4 sender=S7 reason=send serial=1 object=1 note=-
+    | HOST F1_REL_CMD_QUEUED #1 sender=S7(HO complete) assoc=5 cu_ue=1 du_ue=17922 cookie=1 container=0
+    | UE 1 Handover: trigger release on cell PCI 1/assoc_id 5
+    | HOST F1_REL_COMPLETE -> RRC assoc=5 cu_ue=1 du_ue=17922 real tracked=1
+    | EBAR_R5_CU event=REL_COMPLETE_MATCHED t_ns=1210000000 cu_ue=1 du_ue=17922 assoc=5 assoc_epoch=4 serial=1 sender=S7 object=1
+    | EBAR_DL event=RESOURCE_RELEASED t_ns=1210000000 session=15034291889573376819 ue=1 context=4098 handle=4097 operation=4099 version=1 code=0 phase=3 due_ns=2705000000 exposure_ns=1005000000 endpoint_deadline_ns=4105000000 local=1 ride=1 held=0 confirmed=1 ticket=0 cap_c=2 cap_k=1 bg=0 carrier=3 generation=1 ncc=0
+    | EBAR_R5_CU event=REL_EVIDENCE_ROUTED t_ns=1210000000 ue=1 assoc=5 assoc_epoch=4 du_ue=17922 tracked=1 cookie=1 claim_certified=0 branch=obligation_release rc=0
+    | EBAR_DL event=F1_IDENTITY_COLLECTED cookie=1 retained=0
+  ok   carried refresh confirmed before d, holding returned
+  records end: count=1 holders=0 broken=0
+    rec[0] ue=1 op=4099 phase=3 authorized_set=1 held=0 released=1 quarantined=0 confirmed=1 ctx_released=0 | binding: qualified=0 q_assoc=5 q_du=17922 q_target=5 identity_reserved=0 retiring=0
+RESULT scenario=reest_takeover build=with_release_state table=on t7=1 checks=4 failed=0
+exit=0

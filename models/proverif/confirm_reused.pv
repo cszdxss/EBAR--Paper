@@ -1,0 +1,38 @@
+(* Key confirmation when one key serves two attempts.  A control that must fail: single use of
+   the accepted NH (G2) is a premise of confirmation authenticity.
+
+   As confirm_fresh.pv (the key is unknown to the attacker), but two CU attempts share the key,
+   as when the accepted NH is derived twice toward the same cell: both derivations give the
+   same KgNB* and, with the same algorithms, the same RRC integrity key (TS 33.501 Annex A.11,
+   A.8), and PDCP re-establishment restarts SRB COUNTs at 0 (TS 38.323 clause 5.1.2), so the
+   MAC-I input of the first Complete recurs; COUNT is therefore left out of the MAC.  The UE
+   applies the key once: a UE that has applied it sees an unchanged NCC in the second attempt
+   and derives horizontally (rule R4), so it sends no second Complete under this key.
+
+   Expected: injective agreement fails, because the Complete recorded in the first attempt is
+   accepted again in the second (false); the non-injective form holds, because no Complete is
+   forged (reported as "but event(..) ==> event(..) is true"). *)
+
+type key.
+
+fun mac(bitstring, key): bitstring.
+
+free c: channel.
+const complete: bitstring.
+
+event UEapplied(key).
+event CUconfirms(key).
+
+query k: key; inj-event(CUconfirms(k)) ==> inj-event(UEapplied(k)).
+
+let UE(k: key) =
+  event UEapplied(k);
+  out(c, (complete, mac(complete, k))).
+
+let CU(k: key) =
+  in(c, (=complete, t: bitstring));
+  if t = mac(complete, k) then
+  event CUconfirms(k).
+
+process
+  ! (new k_new: key; (UE(k_new) | CU(k_new) | CU(k_new)))

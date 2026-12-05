@@ -1,0 +1,89 @@
+################ noage_key  [image switches OAI_EBAR_RS_AGEING=1]
+== NOAGE-KEY outstanding command of another object; ageing=1 (OAI_EBAR_RS_AGEING)
+  build=with_release_state release_table=ON t7_fix=1 carrier=f1 K=1 C=2 retire=1
+  ok   release table on, associations 5 and 6 tracked
+  ok   rs_max_age() = 2000 ms
+    | EBAR_R5_CU event=REL_CMD_RECORDED t_ns=1000000000 cu_ue=1 du_ue=17921 assoc=5 assoc_epoch=4 sender=S6 reason=send serial=1 object=101 note=-
+  ok   1. A's command recorded (serial 1)
+    | EBAR_R5_CU event=REL_CMD_SUPPRESSED t_ns=1100000000 cu_ue=1 du_ue=17921 assoc=5 assoc_epoch=4 sender=S6 reason=wire_busy serial=1 object=202 note=-
+  ok   1a. +100 ms (within the age): B withheld (wire_busy)
+    | EBAR_R5_CU event=REL_CMD_SUPPRESSED t_ns=1100000000 cu_ue=1 du_ue=17921 assoc=5 assoc_epoch=4 sender=S6 reason=already_commanded serial=1 object=101 note=-
+  ok   1a. +100 ms: A not sent again (already_commanded)
+    | EBAR_R5_CU event=REL_CMD_SUPPRESSED t_ns=2900000000 cu_ue=1 du_ue=17921 assoc=5 assoc_epoch=4 sender=S6 reason=wire_busy serial=1 object=202 note=-
+  ok   1a. +1900 ms (within the age): B withheld (wire_busy)
+    | EBAR_R5_CU event=REL_CMD_SUPPRESSED t_ns=2900000000 cu_ue=1 du_ue=17921 assoc=5 assoc_epoch=4 sender=S6 reason=already_commanded serial=1 object=101 note=-
+  ok   1a. +1900 ms: A not sent again (already_commanded)
+    | EBAR_R5_CU event=REL_CMD_RECORDED t_ns=3100000000 cu_ue=1 du_ue=17921 assoc=5 assoc_epoch=4 sender=S6 reason=send serial=2 object=202 note=-
+  ok   1a. +2100 ms (past the age): B's command sent, A's entry orphaned (serial 2)
+    | EBAR_R5_CU event=REL_CMD_RECORDED t_ns=11000000000 cu_ue=1 du_ue=17921 assoc=5 assoc_epoch=4 sender=S6 reason=send serial=2 object=202 note=-
+    | EBAR_R5_CU event=REL_CMD_RECORDED t_ns=61000000000 cu_ue=1 du_ue=17921 assoc=5 assoc_epoch=4 sender=S6 reason=send serial=2 object=202 note=-
+    | EBAR_R5_CU event=REL_COMPLETE_MATCHED t_ns=61000000000 cu_ue=1 du_ue=17921 assoc=5 assoc_epoch=4 serial=2 sender=S6 object=202
+    | EBAR_R5_CU event=REL_EVIDENCE_ROUTED t_ns=61000000000 ue=1 assoc=5 assoc_epoch=4 du_ue=17921 tracked=0 cookie=0 claim_certified=0 branch=untracked_no_booking_effect rc=0
+  ok   1a. ageing: A's delayed Complete is matched to B's command (serial 2, object 202)
+    | EBAR_R5_CU event=REL_CMD_RECORDED t_ns=61000000000 cu_ue=1 du_ue=17925 assoc=5 assoc_epoch=4 sender=S6 reason=send serial=3 object=101 note=-
+  ok   1b. A's command on key 0x4605 recorded (serial 3)
+    | EBAR_R5_CU event=REL_CMD_RECORDED t_ns=63100000000 cu_ue=1 du_ue=17925 assoc=5 assoc_epoch=4 sender=S6 reason=send serial=3 object=101 note=-
+  ok   1b. ageing, +2100 ms: A's command is sent again under the same serial (send)
+    | EBAR_R5_CU event=REL_CMD_RECORDED t_ns=63100000000 cu_ue=2 du_ue=17922 assoc=5 assoc_epoch=4 sender=S6 reason=send serial=4 object=101 note=-
+  ok   2. A's command on key 0x4602 recorded (serial 4)
+    | EBAR_R5_CU event=REL_CMD_SUPPRESSED t_ns=64100000000 cu_ue=2 du_ue=17922 assoc=5 assoc_epoch=4 sender=S6 reason=wire_busy serial=4 object=202 note=-
+  ok   2. +1000 ms: B withheld
+    | EBAR_R5_CU event=REL_CMD_UNSENT t_ns=64100000000 serial=4 reason=transport_refused
+  ok   2. the transport's refusal removed A's entry (REL_CMD_UNSENT)
+    | EBAR_R5_CU event=REL_CMD_RECORDED t_ns=64100000000 cu_ue=2 du_ue=17922 assoc=5 assoc_epoch=4 sender=S6 reason=send serial=5 object=202 note=-
+  ok   2. after ebar_rs_unsent B's command is sent (send)
+    | EBAR_R5_CU event=REL_CMD_RECORDED t_ns=64100000000 cu_ue=3 du_ue=17923 assoc=6 assoc_epoch=5 sender=S6 reason=send serial=6 object=101 note=-
+  ok   3. A's command on DU-B key 0x4603 recorded (epoch 5)
+    | EBAR_R5_CU event=REL_CMD_SUPPRESSED t_ns=65100000000 cu_ue=3 du_ue=17923 assoc=6 assoc_epoch=5 sender=S6 reason=wire_busy serial=6 object=202 note=-
+  ok   3. +1000 ms: B withheld
+    | EBAR_R5_CU event=REL_CMD_ORPHANED t_ns=65100000000 assoc=6 n=1 reason=association_epoch_ended
+    | HOST F1 association 6 lost
+  ok   3. association closed: A's entry ORPHANED, the association is no longer tracked
+    | EBAR_R event=DU_RESETUP t_ns=65100000000 session=10437902326923538018 assoc=6 gnb_du_id=1235 new_epoch=8 action=none reason=no_older_claim_instance
+    | EBAR_R5_CU event=REL_CMD_RECORDED t_ns=65100000000 cu_ue=3 du_ue=17923 assoc=6 assoc_epoch=8 sender=S6 reason=send serial=7 object=202 note=-
+  ok   3. on the new epoch 8 B's command is sent (send)
+  release table:
+    serial=1 object=101 assoc=5 epoch=4 du_ue=17921 cu_ue=1 phase=3 sender=S6 cookie=0
+    serial=2 object=202 assoc=5 epoch=4 du_ue=17921 cu_ue=1 phase=2 sender=S6 cookie=0
+    serial=3 object=101 assoc=5 epoch=4 du_ue=17925 cu_ue=1 phase=1 sender=S6 cookie=0
+    serial=5 object=202 assoc=5 epoch=4 du_ue=17922 cu_ue=2 phase=1 sender=S6 cookie=0
+    serial=6 object=101 assoc=6 epoch=5 du_ue=17923 cu_ue=3 phase=3 sender=S6 cookie=0
+    serial=7 object=202 assoc=6 epoch=8 du_ue=17923 cu_ue=3 phase=1 sender=S6 cookie=0
+RESULT scenario=noage_key build=with_release_state table=on t7=1 checks=19 failed=0
+exit=0
+################ noage_amf  [image switches OAI_EBAR_RS_AGEING=1]
+== NOAGE-AMF lost command, AMF repeats at +1000/+2500/+4000 ms; ageing=1
+  build=with_release_state release_table=ON t7_fix=1 carrier=f1 K=1 C=2 retire=1
+    | HOST UE_OBJECT_CREATED cu_ue=1 object=1 assoc=5 du_ue=17921
+    | HOST AMF -> NGAP UE CONTEXT RELEASE COMMAND cu_ue=1 (object 1)
+    | EBAR_R5_CU event=NGAP_RELEASE_COMMAND_RECEIVED t_ns=1000000000 ue=1 cuup_bearer=0 ho_context=0
+    | [DL] UE 1 Send RRC Release
+    | EBAR_R5_CU event=REL_CMD_RECORDED t_ns=1000000000 cu_ue=1 du_ue=17921 assoc=5 assoc_epoch=4 sender=S6 reason=send serial=1 object=1 note=-
+    | HOST F1_REL_CMD_QUEUED #1 sender=S6(NGAP release command) assoc=5 cu_ue=1 du_ue=17921 cookie=0 container=1
+    | HOST AMF -> NGAP UE CONTEXT RELEASE COMMAND cu_ue=1 (object 1)
+    | EBAR_R5_CU event=NGAP_RELEASE_COMMAND_RECEIVED t_ns=2000000000 ue=1 cuup_bearer=0 ho_context=0
+    | EBAR_R5_CU event=REL_CMD_SUPPRESSED t_ns=2000000000 cu_ue=1 du_ue=17921 assoc=5 sender=S6 reason=already_commanded action=wait_for_outstanding_complete
+    | HOST AMF -> NGAP UE CONTEXT RELEASE COMMAND cu_ue=1 (object 1)
+    | EBAR_R5_CU event=NGAP_RELEASE_COMMAND_RECEIVED t_ns=3500000000 ue=1 cuup_bearer=0 ho_context=0
+    | [DL] UE 1 Send RRC Release
+    | EBAR_R5_CU event=REL_CMD_RECORDED t_ns=3500000000 cu_ue=1 du_ue=17921 assoc=5 assoc_epoch=4 sender=S6 reason=send serial=1 object=1 note=-
+    | HOST F1_REL_CMD_QUEUED #2 sender=S6(NGAP release command) assoc=5 cu_ue=1 du_ue=17921 cookie=0 container=1
+    | HOST F1_REL_COMPLETE -> RRC assoc=5 cu_ue=1 du_ue=17921 real tracked=0
+    | EBAR_R5_CU event=REL_COMPLETE_MATCHED t_ns=3500000000 cu_ue=1 du_ue=17921 assoc=5 assoc_epoch=4 serial=1 sender=S6 object=1
+    | EBAR_R5_CU event=REL_EVIDENCE_ROUTED t_ns=3500000000 ue=1 assoc=5 assoc_epoch=4 du_ue=17921 tracked=0 cookie=0 claim_certified=0 branch=untracked_no_booking_effect rc=0
+    | HOST AMF <- NGAP UE CONTEXT RELEASE COMPLETE cu_ue=1
+    | HOST UE_OBJECT_REMOVED cu_ue=1 object=1
+  F1 UE Context Release Commands: 2
+    #1 S6(NGAP release command)   for_object=1 assoc=5(DU-A) epoch=4 cu_ue=1 du_ue=17921 cookie=0 container=1 queue=queued tx=LOST_BEFORE_TX du=- ghost=0 du_ctx_owner_object=0
+    #2 S6(NGAP release command)   for_object=1 assoc=5(DU-A) epoch=4 cu_ue=1 du_ue=17921 cookie=0 container=1 queue=queued tx=TRANSMITTED du=RRCRelease forwarded, removal on timer ghost=1 du_ctx_owner_object=1
+  Release Completes: 1
+    c0 assoc=5 cu_ue=1 du_ue=17921 after-removal ghost=1 answers_cmd=#2 delivered=1 cu=UE object removed claim_instances_certified=0 claims_settled=0
+  table sizes: claims=0 records=0
+  UE objects:
+  DU contexts:
+  AMF: release requests=0 NGAP release completes=1; UE objects removed=1
+  release table:
+    serial=1 object=1 assoc=5 epoch=4 du_ue=17921 cu_ue=1 phase=2 sender=S6 cookie=0
+  ok   ageing: A's release finished after the repeat at +2500 ms (k=1)
+RESULT scenario=noage_amf build=with_release_state table=on t7=1 checks=1 failed=0
+exit=0

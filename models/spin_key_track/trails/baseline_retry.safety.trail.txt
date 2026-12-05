@@ -1,0 +1,27 @@
+CU L57: ((kt==0))
+CU L57: kt = 1
+CU L57: nh_uses = (nh_uses+1)
+CU L57: cmd_fly = 1
+UE L95: ((cmd_fly&&(ue_st==0)))
+UE L95: cmd_fly = 0
+UE L95: ue_key = 2
+UE L95: ue_new_starts = (ue_new_starts+1)
+UE L95: ue_st = 1
+CU L64: (((kt==1)&&!(failed)))
+CU L64: failed = 1
+CU L64: kt = 3
+CU L68: else
+CU L68: (1)
+CU L87: ((((1&&(kt==3))&&(ctx==0))&&(retries<1)))
+CU L88: retries = (retries+1)
+CU L88: kt = 1
+CU L88: failed = 0
+CU L88: nh_uses = (nh_uses+1)
+CU L88: der_after_spent = (der_after_spent+1)
+CU L88: cmd_fly = 1
+MON L123: (!((der_after_spent==0)))
+MON L123: assert(0)
+  7:	proc  3 (MON:1) keytrack.pml:120 (state 16)
+  7:	proc  2 (NET:1) keytrack.pml:110 (state 10)
+  7:	proc  1 (UE:1) keytrack.pml:94 (state 52)
+  7:	proc  0 (CU:1) keytrack.pml:56 (state 81)

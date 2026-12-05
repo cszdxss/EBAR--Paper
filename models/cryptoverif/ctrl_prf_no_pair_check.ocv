@@ -1,0 +1,37 @@
+(* Must-fail control for keysec_prf.ocv: identical except that the refresh oracle does not compare its
+   pair (PCI, ARFCN) with the pairs of earlier Oprep calls, so the adversary can obtain through Oprep
+   the key for the cell parameters of the key that is sent.
+   Expected: CryptoVerif cannot prove the secrecy queries. *)
+
+param N, Np.
+
+type key [large, fixed].   (* 256-bit K_AMF, NH and K_gNB *)
+type pci [bounded].        (* physical cell identity, public *)
+type arfcn [bounded].      (* ARFCN-DL, public *)
+
+proba Pprf_nh.
+proba Pprf_gnb.
+
+expand PRF(key, key, key, kdf_nh, Pprf_nh).              (* NH = KDF(K_AMF, SYNC-input), A.10 *)
+expand PRF_2(key, pci, arfcn, key, kdf_gnb, Pprf_gnb).   (* K_gNB* = KDF(K, PCI, ARFCN-DL), A.11 *)
+
+query secret k_new.
+
+process
+  foreach i <= N do
+  Ostart() :=
+    k_amf <-R key;        (* held by the AMF and the UE only *)
+    nh_prev <-R key;      (* NH material the previous source held *)
+    k_target <-R key;     (* key the previous source computed for the target *)
+    return(nh_prev, k_target);
+  ((foreach kp <= Np do
+    Oprep(pci_P: pci, arfcn_P: arfcn) :=
+      find suchthat defined(k_new) then yield else      (* no derivation after the final one *)
+      nh_fresh_p: key <- kdf_nh(k_amf, nh_prev);
+      k_ref: key <- kdf_gnb(nh_fresh_p, pci_P, arfcn_P);   (* key of a refused preparation *)
+      return(k_ref))                                 (* given to the adversary *)
+   |
+   Orefresh(pci_C: pci, arfcn_C: arfcn) :=
+    nh_fresh: key <- kdf_nh(k_amf, nh_prev);            (* fresh {NH, NCC} from the AMF *)
+    k_new: key <- kdf_gnb(nh_fresh, pci_C, arfcn_C);    (* key taken into use *)
+    return())

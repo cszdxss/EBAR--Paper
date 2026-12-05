@@ -1,0 +1,33 @@
+diff --git a/openair2/RRC/NR/nr_ebar_deadline_oai.c b/openair2/RRC/NR/nr_ebar_deadline_oai.c
+index e61c6d1..44919dc 100644
+--- a/openair2/RRC/NR/nr_ebar_deadline_oai.c
++++ b/openair2/RRC/NR/nr_ebar_deadline_oai.c
+@@ -284,17 +284,11 @@ static uint64_t ebar_ue_lifecycle(gNB_RRC_UE_t *ue)
+   return (ue->ebar_deadline_context&EBAR_ORD_CTX_TAG)?0:ue->ebar_deadline_context;
+ }
+ static uint64_t ord_ctx_of(const gNB_RRC_UE_t *ue)
+-{
+-  const uint64_t c=ue->ebar_deadline_context;
+-  return (c && !(c&EBAR_ORD_CTX_TAG))?(EBAR_ORD_CTX_TAG|c):0;
+-}
++{ return EBAR_ORD_CTX_TAG|(uint64_t)ue->rrc_ue_id; }
+ /* True iff `ue` is the UE object the record or booking `id` was created for.  rrc_ue_id cannot
+  * tell this, since the number may meanwhile belong to another object. */
+ static bool ue_object_of(const gNB_RRC_UE_t *ue,ebar_dl_id id)
+-{
+-  const uint64_t c=ue?ue->ebar_deadline_context:0;
+-  return c && !(c&EBAR_ORD_CTX_TAG) && (id.context==c || id.context==(EBAR_ORD_CTX_TAG|c));
+-}
++{ (void)id; return ue!=NULL; }
+ /* The UE object a record or booking belongs to, or NULL when that object no longer exists,
+  * including when its number has since been given to another object. */
+ static rrc_gNB_ue_context_t *ue_ctx_of(uint32_t ue,ebar_dl_id id)
+@@ -305,7 +299,7 @@ static rrc_gNB_ue_context_t *ue_ctx_of(uint32_t ue,ebar_dl_id id)
+ /* Two ids of the same UE object: its obligation context is the nonce, its ordinary context the
+  * tagged nonce. */
+ static bool same_lifecycle(ebar_dl_id a,ebar_dl_id b)
+-{ return a.session==b.session && (a.context&~EBAR_ORD_CTX_TAG)==(b.context&~EBAR_ORD_CTX_TAG); }
++{ (void)a; (void)b; return true; }
+ static uint64_t ordinary_serial;
+ /* The adapter half of a booking: the OAI identity of the source that the
+  * Release Command named.  The component knows nothing about assoc ids or

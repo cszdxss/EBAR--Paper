@@ -1,0 +1,27 @@
+# N2b: shortest trace to a violation of FEAS (breadth-first search)
+t=0     TICK                    
+      ebar_dl_watchdog -> OK
+t=0     OFFER                    UE0 refresh0 due=2 deadline=10
+      ebar_dl_collect_completed -> OK collected=0
+      ebar_dl_register op1 handle1 -> OK
+      ebar_dl_install -> OK
+t=0     OFFER                    UE1 refresh0 due=7 deadline=10
+      ebar_dl_collect_completed -> OK collected=0
+      ebar_dl_register op2 handle2 -> OK
+      ebar_dl_install -> OK
+t=0     OFFER                    UE2 refresh0 due=7 deadline=10
+      ebar_dl_collect_completed -> OK collected=0
+      ebar_dl_register op3 handle3 -> OK
+      ebar_dl_install -> OK
+t=0     ORD_BOOK                 ordinary UE0 ebar_dl_ordinary_check -> OK; op1 ebar_dl_ordinary_book -> OK
+t=0     ADVANCE                 
+t=1     TICK                    
+      ebar_dl_watchdog -> OK
+t=1     ADVANCE                 
+t=2     TICK                    
+      UE0 op1 dedicated ebar_dl_authorize -> OK
+      ebar_dl_watchdog -> OK
+t=2     CONTEXT_CLEARED          UE0 refresh0
+      ebar_dl_invalidate -> OK
+t=2     ORD_RELEASE_EVIDENCE     ordinary UE0 ebar_dl_ordinary_release -> OK
+trace length: 11 transitions (9 not counting time advances)
