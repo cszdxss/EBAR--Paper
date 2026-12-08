@@ -40,7 +40,7 @@ by_iv = {iv: [L for L in sorted(rounds) if rounds[L]["WC"]["query_interval_ms"] 
 # ---------------------------------------------------------------- TIMELINE
 REQ, DUE, J, LAST_AUTH, DEADLINE = 850.0, 1700.0, 20.0, 2600.0, 3100.0
 BLUE, ORANGE = "#2a78d6", "#eb6834"
-INK, INK2, GRID, SURFACE = "#0b0b0b", "#52514e", "#d9d8d4", "#fcfcfb"
+INK, INK2, GRID, SURFACE = "#0b0b0b", "#52514e", "#d9d8d4", "#ffffff"
 L50 = by_iv[50]
 
 
@@ -57,7 +57,7 @@ plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 9, "pdf.fonttype
 fig, ax = plt.subplots(figsize=(6.6, 3.9), dpi=200)     # placed 6 in wide: text prints at 0.91 of its size
 fig.patch.set_facecolor(SURFACE); ax.set_facecolor(SURFACE)
 y = {m: 4 - i for i, m in enumerate(MODES)}
-for x, name in [(REQ, "UE2 requests C\n850"), (DUE, "planned start\n1700"), (LAST_AUTH, "last auth.\n2600"), (DEADLINE, "deadline d\n3100")]:
+for x, name in [(REQ, "UE2 requests C\n850"), (DUE, "planned start\n1700"), (LAST_AUTH, "last auth.\n2600"), (DEADLINE, "deadline $d$\n3100")]:
     ax.axvline(x, color=INK2, lw=0.8, ls=(0, (3, 3)), zorder=1)
     ax.text(x, 4.62, name, ha="center", va="bottom", fontsize=8.4, color=INK2, linespacing=0.95)
 ax.axvspan(DUE, DUE + J, color=GRID, alpha=0.8, lw=0, zorder=0)
@@ -65,19 +65,19 @@ for m in MODES:
     e = ev[m]; yi = y[m]; col = ORANGE if m == "WC" else BLUE
     ax.plot([e["a"], e["q"]], [yi, yi], color=col, lw=9, solid_capstyle="round", zorder=3)
     ax.plot(e["q"], yi, "o", ms=9, color=col, markeredgecolor=SURFACE, markeredgewidth=1.5, zorder=5)
-    ax.annotate(f"q={e['q']:.0f}", (e["q"], yi), textcoords="offset points", xytext=(0, 11), ha="center", fontsize=8.4, color=INK)
+    ax.annotate(f"$q={e['q']:.0f}$", (e["q"], yi), textcoords="offset points", xytext=(0, 11), ha="center", fontsize=8.4, color=INK)
     ax.plot(e["arr"], yi, "^", ms=8, color=SURFACE, markeredgecolor=INK, markeredgewidth=1.1, zorder=4)
     ax.text(3230, yi, labels[m], ha="left", va="center", fontsize=8.6, color=INK)
 ax.set_ylim(0.5, 4.85); ax.set_xlim(-60, 3260); ax.set_yticks([])
 for s in ("top", "right", "left"):
     ax.spines[s].set_visible(False)
 ax.spines["bottom"].set_color(INK2)
-ax.set_xlabel("time since o, when the CU records sending UE2's Path Switch Request (ms)", fontsize=9.2, color=INK2)
+ax.set_xlabel("time since $o$, when the CU records sending UE2's Path Switch Request (ms)", fontsize=9.2, color=INK2)
 ax.tick_params(axis="x", colors=INK2, labelsize=8.6)
 ax.xaxis.set_label_coords((0.5 - 0.02) / (0.655 - 0.02), -0.14)     # centred on the figure, not on the axis
-legend = [Line2D([0], [0], color=BLUE, lw=9, solid_capstyle="round", label="dedicated intra-cell refresh (a→q)"),
+legend = [Line2D([0], [0], color=BLUE, lw=9, solid_capstyle="round", label="dedicated intra-cell refresh ($a$→$q$)"),
           Line2D([0], [0], color=ORANGE, lw=9, solid_capstyle="round", label="refresh performed by the handover (WC)"),
-          Line2D([0], [0], marker="o", color=INK2, lw=0, markersize=8, label="key confirmation q"),
+          Line2D([0], [0], marker="o", color=INK2, lw=0, markersize=8, label="key confirmation $q$"),
           Line2D([0], [0], marker="^", color=SURFACE, markeredgecolor=INK, lw=0, markersize=8, label="UE2 arrival in target cell")]
 fig.legend(handles=legend, loc="upper center", bbox_to_anchor=(0.5, 0.165), ncol=2, frameon=False, fontsize=8.4, handletextpad=0.5, columnspacing=1.2)
 fig.subplots_adjust(left=0.02, right=0.655, top=0.84, bottom=0.31)

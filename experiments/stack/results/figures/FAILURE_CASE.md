@@ -4,11 +4,11 @@ Written by `analysis/fig_failure_case.py` from `results/lifecycle.jsonl`; every 
 
 ## Description of FAILURE_CASE
 
-*UE1 does not complete its handover; its booking took the only permit ($K=1$) and timed out before UE2 arrived; times are medians over the 10 runs of each condition, in ms relative to UE2's $o$, and $d=o+3.1$ s.* (a) The CU does not transmit the Release Command for the booking's source DU context, the permit is not returned, UE2's reservation is refused for capacity and UE2 is still served on its earlier security context at $o+3.0$ s in all 10 runs. (b) On the evaluated build, at the time-out (-496.2) the CU transmits the Release Command for the target DU context prepared for UE1's handover (-496.0; removed at -493.7) and the Release Command for the booking's source DU context, tied to the booking (-496.0; removed at -493.4); the permit returns after both removals, 3.5 ms after the time-out (-493.1), and UE2's reservation is admitted and its key confirmed at the CU 1118 ms after $o$.
+*UE1 does not complete its handover; its booking took the only permit ($K=1$) and timed out before UE2 arrived; times are medians over the 10 runs of each condition, in ms relative to UE2's $o$, and $d=o+3.1$ s.* (a) The CU does not transmit the Release Command for the booking's source DU context, the permit is not returned, UE2's reservation is refused for capacity and UE2 is still served on its earlier security context at $o+3.0$ s in all 10 runs. (b) On the prototype, at the time-out (-496.2) the CU transmits the Release Command for the target DU context prepared for UE1's handover (-496.0; removed at -493.7) and the Release Command for the booking's source DU context, tied to the booking (-496.0; removed at -493.4); the permit returns after both removals, 3.5 ms after the time-out (-493.1), and UE2's reservation is admitted and its key confirmed at the CU 1118 ms after $o$.
 
 ## Medians drawn in panel (b)
 
-Medians over the 10 NONCOMPLETE runs on the evaluated build, ms relative to UE2's $o$, with the range over the 10 runs.
+Medians over the 10 NONCOMPLETE runs of the prototype, ms relative to UE2's $o$, with the range over the 10 runs.
 
 | Event | Median | Range |
 |---|---|---|
@@ -29,7 +29,7 @@ Durations: target transmit to removal 2.5 ms, source transmit to removal 2.2 ms,
 
 *UE2's refresh when UE1 holds the permit ($K=1$, 10 runs per condition).*
 
-| | Completing | Source release not transmitted | Evaluated build |
+| | Completing | Source release not transmitted | Prototype |
 |---|---|---|---|
 | UE1's handover | completes, 10/10 | does not complete, 10/10 | does not complete, 10/10 |
 | Release Command for the booking's context | the handover's own source release, transmitted 10/10 | not transmitted, 10/10 | transmitted and tied to the booking, 10/10 |
@@ -40,7 +40,7 @@ Durations: target transmit to removal 2.5 ms, source transmit to removal 2.2 ms,
 
 Field of each cell (`lifecycle.jsonl`; `…source_context` = `ue1_booking.source_context`, command = its `commands[0]`):
 
-| | Completing | Source release not transmitted | Evaluated build |
+| | Completing | Source release not transmitted | Prototype |
 |---|---|---|---|
 | UE1's handover | `ue1_booking.verified_completed_released` | `ue1_booking.verified_booked_not_completed_timed_out` | `ue1_booking.verified_booked_not_completed_timed_out` |
 | Release Command for the booking's context | `…source_context.commands[0].transmitted` | `…source_context.commands[0].unsent_reason` | `…source_context.commands[0].tied_to_booking` |

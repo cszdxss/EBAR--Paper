@@ -101,7 +101,7 @@ COUNTS = {  # count -> (field, predicate)
     "ue2_refreshed_at_3000": ("refresh.state_3000", lambda v: v == "REFRESHED"),
     "ue2_served_old_at_3000": ("refresh.state_3000", lambda v: v == "SERVED-OLD"),
 }
-COND = {"HELD": "Source release not transmitted", "NONCOMPLETE": "Evaluated build", "COMPLETING": "Completing"}
+COND = {"HELD": "Source release not transmitted", "NONCOMPLETE": "Prototype", "COMPLETING": "Completing"}
 
 
 def stats(rs, field):
@@ -137,7 +137,7 @@ assert all(g(r, TIMES["permit_returned"]) > max(g(r, TIMES["du_context_removed"]
 
 # ---------------------------------------------------------------- figure
 BLUE, ORANGE = "#2a78d6", "#eb6834"
-INK, INK2, GRID, SURFACE = "#0b0b0b", "#52514e", "#d9d8d4", "#fcfcfb"
+INK, INK2, GRID, SURFACE = "#0b0b0b", "#52514e", "#d9d8d4", "#ffffff"
 SLATE = "#8a8f94"
 WB = dict(facecolor=SURFACE, edgecolor="none", pad=0.6)
 XL, XR = -1500.0, 3400.0
@@ -176,9 +176,9 @@ for ax, c, tag in ((axes[0], H, "(a) " + COND["HELD"]), (axes[1], N, "(b) " + CO
     ax.spines["bottom"].set_color(INK2)
     ax.tick_params(axis="x", colors=INK2, labelsize=FS)
     t_book, t_out = med(c, "booked"), med(c, "timeout")
-    for x, lab in ((0.0, "o"), (t_out, "time-out"), (DEADLINE, "d")):
+    for x, lab in ((0.0, "$o$"), (t_out, "time-out"), (DEADLINE, "$d$")):
         ax.axvline(x, color=INK2, lw=0.7, ls=(0, (3, 3)), zorder=1)
-        top = lab == "d"     # the o and time-out labels sit at the bottom, clear of the panel tag
+        top = lab == "$d$"     # the o and time-out labels sit at the bottom, clear of the panel tag
         ax.text(x, ytop if top else -0.97, lab, ha="center", va="bottom", fontsize=FS, color=INK2, bbox=WB, zorder=7)
     ax.text(XL, ytop, tag, ha="left", va="bottom", fontsize=FS + 0.5, color=INK, fontweight="bold")
 
@@ -217,7 +217,7 @@ for ax, c, tag in ((axes[0], H, "(a) " + COND["HELD"]), (axes[1], N, "(b) " + CO
         t_rc = med(c, "release_command_recorded")
         mark(ax, t_rc, Y_CTX + 0.36, "X", ms=6.0, col=ORANGE)
         say(ax, t_rc + 70, Y_CTX + 0.36, f"Release Command not transmitted, {cnt(c, 'release_command_unsent_transport_refused')}/10")
-        say(ax, 1100, Y_CTX - 0.02, f"context kept: present at o and\nat UE2's reservation, {cnt(c, 'du_context_present_at_reservation')}/10",
+        say(ax, 1100, Y_CTX - 0.02, f"context kept: present at $o$ and\nat UE2's reservation, {cnt(c, 'du_context_present_at_reservation')}/10",
             ha="center")
 
     # UE2
@@ -242,7 +242,7 @@ for ax, c, tag in ((axes[0], H, "(a) " + COND["HELD"]), (axes[1], N, "(b) " + CO
         mark(ax, OBS, Y_UE2, "s", ms=5.0, filled=False)
         say(ax, XR, Y_UE2 - 0.33, f"served on the earlier\nsecurity context, {cnt(c, 'ue2_served_old_at_3000')}/10", ha="right", va="top")
 
-axes[1].set_xlabel("time relative to UE2's o (ms; medians over 10 runs per condition)", fontsize=FS + 0.5, color=INK2)
+axes[1].set_xlabel("time relative to UE2's $o$ (ms; medians over 10 runs per condition)", fontsize=FS + 0.5, color=INK2)
 axes[1].set_xticks(range(-1500, 3001, 500))
 fig.subplots_adjust(left=0.165, right=0.985, top=0.955, bottom=0.10, hspace=0.30)
 for ext in ("pdf", "png", "svg"):
@@ -296,7 +296,7 @@ cap = (f"*UE1 does not complete its handover; its booking took the only permit (
        f"(a) The CU does not transmit the Release Command for the booking's source DU context, the permit "
        f"is not returned, UE2's reservation is refused for capacity and UE2 is still served on its earlier security context at "
        f"$o+3.0$ s in all 10 runs. "
-       f"(b) On the evaluated build, at the time-out ({med(N, 'timeout'):.1f}) the CU transmits the Release Command for the target DU context "
+       f"(b) On the prototype, at the time-out ({med(N, 'timeout'):.1f}) the CU transmits the Release Command for the target DU context "
        f"prepared for UE1's handover ({med(N, 'target_release_command_transmitted'):.1f}; removed at "
        f"{med(N, 'target_du_context_removed'):.1f}) and the Release Command for the booking's source DU context, tied to the booking "
        f"({med(N, 'release_command_transmitted'):.1f}; removed at {med(N, 'du_context_removed'):.1f}); the permit returns after both "
@@ -307,7 +307,7 @@ md = ["# Failure case: description and condition table", "",
       f"Written by `analysis/fig_failure_case.py` from `{VV.SUMMARY}/lifecycle.jsonl`; every number is in `failure_case_values.json`.", "",
       "## Description of FAILURE_CASE", "", cap, "",
       "## Medians drawn in panel (b)", "",
-      "Medians over the 10 NONCOMPLETE runs on the evaluated build, ms relative to UE2's $o$, with the range over the 10 runs.", "",
+      "Medians over the 10 NONCOMPLETE runs of the prototype, ms relative to UE2's $o$, with the range over the 10 runs.", "",
       "| Event | Median | Range |", "|---|---|---|"] + [
       f"| {lab} | {N['times'][k]['median']:.1f} | {N['times'][k]['min']:.1f} to {N['times'][k]['max']:.1f} |" for lab, k in (
           ("UE1 booked", "booked"), ("Time-out", "timeout"),
@@ -324,10 +324,10 @@ md = ["# Failure case: description and condition table", "",
       "triggered right after it).", "",
       "## Condition table", "",
       "*UE2's refresh when UE1 holds the permit ($K=1$, 10 runs per condition).*", "",
-      "| | Completing | Source release not transmitted | Evaluated build |", "|---|---|---|---|"]
+      "| | Completing | Source release not transmitted | Prototype |", "|---|---|---|---|"]
 md += [f"| {row} | " + " | ".join(cells[k]["text"] for k in cols) + " |" for row, cells in table6.items()]
 md += ["", "Field of each cell (`lifecycle.jsonl`; `…source_context` = `ue1_booking.source_context`, command = its `commands[0]`):", "",
-       "| | Completing | Source release not transmitted | Evaluated build |", "|---|---|---|---|"]
+       "| | Completing | Source release not transmitted | Prototype |", "|---|---|---|---|"]
 short = lambda f: f.replace(CMD, "…source_context.commands[0]")
 md += [f"| {row} | " + " | ".join(f"`{short(cells[k]['field'])}`" for k in cols) + " |" for row, cells in table6.items()]
 md += ["", "In Completing, the Release Command for the booking's source DU context is the handover's own source release.", ""]
