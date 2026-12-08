@@ -12,7 +12,7 @@ procedures. `gen_model.py` writes it; `run_checks.py` runs the 62 configurations
 - Physical state of each procedure (preparing, acknowledged by the Xn target, key derived and command sent, key
   applied, released, preparation refused, failed after the command) is kept apart from the CU's state (phase,
   authorization time, held, released, confirmed and quarantined flags, booking state, evidence received). Counters
-  `use[u]` (keys from the accepted NH sent to the UE) and `act[u]` (UE applications) are never read by the CU.
+  `use[u]` (key-changing commands for the accepted NH sent to the UE) and `act[u]` (UE applications) are never read by the CU.
 - Three procedure kinds: the dedicated same-cell refresh (step-2 command response, matched Complete, step-3
   retirement after the Complete); the consuming intra-CU F1 handover (Complete at the target DU, then the source
   DU's Release Complete matched by its cookie); and the outgoing Xn handover that takes the refresh over
@@ -121,14 +121,15 @@ Asserted after every transition:
   outnumber the unsettled holdings.
 - `CAP`: at most K procedures and bookings are physically live.
 - `FEAS`: while the account is open, the complete family of claims fits K.
-- `ONCE`: at most one key derived from the accepted NH is sent to the UE, and (with `B1`) no key sent to the UE
+- `ONCE`: at most one key-changing command for the accepted NH is sent to the UE, and (with `B1`) no key that
+  such a command puts into use
   equals a key given away by a preparation that ended before its commit point.
 - `DERIV`: no key is derived toward cell parameters whose key was given away.
 - `KEYOPEN`: the key the UE is commanded to use is the key of the preparation that is open.
 - `PREPEND`: no command is dispatched for a preparation that a re-establishment ended before its commit point.
 - `NHACC`: a key derived from the NH reaches the UE only through an authorization of the account.
 - `REPORTED`: a record is collected only after its failure was reported.
-- `COLLECT`: a record is removed only when no key from its NH has been sent to the UE and none of the UE's
+- `COLLECT`: a record is removed only when no key-changing command for its NH has been sent to the UE and none of the UE's
   procedures is physically live.
 - `DONE`: a task that is DONE has physically released its procedure.
 - `ABSORB`: DONE never changes; a FAILED record changes only by its collection.

@@ -201,7 +201,7 @@ PREC not checked (0x3bfffff). The last column says where a property's events exi
 | PAIR | no key is derived from an NH toward a pair it was already derived for (checked against every derivation from the material) | rows with the Xn takeover |
 | COLLECT | a record leaves the account only by a collect kind of the core: DONE and released; never committed; retired; or FAILED, never authorized, holding nothing and with no key of its task sent | all rows (every collection) |
 | STALE | no handover command is dispatched for a preparation that the rules have ended | rows with the Xn takeover |
-| PREC | a task taken over by an Xn ride that sent no key is never failed after that authorization while the account is open (a context clear is exempt when the takeover is on) | rows with Xn rides |
+| PREC | a task taken over by an Xn ride that dispatched no key-changing command is never failed after that authorization while the account is open (a context clear is exempt when the takeover is on) | rows with Xn rides |
 | REPORT | the collection takes a record that failed before authorization only after its failure was reported | rows with the collection |
 | LOST | the code does not fail a task that the rule keeps (a handover request during the pending re-install, a transient reason of the requalification) | rows with the Xn takeover and its re-install |
 | SETTLE | the retirement evidence of an Xn ride settles its holding | rows with the Xn takeover |
@@ -374,7 +374,7 @@ lengths in transitions:
   Re-planning takes no part in the trace.
 - P01 (the account module alone): after the first refresh is confirmed and its record collected, the module
   registers the second refresh with the same material, which enters a second derivation (ONCE, 17). The evaluated
-  build offers a material again only for a refresh that sent no key; COA6 removes that condition (the collection
+  build offers a material again only for a refresh that dispatched no key-changing command; COA6 removes that condition (the collection
   before a second offer) and ends in ONCE.
 
 In the traces, `BROKEN` is the watchdog's answer while the account is stopped.
