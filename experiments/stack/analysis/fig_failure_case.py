@@ -17,6 +17,7 @@ handover; UE2, the refreshed UE that arrives by Xn (reservation, key update at t
 o + 3.0 s).
 """
 import json
+import re
 import statistics as st
 import sys
 from pathlib import Path
@@ -157,6 +158,7 @@ def mark(ax, x, y, m, filled=True, ms=6.0, col=INK):
 
 
 def say(ax, x, y, s, ha="left", va="center", col=INK):
+    s = re.sub(r"(?<![\w–])-(?=\d)", "\u2212", s)      # a negative time takes the minus sign, as on the axis
     ax.text(x, y, s, ha=ha, va=va, fontsize=FS, color=col, bbox=WB, zorder=7, linespacing=1.05)
 
 
@@ -236,7 +238,7 @@ for ax, c, tag in ((axes[0], H, "(a) " + COND["HELD"]), (axes[1], N, "(b) " + CO
     else:
         lane(ax, t_res, OBS, Y_UE2, ORANGE, ls=(0, (4, 2)), lw=1.2)
         mark(ax, t_res, Y_UE2, "X", ms=6.0, col=ORANGE)
-        say(ax, t_res + 70, Y_UE2 + 0.33, f"reservation refused for capacity ({t_res:.0f}),{cnt(c, 'ue2_reservation_refused_capacity')}/10",
+        say(ax, t_res + 70, Y_UE2 + 0.33, f"reservation refused for capacity ({t_res:.0f}), {cnt(c, 'ue2_reservation_refused_capacity')}/10",
             va="bottom")
         say(ax, 1000, Y_UE2 - 0.33, "no key update at UE2,\nno confirmation at the CU", ha="center", va="top")
         mark(ax, OBS, Y_UE2, "s", ms=5.0, filled=False)

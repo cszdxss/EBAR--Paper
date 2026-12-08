@@ -93,7 +93,7 @@ FS4 = 10
 plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": FS4, "axes.spines.top": False, "axes.spines.right": False,
                      "xtick.labelsize": FS4, "ytick.labelsize": FS4, "axes.labelsize": FS4})
 blue, orange = "#14637b", "#b65327"
-panels = [("t_key_confirmed_ms", "(a) Key confirmation", "ms"), ("sum_I_UL_ms", "(b) UE2 interruption (sum of $I_{UL}$)", "ms"),
+panels = [("t_key_confirmed_ms", "(a) Key confirmation", "ms"), ("sum_I_UL_ms", r"(b) UE2 interruption (sum of $I_{\mathrm{UL}}$)", "ms"),
           ("refreshed_context_bytes", "(c) UE2 context-message bytes", "bytes"), ("refreshed_target_delay_ms", "(d) UE2 target arrival", "ms"),
           ("second_target_delay_ms", "(e) UE1 target arrival", "ms"), ("query_median_ms", "(f) Per-run median query delay", "ms")]
 drawn = {}
