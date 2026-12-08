@@ -170,7 +170,8 @@ Acknowledge is handled (`arrival-source-release`). If the message cannot be queu
 
 ### A refresh that fails before authorization
 
-With `OAI_EBAR_ARMED_FAILURE_FREE=1`: such a task has sent and derived nothing. Its failure is reported once and its
+With `OAI_EBAR_ARMED_FAILURE_FREE=1`: such a task has sent no key to the UE, and the CU keeps its record of the pairs
+towards which a key was derived (until the material is replaced or the UE context ends). Its failure is reported once and its
 record is collected (`UNAUTHORIZED_FAILURE_COLLECTED`). The reservation is released, the NH stays unused, the UE's
 handovers are admitted, and the same material can be offered again with its deadlines (a kind-0 `deadline` command,
 then the install) until its last authorization instant. From the first offer of a material until it is replaced or
