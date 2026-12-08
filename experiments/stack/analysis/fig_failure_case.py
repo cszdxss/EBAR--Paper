@@ -157,9 +157,9 @@ def mark(ax, x, y, m, filled=True, ms=6.0, col=INK):
     ax.plot([x], [y], marker=m, ms=ms, color=col if filled else SURFACE, markeredgecolor=INK, markeredgewidth=0.9, lw=0, zorder=6)
 
 
-def say(ax, x, y, s, ha="left", va="center", col=INK):
+def say(ax, x, y, s, ha="left", va="center", col=INK, ls=1.05):
     s = re.sub(r"(?<![\w–])-(?=\d)", "\u2212", s)      # a negative time takes the minus sign, as on the axis
-    ax.text(x, y, s, ha=ha, va=va, fontsize=FS, color=col, bbox=WB, zorder=7, linespacing=1.05)
+    ax.text(x, y, s, ha=ha, va=va, fontsize=FS, color=col, bbox=WB, zorder=7, linespacing=ls)
 
 
 for ax, c, tag in ((axes[0], H, "(a) " + COND["HELD"]), (axes[1], N, "(b) " + COND["NONCOMPLETE"])):
@@ -179,7 +179,8 @@ for ax, c, tag in ((axes[0], H, "(a) " + COND["HELD"]), (axes[1], N, "(b) " + CO
     ax.tick_params(axis="x", colors=INK2, labelsize=FS)
     t_book, t_out = med(c, "booked"), med(c, "timeout")
     for x, lab in ((0.0, "$o$"), (t_out, "time-out"), (DEADLINE, "$d$")):
-        ax.axvline(x, color=INK2, lw=0.7, ls=(0, (3, 3)), zorder=1)
+        # the lines stop below the panel title (0.07 of a lane under its foot), as the d line stops under "d"
+        ax.axvline(x, ymax=(ytop - 0.07 + 1.0) / (Y_PERMIT + 0.75 + 1.0), color=INK2, lw=0.7, ls=(0, (3, 3)), zorder=1)
         top = lab == "$d$"     # the o and time-out labels sit at the bottom, clear of the panel tag
         ax.text(x, ytop if top else -0.97, lab, ha="center", va="bottom", fontsize=FS, color=INK2, bbox=WB, zorder=7)
     ax.text(XL, ytop, tag, ha="left", va="bottom", fontsize=FS + 0.5, color=INK, fontweight="bold")
@@ -217,8 +218,8 @@ for ax, c, tag in ((axes[0], H, "(a) " + COND["HELD"]), (axes[1], N, "(b) " + CO
     else:
         lane(ax, XL, XR, Y_CTX, GRID, lw=LW_BAR)
         t_rc = med(c, "release_command_recorded")
-        mark(ax, t_rc, Y_CTX + 0.36, "X", ms=6.0, col=ORANGE)
-        say(ax, t_rc + 70, Y_CTX + 0.36, f"Release Command not transmitted, {cnt(c, 'release_command_unsent_transport_refused')}/10")
+        mark(ax, t_rc, Y_CTX + 0.46, "X", ms=6.0, col=ORANGE)     # clear of the label "context kept" below
+        say(ax, t_rc + 70, Y_CTX + 0.46, f"Release Command not transmitted, {cnt(c, 'release_command_unsent_transport_refused')}/10")
         say(ax, 1100, Y_CTX - 0.02, f"context kept: present at $o$ and\nat UE2's reservation, {cnt(c, 'du_context_present_at_reservation')}/10",
             ha="center")
 
@@ -242,7 +243,8 @@ for ax, c, tag in ((axes[0], H, "(a) " + COND["HELD"]), (axes[1], N, "(b) " + CO
             va="bottom")
         say(ax, 1000, Y_UE2 - 0.33, "no key update at UE2,\nno confirmation at the CU", ha="center", va="top")
         mark(ax, OBS, Y_UE2, "s", ms=5.0, filled=False)
-        say(ax, XR, Y_UE2 - 0.33, f"served on the earlier\nsecurity context, {cnt(c, 'ue2_served_old_at_3000')}/10", ha="right", va="top")
+        say(ax, XR, Y_UE2 - 0.29, f"served on the earlier\nsecurity context, {cnt(c, 'ue2_served_old_at_3000')}/10", ha="right", va="top",
+            ls=1.25)     # its second line has no tall letters: the pitch and first line of the label beside it
 
 axes[1].set_xlabel("time relative to UE2's $o$ (ms; medians over 10 runs per condition)", fontsize=FS + 0.5, color=INK2)
 axes[1].set_xticks(range(-1500, 3001, 500))

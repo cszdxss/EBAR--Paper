@@ -57,16 +57,23 @@ plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 9, "pdf.fonttype
 fig, ax = plt.subplots(figsize=(6.6, 3.9), dpi=200)     # placed 6 in wide: text prints at 0.91 of its size
 fig.patch.set_facecolor(SURFACE); ax.set_facecolor(SURFACE)
 y = {m: 4 - i for i, m in enumerate(MODES)}
-for x, name in [(REQ, "UE2 requests C\n850"), (DUE, "planned start\n1700"), (LAST_AUTH, "last auth.\n2600"), (DEADLINE, "deadline $d$\n3100")]:
-    ax.axvline(x, color=INK2, lw=0.8, ls=(0, (3, 3)), zorder=1)
-    ax.text(x, 4.62, name, ha="center", va="bottom", fontsize=8.4, color=INK2, linespacing=0.95)
-ax.axvspan(DUE, DUE + J, color=GRID, alpha=0.8, lw=0, zorder=0)
+# the lines and the band stop below the labels; the names above 2600 and 3100 are moved apart (dx, points),
+# the numbers stay centred on their lines; mathtext sets its baseline 0.63 pt higher than plain text, hence the
+# correction for "deadline $d$"
+LINE_TOP = (4.55 - 0.5) / (4.85 - 0.5)     # axes fraction (ylim below)
+for x, name, num, dx in [(REQ, "UE2 requests C", "850", 0), (DUE, "planned start", "1700", 0),
+                         (LAST_AUTH, "last auth.", "2600", -3.5), (DEADLINE, "deadline $d$", "3100", 3.5)]:
+    ax.axvline(x, ymax=LINE_TOP, color=INK2, lw=0.8, ls=(0, (3, 3)), zorder=1)
+    ax.text(x, 4.62, num, ha="center", va="bottom", fontsize=8.4, color=INK2)
+    ax.annotate(name, (x, 4.62), textcoords="offset points", xytext=(dx, 10.8 - (0.63 if "$" in name else 0.0)), ha="center", va="baseline", fontsize=8.4, color=INK2)
+ax.axvspan(DUE, DUE + J, ymax=LINE_TOP, color=GRID, alpha=0.8, lw=0, zorder=0)
 for m in MODES:
     e = ev[m]; yi = y[m]; col = ORANGE if m == "WC" else BLUE
     ax.plot([e["a"], e["q"]], [yi, yi], color=col, lw=9, solid_capstyle="round", zorder=3)
     ax.plot(e["q"], yi, "o", ms=9, color=col, markeredgecolor=SURFACE, markeredgewidth=1.5, zorder=5)
     ax.annotate(f"$q={e['q']:.0f}$", (e["q"], yi), textcoords="offset points", xytext=(0, 11), ha="center", fontsize=8.4, color=INK)
-    ax.plot(e["arr"], yi, "^", ms=8, color=SURFACE, markeredgecolor=INK, markeredgewidth=1.1, zorder=4)
+    # no fill, above the dot: in WC arrival and confirmation coincide and the dot hid the triangle
+    ax.plot(e["arr"], yi, "^", ms=8, markerfacecolor="none", markeredgecolor=INK, markeredgewidth=1.1, zorder=6)
     ax.text(3230, yi, labels[m], ha="left", va="center", fontsize=8.6, color=INK)
 ax.set_ylim(0.5, 4.85); ax.set_xlim(-60, 3260); ax.set_yticks([])
 for s in ("top", "right", "left"):
@@ -79,7 +86,7 @@ legend = [Line2D([0], [0], color=BLUE, lw=9, solid_capstyle="round", label="dedi
           Line2D([0], [0], color=ORANGE, lw=9, solid_capstyle="round", label="refresh performed by the handover (WC)"),
           Line2D([0], [0], marker="o", color=INK2, lw=0, markersize=8, label="key confirmation $q$"),
           Line2D([0], [0], marker="^", color=SURFACE, markeredgecolor=INK, lw=0, markersize=8, label="UE2 arrival in target cell")]
-fig.legend(handles=legend, loc="upper center", bbox_to_anchor=(0.5, 0.165), ncol=2, frameon=False, fontsize=8.4, handletextpad=0.5, columnspacing=1.2)
+fig.legend(handles=legend, loc="upper center", bbox_to_anchor=(0.5, 0.165), ncol=2, frameon=False, fontsize=8.4, handletextpad=1.1, columnspacing=1.2)
 fig.subplots_adjust(left=0.02, right=0.655, top=0.84, bottom=0.31)
 for ext in ("pdf", "png", "svg"):
     fig.savefig(OUT / f"TIMELINE.{ext}", facecolor=SURFACE, metadata=SVG_META if ext == "svg" else None)
